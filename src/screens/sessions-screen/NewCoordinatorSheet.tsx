@@ -5,9 +5,9 @@
  * and the pick creates it (use-sessions-screen-menus.tsx `coordinatorAgentMenuItems`, `createCoordinatorOn`).
  *
  * The desktop's dialog is apps/desktop/src/app/window/new_coordinator_modal.rs; the copy matches
- * it. The coordinator is created by `ghostex coordinator create`, so its start model and effort
+ * it. The coordinator is created by `captain coordinator create`, so its start model and effort
  * (Opus 5.5 at High on Claude) and an unnamed coordinator's placeholder title are gxserver's
- * (server/src/ghostex_cli/coordinator/command.rs). Half folded like a laptop the card keeps off the
+ * (server/src/captain_cli/coordinator/command.rs). Half folded like a laptop the card keeps off the
  * fold (`useFoldCardPlacement`).
  *
  * CDXC:Coordinators 2026-11-09 WHY:
@@ -15,7 +15,7 @@
  * SEE-ALSO: apps/desktop/src/app/window/new_coordinator_computer.rs (the desktop's Computer field, which also offers other computers).
  *
  * CDXC:Coordinators 2026-10-17 DECISION:
- * User: "we should just include a line that can't be removed saying: "Read and adhere to this skill: /ghostex-orchestrator" ... also remove this [First request] and this [Goal]", and for the phone: "phone too". No Goal or First request field; the first message is shown locked.
+ * User: "we should just include a line that can't be removed saying: "Read and adhere to this skill: /captain-orchestrator" ... also remove this [First request] and this [Goal]", and for the phone: "phone too". No Goal or First request field; the first message is shown locked.
  *
  * CDXC:Coordinators 2026-11-13 DECISION:
  * User (Q2980 "Build it: auto-send + remind on drift"): the form drops its Agent, Model and Effort fields; Next opens the normal agent picker titled "Pick the coordinator's agent", where any agent may be picked, and the pick starts the coordinator and sends its first message. Since 2026-11-18 the first message is typed into the agent's box and waits for Start instead of being sent (CDXC:Coordinators 2026-11-18 in server/src/session_chat_first_message.rs). Agents whose start model may make a weaker coordinator carry the warning on their row.
@@ -28,12 +28,12 @@ import { Modal, Pressable, StyleSheet, Text, TextInput, View } from 'react-nativ
 
 import type { ProjectCopy } from '../../contract/grouping';
 import ContextMenu, { type ContextMenuItem } from '../../components/sessions/ContextMenu';
-import type { GhostexAgentLauncher } from '../../contract/mobileSummary';
+import type { CaptainAgentLauncher } from '../../contract/mobileSummary';
 import { useFoldCardPlacement } from '../../components/common/foldAvoidance';
 import KeyboardAvoidingContainer from '../../components/common/keyboard/KeyboardAvoidingContainer';
 import { LockGlyph } from '../../components/onboarding/SetupIcons';
 import KeyboardAwareScrollView from '../../components/common/keyboard/KeyboardAwareScrollView';
-import { GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainStrokeWidth } from '../../theme/palette';
 import { coordinatorQualityWarning } from '../../sessions/coordinatorQuality';
 
 /**
@@ -41,16 +41,16 @@ import { coordinatorQualityWarning } from '../../sessions/coordinatorQuality';
  * SEE-ALSO: NEW_ORCHESTRATOR_BENEFITS in packages/gx-core/src/sidebar_menu/header.rs (the desktop's tooltip; keep the two equal).
  */
 export const NEW_ORCHESTRATOR_BENEFITS = `Recommended
-• The main way Ghostex itself is built
+• The main way Captain itself is built
 • You talk to one agent and the work gets done
 • It keeps improving as it saves memories about your project
 • Needs a very good model, e.g. Opus 5.5 at high or xhigh`;
 
 /**
  * The locked first line every coordinator's first message starts with (gx-chat-core `COORDINATOR_GUIDE_LINE`).
- * CDXC:AgentSkills 2026-11-20: the coordinator skill is retired for CLI help (Q4262), so the line sends it to `ghostex coordinator guide`.
+ * CDXC:AgentSkills 2026-11-20: the coordinator skill is retired for CLI help (Q4262), so the line sends it to `captain coordinator guide`.
  */
-export const FIRST_LINE = 'Read and adhere to this skill: run `ghostex coordinator guide` and follow what it prints for the whole session.';
+export const FIRST_LINE = 'Read and adhere to this skill: run `captain coordinator guide` and follow what it prints for the whole session.';
 
 function text(value: unknown): string {
   return typeof value === 'string' ? value.trim() : '';
@@ -63,7 +63,7 @@ function records(value: unknown): Record<string, unknown>[] {
 }
 
 /**
- * `ghostex coordinator options --json`, read for the agent step's warnings: each listed agent's
+ * `captain coordinator options --json`, read for the agent step's warnings: each listed agent's
  * warning by the model and effort it starts a coordinator on. A computer from before 2026-11-13
  * lists only the agents a coordinator could run on then.
  */
@@ -97,12 +97,12 @@ export type NewCoordinatorSheetProps = {
   /** Next: starts reading the agent step's warnings; returns that step's token. */
   onNext: () => number;
   /** The agent step's rows for that token; a pick calls `onPick`, and `busy` disables them while one is created. */
-  agentItems: (token: number, onPick: (agent: GhostexAgentLauncher) => void, busy: boolean) => ContextMenuItem[];
+  agentItems: (token: number, onPick: (agent: CaptainAgentLauncher) => void, busy: boolean) => ContextMenuItem[];
   /**
    * Creates the coordinator on the picked agent while this window stays open; resolves to the refusal's sentence,
    * or null once it is created (the window closes) or it went on elsewhere. `stillOpen` says this step still asks.
    */
-  onCreate: (pick: NewCoordinatorPick, agent: GhostexAgentLauncher, stillOpen: () => boolean) => Promise<string | null>;
+  onCreate: (pick: NewCoordinatorPick, agent: CaptainAgentLauncher, stillOpen: () => boolean) => Promise<string | null>;
   onCancel: () => void;
 };
 
@@ -139,7 +139,7 @@ export default function NewCoordinatorSheet({
     setRefusal(null);
     setStep({ token: onNext() });
   };
-  const create = (agent: GhostexAgentLauncher): void => {
+  const create = (agent: CaptainAgentLauncher): void => {
     if (creating !== null) return;
     const agentName = agent.name !== undefined && agent.name.length > 0 ? agent.name : agent.agentId;
     setRefusal(null);
@@ -283,7 +283,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
   card: {
     backgroundColor: appearance.background,
     borderRadius: 12,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     maxHeight: '100%',
     overflow: 'hidden',
@@ -318,7 +318,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
   },
   input: {
     borderRadius: 8,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     backgroundColor: 'rgba(255,255,255,0.06)',
     color: appearance.foreground,
@@ -331,7 +331,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     alignItems: 'center',
     gap: 8,
     borderRadius: 8,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     backgroundColor: 'rgba(255,255,255,0.03)',
     paddingHorizontal: 12,
@@ -352,7 +352,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     backgroundColor: appearance.input,
     borderColor: appearance.border,
     borderRadius: 8,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     paddingHorizontal: 12,
     paddingVertical: 8,
   },

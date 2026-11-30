@@ -8,7 +8,7 @@ import { useMemo } from 'react';
 import { useAppearance, type Appearance } from '../../theme/useAppearance';
 import { ActivityIndicator, Modal, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainStrokeWidth } from '../../theme/palette';
 import { useFoldCardPlacement } from './foldAvoidance';
 import { barPadding } from './verticalBar/layout';
 import { useVerticalBarSpace } from './verticalBar/VerticalBarArea';
@@ -53,7 +53,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     gap: 12,
     backgroundColor: appearance.background,
     borderRadius: 12,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     padding: 16,
   },

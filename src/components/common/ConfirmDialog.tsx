@@ -13,7 +13,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { HostedDialogSheet } from './dialog/AlertHost';
 import { DialogButton, DialogButtons, DialogMessage, DialogTitle } from './dialog/DialogParts';
 
-import { GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainStrokeWidth } from '../../theme/palette';
 
 export type ConfirmDialogProps = {
   visible: boolean;
@@ -107,7 +107,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     width: 20,
     height: 20,
     borderRadius: 5,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     backgroundColor: appearance.input,
     alignItems: 'center',

@@ -1,4 +1,4 @@
-import type { GhostexAttentionKind } from '../contract/mobileSummary';
+import type { CaptainAttentionKind } from '../contract/mobileSummary';
 
 /** Settings › Notifications › Alert me for: every attention, or only the ones that wait on you. */
 export type AttentionAlertsFor = 'all' | 'needsYou';
@@ -23,7 +23,7 @@ export type AttentionAlertsFor = 'all' | 'needsYou';
 export function attentionAlerts(
   alertsFor: AttentionAlertsFor,
   session: {
-    attentionKind: GhostexAttentionKind;
+    attentionKind: CaptainAttentionKind;
     attentionHandoverNeedsYou: boolean;
     coordinatorSessionId?: string | null;
     isCoordinator?: boolean;

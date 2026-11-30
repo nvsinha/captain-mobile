@@ -7,9 +7,9 @@
  *
  * Delivery prefers the warm HTTP forward (`chatMachineLink(machine).gxserverLink()`, authenticated
  * with the main or paired-device bearer token): it consumes zero SSH exec command slots and reaches
- * every gxserver since 2026-10-27 directly, including builds whose `ghostex client-view` CLI subcommand
+ * every gxserver since 2026-10-27 directly, including builds whose `captain client-view` CLI subcommand
  * was omitted from `is_known_command`. Computers without port forwarding (`legacy`) fall back to the
- * matching `ghostex` CLI verb over SSH.
+ * matching `captain` CLI verb over SSH.
  */
 
 import { chatMachineLink } from '../chat/rust/machine-link';
@@ -111,7 +111,7 @@ async function sendViaCli(machineId: string, command: string, timeoutMs: number)
 /**
  * Deliver one analytics ping to `machine`. Never throws.
  * - `'sent'`: gxserver accepted the event (HTTP 2xx or CLI exit 0).
- * - `'unsupported'`: this machine's Ghostex predates the endpoint or CLI verb; caller should back off.
+ * - `'unsupported'`: this machine's Captain predates the endpoint or CLI verb; caller should back off.
  * - `'failed'`: offline, busy, or transient transport error; caller may retry after a short cooldown.
  */
 export async function sendMobileClientEvent(

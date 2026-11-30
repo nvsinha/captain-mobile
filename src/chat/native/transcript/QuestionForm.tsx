@@ -48,7 +48,7 @@ import { SingleLinePill, SingleLineTile } from './singleLineCard';
 import { MONO_FONT, useTranscriptTheme } from './theme';
 import { LinkWords } from './LinkWords';
 import { QuestionFlashFrame, useQuestionAnchor } from './OpenQuestions';
-import GhostexImageIntakeView from '../../../../modules/ghostex-native/src/GhostexImageIntakeView';
+import CaptainImageIntakeView from '../../../../modules/captain-native/src/CaptainImageIntakeView';
 import type { DrawnBox } from '../composer/dictationTarget';
 import { Glyph as ComposerGlyph } from '../composer/icons';
 import { imagesFromIntake } from '../composer/imageIntake';
@@ -217,7 +217,7 @@ export function QuestionFormCard({ id, source }: { id: string; source: string })
         head={
           <AskHead
             singleLine
-            title={str(form, 'title') || 'Ghostex form'}
+            title={str(form, 'title') || 'Captain form'}
             trailing={<SingleLinePill icon="check" label="Answered" color={answeredColor(theme.light)} />}
             accessibilityLabel={open ? 'Hide the questions' : 'Show the questions'}
             onPress={() => dispatch({ type: 'formToggle', form: id })}
@@ -231,7 +231,7 @@ export function QuestionFormCard({ id, source }: { id: string; source: string })
   const head = (
     <AskHead
       lead={<SingleLineTile glyph="checklist" ring={theme.cardPanel} />}
-      title={str(form, 'title') || 'Ghostex form'}
+      title={str(form, 'title') || 'Captain form'}
       detail={detail}
       trailing={state}
     />
@@ -244,7 +244,7 @@ export function QuestionFormCard({ id, source }: { id: string; source: string })
           {form.resent === true ? (
             // Desktop question_form.rs RESENT_NOTE: gxserver asked the agent to send them again.
             <Text style={[styles.detail, { color: theme.cardMuted }]}>
-              Ghostex asked the agent to send these questions again.
+              Captain asked the agent to send these questions again.
             </Text>
           ) : null}
           <Text style={[styles.source, { color: theme.cardMuted }]}>{source}</Text>
@@ -261,7 +261,7 @@ export function QuestionFormCard({ id, source }: { id: string; source: string })
         ? 'Queued: it goes to the agent after this turn ends.'
         : phase === 'sending'
           ? form.reconnecting === true
-            ? "Reconnecting to Ghostex… your answers go out as soon as it's back."
+            ? "Reconnecting to Captain… your answers go out as soon as it's back."
             : 'Sending…'
           : canceled
             ? withdrawn
@@ -421,7 +421,7 @@ const neverChanges = (): (() => void) => () => undefined;
 
 /**
  * A form's note or text box that takes an image the keyboard inserts or the long-press Paste puts
- * in (`GhostexImageIntakeView`, Android), the composer's own intake: it is uploaded like an attached
+ * in (`CaptainImageIntakeView`, Android), the composer's own intake: it is uploaded like an attached
  * photo and written into the box as the composer's `[Image #N](path)` reference, numbered on from the
  * form's other boxes (gx-chat-core `insert_answer_attachments`), so the answers carry it.
  *
@@ -626,7 +626,7 @@ function FormBox({
   );
   return (
     <View>
-      <GhostexImageIntakeView onImages={onImages}>
+      <CaptainImageIntakeView onImages={onImages}>
         {children({
           onChange,
           onSelectionChange,
@@ -636,7 +636,7 @@ function FormBox({
           // The chat box's focus colour (desktop `ChatAppearance::ring`); the microphone's room is the box's own (`styles.input`).
           dictatedInto: dictatedInto ? { borderColor: theme.ring } : null,
         })}
-      </GhostexImageIntakeView>
+      </CaptainImageIntakeView>
       {status !== null ? (
         <Text style={[styles.hint, { color: status.error ? '#fb7185' : theme.muted }]}>{status.text}</Text>
       ) : null}

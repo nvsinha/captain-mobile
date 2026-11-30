@@ -16,11 +16,11 @@ fi
 
 maestro_bin="${MAESTRO_BIN:-$HOME/.maestro/bin/maestro}"
 target="$1"
-flow=$(mktemp /tmp/ghostex-sim-tap.XXXXXX.yaml)
+flow=$(mktemp /tmp/captain-sim-tap.XXXXXX.yaml)
 trap 'rm -f "$flow"' EXIT
 
 {
-  echo "appId: ${GHOSTEX_IOS_BUNDLE_ID:-com.maddada.ghostex.ios}"
+  echo "appId: ${CAPTAIN_IOS_BUNDLE_ID:-com.nvsinha.captain.ios}"
   echo '---'
   if [[ "$target" == *%,*% ]]; then
     printf -- '- tapOn:\n    point: %s\n' "'$target'"

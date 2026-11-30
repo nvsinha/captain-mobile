@@ -22,7 +22,7 @@ import { setProviderResumer } from './wake';
 import type { CloudBox, CloudBoxProgressStep } from './types';
 import { machineNameById } from '../machines/store';
 
-const BOX_GHOSTEX_BIN = '/opt/ghostex/bin/ghostex';
+const BOX_CAPTAIN_BIN = '/opt/captain/bin/captain';
 const TICKET_VERSION = 1;
 
 /**
@@ -31,7 +31,7 @@ const TICKET_VERSION = 1;
  */
 function privateDir(provider: string, reported?: unknown): string {
   if (typeof reported === 'string' && reported.startsWith('/')) return reported;
-  return provider === 'boat' ? '/tmp/ghostex' : '/run/ghostex';
+  return provider === 'boat' ? '/tmp/captain' : '/run/captain';
 }
 
 function boxHome(provider: string): string {
@@ -70,7 +70,7 @@ export function phoneSessionBranch(boxId: string, firstMessage: string): string 
 const STEP_LABELS: Record<string, string> = {
   checkCap: 'Checking the spending cap',
   create: 'Starting the box',
-  boot: 'Starting Ghostex on the box',
+  boot: 'Starting Captain on the box',
   secrets: 'Sending logins and secrets',
   prepareSession: 'Fetching the code and starting the agent',
   connect: 'Connecting',
@@ -135,7 +135,7 @@ function verbAnswer(output: ExecOutput, verb: string): Record<string, unknown> {
   const value = output.json;
   if (value !== null && value.ok === true) return value;
   const error = typeof value?.error === 'string' ? value.error : null;
-  throw new Error(error ?? output.missingBoxCommand ?? `ghostex box ${verb} printed no answer: ${output.failureTail}`);
+  throw new Error(error ?? output.missingBoxCommand ?? `captain box ${verb} printed no answer: ${output.failureTail}`);
 }
 
 async function opsFor(homeMachineId: string, provider: string): Promise<ProviderOps> {
@@ -168,7 +168,7 @@ async function bootBox(
   const booted = await row.run('boot', async () => {
     const { script } = await gxCloud<{ script: string }>('installScript', { version: kit.gxserverVersion });
     const installed = await ops.exec(providerBoxId, ['sh', '-c', script], null, 600);
-    if (installed.exitCode !== 0) throw new Error(`Couldn't install Ghostex on the box: ${installed.failureTail}`);
+    if (installed.exitCode !== 0) throw new Error(`Couldn't install Captain on the box: ${installed.failureTail}`);
     const { ticket } = await gxCloud<{ ticket: string }>('encodeTicket', {
       ticket: {
         version: TICKET_VERSION,
@@ -184,7 +184,7 @@ async function bootBox(
       },
     });
     const answer = verbAnswer(
-      await ops.exec(providerBoxId, [BOX_GHOSTEX_BIN, 'box', 'boot', '--ticket', ticket], null, 180),
+      await ops.exec(providerBoxId, [BOX_CAPTAIN_BIN, 'box', 'boot', '--ticket', ticket], null, 180),
       'boot',
     );
     // A boot that answers without an address failed like any other, so the box is marked failed
@@ -250,7 +250,7 @@ export async function startBoxFromPhone(input: PhoneStartInput): Promise<PhoneSt
   });
   const size = await gxCloud<{ id: string; usdPerHour?: number }>('size', { provider, size: project.snapshot.size });
   const createdAt = nowIso();
-  const idempotencyKey = `ghostex-${boxId}-create`;
+  const idempotencyKey = `captain-${boxId}-create`;
   const row = new PhoneBoxRow(
     input.homeMachineId,
     {
@@ -316,7 +316,7 @@ export async function startBoxFromPhone(input: PhoneStartInput): Promise<PhoneSt
     const path = `${folder}/prepare-session.json`;
     await ops.writeFile(providerBoxId, path, JSON.stringify(request));
     return verbAnswer(
-      await ops.exec(providerBoxId, [BOX_GHOSTEX_BIN, 'box', 'prepare-session', '--request', path], null, 600),
+      await ops.exec(providerBoxId, [BOX_CAPTAIN_BIN, 'box', 'prepare-session', '--request', path], null, 600),
       'prepare-session',
     );
   });

@@ -3,8 +3,8 @@
  * Part of the mobile summary contract (`./index.ts`).
  */
 
-import type { GhostexAgentLauncher } from './model';
-import type { GhostexSession } from './session';
+import type { CaptainAgentLauncher } from './model';
+import type { CaptainSession } from './session';
 
 // ---------------------------------------------------------------------------
 // Agent icon registry (spec §2).
@@ -196,7 +196,7 @@ function builtInAgentName(name: string): string {
  * session's own agent name or id, a built-in agent's id as the app names it ("Claude", never "claude"); '' for a
  * session without an agent (a plain terminal).
  *
- * CDXC:Notifications 2026-11-11 FIX: User, on the Live Activity's row "claude Ghostex working": "will we show
+ * CDXC:Notifications 2026-11-11 FIX: User, on the Live Activity's row "claude Captain working": "will we show
  * project/session title here on ios?". The Live Activity and the widgets named the agent without the summary's
  * launcher list, and the computer's `agentName` is the agent's runtime id ("claude", also after
  * session_agent_name in server/src/presentation/util.rs), so the row printed the id in lowercase. They pass the
@@ -210,8 +210,8 @@ function builtInAgentName(name: string): string {
  * this keeps older ones from showing the id.
  */
 export function sessionAgentName(
-  session: Pick<GhostexSession, 'agent' | 'agentName' | 'agentIcon'>,
-  agents: readonly GhostexAgentLauncher[] = [],
+  session: Pick<CaptainSession, 'agent' | 'agentName' | 'agentIcon'>,
+  agents: readonly CaptainAgentLauncher[] = [],
 ): string {
   const launcher = agents.find((agent) => agent.agentId === session.agent);
   const launcherName = (launcher?.name ?? '').trim();

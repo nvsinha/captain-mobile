@@ -26,7 +26,7 @@ import { formatLogTime, logEntryBuild, logEntryText, useAppLogStore } from '../.
 import { LogsCopy, SendLogsCopy } from '../../copy';
 import SendLogsReview from './SendLogsReview';
 import { exportLogs, scrubbedLogLines } from '../../feedback/logExport';
-import { GhostexRadii, GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainRadii, CaptainStrokeWidth } from '../../theme/palette';
 
 export type LogsSheetProps = {
   visible: boolean;
@@ -187,7 +187,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     backgroundColor: appearance.background,
     borderTopLeftRadius: 12,
     borderTopRightRadius: 12,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     paddingTop: 14,
     paddingBottom: 24,
@@ -208,7 +208,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
   copyButton: {
     minHeight: 32,
     paddingHorizontal: 14,
-    borderRadius: GhostexRadii.row,
+    borderRadius: CaptainRadii.row,
     backgroundColor: appearance.neutralFill,
     alignItems: 'center',
     justifyContent: 'center',

@@ -1,7 +1,7 @@
 /**
- * TypeScript contract for the `ghostex sessions --json --mobile-summary` payload.
+ * TypeScript contract for the `captain sessions --json --mobile-summary` payload.
  * Source of truth: docs/specs/sessions-drawer.md §7, mirrored from the Android
- * reference implementation (GhostexRemoteSession / GhostexWorkspaceInventory).
+ * reference implementation (CaptainRemoteSession / CaptainWorkspaceInventory).
  *
  * Split by concern into the files beside this one; this barrel keeps every importer's
  * path (`contract/mobileSummary`), including scripts/generate-chat-agents.mjs.
@@ -10,37 +10,37 @@
 export type { MobileSummaryWireRoot, MobileSummaryWireSession } from './wire';
 export { EMPTY_CUSTOM_SESSION_TAGS, EMPTY_SIDEBAR_SPACES } from './model';
 export type {
-  GhostexAgentLauncher,
-  GhostexCustomSessionTag,
-  GhostexCustomSessionTags,
-  GhostexGbotsBot,
-  GhostexGbotsChat,
-  GhostexGbotsComputer,
-  GhostexProject,
-  GhostexProjectCollection,
-  GhostexProjectIcon,
-  GhostexQuickAction,
-  GhostexRecentProject,
-  GhostexSessionActions,
-  GhostexSessionCloudBox,
-  GhostexSessionGroup,
-  GhostexSessionLink,
-  GhostexSessionLinks,
-  GhostexSessionWork,
-  GhostexSidebarSpace,
-  GhostexSidebarSpaces,
-  GhostexWorkspace,
-  GhostexWorkspaceGroups,
-  GhostexWorkspaces,
+  CaptainAgentLauncher,
+  CaptainCustomSessionTag,
+  CaptainCustomSessionTags,
+  CaptainGbotsBot,
+  CaptainGbotsChat,
+  CaptainGbotsComputer,
+  CaptainProject,
+  CaptainProjectCollection,
+  CaptainProjectIcon,
+  CaptainQuickAction,
+  CaptainRecentProject,
+  CaptainSessionActions,
+  CaptainSessionCloudBox,
+  CaptainSessionGroup,
+  CaptainSessionLink,
+  CaptainSessionLinks,
+  CaptainSessionWork,
+  CaptainSidebarSpace,
+  CaptainSidebarSpaces,
+  CaptainWorkspace,
+  CaptainWorkspaceGroups,
+  CaptainWorkspaces,
   QuickActionScope,
 } from './model';
 export { NO_SUMMARY_CAPABILITIES, hasQuestion, visibleSessions } from './session';
 export type {
-  GhostexAttentionKind,
-  GhostexMobileSummary,
-  GhostexQuotaWaitState,
-  GhostexSession,
-  GhostexSummaryCapabilities,
+  CaptainAttentionKind,
+  CaptainMobileSummary,
+  CaptainQuotaWaitState,
+  CaptainSession,
+  CaptainSummaryCapabilities,
 } from './session';
 export { displayStatus, normalizeStatusToken } from './status';
 export { formatLastActive } from './recency';

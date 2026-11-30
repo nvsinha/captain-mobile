@@ -178,7 +178,7 @@ export function ShareLinkSheet({
   const privacyNote =
     target.kind === 'page'
       ? 'Anyone with the link can view this Live page and answer its questions. Outside answers arrive in this chat labeled with their name.'
-      : `Anyone with the link can reach localhost:${target.port} while Ghostex is open on this computer.`;
+      : `Anyone with the link can reach localhost:${target.port} while Captain is open on this computer.`;
 
   const green = appearance.light ? '#168049' : '#34d399';
   const danger = appearance.light ? '#b91c1c' : '#f87171';

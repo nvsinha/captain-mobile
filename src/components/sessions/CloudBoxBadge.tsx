@@ -8,12 +8,12 @@ import { useMemo } from 'react';
 import { useAppearance, type Appearance } from '../../theme/useAppearance';
 import { StyleSheet, Text, View } from 'react-native';
 
-import type { GhostexSessionCloudBox } from '../../contract/mobileSummary';
+import type { CaptainSessionCloudBox } from '../../contract/mobileSummary';
 import { cloudBoxDotColor, cloudBoxStateLabel } from '../../cloudBoxes/types';
 import { CloudGlyph } from './icons';
 import { ds } from './rows';
 
-export default function CloudBoxBadge({ cloudBox }: { cloudBox: GhostexSessionCloudBox }) {
+export default function CloudBoxBadge({ cloudBox }: { cloudBox: CaptainSessionCloudBox }) {
   const appearance = useAppearance();
   const styles = useMemo(() => createStyles(appearance), [appearance]);
   const name = cloudBox.boxName.trim().length > 0 ? cloudBox.boxName : 'Cloud';

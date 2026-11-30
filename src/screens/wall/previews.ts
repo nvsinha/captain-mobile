@@ -24,7 +24,7 @@ import { projectFoldSections } from '../../components/sessions/projectFold';
 import { hasBackgroundWork } from '../../components/sessions/sessionStatus';
 import type { DrawerBlock, ProjectCardBlock } from '../../components/sessions/drawerModel';
 import type { DrawerItem, SessionItem } from '../../contract/grouping';
-import type { GhostexSession, GhostexSummaryCapabilities } from '../../contract/mobileSummary';
+import type { CaptainSession, CaptainSummaryCapabilities } from '../../contract/mobileSummary';
 import type { IntervalTimers } from '../../inventory/summaryRefresh';
 import { statusBadge } from './badge';
 
@@ -70,8 +70,8 @@ export function previewFromTail(result: unknown): Preview {
 /** One session's tile in either list, reading its badge with its own computer's capabilities. */
 export function sessionTarget(
   machineId: string,
-  session: GhostexSession,
-  capabilities: GhostexSummaryCapabilities,
+  session: CaptainSession,
+  capabilities: CaptainSummaryCapabilities,
 ): PreviewTarget {
   return {
     key: `${machineId}:${session.sessionId}`,

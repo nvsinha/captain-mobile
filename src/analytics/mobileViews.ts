@@ -77,7 +77,7 @@ export function machineIdForRoute(params: unknown): string | null {
   return typeof machineId === 'string' && machineId.length > 0 ? machineId : null;
 }
 
-/** `ghostex client-view --client mobile --view <name> --json`; the name is one of the fixed members above. */
+/** `captain client-view --client mobile --view <name> --json`; the name is one of the fixed members above. */
 export function clientViewCommand(view: MobileView): string {
-  return `ghostex client-view --client mobile --view ${view} --json`;
+  return `captain client-view --client mobile --view ${view} --json`;
 }

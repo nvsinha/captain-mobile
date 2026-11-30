@@ -10,7 +10,7 @@
  * "Stopped · sending wakes it" until a message is sent.
  */
 
-import type { GhostexSession } from '../contract/mobileSummary';
+import type { CaptainSession } from '../contract/mobileSummary';
 import { useMachinesStore, type MachineRecord } from '../machines/store';
 import { attachSessionKey, useTerminalStore } from '../terminal/sessions';
 import { boxSessionOf } from './boxSessions';
@@ -18,10 +18,10 @@ import { boxMachineRecord, cloudBoxEntryOfMachine, findMachineRecord, type Cloud
 import { refreshBoxSessions, refreshHomeBoxes } from './sync';
 import { isCloudBoxMachineId } from './types';
 
-export type CloudBoxOpen = { target: MachineRecord; session: GhostexSession } | { refused: string };
+export type CloudBoxOpen = { target: MachineRecord; session: CaptainSession } | { refused: string };
 
 /** Where a listed session opens: `null` for a session on the computer itself. */
-export function cloudBoxOpenTarget(target: MachineRecord, session: GhostexSession): CloudBoxOpen | null {
+export function cloudBoxOpenTarget(target: MachineRecord, session: CaptainSession): CloudBoxOpen | null {
   const box = session.cloudBox;
   if (box?.machineId === undefined || isCloudBoxMachineId(target.id)) return null;
   const machine = findMachineRecord(box.machineId);

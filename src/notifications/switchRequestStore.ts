@@ -1,7 +1,7 @@
 /**
  * Active agent switch-request toast (`Q4705`-`Q4711`).
  *
- * When an agent session on a connected computer asks Ghostex to switch views (`switchRequest` on
+ * When an agent session on a connected computer asks Captain to switch views (`switchRequest` on
  * `/api/events?stream=notifications`), the phone shows a clickable toast instead of navigating
  * automatically. Latest request wins in place and auto-dismisses after 8 seconds. Always shown
  * regardless of Do Not Disturb / Quiet mode.

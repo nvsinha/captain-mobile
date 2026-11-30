@@ -20,7 +20,7 @@ import { LicencesCopy } from '../../copy';
 import { useBundledNotices, type BundledNotices } from '../../licences/bundledNotices';
 import { entryHeading, filterEntries, type NoticeEntry } from '../../licences/notices';
 import type { RootStackParamList } from '../../navigation/types';
-import { GhostexRadii, GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainRadii, CaptainStrokeWidth } from '../../theme/palette';
 import { useAppearance } from '../../theme/useAppearance';
 import {
   Caption,
@@ -185,8 +185,8 @@ const styles = StyleSheet.create({
     gap: 8,
     minHeight: 44,
     paddingLeft: 12,
-    borderRadius: GhostexRadii.row,
-    borderWidth: GhostexStrokeWidth,
+    borderRadius: CaptainRadii.row,
+    borderWidth: CaptainStrokeWidth,
   },
   searchInput: {
     flex: 1,

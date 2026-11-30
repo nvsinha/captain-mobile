@@ -12,7 +12,7 @@ import KeyboardAvoidingContainer from '../../components/common/keyboard/Keyboard
 import KeyboardAwareScrollView from '../../components/common/keyboard/KeyboardAwareScrollView';
 import { GBOT_ICON_CHOICES, GbotIcon } from '../../components/sessions/gbotIcons';
 import { GBOT_COLORS, gbotColorHex } from '../../contract/gbots';
-import { GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainStrokeWidth } from '../../theme/palette';
 import { useAppearance, type Appearance } from '../../theme/useAppearance';
 
 export function useGbotFormStyles(): { appearance: Appearance; styles: ReturnType<typeof createStyles> } {
@@ -206,7 +206,7 @@ const createStyles = (appearance: Appearance) =>
     card: {
       backgroundColor: appearance.background,
       borderRadius: 12,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
       maxHeight: '100%',
       overflow: 'hidden',
@@ -257,7 +257,7 @@ const createStyles = (appearance: Appearance) =>
     },
     input: {
       borderRadius: 8,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
       backgroundColor: appearance.input,
       color: appearance.foreground,
@@ -283,7 +283,7 @@ const createStyles = (appearance: Appearance) =>
       padding: 12,
       borderRadius: 8,
       backgroundColor: appearance.card,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
     },
     noticeTitle: {
@@ -308,7 +308,7 @@ const createStyles = (appearance: Appearance) =>
       borderRadius: 8,
       alignItems: 'center',
       justifyContent: 'center',
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
       backgroundColor: appearance.card,
     },
@@ -337,7 +337,7 @@ const createStyles = (appearance: Appearance) =>
     },
     chip: {
       borderRadius: 16,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
       backgroundColor: appearance.card,
       paddingHorizontal: 12,

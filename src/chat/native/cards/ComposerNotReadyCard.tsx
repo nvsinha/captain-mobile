@@ -97,7 +97,7 @@ export function ComposerNotReadyCard({
       chip: 'Failed',
       detail: '',
     };
-    // Ghostex didn't answer (a restart, a dropped link): Retry rebuilds the chat's connection, as desktop's does
+    // Captain didn't answer (a restart, a dropped link): Retry rebuilds the chat's connection, as desktop's does
     // (core `session/reads.rs` `humanize_unreachable`). A failed send is back in the box; sending it again reuses
     // its `sendRequestId`, so gxserver never types it twice.
     if (document.operationErrorCode === 'unreachable') {

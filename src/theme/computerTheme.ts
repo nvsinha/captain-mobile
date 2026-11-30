@@ -2,21 +2,21 @@
  * Reads a connected computer's theme settings for one-time copy to the phone (Q4466).
  *
  * Primary transport: `POST /api/readSharedSettings` over the computer's existing `chatMachineLink`.
- * Backwards-compatible fallback for older computers: SSH CLI (`ghostex settings list --json`, and
- * only if `list` itself is unsupported by an older CLI, per-key `ghostex settings get <key> --json`).
+ * Backwards-compatible fallback for older computers: SSH CLI (`captain settings list --json`, and
+ * only if `list` itself is unsupported by an older CLI, per-key `captain settings get <key> --json`).
  *
  * Local phone tweaks stay independent and this module never writes anything to the computer.
  */
 
 import { chatMachineLink } from '../chat/rust/machine-link';
-import { settingsGetCommand, settingsListCommand } from '../commands/ghostexCli';
-import { GhostexCliFailure, runGhostexCli } from '../components/sessions/cli';
+import { settingsGetCommand, settingsListCommand } from '../commands/captainCli';
+import { CaptainCliFailure, runCaptainCli } from '../components/sessions/cli';
 import type { MachineConnectionTarget } from '../machines/credentials';
 import { machineNameById } from '../machines/store';
 import {
   defaultSettings,
   TERMINAL_BACKGROUND_MODES,
-  type GhostexSettings,
+  type CaptainSettings,
   type TerminalBackgroundMode,
 } from '../settings/store';
 import {
@@ -55,7 +55,7 @@ const SSH_GET_TIMEOUT_MS = 6_000;
 const DESKTOP_DEFAULT_DARK_TINT = '#404e78';
 const DESKTOP_DEFAULT_LIGHT_TINT = '#fcf3da';
 
-/** Core theme keys queried one-by-one only if `ghostex settings list --json` is unsupported on an older CLI. */
+/** Core theme keys queried one-by-one only if `captain settings list --json` is unsupported on an older CLI. */
 const FALLBACK_THEME_KEYS: readonly string[] = [
   'sidebarTheme',
   'darkThemePreset',
@@ -95,7 +95,7 @@ export type ComputerThemePreview = {
   /** Short summary chips for the preview panel (e.g. ["Dark", "Tint #151b22", "Accent #b9d6e7"]). */
   readonly chips: readonly string[];
   /** One-time settings patch to apply locally on the phone. */
-  readonly patch: Partial<GhostexSettings>;
+  readonly patch: Partial<CaptainSettings>;
   /** How the settings were fetched. */
   readonly source: 'rpc' | 'ssh';
 };
@@ -124,7 +124,7 @@ function nonEmptyString(value: unknown): string | undefined {
 function extractSettingsMap(payload: unknown): Record<string, unknown> | null {
   if (!isRecord(payload)) return null;
   if (isRecord(payload.settings)) return payload.settings;
-  // `ghostex settings list --json` returns `{ ok: true, settings: [{ key, current }, ...] }`.
+  // `captain settings list --json` returns `{ ok: true, settings: [{ key, current }, ...] }`.
   if (Array.isArray(payload.settings)) {
     const out: Record<string, unknown> = {};
     for (const entry of payload.settings) {
@@ -148,7 +148,7 @@ function extractSettingsMap(payload: unknown): Record<string, unknown> | null {
 
 /**
  * Safely parses raw desktop settings from `/api/readSharedSettings` (sparse overrides) or SSH CLI
- * (`ghostex settings list --json`, effective values) into a sanitized phone settings patch and live
+ * (`captain settings list --json`, effective values) into a sanitized phone settings patch and live
  * swatch preview. Backfills desktop Stage 1 defaults (`defaults.rs` at `d5ac33b34`) whenever keys
  * are omitted in a sparse `/api/readSharedSettings` payload so both paths agree identically.
  */
@@ -231,7 +231,7 @@ export function parseComputerThemeSettings(
   const terminalGhosttyTheme = nonEmptyString(raw.terminalGhosttyTheme);
   const terminalGhosttyLightTheme = nonEmptyString(raw.terminalGhosttyLightTheme);
 
-  const patch: Partial<GhostexSettings> = {
+  const patch: Partial<CaptainSettings> = {
     sidebarTheme,
     darkThemePreset,
     lightThemePreset,
@@ -325,7 +325,7 @@ export function parseComputerThemeSettings(
 
 /** Whether a CLI failure indicates an older CLI without `settings list` rather than a dead/unreachable SSH link. */
 function isUnsupportedListCommandError(error: unknown): boolean {
-  const raw = error instanceof GhostexCliFailure ? error.raw : error instanceof Error ? error.message : String(error);
+  const raw = error instanceof CaptainCliFailure ? error.raw : error instanceof Error ? error.message : String(error);
   return /unknown settings command|unknown command|unrecognized subcommand|invalid subcommand|usage:/iu.test(raw);
 }
 
@@ -336,9 +336,9 @@ async function readSettingsViaSshFallback(
 ): Promise<Record<string, unknown>> {
   if (signal?.aborted) throw new Error('Cancelled');
 
-  // 1. Single-shot `ghostex settings list --json` returns every key and its effective value.
+  // 1. Single-shot `captain settings list --json` returns every key and its effective value.
   try {
-    const listed = await runGhostexCli(machine, settingsListCommand(), {
+    const listed = await runCaptainCli(machine, settingsListCommand(), {
       timeoutMs: SSH_LIST_TIMEOUT_MS,
     });
     const parsed = extractSettingsMap(listed.json);
@@ -349,7 +349,7 @@ async function readSettingsViaSshFallback(
     }
   }
 
-  // 2. Older CLI without `settings list`: fetch core theme keys via `ghostex settings get <key> --json`,
+  // 2. Older CLI without `settings list`: fetch core theme keys via `captain settings get <key> --json`,
   // bailing early on abort or transport failure.
   const collected: Record<string, unknown> = {};
   let succeeded = 0;
@@ -357,7 +357,7 @@ async function readSettingsViaSshFallback(
   for (const key of FALLBACK_THEME_KEYS) {
     if (signal?.aborted) throw new Error('Cancelled');
     try {
-      const res = await runGhostexCli(machine, settingsGetCommand(key), {
+      const res = await runCaptainCli(machine, settingsGetCommand(key), {
         timeoutMs: SSH_GET_TIMEOUT_MS,
       });
       consecutiveFailures = 0;
@@ -367,7 +367,7 @@ async function readSettingsViaSshFallback(
       }
     } catch (error) {
       consecutiveFailures += 1;
-      const raw = error instanceof GhostexCliFailure ? error.raw : error instanceof Error ? error.message : '';
+      const raw = error instanceof CaptainCliFailure ? error.raw : error instanceof Error ? error.message : '';
       const unknownKey = /unknown setting|not found|unknown key/iu.test(raw);
       if (!unknownKey && consecutiveFailures >= 2) {
         throw error;
@@ -382,7 +382,7 @@ async function readSettingsViaSshFallback(
 
 /**
  * Fetches one computer's theme settings via `POST /api/readSharedSettings` over `chatMachineLink`,
- * falling back cleanly to SSH `ghostex settings list --json` / `get <key> --json` on older computers.
+ * falling back cleanly to SSH `captain settings list --json` / `get <key> --json` on older computers.
  */
 export async function fetchComputerTheme(
   machine: MachineConnectionTarget,

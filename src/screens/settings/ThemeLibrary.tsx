@@ -30,7 +30,7 @@ import SegmentedStrip from '../../components/common/SegmentedStrip';
 import { isDemoMachine } from '../../demo/identity';
 import { useInventoryStore } from '../../inventory/store';
 import { machineDisplayLabel, useMachinesStore, type MachineRecord } from '../../machines/store';
-import { useSettingsStore, type GhostexSettings } from '../../settings/store';
+import { useSettingsStore, type CaptainSettings } from '../../settings/store';
 import { patchThemeSettings } from '../../settingsSync/settingsSync';
 import { artworkById, artworkThumbSource } from '../../theme/artworks';
 import {
@@ -47,7 +47,7 @@ import {
   keepLookBeforeTrying,
   useLookBeforeTrying,
 } from '../../theme/lookBeforeTrying';
-import { colorWithOpacity, GhostexRadii } from '../../theme/palette';
+import { colorWithOpacity, CaptainRadii } from '../../theme/palette';
 import { ALL_THEME_LOOKS, themeLookMatches, themeLookPatch, type ThemeLook } from '../../theme/themeLooks';
 import { useAppearance, type Appearance } from '../../theme/useAppearance';
 import { useSettingsStyles } from './SettingsControls';
@@ -173,14 +173,14 @@ function useCommunityThemes(active: boolean): { state: CommunityState; retry: ()
   return { state, retry };
 }
 
-function builtInCard(look: ThemeLook, settings: GhostexSettings, communityOn: boolean): Card {
+function builtInCard(look: ThemeLook, settings: CaptainSettings, communityOn: boolean): Card {
   const art = look.artId !== null ? artworkById(look.artId) : undefined;
   const picture = BUILT_IN_PREVIEWS[look.id] ?? (look.artId !== null ? artworkThumbSource(look.artId) : null);
   return {
     key: `builtin-${look.id}`,
     name: look.name,
-    author: 'Ghostex',
-    byline: 'by Ghostex',
+    author: 'Captain',
+    byline: 'by Captain',
     description: '',
     credits: null,
     dark: true,
@@ -193,7 +193,7 @@ function builtInCard(look: ThemeLook, settings: GhostexSettings, communityOn: bo
   };
 }
 
-function communityCard(theme: CommunityTheme, settings: GhostexSettings): Card {
+function communityCard(theme: CommunityTheme, settings: CaptainSettings): Card {
   return {
     key: `community-${theme.id}`,
     name: theme.name,
@@ -212,8 +212,8 @@ function communityCard(theme: CommunityTheme, settings: GhostexSettings): Card {
 }
 
 /** The Your theme card: the look from before trying, with its built-in look's picture when it is one. */
-function yourThemeCard(kept: Partial<Record<keyof GhostexSettings, unknown>>, settings: GhostexSettings): Card {
-  const look = { ...settings, ...kept } as GhostexSettings;
+function yourThemeCard(kept: Partial<Record<keyof CaptainSettings, unknown>>, settings: CaptainSettings): Card {
+  const look = { ...settings, ...kept } as CaptainSettings;
   const builtIn = ALL_THEME_LOOKS.find((item) => themeLookMatches(look, item));
   const dark = look.sidebarTheme !== 'plain-light';
   return {
@@ -351,7 +351,7 @@ export function ThemeLibrarySection({ onPicked }: { onPicked: (dark: boolean) =>
       </View>
     );
   } else if (tab === 'community' && state.kind === 'list' && state.list.kind === 'tooOld') {
-    body = note(`Update Ghostex on ${state.computer} to see community themes.`);
+    body = note(`Update Captain on ${state.computer} to see community themes.`);
   } else if (tab === 'community' && state.kind === 'list' && state.list.kind === 'failed') {
     body = note(`Community themes didn’t load. ${state.list.message}`, { label: 'Try again', onPress: retry });
   } else if (tab === 'community' && communityThemes.length === 0 && yourTheme === null) {
@@ -460,7 +460,7 @@ const createStyles = (appearance: Appearance) =>
       backgroundColor: appearance.neutralFillPressed,
     },
     card: {
-      borderRadius: GhostexRadii.section,
+      borderRadius: CaptainRadii.section,
       borderWidth: StyleSheet.hairlineWidth,
       borderColor: colorWithOpacity(appearance.foreground, 14),
       overflow: 'hidden',

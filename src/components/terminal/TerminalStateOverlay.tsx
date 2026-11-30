@@ -18,7 +18,7 @@ import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-nati
 import { TabSwipeView, type TabSwipe } from '../../chat/native/TabSwipe';
 import { ConnectionsCopy, FailureCopy } from '../../copy';
 import type { TerminalTab } from '../../terminal/sessions';
-import { GhostexPalette, GhostexRadii, neutralButtonFills } from '../../theme/palette';
+import { CaptainPalette, CaptainRadii, neutralButtonFills } from '../../theme/palette';
 import { useTerminalColours } from '../../theme/useTerminalColours';
 import { WarningTriangleIcon } from './icons';
 
@@ -65,7 +65,7 @@ export default function TerminalStateOverlay({
           )}
           {tab.state === 'failed' && (
             <View style={styles.stack}>
-              <WarningTriangleIcon size={40} color={GhostexPalette.DANGER} />
+              <WarningTriangleIcon size={40} color={CaptainPalette.DANGER} />
               <Text style={[styles.headline, ink]}>{busy ? 'Computer is busy' : 'Connection Failed'}</Text>
               {errorCaption !== null && errorCaption.length > 0 && (
                 <Text style={[styles.caption, muted]}>{errorCaption}</Text>
@@ -139,7 +139,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
     paddingHorizontal: 24,
     paddingVertical: 10,
-    borderRadius: GhostexRadii.card,
+    borderRadius: CaptainRadii.card,
   },
   buttonLabel: {
     fontSize: 15,

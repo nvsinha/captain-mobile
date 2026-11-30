@@ -1,14 +1,14 @@
 /**
  * A pinned session's Move to Top, Move Up, Move Down and Move to Bottom: the pinned rows drawn with it take
- * gxserver's `sidebarOrder` 1000, 2000, ... in their new order, written through `ghostex pin-session --sidebar-order`
+ * gxserver's `sidebarOrder` 1000, 2000, ... in their new order, written through `captain pin-session --sidebar-order`
  * on each row's own computer. It is the desktop's pinned drag (gx-core sidebar_drag/pinned_order.rs
  * `plan_pinned_reorder`), so a move here shows on the desktop and a drag there shows here.
  *
  * CDXC:Sidebar 2026-11-29 SEE-ALSO: the user's decision on `spot_rows` in packages/gx-core/src/sidebar_menu/layout.rs
- * (where the rows sit), server/src/ghostex_cli/actions/dispatch.rs `pinned_sidebar_order` (the flag).
+ * (where the rows sit), server/src/captain_cli/actions/dispatch.rs `pinned_sidebar_order` (the flag).
  */
 
-import type { GhostexMobileSummary } from '../../contract/mobileSummary';
+import type { CaptainMobileSummary } from '../../contract/mobileSummary';
 
 export type PinnedMove = 'top' | 'up' | 'down' | 'bottom';
 
@@ -21,8 +21,8 @@ export type PinnedOrderWrite = { machineId: string; sessionId: string; sidebarOr
 const same = (peer: { machineId: string; sessionId: string }, machineId: string, sessionId: string): boolean =>
   peer.machineId === machineId && peer.sessionId === sessionId;
 
-/** The computer's `ghostex` reads `pin-session --sidebar-order` (its summary's `capabilities.pinnedSidebarOrder`). */
-export function writesPinnedOrder(summary: GhostexMobileSummary | null | undefined): boolean {
+/** The computer's `captain` reads `pin-session --sidebar-order` (its summary's `capabilities.pinnedSidebarOrder`). */
+export function writesPinnedOrder(summary: CaptainMobileSummary | null | undefined): boolean {
   return summary?.pinnedSidebarOrderSupported === true;
 }
 

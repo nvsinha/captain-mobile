@@ -11,7 +11,7 @@
  * Free of React and of the native module object, so the shared logic runs under `bun test` with fakes.
  */
 
-import type { KeyModifiers, TerminalKey } from '../../../modules/ghostex-native/src/GhostexNative.types';
+import type { KeyModifiers, TerminalKey } from '../../../modules/captain-native/src/CaptainNative.types';
 import { AGENT_HOTKEY_SEQUENCE_DELAY_MS, type AgentHotkeyStep } from '../../settings/agentHotkeys';
 import type { ExtraKeyModifier } from '../../settings/extraKeys';
 import type { CommandPadKey } from './commandPadKeys';
@@ -44,7 +44,7 @@ function retainLockedModifiers(state: ModifierState): ModifierState {
   };
 }
 
-/** The native calls the input makes (`GhostexNative` in the app). */
+/** The native calls the input makes (`CaptainNative` in the app). */
 export type TerminalKeyInputNative = {
   sendKey(sessionKey: string, key: TerminalKey, mods?: KeyModifiers): Promise<void>;
   sendText(sessionKey: string, text: string): Promise<void>;

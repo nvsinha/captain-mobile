@@ -15,7 +15,7 @@
  * it got through: on Android a new connection for a computer drops the old one at once, so trying
  * Tailscale on the live connection would cut Easy Connect even when Tailscale can't reach.
  * SEE-ALSO: src/remote/connection.ts (`connectEitherRoute`), src/app/routeMoveBack.ts,
- * server/src/remote_access/tailnet_owner.rs in the Ghostex repo.
+ * server/src/remote_access/tailnet_owner.rs in the Captain repo.
  */
 
 /** The two ways to reach a computer that has both. */

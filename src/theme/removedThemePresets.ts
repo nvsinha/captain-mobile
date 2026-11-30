@@ -1,16 +1,16 @@
 /**
- * The twenty named theme presets Ghostex no longer has (Catppuccin, Dracula, Solarized, Tokyo Night, Nord, Kanagawa,
+ * The twenty named theme presets Captain no longer has (Catppuccin, Dracula, Solarized, Tokyo Night, Nord, Kanagawa,
  * Everforest and Gruvbox Material). Picking one wrote plain colour settings, so a phone that picked one still holds
  * them. This file recognises those colours once, when the saved settings load, so the phone goes back to the default
  * look instead of keeping a look Settings can no longer name or show.
  *
- * CDXC:Theming DECISION: the presets were removed from Ghostex. A phone whose saved light or dark colour plus accent
+ * CDXC:Theming DECISION: the presets were removed from Captain. A phone whose saved light or dark colour plus accent
  * still match a removed preset's goes back to the default colours for that appearance. Only the keys a preset wrote
  * are reset; the appearance mode, artwork and everything else stay. The terminal palettes the presets used (the
- * `Ghostex …` names) stay in the app, see ./terminalPalettes.ts.
+ * `Captain …` names) stay in the app, see ./terminalPalettes.ts.
  */
 
-import type { GhostexSettings } from '../settings/store';
+import type { CaptainSettings } from '../settings/store';
 import { DEFAULT_DARK_THEME_ROLES, DEFAULT_LIGHT_THEME_ROLES } from './themeRoles';
 
 /** Each removed preset: its appearance, the tint it wrote, the later subtle tint it wrote instead, and its accent. */
@@ -52,7 +52,7 @@ export type RemovedThemePresetKey =
   | 'terminalGhosttyLightTheme'
   | 'terminalBackgroundMode';
 
-type Colours = Pick<GhostexSettings, RemovedThemePresetKey>;
+type Colours = Pick<CaptainSettings, RemovedThemePresetKey>;
 
 function matchesRemovedPreset(mode: 'dark' | 'light', square: string, tint: string, accent: string | undefined): boolean {
   if (square !== 'custom' || accent === undefined) return false;

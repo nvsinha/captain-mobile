@@ -39,10 +39,10 @@ export const VOICE_AGENT_ANSWER_DEADLINE_MS = 20_000;
  * changed there makes that answer a refusal here again.
  */
 const UNCLEAR_SAVE_ANSWERS: readonly RegExp[] = [
-  /^Ghostex on .+ didn't answer in time\.$/,
-  /^Couldn't reach Ghostex on .+; try again in a moment\.$/,
-  /^Ghostex on .+ sent an answer the phone couldn't read\.$/,
-  /^Ghostex on the computer didn't answer properly\./,
+  /^Captain on .+ didn't answer in time\.$/,
+  /^Couldn't reach Captain on .+; try again in a moment\.$/,
+  /^Captain on .+ sent an answer the phone couldn't read\.$/,
+  /^Captain on the computer didn't answer properly\./,
   /^Couldn't reach your computer\.$/,
   /^Timed out waiting \d+ms for renderer command /,
   /^The renderer disconnected before it answered renderer command /,

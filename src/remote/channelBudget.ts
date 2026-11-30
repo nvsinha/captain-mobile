@@ -18,13 +18,13 @@
  * - Waiters belong to the connection they queued on: when it ends, they are refused, so nothing queued for the old
  *   connection runs on its replacement.
  * - These are counts of what the phone let through, not of channels open on the computer.
- * SEE-ALSO: COMMAND_CHANNEL_SLOTS in modules/ghostex-native/android/.../GhostexSshConnection.kt,
+ * SEE-ALSO: COMMAND_CHANNEL_SLOTS in modules/captain-native/android/.../CaptainSshConnection.kt,
  * src/remote/channelPressure.ts (what a real refusal sets off).
  */
 
 import { Platform } from 'react-native';
 
-import { GhostexNative } from '../../modules/ghostex-native/src';
+import { CaptainNative } from '../../modules/captain-native/src';
 import { machineNameById } from '../machines/store';
 import { nativeProbeLane } from './probeLane';
 import { isSlowOpenFailure, noteOperationEnded, noteOperationStarted, noteSlowOpenFailure } from './stallWatch';
@@ -37,7 +37,7 @@ export const MAX_ADMISSION_WAIT_MS = 20_000;
 /** A command that never got a slot: the phone was busy, the connection was not judged. */
 export class ChannelBusyError extends Error {
   readonly code = 'E_BUSY';
-  constructor(message = 'Ghostex is still busy with other requests to the computer.') {
+  constructor(message = 'Captain is still busy with other requests to the computer.') {
     super(message);
   }
 }
@@ -110,7 +110,7 @@ export function onConnectionEnding(listener: (machineId: string) => void): () =>
 function listenForConnectionEnds(): void {
   if (listening) return;
   listening = true;
-  GhostexNative.addListener('onConnectionState', (event) => {
+  CaptainNative.addListener('onConnectionState', (event) => {
     if (event.state === 'connected') return;
     if (event.state === 'disconnected' || event.state === 'failed') {
       for (const listener of endingListeners) listener(event.machineId);
@@ -341,7 +341,7 @@ export function withCommandChannel<T>(machineId: string, admissionMs: number, ru
         () => {
           const index = budget.queue.indexOf(waiter);
           if (index >= 0) budget.queue.splice(index, 1);
-          reject(new ChannelBusyError(`Ghostex is still busy with other requests to ${machineNameById(machineId)}.`));
+          reject(new ChannelBusyError(`Captain is still busy with other requests to ${machineNameById(machineId)}.`));
         },
         Math.max(0, deadline - Date.now()),
       );

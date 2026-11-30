@@ -8,9 +8,9 @@
  * 28,000 rows (about 62 MB) keeps all seven warm up to 4,000 rows each, so the default changes
  * nothing; a bigger setting keeps fewer terminals warm instead of shortening anyone's scrollback.
  * iOS shares the budget: its Ghostty turns each row into about 2 KiB of scrollback limit
- * (modules/ghostex-native/ios/GhosttyTerminal/ScrollbackLimit.swift), so a row costs about the same there.
+ * (modules/captain-native/ios/GhosttyTerminal/ScrollbackLimit.swift), so a row costs about the same there.
  * SEE-ALSO: MAX_WARM_SESSIONS and evictExcessWarmEntries in ./sessions.ts, TerminalBuffer.resize in
- * modules/ghostex-native/android/src/main/java/com/termux/terminal/TerminalBuffer.java.
+ * modules/captain-native/android/src/main/java/com/termux/terminal/TerminalBuffer.java.
  */
 export const WARM_SCROLLBACK_ROW_BUDGET = 28_000;
 

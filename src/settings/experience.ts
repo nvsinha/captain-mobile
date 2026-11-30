@@ -17,7 +17,7 @@
  * first-run card), src/chat/rust/boot.ts and host.ts (what the chat core is told).
  */
 
-import type { GhostexSettings, PhoneQuietView } from './store';
+import type { CaptainSettings, PhoneQuietView } from './store';
 
 export type ExperiencePreset = 'chill' | 'regular' | 'advanced';
 export type ExperienceAreaId = 'chatBox' | 'chat' | 'sessionsList';
@@ -39,7 +39,7 @@ export const EXPERIENCE_PRESETS: readonly { value: ExperiencePreset; label: stri
 /** The preset the first-run card preselects (Q3286 A). */
 export const FIRST_RUN_PRESET: ExperiencePreset = 'regular';
 
-type AreaSettings = Partial<GhostexSettings>;
+type AreaSettings = Partial<CaptainSettings>;
 
 const QUIET: Record<ExperiencePreset, PhoneQuietView> = {
   chill: { coordinators: true, chats: true, expandLast: false, calm: true },
@@ -93,7 +93,7 @@ export const EXPERIENCE_AREAS: readonly {
 
 const ORDER: readonly ExperiencePreset[] = ['chill', 'regular', 'advanced'];
 
-function sameValue(key: string, wanted: unknown, settings: GhostexSettings): boolean {
+function sameValue(key: string, wanted: unknown, settings: CaptainSettings): boolean {
   const current = (settings as Record<string, unknown>)[key];
   if (key === 'chatQuietView') {
     const have = (current as PhoneQuietView | null) ?? QUIET_DEFAULT;
@@ -109,7 +109,7 @@ function sameValue(key: string, wanted: unknown, settings: GhostexSettings): boo
 }
 
 /** The presets an area's settings match; Regular and Advanced give the chat the same settings. */
-export function areaMatches(areaId: ExperienceAreaId, settings: GhostexSettings): ExperiencePreset[] {
+export function areaMatches(areaId: ExperienceAreaId, settings: CaptainSettings): ExperiencePreset[] {
   const area = EXPERIENCE_AREAS.find((candidate) => candidate.id === areaId);
   if (area === undefined) return [];
   return ORDER.filter((preset) =>
@@ -118,7 +118,7 @@ export function areaMatches(areaId: ExperienceAreaId, settings: GhostexSettings)
 }
 
 /** The preset every area matches, which the Experience row selects; `null` is Custom. */
-export function overallPreset(settings: GhostexSettings): ExperiencePreset | null {
+export function overallPreset(settings: CaptainSettings): ExperiencePreset | null {
   const matches = EXPERIENCE_AREAS.map((area) => areaMatches(area.id, settings));
   return ORDER.find((preset) => matches.every((area) => area.includes(preset))) ?? null;
 }
@@ -127,7 +127,7 @@ export function overallPreset(settings: GhostexSettings): ExperiencePreset | nul
  * The preset an area's row selects; `null` is Custom. An area that matches several shows the one the whole of
  * Experience is on, else the one most other areas match, else the calmest (the computer's `experience::shown`).
  */
-export function shownPreset(areaId: ExperienceAreaId, settings: GhostexSettings): ExperiencePreset | null {
+export function shownPreset(areaId: ExperienceAreaId, settings: CaptainSettings): ExperiencePreset | null {
   const matches = areaMatches(areaId, settings);
   if (matches.length <= 1) return matches[0] ?? null;
   const overall = overallPreset(settings);
@@ -152,7 +152,7 @@ export function experiencePatch(preset: ExperiencePreset): AreaSettings {
 }
 
 /** The chat core's `composerRow` switches (gx-chat-core `composer/row.rs`); the phone has no Maximize. */
-export function composerRowSettings(settings: GhostexSettings) {
+export function composerRowSettings(settings: CaptainSettings) {
   return {
     modePicker: settings.chatComposerModePicker,
     terminalButton: settings.chatComposerTerminalButton,

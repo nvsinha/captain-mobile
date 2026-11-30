@@ -3,7 +3,7 @@
  * covers itself and every computer connected to it (Settings › Remote on the computer), so the phone hands its
  * Live Activity tokens to one computer only and never to two (`liveActivityPush.ts`).
  *
- * Among the computers that answered and can push the banner (their `ghostex server endpoint` lists
+ * Among the computers that answered and can push the banner (their `captain server endpoint` lists
  * `liveActivityPush`), the pick is the first by:
  * 1. how many of the phone's computers with a working or waiting agent it covers;
  * 2. how many of the phone's computers it covers;

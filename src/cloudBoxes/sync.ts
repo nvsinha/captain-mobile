@@ -15,7 +15,7 @@ import { refreshBoxesFromProviders } from './phoneStart';
 import { boxSummaryFromPresentation, cachedBoxSummary } from './boxSessions';
 import { boxMachineRecord, useCloudBoxesStore, type CloudBoxEntry } from './store';
 import { cloudBoxMachineId, isReachable, type CloudBox, type CloudBoxSessionRow } from './types';
-import type { GhostexMobileSummary } from '../contract/mobileSummary';
+import type { CaptainMobileSummary } from '../contract/mobileSummary';
 
 const LIST_TIMEOUT_MS = 15_000;
 const READ_TIMEOUT_MS = 15_000;
@@ -33,7 +33,7 @@ function once(key: string, run: () => Promise<void>): Promise<void> {
   return promise;
 }
 
-/** One computer's boxes, when its Ghostex answers. A computer that does not keeps its stored rows. */
+/** One computer's boxes, when its Captain answers. A computer that does not keeps its stored rows. */
 export function refreshHomeBoxes(home: MachineRecord): Promise<void> {
   return once(`home:${home.id}`, async () => {
     // A computer that pushes the list on the sessions list stream is not asked (inventory/summaryStream.ts).
@@ -60,7 +60,7 @@ export function refreshHomeBoxes(home: MachineRecord): Promise<void> {
   });
 }
 
-function writeBoxInventory(machineId: string, summary: GhostexMobileSummary, error: string | null): void {
+function writeBoxInventory(machineId: string, summary: CaptainMobileSummary, error: string | null): void {
   const state = useInventoryStore.getState();
   const previous = state.inventoriesByMachineId[machineId] ?? emptyMachineInventory();
   const fingerprint = JSON.stringify(summary);
@@ -120,7 +120,7 @@ const reported = new Map<string, string>();
  * Tells the box's computer which sessions the box holds (`reportBoxSessions`), as the desktop does,
  * so a stopped box still lists them on every client and the archive rule can read them.
  */
-async function reportBoxSessions(entry: CloudBoxEntry, summary: GhostexMobileSummary): Promise<void> {
+async function reportBoxSessions(entry: CloudBoxEntry, summary: CaptainMobileSummary): Promise<void> {
   const sessions: CloudBoxSessionRow[] = summary.sessions.map((session) => ({
     projectId: session.projectId,
     sessionId: session.sessionId,

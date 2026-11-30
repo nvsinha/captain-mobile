@@ -25,10 +25,10 @@ import { parseGbotVoiceFromBot, type GbotVoiceState } from './gbotVoice';
 import { countSessions, headerStatusCounts, type SectionStatusCounts, type SessionItem } from './grouping';
 import {
   visibleSessions,
-  type GhostexGbotsBot,
-  type GhostexMobileSummary,
-  type GhostexProject,
-  type GhostexSession,
+  type CaptainGbotsBot,
+  type CaptainMobileSummary,
+  type CaptainProject,
+  type CaptainSession,
 } from './mobileSummary';
 
 /** The section's heading and the product's name for them. */
@@ -69,13 +69,13 @@ export const GBOT_APPROVALS: readonly { value: GbotApproval; label: string }[] =
 
 /** Why a Codex GBot starts at Full permissions (server/src/gbots/session.rs `default_approval`). */
 export const GBOT_CODEX_APPROVAL_NOTE =
-  "Codex GBots start at Full permissions: below it, Codex's sandbox stops them reaching Ghostex.";
+  "Codex GBots start at Full permissions: below it, Codex's sandbox stops them reaching Captain.";
 
 /** Which GBots Full permissions keeps out of the secret folders (server/src/agents/home_secret_folders.rs). */
 export const GBOT_SECRET_FOLDERS_NOTE = 'Only Codex at Full permissions is kept out of your secret folders.';
 
 /** Whether GBots are on for a computer (server/src/gbots/feature.rs). */
-export function gbotsOnIn(summary: Pick<GhostexMobileSummary, 'builtInFeatures'> | null | undefined): boolean {
+export function gbotsOnIn(summary: Pick<CaptainMobileSummary, 'builtInFeatures'> | null | undefined): boolean {
   return summary?.builtInFeatures.includes(GBOTS_FEATURE) === true;
 }
 
@@ -93,7 +93,7 @@ export function gbotsDepartmentKey(homeProjectKey: string, departmentId: string)
 export type GbotChatItem = SessionItem & { openedBy: string };
 
 export type GbotRowModel = {
-  bot: GhostexGbotsBot;
+  bot: CaptainGbotsBot;
   projectId: string;
   /** The bot's fold key (its folder's project key, `id:<projectId>`), open while it is in the expanded projects. */
   projectKey: string;
@@ -137,7 +137,7 @@ export type GbotsFoldState = {
 };
 
 /** Newest first: by creation time, the computer's own order between equals. */
-function newestFirst(sessions: readonly GhostexSession[]): GhostexSession[] {
+function newestFirst(sessions: readonly CaptainSession[]): CaptainSession[] {
   return sessions
     .map((session, index) => ({ session, index }))
     .sort((left, right) => {
@@ -153,7 +153,7 @@ function newestFirst(sessions: readonly GhostexSession[]): GhostexSession[] {
  */
 export function gbotsSection(input: {
   machineId: string;
-  summary: GhostexMobileSummary;
+  summary: CaptainMobileSummary;
   homeProjectId: string;
   fold: GbotsFoldState;
   /** The session the phone has open on this computer, if any. */
@@ -163,14 +163,14 @@ export function gbotsSection(input: {
   const { machineId, summary, fold } = input;
   const nowMs = input.nowMs ?? Date.now();
   const botProjects = summary.projects
-    .filter((project): project is GhostexProject & { gbotsBot: GhostexGbotsBot } => project.gbotsBot !== undefined)
+    .filter((project): project is CaptainProject & { gbotsBot: CaptainGbotsBot } => project.gbotsBot !== undefined)
     .sort(
       (left, right) => compareGbots(left.gbotsBot, right.gbotsBot) || left.projectId.localeCompare(right.projectId),
     );
   if (botProjects.length === 0) return null;
   const sessions = visibleSessions(summary.sessions);
   const badges = coordinatorBadges(summary.sessions, summary.capabilities, nowMs);
-  const allChats: GhostexSession[] = [];
+  const allChats: CaptainSession[] = [];
   const bots = botProjects.map((project): GbotRowModel => {
     const bot = project.gbotsBot;
     const projectKey = `id:${project.projectId}`;
@@ -271,8 +271,8 @@ export function gbotsSection(input: {
  * Drawing order (gx-core `order_gbot_projects`): the GBots of no department by name, then each department (its
  * order, then its name) with its lead first, the rest by name.
  */
-function compareGbots(left: GhostexGbotsBot, right: GhostexGbotsBot): number {
-  const inDepartment = (bot: GhostexGbotsBot): number => (bot.departmentId === undefined ? 0 : 1);
+function compareGbots(left: CaptainGbotsBot, right: CaptainGbotsBot): number {
+  const inDepartment = (bot: CaptainGbotsBot): number => (bot.departmentId === undefined ? 0 : 1);
   return (
     inDepartment(left) - inDepartment(right) ||
     (left.departmentOrder ?? 0) - (right.departmentOrder ?? 0) ||
@@ -289,10 +289,10 @@ export function openedByChief(chat: Pick<GbotChatItem, 'openedBy'>): boolean {
 }
 
 // ---------------------------------------------------------------------------
-// `ghostex gbots … --json` answers.
+// `captain gbots … --json` answers.
 // ---------------------------------------------------------------------------
 
-/** A GBot as `ghostex gbots show <bot> --json` answers it (`bot`). */
+/** A GBot as `captain gbots show <bot> --json` answers it (`bot`). */
 export type GbotDetails = {
   botId: string;
   name: string;
@@ -308,9 +308,9 @@ export type GbotDetails = {
   departmentName: string;
   isLead: boolean;
   soul: string;
-  /** Set when SOUL.md was changed outside Ghostex: the computer's own sentence. */
+  /** Set when SOUL.md was changed outside Captain: the computer's own sentence. */
   soulDriftMessage: string;
-  /** The voice it answers calls in and the choices (contract/gbotVoice.ts); null from a Ghostex without them. */
+  /** The voice it answers calls in and the choices (contract/gbotVoice.ts); null from a Captain without them. */
   voice: GbotVoiceState | null;
 };
 
@@ -347,7 +347,7 @@ export function parseGbotDetails(json: unknown): GbotDetails | null {
   };
 }
 
-/** The chat `ghostex gbots new-chat <bot> --json` opened (`chat`, server/src/gbots/session.rs `chat_summary`). */
+/** The chat `captain gbots new-chat <bot> --json` opened (`chat`, server/src/gbots/session.rs `chat_summary`). */
 export function parseGbotNewChat(json: unknown): { projectId: string; sessionId: string; title: string } | null {
   const chat = record(record(json).chat);
   const sessionId = text(chat, 'sessionId');

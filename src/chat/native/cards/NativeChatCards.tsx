@@ -9,7 +9,7 @@
  * 4. the blocking question.
  *
  * An approval the agent waits on, the session's computer being offline, messages held behind a
- * failed model change and Ghostex Collab's held messages are rows of the dock above this stack
+ * failed model change and Captain Collab's held messages are rows of the dock above this stack
  * instead (gx-chat-core `extras/dock_approvals.rs`, `extras/dock_stack.rs`; `WorkCards.tsx`); who
  * is typing is a line inside the chat box (`composer/BoxNotes.tsx`), and a failed call the agent
  * keeps no record of is a row at the transcript's end (gx-chat-core `transcript/api_errors.rs`).

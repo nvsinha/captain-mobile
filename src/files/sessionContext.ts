@@ -11,7 +11,7 @@
  */
 
 import { DocsCopy } from '../copy';
-import { resolveAgentIconId, type GhostexSession } from '../contract/mobileSummary';
+import { resolveAgentIconId, type CaptainSession } from '../contract/mobileSummary';
 import type { TerminalTab } from '../terminal/sessions';
 import { projectScopeAction, type DocsRpc } from './request';
 
@@ -32,8 +32,8 @@ export type ContextSession = {
  * computer's record of it (undefined once the computer no longer lists it).
  */
 export type ContextTargetNow = {
-  tab: Pick<TerminalTab, 'kind' | 'ghostexSessionId' | 'state'> | undefined;
-  record: Pick<GhostexSession, 'isLive' | 'agentIcon' | 'agentName' | 'agent'> | undefined;
+  tab: Pick<TerminalTab, 'kind' | 'captainSessionId' | 'state'> | undefined;
+  record: Pick<CaptainSession, 'isLive' | 'agentIcon' | 'agentName' | 'agent'> | undefined;
 };
 
 /** A session's input as Add to Session Context fills it: the app's (`sessionInputs.ts`) or a test's. */
@@ -56,13 +56,13 @@ export type ContextOutcome = { added: true; into: 'chat' | 'terminal' } | { adde
  * (`'terminal'` when the session runs no agent).
  */
 export function contextSessionFor(
-  tab: Pick<TerminalTab, 'kind' | 'sessionKey' | 'ghostexSessionId'>,
+  tab: Pick<TerminalTab, 'kind' | 'sessionKey' | 'captainSessionId'>,
   agentId: string,
   title: string,
   chatCapable: boolean,
 ): ContextSession | null {
-  if (tab.kind !== 'attach' || tab.ghostexSessionId === undefined || agentId === 'terminal') return null;
-  return { sessionKey: tab.sessionKey, sessionId: tab.ghostexSessionId, title, chatCapable };
+  if (tab.kind !== 'attach' || tab.captainSessionId === undefined || agentId === 'terminal') return null;
+  return { sessionKey: tab.sessionKey, sessionId: tab.captainSessionId, title, chatCapable };
 }
 
 /**
@@ -72,7 +72,7 @@ export function contextSessionFor(
  */
 export function contextTargetReady(session: ContextSession, now: ContextTargetNow, into: 'chat' | 'terminal'): boolean {
   const { tab, record } = now;
-  if (tab === undefined || tab.kind !== 'attach' || tab.ghostexSessionId !== session.sessionId) return false;
+  if (tab === undefined || tab.kind !== 'attach' || tab.captainSessionId !== session.sessionId) return false;
   if (record === undefined || !record.isLive) return false;
   const agent = resolveAgentIconId(record.agentIcon, record.agentName.length > 0 ? record.agentName : record.agent);
   if (agent === 'terminal') return false;

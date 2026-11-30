@@ -15,7 +15,7 @@
  * useless." The page names the running update (date, id, commits, what's new) instead of repeating
  * the app version, and offers the action that fits where the app came from.
  * SEE-ALSO: src/updates/updateNotice.ts (the Sessions screen's Update button),
- * tooling/release-mobile/ota-publish.mjs (what an update carries in `extra.ghostex`).
+ * tooling/release-mobile/ota-publish.mjs (what an update carries in `extra.captain`).
  */
 
 import * as Application from 'expo-application';
@@ -73,12 +73,12 @@ const UpdatesCopy = {
   installErrorTitle: "Couldn't start the installer",
   storeErrorTitle: "Couldn't open the store",
   retry: 'Retry',
-  newApp: (version: string) => `Ghostex ${version} needs a new app: its changes cannot arrive over the air.`,
-  downloadButton: (version: string, size: number) => `Download and install Ghostex ${version} (${formatByteSize(size)})`,
+  newApp: (version: string) => `Captain ${version} needs a new app: its changes cannot arrive over the air.`,
+  downloadButton: (version: string, size: number) => `Download and install Captain ${version} (${formatByteSize(size)})`,
   downloadingApp: (percent: number) => `Downloading… ${percent}%`,
   cancelButton: 'Cancel download',
-  installButton: (version: string) => `Install Ghostex ${version}`,
-  installHint: 'Android asks once to allow installs from Ghostex, then shows the installer.',
+  installButton: (version: string) => `Install Captain ${version}`,
+  installHint: 'Android asks once to allow installs from Captain, then shows the installer.',
   checkButton: 'Check for updates',
   checking: 'Checking the update server and for a newer app…',
 } as const;
@@ -133,7 +133,7 @@ function checkSummary(result: CheckForUpdatesResult): { text: string; tone: Tone
     parts.push('no newer update');
   }
   if (app.kind === 'newApp') {
-    parts.push(`Ghostex ${app.version} needs a new app`);
+    parts.push(`Captain ${app.version} needs a new app`);
     tone = 'accent';
   } else if (app.kind === 'none') {
     parts.push('no newer app');
@@ -327,7 +327,7 @@ function OverTheAirSection() {
   const ready = useDownloadedUpdate();
   const installed = Application.nativeApplicationVersion;
   const runningVersion =
-    running.details.version !== null && running.details.version !== installed ? ` (Ghostex ${running.details.version})` : '';
+    running.details.version !== null && running.details.version !== installed ? ` (Captain ${running.details.version})` : '';
   const commits = commitsText(running.details);
   const error = hasError(downloadError) ? downloadError : checkError;
   const percent = typeof downloadProgress === 'number' ? Math.round(downloadProgress * 100) : null;

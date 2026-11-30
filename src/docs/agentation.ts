@@ -49,8 +49,8 @@ export function parseDocPageMessage(data: string): DocPageMessage | null {
 function bootstrapModule(): string {
   return `
 const post = (message) => { try { window.ReactNativeWebView?.postMessage(JSON.stringify(message)); } catch {} };
-const rootId = "ghostex-agentation-root";
-const directionStyleId = "ghostex-agentation-direction-style";
+const rootId = "captain-agentation-root";
+const directionStyleId = "captain-agentation-direction-style";
 document.getElementById(rootId)?.remove();
 document.getElementById(directionStyleId)?.remove();
 const directionStyle = document.createElement("style");
@@ -90,13 +90,13 @@ Promise.all([
   let settings = null;
   try { settings = JSON.parse(localStorage.getItem(settingsKey) || "null"); } catch { settings = null; }
   if (!settings || typeof settings !== "object") settings = {};
-  if (settings.ghostexDefaults !== 1) {
+  if (settings.captainDefaults !== 1) {
     settings.autoClearAfterCopy = true;
-    settings.ghostexDefaults = 1;
+    settings.captainDefaults = 1;
     try { localStorage.setItem(settingsKey, JSON.stringify(settings)); } catch {}
   }
   const root = reactDomClientModule.createRoot(rootEl);
-  globalThis.__GHOSTEX_AGENTATION__ = { container: rootEl, root };
+  globalThis.__CAPTAIN_AGENTATION__ = { container: rootEl, root };
   root.render(React.createElement(Agentation, {
     copyToClipboard: false,
     onCopy: (markdown) => post({ type: "agentationCopy", markdown: String(markdown ?? "") })
@@ -117,8 +117,8 @@ Promise.all([
  */
 export function agentationInjectionScript(): string {
   return `(function () {
-  if (window.__GHOSTEX_AGENTATION_BOOT__) return;
-  window.__GHOSTEX_AGENTATION_BOOT__ = true;
+  if (window.__CAPTAIN_AGENTATION_BOOT__) return;
+  window.__CAPTAIN_AGENTATION_BOOT__ = true;
   var script = document.createElement('script');
   script.type = 'module';
   script.textContent = ${JSON.stringify(bootstrapModule())};

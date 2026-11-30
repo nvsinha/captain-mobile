@@ -1,5 +1,5 @@
 /**
- * Ghostex's own prompt queue above the input (`queue.rs`, React's `session-chat-queue-rows.tsx`):
+ * Captain's own prompt queue above the input (`queue.rs`, React's `session-chat-queue-rows.tsx`):
  * one line per prompt with its grip, preview, and Retry / Edit / Send now / Delete. A phone has no
  * hover, so the controls stay on screen (React's `@media (hover: none)` rule). Dragging the grip
  * moves a row (`moveQueue`, the drop desktop sends).

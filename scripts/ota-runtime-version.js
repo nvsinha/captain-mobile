@@ -9,7 +9,7 @@
  * it (and, with --explain, how many files each input contributed).
  *
  * CDXC:Release 2026-10-23 WHY: an explicit list of git-tracked sources, hashed from disk, instead
- * of Expo's automatic fingerprint. The Go tailcat bridge is built from the Ghostex main repo around
+ * of Expo's automatic fingerprint. The Go tailcat bridge is built from the Captain main repo around
  * this submodule and lands in gitignored folders (jniLibs, xcframeworks), so the fingerprint would
  * hash whatever build output happens to be on the machine, or nothing. Hashing its sources gives
  * the same answer on the Linux runner that exports the update and the macOS runner that archives
@@ -56,9 +56,9 @@ const FORMAT = 2;
  * take a new build; updates must reach it while its native side is unchanged.
  */
 const SHIPPED_RUNTIMES = {
-  // Ghostex 11.2.1 (phone 2f39e304d), the TestFlight build.
+  // Captain 11.2.1 (phone 2f39e304d), the TestFlight build.
   ios: { '9bd54123d0142995': '9e7ef8a8ec4f6ab6' },
-  // Ghostex 11.2.1 (phone 2f39e304d), the GitHub APK.
+  // Captain 11.2.1 (phone 2f39e304d), the GitHub APK.
   android: { 'e5402b113f9fbd17': 'f0159ac53e84a653' },
 };
 
@@ -113,7 +113,7 @@ function googleServicesPathspecs(platform) {
   return typeof file === 'string' ? [path.posix.normalize(file)] : [];
 }
 
-/** Pathspecs in the Ghostex main repo: the Go tailcat bridge. */
+/** Pathspecs in the Captain main repo: the Go tailcat bridge. */
 const MAIN_SHARED = ['apps/mobile/tailcat-bridge'];
 
 function trackedFiles(root, pathspecs) {
@@ -133,7 +133,7 @@ function fileDigest(file) {
 function assertMainRepo() {
   if (!fs.existsSync(path.join(MAIN_ROOT, 'apps/mobile/tailcat-bridge/go.mod'))) {
     throw new Error(
-      `The OTA runtime version hashes the tailcat bridge, but ${MAIN_ROOT} is not the Ghostex main repo. ` +
+      `The OTA runtime version hashes the tailcat bridge, but ${MAIN_ROOT} is not the Captain main repo. ` +
         'Release builds and update exports run from the main repo with this app checked out at apps/mobile/app.',
     );
   }
@@ -163,7 +163,7 @@ function otaRuntimeInputs(platform, flags) {
 function nativeInputsHash(platform, flags) {
   const { groups, settings } = otaRuntimeInputs(platform, flags);
   const hash = crypto.createHash('sha256');
-  hash.update(`ghostex-ota-runtime ${FORMAT} ${platform} ${JSON.stringify(settings)}\n`);
+  hash.update(`captain-ota-runtime ${FORMAT} ${platform} ${JSON.stringify(settings)}\n`);
   for (const group of groups) {
     for (const file of [...group.files].sort()) {
       const digest =
@@ -185,7 +185,7 @@ module.exports = { otaRuntimeVersion, otaRuntimeInputs, nativeInputsHash };
 
 if (require.main === module) {
   const [platform, ...rest] = process.argv.slice(2);
-  const raw = process.env.GHOSTEX_ANDROID_SELF_UPDATE;
+  const raw = process.env.CAPTAIN_ANDROID_SELF_UPDATE;
   const flags = { androidSelfUpdate: raw === undefined || raw === '' || raw === '1' };
   if (rest.includes('--explain')) {
     const { groups, settings } = otaRuntimeInputs(platform, flags);

@@ -3,7 +3,7 @@
  *
  * A browser action opens the URL the summary carries: a loopback address names a listener on the computer, so it
  * opens in the Web Preview, which forwards the port; every other address goes to the phone's browser. A terminal
- * action runs `ghostex run-action` in the project whose menu it was chosen from (with `--scope global` for a Global
+ * action runs `captain run-action` in the project whose menu it was chosen from (with `--scope global` for a Global
  * Action), then the session it started opens once the list has been read again. A start the computer refuses, or an
  * address the phone cannot open (no app handles it), shows its message in the shared bottom notice.
  *
@@ -11,8 +11,8 @@
  * older summary, so this is checked at the tap.
  */
 
-import { createdSessionId, runGhostexCli } from '../components/sessions/cli';
-import { runActionCommand } from '../commands/ghostexCli';
+import { createdSessionId, runCaptainCli } from '../components/sessions/cli';
+import { runActionCommand } from '../commands/captainCli';
 import { ActionCopy, ProgressCopy } from '../copy';
 import type { MachineConnectionTarget } from '../machines/credentials';
 import { machineNameById } from '../machines/store';
@@ -72,7 +72,7 @@ export async function runQuickAction(host: QuickActionRunHost, run: QuickActionR
   host.setProgress(ProgressCopy.startingAgent(name, run.projectTitle));
   let sessionId: string | null;
   try {
-    sessionId = createdSessionId(await runGhostexCli(host.machine, runActionCommand(commandId, run.projectId, scope)));
+    sessionId = createdSessionId(await runCaptainCli(host.machine, runActionCommand(commandId, run.projectId, scope)));
   } catch (error) {
     host.setProgress(null);
     host.showStartFailure({ name, message: error instanceof Error ? error.message : String(error) });

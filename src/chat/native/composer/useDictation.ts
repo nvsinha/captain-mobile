@@ -21,7 +21,7 @@ import type {
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Platform, Share } from 'react-native';
 
-import { GhostexNative, type LocalDictation } from '../../../../modules/ghostex-native/src';
+import { CaptainNative, type LocalDictation } from '../../../../modules/captain-native/src';
 
 import type { MachineConnectionTarget } from '../../../machines/credentials';
 import { machineNameById } from '../../../machines/store';
@@ -391,7 +391,7 @@ export function useDictation(
     schedule();
     const link = chatMachineLink(machine);
     const unsubscribe = link.onRouteChange(() => void again());
-    const connected = GhostexNative.addListener('onConnectionState', (event) => {
+    const connected = CaptainNative.addListener('onConnectionState', (event) => {
       if (event.machineId === machine.id && event.state === 'connected') void again();
     });
     return () => {
@@ -470,7 +470,7 @@ export function useDictation(
       }
     }
     // A recording the phone was still writing when this chat box was made (the app reloaded) is closed and kept, not dismissed.
-    await GhostexNative.dictationRecordStop(false).catch(() => null);
+    await CaptainNative.dictationRecordStop(false).catch(() => null);
     // Recordings an earlier run could not hand over go now, off the path of this one.
     void sendUnsent(machine);
     const started = await startRecording((message) => {
@@ -697,7 +697,7 @@ export function useSystemDictation(onPhrase: (text: string) => void, onError: (m
     }
     const permission = await speech.requestPermissionsAsync();
     if (!permission.granted) {
-      failure.current('Ghostex needs microphone and speech recognition access to dictate.');
+      failure.current('Captain needs microphone and speech recognition access to dictate.');
       return;
     }
     speech.start({ lang: deviceLanguage(), interimResults: false, continuous: true, addsPunctuation: true });

@@ -1,6 +1,6 @@
 /**
  * CDXC:Release 2026-10-15 DECISION: the released APK was 229 MB. The user chose,
- * on top of shipping arm64-v8a only (GHOSTEX_ANDROID_ABIS in
+ * on top of shipping arm64-v8a only (CAPTAIN_ANDROID_ABIS in
  * .github/workflows/release-gpui-android.yml), to compress the native libraries
  * in the APK and to turn on R8 code shrinking for release builds. Resource
  * shrinking stays off: it would save under 1 MB (all of res/ is 1.3 MB) and
@@ -17,7 +17,7 @@
  *
  * The keep rules for the libraries our own module links (sshj, BouncyCastle,
  * the gomobile bridge) are consumer rules of that module
- * (modules/ghostex-native/android/proguard-rules.pro). React Native, Expo modules, ML Kit and Play
+ * (modules/captain-native/android/proguard-rules.pro). React Native, Expo modules, ML Kit and Play
  * services ship their own consumer rules; this plugin adds only the app-level
  * rules for libraries whose rules are not wired as consumer files.
  */

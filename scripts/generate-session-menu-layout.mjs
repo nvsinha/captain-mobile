@@ -2,7 +2,7 @@
 /*
 Writes src/session-menu/layout.generated.json: the one session menu (rows' names, icons and each
 spot's order) as gx-core's `session_menu_layout::layout_json()` builds it
-(packages/gx-core/src/sidebar_menu/layout.rs in the Ghostex main repo this app sits in).
+(packages/gx-core/src/sidebar_menu/layout.rs in the Captain main repo this app sits in).
 
 The phone reads the list from its chat core at run time (src/session-menu/layout.ts); this bundled
 copy is what its menus use when the core cannot answer (an old core page, a page that keeps
@@ -11,7 +11,7 @@ printed by gx-core's own `session_menu_layout` example, so it is the core's valu
 its source. Run after changing layout.rs (release builds run it and fail on a stale copy):
 
   node scripts/generate-session-menu-layout.mjs          (here)
-  cargo xtask generate-mobile-session-menu               (from the Ghostex main repo)
+  cargo xtask generate-mobile-session-menu               (from the Captain main repo)
 */
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -19,13 +19,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const mobileRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const ghostexRoot = path.resolve(mobileRoot, '..', '..', '..');
+const captainRoot = path.resolve(mobileRoot, '..', '..', '..');
 const outFile = path.join(mobileRoot, 'src', 'session-menu', 'layout.generated.json');
 
 const run = spawnSync(
   'cargo',
   ['run', '--quiet', '--example', 'session_menu_layout'],
-  { cwd: path.join(ghostexRoot, 'packages', 'gx-core'), encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 },
+  { cwd: path.join(captainRoot, 'packages', 'gx-core'), encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 },
 );
 if (run.status !== 0) {
   process.stderr.write(run.stderr ?? '');

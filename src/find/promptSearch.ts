@@ -2,9 +2,9 @@
  * Find (the GUI for `gx f`) wire contract and its calls over SSH.
  *
  * Prompt history lives on the machine that ran the agent, and the phone has no
- * HTTP path to gxserver, so every call runs the matching `ghostex` CLI verb on
+ * HTTP path to gxserver, so every call runs the matching `captain` CLI verb on
  * that machine. The ranking, matcher, Codex cache and favorites file are the
- * daemon's (packages/find in the Ghostex main repo); the phone only draws what
+ * daemon's (packages/find in the Captain main repo); the phone only draws what
  * it answers, so a prompt starred here is starred in `gx f` and on the desktop.
  *
  * Rows address prompts by `key`, a stable identity derived from the agent and
@@ -24,8 +24,8 @@ import {
   resolveAgentPromptLaunchCommand,
   searchAgentPromptsCommand,
   toggleAgentPromptFavoriteCommand,
-} from '../commands/ghostexCli';
-import { runGhostexCli } from '../components/sessions/cli';
+} from '../commands/captainCli';
+import { runCaptainCli } from '../components/sessions/cli';
 import type { MachineConnectionTarget } from '../machines/credentials';
 
 /** The agents Find indexes, in filter order. */
@@ -128,7 +128,7 @@ export type FindPromptsSearchResult = {
   total: number;
 };
 
-/** A live Ghostex session already owns this agent conversation: open it. */
+/** A live Captain session already owns this agent conversation: open it. */
 export type FindPromptFocusPlan = { mode: 'focus'; projectId: string; sessionId: string };
 
 /** Nothing owns it: run `commandLine` in `cwd` as a new session. */
@@ -211,7 +211,7 @@ function parseRow(value: unknown): FindPromptRow | null {
 
 function parseSearchResult(json: Json | null): FindPromptsSearchResult {
   const result = record(json);
-  if (!Array.isArray(result.rows)) throw new Error('Ghostex answered the search without any results list.');
+  if (!Array.isArray(result.rows)) throw new Error('Captain answered the search without any results list.');
   const rows = result.rows.map(parseRow).filter((row): row is FindPromptRow => row !== null);
   const projects = Array.isArray(result.projects)
     ? result.projects
@@ -247,11 +247,11 @@ export async function searchFindPrompts(
   machine: MachineConnectionTarget,
   params: FindPromptsSearchParams,
 ): Promise<FindPromptsSearchResult> {
-  const result = await runGhostexCli(
+  const result = await runCaptainCli(
     machine,
     searchAgentPromptsCommand({
       agents: params.agents,
-      // Absent means ungrouped, which also works with a `ghostex` older than 2026-10-01 (it read `false` as true).
+      // Absent means ungrouped, which also works with a `captain` older than 2026-10-01 (it read `false` as true).
       groupByDay: params.groupByDay ? true : undefined,
       includeFacets: params.includeFacets,
       knownAgents: FIND_PROMPT_AGENTS,
@@ -259,7 +259,7 @@ export async function searchFindPrompts(
       offset: params.offset,
       project: params.project ?? undefined,
       query: params.query,
-      // Absent means no rebuild; an older `ghostex` read `--refresh false` as a forced rebuild on every search.
+      // Absent means no rebuild; an older `captain` read `--refresh false` as a forced rebuild on every search.
       refresh: params.refresh ? true : undefined,
     }),
     { timeoutMs: FIND_SEARCH_TIMEOUT_MS },
@@ -269,7 +269,7 @@ export async function searchFindPrompts(
 
 /** The whole prompt; rows carry a capped copy. */
 export async function readFindPromptText(machine: MachineConnectionTarget, key: string): Promise<string> {
-  const result = await runGhostexCli(machine, readAgentPromptTextCommand(key), {
+  const result = await runCaptainCli(machine, readAgentPromptTextCommand(key), {
     timeoutMs: FIND_ACTION_TIMEOUT_MS,
   });
   return str(record(result.json).text);
@@ -281,7 +281,7 @@ export async function setFindPromptFavorite(
   key: string,
   favorite: boolean,
 ): Promise<boolean> {
-  const result = await runGhostexCli(machine, toggleAgentPromptFavoriteCommand(key, favorite), {
+  const result = await runCaptainCli(machine, toggleAgentPromptFavoriteCommand(key, favorite), {
     timeoutMs: FIND_ACTION_TIMEOUT_MS,
   });
   const answered = record(result.json).favorite;
@@ -298,7 +298,7 @@ export async function resolveFindPromptLaunch(
   action: 'fork' | 'resume',
   forkAgent?: FindPromptAgent,
 ): Promise<FindPromptLaunchResult> {
-  const result = await runGhostexCli(machine, resolveAgentPromptLaunchCommand(key, action, forkAgent), {
+  const result = await runCaptainCli(machine, resolveAgentPromptLaunchCommand(key, action, forkAgent), {
     timeoutMs: FIND_ACTION_TIMEOUT_MS,
   });
   const plan = record(result.json);

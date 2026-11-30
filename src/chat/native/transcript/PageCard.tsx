@@ -1,5 +1,5 @@
 /**
- * The card a published HTML page (`ghostex show`) gets in the transcript: a window bar with three
+ * The card a published HTML page (`captain show`) gets in the transcript: a window bar with three
  * dots and the file name, a scaled-down picture of the page fading out at its bottom, then the
  * title, "Live page · file.html", the Answered pill once the page's answers were sent (or a
  * Withdrawn pill once a later block withdrew its questions), and
@@ -127,7 +127,7 @@ function PageCardBody({
       : { label: 'Canceled', hint: 'Canceled, no answer needed' }
     : withdrawnEntry === undefined
       ? null
-      : // A newer `ghostex show` of the same file replaced it (gx-chat-core `Asker::replaced`).
+      : // A newer `captain show` of the same file replaced it (gx-chat-core `Asker::replaced`).
         withdrawnEntry.replaced === true
         ? { label: 'Replaced', hint: 'Replaced by a newer version of this page' }
         : withdrawnEntry.tags.length >= withdrawnEntry.total

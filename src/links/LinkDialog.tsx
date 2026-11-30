@@ -1,5 +1,5 @@
 /**
- * The Add link and Edit link dialog (the desktop's, apps/desktop/src/app/window/custom_link_modal.rs in the Ghostex
+ * The Add link and Edit link dialog (the desktop's, apps/desktop/src/app/window/custom_link_modal.rs in the Captain
  * main repo): an address, which takes `localhost:8317` as well as a full address, an optional name, and an optional
  * icon from the shared desktop icon set (`COMMAND_ICONS`). Drawn in the Rename dialog's look
  * (src/components/common/PromptDialog.tsx). Return in the address moves to the name; Return in the name saves.
@@ -15,7 +15,7 @@ import KeyboardAvoidingContainer from '../components/common/keyboard/KeyboardAvo
 import KeyboardAwareScrollView from '../components/common/keyboard/KeyboardAwareScrollView';
 import { WorldGlyph } from '../components/sessions/icons';
 import { LinksCopy } from '../copy';
-import { GhostexRadii, GhostexStrokeWidth } from '../theme/palette';
+import { CaptainRadii, CaptainStrokeWidth } from '../theme/palette';
 import { useAppearance } from '../theme/useAppearance';
 import { isKnownLinkIcon, LINK_ICON_CHOICES, LinkIcon, linkIconLabel } from './linkIcons';
 import { isComputerLink, normalizeLinkUrl } from './links';
@@ -290,8 +290,8 @@ const local = StyleSheet.create({
     minHeight: 40,
     paddingHorizontal: 10,
     paddingVertical: 6,
-    borderRadius: GhostexRadii.row,
-    borderWidth: GhostexStrokeWidth,
+    borderRadius: CaptainRadii.row,
+    borderWidth: CaptainStrokeWidth,
   },
   iconPreview: {
     flexDirection: 'row',
@@ -320,8 +320,8 @@ const local = StyleSheet.create({
   },
   pickerBox: {
     marginTop: 8,
-    borderRadius: GhostexRadii.row,
-    borderWidth: GhostexStrokeWidth,
+    borderRadius: CaptainRadii.row,
+    borderWidth: CaptainStrokeWidth,
     padding: 8,
     gap: 8,
   },
@@ -342,7 +342,7 @@ const local = StyleSheet.create({
     width: 34,
     height: 34,
     borderRadius: 7,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     alignItems: 'center',
     justifyContent: 'center',
   },

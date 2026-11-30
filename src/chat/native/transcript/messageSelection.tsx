@@ -3,7 +3,7 @@
  * the words take the platform's own selection, whose menu offers Copy, Add to Chat (the selected
  * words, quoted by the core as the menu's row does) and More (the message's menu); a hold anywhere
  * else in the message opens that menu straight away. The native view decides which hold is which
- * (`GhostexSelectionMenuView.kt` on Android, `GhostexSelectionMenuView.swift` on iOS), so no JS
+ * (`CaptainSelectionMenuView.kt` on Android, `CaptainSelectionMenuView.swift` on iOS), so no JS
  * long press races the selection.
  *
  * CDXC:SessionChat 2026-10-21 SEE-ALSO: the two native views give holds the same owners (words,
@@ -12,7 +12,7 @@
 import type { ReactNode } from 'react';
 import { Platform, type AccessibilityActionEvent, type StyleProp, type ViewStyle } from 'react-native';
 
-import GhostexSelectionMenuView from '../../../../modules/ghostex-native/src/GhostexSelectionMenuView';
+import CaptainSelectionMenuView from '../../../../modules/captain-native/src/CaptainSelectionMenuView';
 import { addSelectionToChat } from './transcriptMenuStore';
 
 /**
@@ -26,7 +26,7 @@ export const MESSAGE_TEXT_SELECTABLE = Platform.OS === 'android';
  * The `nativeID` of an element inside a message whose own long press owns the hold (a picture with
  * a file behind it opens its file rows), so the message's menu does not open over it.
  */
-export const OWNS_HOLD = 'ghostexOwnsHold';
+export const OWNS_HOLD = 'captainOwnsHold';
 
 /** What a screen reader says a message's hold does. */
 export const MESSAGE_MENU_HINT = 'Hold the words to select them, or hold beside them for Copy and the message actions';
@@ -60,7 +60,7 @@ export function MessageSelection({
   children: ReactNode;
 }) {
   return (
-    <GhostexSelectionMenuView
+    <CaptainSelectionMenuView
       style={style}
       onHold={() => openMenu()}
       onSelectionAction={({ nativeEvent }) => {
@@ -73,6 +73,6 @@ export function MessageSelection({
         : {})}
     >
       {children}
-    </GhostexSelectionMenuView>
+    </CaptainSelectionMenuView>
   );
 }

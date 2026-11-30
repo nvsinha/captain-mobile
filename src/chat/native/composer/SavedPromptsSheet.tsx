@@ -6,7 +6,7 @@
  *
  * CDXC:SavedPrompts 2026-10-01 WHY:
  * The list comes through `session-chat-rpc listStashedPrompts` (the call the core already makes for
- * the Stash badge) and deletion through `ghostex saved-prompts delete`, whose allowlist has carried
+ * the Stash badge) and deletion through `captain saved-prompts delete`, whose allowlist has carried
  * it since the shared Saved Prompts page. Tags, editing and the Sent and Recovered tabs stay on the
  * desktop modal.
  */
@@ -14,7 +14,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
 
-import { shellQuote } from '../../../commands/ghostexCli';
+import { shellQuote } from '../../../commands/captainCli';
 import type { MachineConnectionTarget } from '../../../machines/credentials';
 import { execRemoteCommand } from '../../../remote/commands';
 import { sessionChatRpc } from '../../rust/transport';
@@ -112,7 +112,7 @@ export function SavedPromptsSheet({
     (prompt: SavedPrompt) => {
       setDeleting(prompt.promptId);
       const payload = shellQuote(JSON.stringify({ promptId: prompt.promptId }));
-      execRemoteCommand(machine.id, `ghostex saved-prompts delete --payload-json ${payload} --json`, DELETE_TIMEOUT_MS)
+      execRemoteCommand(machine.id, `captain saved-prompts delete --payload-json ${payload} --json`, DELETE_TIMEOUT_MS)
         .then((result) => {
           if (result.exitCode !== 0)
             throw new Error(result.stderr.trim() || result.stdout.trim() || 'The prompt was not deleted.');

@@ -70,7 +70,7 @@ export function openTranscriptMenu(request: {
  * was selected (a hold beside the words, or a hold on a tool's command or a side question).
  *
  * CDXC:SessionChat 2026-11-02 DECISION:
- * User, on Android: "I selected some text, then clicked on reply, and then typed my reply and pressed send. It literally quoted the whole message instead of just quoting the part I selected when I hit reply. Please fix this." Reply quotes the selection, as it does on the desktop. The selection bar's More hands the selected words over (`GhostexSelectionMenuView.kt` / `.swift`). Since 2026-11-28 a prompt's or reply's menu with words selected takes those words for every row (CDXC:SessionChat 2026-11-28 in `TranscriptMenu.tsx`).
+ * User, on Android: "I selected some text, then clicked on reply, and then typed my reply and pressed send. It literally quoted the whole message instead of just quoting the part I selected when I hit reply. Please fix this." Reply quotes the selection, as it does on the desktop. The selection bar's More hands the selected words over (`CaptainSelectionMenuView.kt` / `.swift`). Since 2026-11-28 a prompt's or reply's menu with words selected takes those words for every row (CDXC:SessionChat 2026-11-28 in `TranscriptMenu.tsx`).
  */
 export function replySelection(request: Pick<MenuRequest, 'selection' | 'selectedWords'>): string {
   return request.selectedWords ?? request.selection;

@@ -2,7 +2,7 @@
  * Easy Connect registration: turn a scanned `EasyConnectCode` into a saved
  * machine the phone can reach without a password.
  *
- * 1. Generate an ed25519 key on the phone (`GhostexNative.generateSshKey`).
+ * 1. Generate an ed25519 key on the phone (`CaptainNative.generateSshKey`).
  * 2. Open a tailcat forward to the computer's gxserver API port (`code.port`).
  * 3. POST `/api/pairDevice` on `http://127.0.0.1:<local>` with the one-time
  *    secret from the code and this phone's device key (`deviceKey.ts`); gxserver
@@ -22,7 +22,7 @@
 
 import { Platform } from 'react-native';
 
-import { GhostexNative } from '../../modules/ghostex-native/src';
+import { CaptainNative } from '../../modules/captain-native/src';
 import { machineToPairAgain, sshProofScope, tailcatServerKey } from './computerIdentity';
 import {
   getDeviceApiToken,
@@ -65,7 +65,7 @@ const PAIR_DEVICE_TIMEOUT_MS = 180_000;
  * tunnel stack behind each time, and the forward is stopped when pairing ends.
  */
 const PAIRING_FORWARD_ID = 'easy-connect-pairing';
-const SSH_KEY_COMMENT = 'ghostex-mobile';
+const SSH_KEY_COMMENT = 'captain-mobile';
 
 export type PairDeviceRequest = {
   secret: string;
@@ -91,7 +91,7 @@ export type PairDeviceResponse = {
   deviceApiToken: string | null;
   /** When that token lapses unless the device key renews it (`deviceToken.ts`). */
   deviceTokenExpiresAtMs: number | null;
-  /** Every address the computer serves, ours first (`easyConnectAddresses.ts`); absent from an older Ghostex. */
+  /** Every address the computer serves, ours first (`easyConnectAddresses.ts`); absent from an older Captain. */
   easyConnectAddresses: unknown;
 };
 
@@ -103,11 +103,11 @@ export type EasyConnectPairingFailure =
   | 'expired'
   /** The phone waited as Pending until the request's time ran out, and nobody approved or denied. */
   | 'timedOut'
-  /** The computer stopped knowing the request well before its time was up (Ghostex there restarted, or replaced it). */
+  /** The computer stopped knowing the request well before its time was up (Captain there restarted, or replaced it). */
   | 'dropped'
   /** The computer named other words than the ones this phone worked out, so pairing stopped. */
   | 'wordsMismatch'
-  /** The computer's Ghostex predates pairing v2. */
+  /** The computer's Captain predates pairing v2. */
   | 'computerTooOld'
   /** The code carries no secret, so the computer cannot register the phone's key. */
   | 'noSecret'
@@ -155,7 +155,7 @@ class PairDeviceError extends Error {
 }
 
 /**
- * A request the computer no longer knows this long before its own time was up was dropped there (Ghostex
+ * A request the computer no longer knows this long before its own time was up was dropped there (Captain
  * restarted, or a newer request from this phone replaced it), not left unanswered.
  */
 const DROPPED_BEFORE_DEADLINE_MS = 30_000;
@@ -203,7 +203,7 @@ async function postPairingRpc(
     const detail = error instanceof Error ? error.message : String(error);
     throw new PairDeviceError(
       'unreachable',
-      `Reached the computer, but Ghostex there did not answer. Keep Ghostex open on the computer and scan again. (${detail})`,
+      `Reached the computer, but Captain there did not answer. Keep Captain open on the computer and scan again. (${detail})`,
     );
   } finally {
     clearTimeout(timer);
@@ -214,7 +214,7 @@ async function postPairingRpc(
   } catch {
     throw new PairDeviceError(
       'rejected',
-      `Ghostex on the computer answered with HTTP ${response.status} and no JSON body.`,
+      `Captain on the computer answered with HTTP ${response.status} and no JSON body.`,
     );
   }
   return readRpcResult(body);
@@ -229,10 +229,10 @@ export function readPairingStarted(result: Record<string, unknown>): {
 } {
   const words = Array.isArray(result.words) ? result.words.filter((word) => typeof word === 'string') : [];
   if (result.status !== 'pending' || typeof result.pendingId !== 'string' || words.length !== 3) {
-    // A computer whose Ghostex predates pairing v2 answers without a Pending step.
+    // A computer whose Captain predates pairing v2 answers without a Pending step.
     throw new PairDeviceError(
       'computerTooOld',
-      'Update Ghostex on the computer to 11.1.0 or later, then scan its code again.',
+      'Update Captain on the computer to 11.1.0 or later, then scan its code again.',
     );
   }
   return {
@@ -412,7 +412,7 @@ async function saveEasyConnectMachine(
   if (existing !== null) {
     // The address (and possibly the computer behind it) changed, so the host key
     // pinned under this machine's synthetic identity must not reject the new one.
-    await GhostexNative.resetHostKey(tailcatSyntheticHost(existing.id), result.machine.port);
+    await CaptainNative.resetHostKey(tailcatSyntheticHost(existing.id), result.machine.port);
   }
   return result.machine;
 }
@@ -451,19 +451,19 @@ export async function pairEasyConnect(
     return {
       ok: false,
       reason: 'needsUpdate',
-      message: 'Update Ghostex on this phone: computers now pair phones with their own device key.',
+      message: 'Update Captain on this phone: computers now pair phones with their own device key.',
     };
   }
 
   try {
     const secret = code.secret;
     const devicePublicKey = await deviceKeyPublic();
-    const key = await GhostexNative.generateSshKey('ed25519', SSH_KEY_COMMENT);
+    const key = await CaptainNative.generateSshKey('ed25519', SSH_KEY_COMMENT);
     // An app build without the saved key still pairs; the computer just cannot allow-list it.
-    const tailcatClientKey = await GhostexNative.tailcatClientPublicKey().catch(() => undefined);
+    const tailcatClientKey = await CaptainNative.tailcatClientPublicKey().catch(() => undefined);
     let localPort: number;
     try {
-      ({ localPort } = await GhostexNative.startTailcatForward(PAIRING_FORWARD_ID, code.address, code.port));
+      ({ localPort } = await CaptainNative.startTailcatForward(PAIRING_FORWARD_ID, code.address, code.port));
     } catch (error) {
       const detail = error instanceof Error ? error.message : String(error);
       throw new PairDeviceError('unreachable', detail);
@@ -533,7 +533,7 @@ export async function pairEasyConnect(
           useMachinesStore.getState().setMachineDeviceId(matched.id, registration.deviceId);
         }
         await forgetEasyConnectLinkKey(matched.id);
-        await GhostexNative.resetHostKey(tailcatSyntheticHost(matched.id), matched.port);
+        await CaptainNative.resetHostKey(tailcatSyntheticHost(matched.id), matched.port);
         if (matched.disabled === true) useMachinesStore.getState().setMachineDisabled(matched.id, false);
         const updated =
           useMachinesStore.getState().machines.find((entry) => entry.id === matched.id) ?? matched;
@@ -560,7 +560,7 @@ export async function pairEasyConnect(
     } finally {
       // The machine's own forward (keyed on its id) starts on first connect;
       // the pairing forward must not outlive the registration call.
-      await GhostexNative.stopTailcatForward(PAIRING_FORWARD_ID);
+      await CaptainNative.stopTailcatForward(PAIRING_FORWARD_ID);
     }
   } catch (error) {
     if (error instanceof PairDeviceError) {

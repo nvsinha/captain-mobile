@@ -10,12 +10,12 @@
  */
 
 import type { FoldedStatus } from '../../contract/coordinatorTree';
-import { hasQuestion, type GhostexSession, type GhostexSummaryCapabilities } from '../../contract/mobileSummary';
+import { hasQuestion, type CaptainSession, type CaptainSummaryCapabilities } from '../../contract/mobileSummary';
 import { SidebarPalette } from '../../theme/palette';
 import { formatTimerCountdown, isDelayedSendWaitingLabel } from './timerCountdown';
 
 type RowSession = Pick<
-  GhostexSession,
+  CaptainSession,
   | 'sessionId'
   | 'activity'
   | 'pendingQuestionCount'
@@ -51,16 +51,16 @@ export function isAwaitingApproval(session: RowSession): boolean {
 
 /**
  * CDXC:Notifications 2026-11-08 SEE-ALSO: packages/gx-core/src/sidebar_view/rows.rs `failure`. A blocked session (out
- * of usage on every account, an API or sign-in error Ghostex could not get past) draws the failed red dot, and its
+ * of usage on every account, an API or sign-in error Captain could not get past) draws the failed red dot, and its
  * long-press menu says why. A computer that predates `blockedSince` sends none, so its rows draw no blocked dot.
  */
-export function isBlocked(session: Pick<GhostexSession, 'blockedSince' | 'quotaWaitState'>): boolean {
+export function isBlocked(session: Pick<CaptainSession, 'blockedSince' | 'quotaWaitState'>): boolean {
   return (session.blockedSince ?? '').length > 0 || session.quotaWaitState === 'blocked';
 }
 
 /** The blocked dot's detail, as the desktop row's hover words it; null while the session is not blocked. */
 export function blockedDetail(
-  session: Pick<GhostexSession, 'blockedSince' | 'blockedReason' | 'quotaWaitState'>,
+  session: Pick<CaptainSession, 'blockedSince' | 'blockedReason' | 'quotaWaitState'>,
 ): string | null {
   if (!isBlocked(session)) return null;
   const reason = session.blockedReason?.trim() ?? '';
@@ -98,7 +98,7 @@ export function formatQuotaCountdown(quotaResetsAt: string | undefined, nowMs: n
  * while `waiting`. Returns null on older computers that omit `quotaWaitState`.
  */
 export function quotaCountdownBadge(
-  session: Pick<GhostexSession, 'quotaResetsAt' | 'quotaWaitState'>,
+  session: Pick<CaptainSession, 'quotaResetsAt' | 'quotaWaitState'>,
   nowMs: number,
 ): QuotaBadge | null {
   const state = session.quotaWaitState;
@@ -249,7 +249,7 @@ export function elapsedLabel(atIso: string, nowMs: number): string | null {
  */
 export function rowTimeLabel(
   session: RowSession,
-  capabilities: GhostexSummaryCapabilities,
+  capabilities: CaptainSummaryCapabilities,
   nowMs: number,
 ): string | null {
   if (

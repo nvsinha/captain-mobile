@@ -1,4 +1,4 @@
-import type { GhostexMobileSummary } from '../../contract/mobileSummary';
+import type { CaptainMobileSummary } from '../../contract/mobileSummary';
 import { EMPTY_CUSTOM_SESSION_TAGS } from '../../contract/mobileSummary/model';
 import { normalizeTagListItems, storedTagListItems, type TagListItem } from '../../contract/sessionTagList';
 import { SESSION_TAG_SECTIONS } from '../../contract/sessionTags';
@@ -21,7 +21,7 @@ export function SessionTagsSection({
   summary,
 }: {
   items: unknown[] | null;
-  summary: GhostexMobileSummary | null;
+  summary: CaptainMobileSummary | null;
 }) {
   const catalog = summary?.customSessionTags ?? EMPTY_CUSTOM_SESSION_TAGS;
   const list = normalizeTagListItems(items, summary === null ? null : catalog);

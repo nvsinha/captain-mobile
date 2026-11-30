@@ -16,7 +16,7 @@ import {
   sleepSessionCommand,
   tagSessionCommand,
   wakeSessionCommand,
-} from '../../commands/ghostexCli';
+} from '../../commands/captainCli';
 import type {
   CollectionHeaderItem,
   GroupHeaderItem,
@@ -26,7 +26,7 @@ import type {
 } from '../../contract/grouping';
 import { claudeCloudCloseSleeps } from '../../contract/claudeCloud';
 import type { MenuAnchor } from '../../components/sessions/ContextMenu';
-import type { GhostexSession } from '../../contract/mobileSummary';
+import type { CaptainSession } from '../../contract/mobileSummary';
 import { SessionCopy } from '../../copy';
 import type { OptimisticInventoryChange } from '../../inventory/optimistic';
 import {
@@ -131,7 +131,7 @@ export function closeMutation(sessionId: string): OptimisticInventoryChange {
   return { kind: 'sessionClose', sessionId };
 }
 
-export function lifecycleSessionAction(session: GhostexSession, sleeping: boolean): BulkSessionAction {
+export function lifecycleSessionAction(session: CaptainSession, sleeping: boolean): BulkSessionAction {
   const projectId = session.projectId.length > 0 ? session.projectId : undefined;
   return {
     sessionId: session.sessionId,
@@ -147,24 +147,24 @@ export function lifecycleSessionAction(session: GhostexSession, sleeping: boolea
  * Close: an awake Claude cloud row is put to sleep instead and stays listed ("Keep it listed,
  * asleep", `claudeCloudCloseSleeps`); every other row is killed.
  */
-export function closeSessionAction(session: GhostexSession, closeSource: string): BulkSessionAction {
+export function closeSessionAction(session: CaptainSession, closeSource: string): BulkSessionAction {
   return closePutsSessionToSleep(session)
     ? lifecycleSessionAction(session, true)
     : killSessionAction(session, closeSource);
 }
 
 /** `closeSessionAction` for a list's `map`, every close naming the same door. */
-export function closeSessionActionFrom(closeSource: string): (session: GhostexSession) => BulkSessionAction {
+export function closeSessionActionFrom(closeSource: string): (session: CaptainSession) => BulkSessionAction {
   return (session) => closeSessionAction(session, closeSource);
 }
 
 /** Whether Close puts this row to sleep instead of closing it (an awake Claude cloud row). */
-export function closePutsSessionToSleep(session: GhostexSession): boolean {
+export function closePutsSessionToSleep(session: CaptainSession): boolean {
   return claudeCloudCloseSleeps(session.claudeCloud) && isRunningSession(session);
 }
 
 /** Kill: the session's row leaves the list, Claude cloud rows included. */
-export function killSessionAction(session: GhostexSession, closeSource: string): BulkSessionAction {
+export function killSessionAction(session: CaptainSession, closeSource: string): BulkSessionAction {
   return {
     sessionId: session.sessionId,
     command: killSessionCommand(
@@ -177,7 +177,7 @@ export function killSessionAction(session: GhostexSession, closeSource: string):
   };
 }
 
-export function pinSessionAction(session: GhostexSession, isPinned: boolean): BulkSessionAction {
+export function pinSessionAction(session: CaptainSession, isPinned: boolean): BulkSessionAction {
   return {
     sessionId: session.sessionId,
     command: pinSessionCommand(session.sessionId, isPinned),
@@ -186,7 +186,7 @@ export function pinSessionAction(session: GhostexSession, isPinned: boolean): Bu
   };
 }
 
-export function markUnreadSessionAction(session: GhostexSession): BulkSessionAction {
+export function markUnreadSessionAction(session: CaptainSession): BulkSessionAction {
   const projectId = session.projectId.length > 0 ? session.projectId : undefined;
   return {
     sessionId: session.sessionId,
@@ -206,7 +206,7 @@ export function pinnedOrderAction(sessionId: string, sidebarOrder: number): Bulk
   };
 }
 
-export function reloadSessionAction(session: GhostexSession): BulkSessionAction {
+export function reloadSessionAction(session: CaptainSession): BulkSessionAction {
   return {
     sessionId: session.sessionId,
     command: reloadSessionCommand(session.sessionId),
@@ -215,7 +215,7 @@ export function reloadSessionAction(session: GhostexSession): BulkSessionAction 
 }
 
 /** Park or unpark; the CLI selects the session by project and id. */
-export function parkSessionAction(session: GhostexSession, parked: boolean): BulkSessionAction {
+export function parkSessionAction(session: CaptainSession, parked: boolean): BulkSessionAction {
   return {
     sessionId: session.sessionId,
     command: parkSessionCommand(session.sessionId, session.projectId, parked),
@@ -225,7 +225,7 @@ export function parkSessionAction(session: GhostexSession, parked: boolean): Bul
 }
 
 /** Set a tag, or clear it with `null`. */
-export function tagSessionAction(session: GhostexSession, tag: string | null): BulkSessionAction {
+export function tagSessionAction(session: CaptainSession, tag: string | null): BulkSessionAction {
   const value = tag ?? 'none';
   return {
     sessionId: session.sessionId,
@@ -235,7 +235,7 @@ export function tagSessionAction(session: GhostexSession, tag: string | null): B
   };
 }
 
-export function closeAfterDoneSessionAction(session: GhostexSession): BulkSessionAction {
+export function closeAfterDoneSessionAction(session: CaptainSession): BulkSessionAction {
   return {
     sessionId: session.sessionId,
     command: closeAfterDoneCommand(session.sessionId),
@@ -243,7 +243,7 @@ export function closeAfterDoneSessionAction(session: GhostexSession): BulkSessio
   };
 }
 
-export function cancelDelayedSendSessionAction(session: GhostexSession): BulkSessionAction {
+export function cancelDelayedSendSessionAction(session: CaptainSession): BulkSessionAction {
   return {
     sessionId: session.sessionId,
     command: cancelDelayedSendCommand(session.sessionId),
@@ -251,6 +251,6 @@ export function cancelDelayedSendSessionAction(session: GhostexSession): BulkSes
   };
 }
 
-export function sessionTitle(session: GhostexSession): string {
+export function sessionTitle(session: CaptainSession): string {
   return session.displayTitle.length > 0 ? session.displayTitle : SessionCopy.fallbackTitle;
 }

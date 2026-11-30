@@ -1,6 +1,6 @@
 /**
  * A GBot's voice: the voice it answers calls in (server/src/gbots/call.rs, `/api/gbots` `voiceSet`), saved from the
- * voice screen's picker during a call with it. GBot Settings saves the same thing with `ghostex gbots voice`
+ * voice screen's picker during a call with it. GBot Settings saves the same thing with `captain gbots voice`
  * (screens/sessions-screen/GbotSettingsHost.tsx).
  */
 

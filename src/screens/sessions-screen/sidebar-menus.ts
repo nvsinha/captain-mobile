@@ -10,7 +10,7 @@
  * (Q4292, "Apply as shown") is recorded. The session menu is no longer a row-for-row port of the desktop's: its order,
  * grouping, names and icons are the `phoneRow` spot of that one list, read from the chat core (session-menu/layout.ts),
  * and this file only fills each of its places with the phone's rows (`sessionMenuPlaces`), the same way gx-core
- * `full_menu` fills the desktop's `sidebar` spot. An item the phone cannot run (no `ghostex` verb for it, or it acts on
+ * `full_menu` fills the desktop's `sidebar` spot. An item the phone cannot run (no `captain` verb for it, or it acts on
  * the computer's own screen) fills nothing rather than being drawn dead. The chat's ⋯ and the terminal's ⋯ fill their
  * shared places (Coordinator, Copy, Tag As, Link to…) from the same builders for their session.
  *
@@ -26,18 +26,18 @@ import {
   EMPTY_CUSTOM_SESSION_TAGS,
   hasQuestion,
   NO_SUMMARY_CAPABILITIES,
-  type GhostexCustomSessionTags,
-  type GhostexMobileSummary,
-  type GhostexProject,
-  type GhostexProjectCollection,
-  type GhostexSession,
-  type GhostexSummaryCapabilities,
+  type CaptainCustomSessionTags,
+  type CaptainMobileSummary,
+  type CaptainProject,
+  type CaptainProjectCollection,
+  type CaptainSession,
+  type CaptainSummaryCapabilities,
 } from '../../contract/mobileSummary';
 import { COMMAND_ICONS } from '../../assets/tablerIcons.generated';
 import { MORE_DETAILS_LINE, sessionLinkText, sessionMentionText } from './sessionMention';
 import { claudeCloudPageUrl } from '../../contract/claudeCloud';
 import { hasBackgroundWork } from '../../components/sessions/sessionStatus';
-import type { SessionWorkLinks, WorkLinkKind } from '../../commands/ghostexCli';
+import type { SessionWorkLinks, WorkLinkKind } from '../../commands/captainCli';
 import { enabledVisibleTagIds } from '../../contract/sessionTagList';
 import { effectiveSessionTag, SESSION_TAG_SECTIONS } from '../../contract/sessionTags';
 import { canForkAgentSession, isCoordinatorAgent } from '../../sessions/sessionCommands';
@@ -224,17 +224,17 @@ export const BUILTIN_TAG_ICON_IDS: Readonly<Record<string, string>> = {
 // Session facts (gx-core `capabilities.rs`).
 // ---------------------------------------------------------------------------
 
-export function isBrowserSession(session: GhostexSession): boolean {
+export function isBrowserSession(session: CaptainSession): boolean {
   return session.kind === 'browser' || session.surface === 'browser';
 }
 
-export function isSleepingSession(session: GhostexSession): boolean {
+export function isSleepingSession(session: CaptainSession): boolean {
   const status = displayStatus(session);
   return session.isSleeping || status === 'sleep' || status === 'sleeping';
 }
 
 /** gx-core `lifecycle_state == "running"` (`canSleepSidebarSession`). */
-export function isRunningSession(session: GhostexSession): boolean {
+export function isRunningSession(session: CaptainSession): boolean {
   return !isSleepingSession(session) && session.status === 'running';
 }
 
@@ -243,17 +243,17 @@ export function isRunningSession(session: GhostexSession): boolean {
  * Inactive act on. The desktop also skips rows with background work, a fact the phone's summary
  * does not carry.
  */
-export function isInactiveSession(session: GhostexSession): boolean {
+export function isInactiveSession(session: CaptainSession): boolean {
   const status = displayStatus(session);
   return !isBrowserSession(session) && isRunningSession(session) && status !== 'working' && status !== 'attention';
 }
 
-/** A session a Sleep or Wake menu row may act on: never a Native chat, which Ghostex stops and starts by itself (`canSleep` above). */
-export function isSleepableSession(session: GhostexSession): boolean {
+/** A session a Sleep or Wake menu row may act on: never a Native chat, which Captain stops and starts by itself (`canSleep` above). */
+export function isSleepableSession(session: CaptainSession): boolean {
   return session.nonCliMode !== true;
 }
 
-function sessionAgentIcon(session: GhostexSession): string {
+function sessionAgentIcon(session: CaptainSession): string {
   return (session.agentIcon.length > 0 ? session.agentIcon : session.agent).trim().toLowerCase();
 }
 
@@ -320,7 +320,7 @@ function transcriptAgent(candidates: readonly string[]): string | null {
 }
 
 /** gx-core `supports_full_reload`, the rule this computer's own rows use. */
-function supportsFullReload(session: GhostexSession, agentIcon: string): boolean {
+function supportsFullReload(session: CaptainSession, agentIcon: string): boolean {
   if (agentIcon === 'antigravity-cli') return session.agentSessionId.trim().length > 0;
   return ['codex', 'claude', 'copilot', 'opencode', 'pi', 'cursor-cli'].includes(agentIcon);
 }
@@ -343,9 +343,9 @@ type SessionCapabilities = {
 /**
  * gx-core `SessionCapabilities::resolve` for a row on the machine the menu is about, which is how
  * the computer's own sidebar sees it. Note, Park and Handoff / Export additionally need the
- * session's project id, because their `ghostex` verbs select the session by project and id.
+ * session's project id, because their `captain` verbs select the session by project and id.
  */
-function sessionCapabilities(session: GhostexSession): SessionCapabilities {
+function sessionCapabilities(session: CaptainSession): SessionCapabilities {
   const isBrowser = isBrowserSession(session);
   const terminal = !isBrowser;
   const draft = session.isDraft === true;
@@ -391,7 +391,7 @@ type TagOption = { value: string; label: string; icon: string; color: string };
 
 function tagSections(
   current: string | undefined,
-  catalog: GhostexCustomSessionTags,
+  catalog: CaptainCustomSessionTags,
   tagListItems: unknown,
 ): TagOption[][] {
   const shown = enabledVisibleTagIds(tagListItems, catalog, current === undefined ? [] : [current]);
@@ -420,7 +420,7 @@ function tagSections(
   return [...builtins, custom].filter((section) => section.length > 0);
 }
 
-function tagItems(session: GhostexSession, catalog: GhostexCustomSessionTags, tagListItems: unknown): SidebarMenuItem[] {
+function tagItems(session: CaptainSession, catalog: CaptainCustomSessionTags, tagListItems: unknown): SidebarMenuItem[] {
   const current = effectiveSessionTag(session);
   const items: SidebarMenuItem[] = [];
   tagSections(current, catalog, tagListItems).forEach((section, index) => {
@@ -446,7 +446,7 @@ function tagItems(session: GhostexSession, catalog: GhostexCustomSessionTags, ta
 }
 
 /** A Tag As row turned into "set this tag, then park" (gx-core `park_with_tag`). */
-function parkWithTag(item: SidebarMenuItem, session: GhostexSession): SidebarMenuItem {
+function parkWithTag(item: SidebarMenuItem, session: CaptainSession): SidebarMenuItem {
   if (item.command?.type !== 'command' || item.command.message.type !== 'setSessionTag') {
     return item;
   }
@@ -473,19 +473,19 @@ function parkWithTag(item: SidebarMenuItem, session: GhostexSession): SidebarMen
 // ---------------------------------------------------------------------------
 
 export type SessionMenuInput = {
-  session: GhostexSession;
+  session: CaptainSession;
   /** The capabilities of the session's computer, which Sleep Below's question rule reads (`hasQuestion`). */
-  capabilities: GhostexSummaryCapabilities;
+  capabilities: CaptainSummaryCapabilities;
   /** The machine's custom tag catalog. */
-  customTags: GhostexCustomSessionTags;
+  customTags: CaptainCustomSessionTags;
   /** The rows drawn under this one in its group, for Sleep Below and Close Below. */
-  below: readonly GhostexSession[];
+  below: readonly CaptainSession[];
   /** On an orchestrator row: its own threads on the machine, for Sleep Inactive Threads. */
-  threads: readonly GhostexSession[];
+  threads: readonly CaptainSession[];
   /** The session's project, whose title and worktree Copy Details quotes; null when unknown. */
   project:
     | (Pick<
-        GhostexProject,
+        CaptainProject,
         'name' | 'path' | 'worktree' | 'workMode' | 'workLinear' | 'workGithubOff' | 'workTracker' | 'isNoProject'
       > & { gitRemoteOriginUrl?: string | null })
     | null;
@@ -534,8 +534,8 @@ export type SessionMenuInput = {
  * Actions…) are the screen's own there.
  */
 export function sessionMenuInputFromSummary(
-  summary: GhostexMobileSummary | null | undefined,
-  session: GhostexSession,
+  summary: CaptainMobileSummary | null | undefined,
+  session: CaptainSession,
 ): SessionMenuInput {
   return {
     session,
@@ -584,12 +584,12 @@ function formatIdentifier(value: string): string {
 
 /**
  * gx-core `session_details_text`: what another agent needs to reach this session, ending with a
- * line that tells it to run `ghostex agents` (CDXC:ContextMenus 2026-10-28 in gx-core
+ * line that tells it to run `captain agents` (CDXC:ContextMenus 2026-10-28 in gx-core
  * clipboard.rs). The phone sees every session as one on the computer the menu is about, which
  * is how that computer's own sidebar copies it, so there is no Remote Machine line.
  */
 /** The stored title Copy Details and Copy Reference quote. */
-function sessionTitle(session: GhostexSession): string {
+function sessionTitle(session: CaptainSession): string {
   return (
     [session.title, session.primaryTitle, session.displayTitle]
       .map((value) => value.trim())
@@ -597,8 +597,8 @@ function sessionTitle(session: GhostexSession): string {
   );
 }
 
-function sessionDetailsText(session: GhostexSession, project: SessionMenuInput['project']): string {
-  const lines = ['Ghostex Session'];
+function sessionDetailsText(session: CaptainSession, project: SessionMenuInput['project']): string {
+  const lines = ['Captain Session'];
   const line = (label: string, value: string | undefined): void => {
     const text = (value ?? '').trim();
     if (text.length > 0) lines.push(`${label}: ${text}`);
@@ -622,12 +622,12 @@ function sessionDetailsText(session: GhostexSession, project: SessionMenuInput['
  * branch. Only sessions of projects with Issues Workflow on get it.
  *
  * CDXC:WorkMode 2026-10-09 DECISION:
- * User: start any session the normal way and link it later: right-click → Link to → Pull request…, Linear issue…, Linear project…, GitHub issue…. Something already linked shows its ID in the menu; picking another one replaces it and Unlink removes it. Only sessions of projects with work mode on get the submenu. The phone's session menu matches the desktop's, so it has the same submenu, and its picker is a searchable list over the computer's suggestions (`ghostex link-session --candidates`).
+ * User: start any session the normal way and link it later: right-click → Link to → Pull request…, Linear issue…, Linear project…, GitHub issue…. Something already linked shows its ID in the menu; picking another one replaces it and Unlink removes it. Only sessions of projects with work mode on get the submenu. The phone's session menu matches the desktop's, so it has the same submenu, and its picker is a searchable list over the computer's suggestions (`captain link-session --candidates`).
  *
  * SEE-ALSO: packages/gx-core/src/sidebar_menu/link_menu.rs, ./work-link-picker.tsx.
  */
 function linkSubmenu(
-  session: GhostexSession,
+  session: CaptainSession,
   project: SessionMenuInput['project'],
   layout: SessionMenuLayout,
 ): SidebarMenuItem | null {
@@ -720,7 +720,7 @@ function linkSubmenu(
  * CDXC:ContextMenus 2026-11-18 DECISION:
  * User: "please move copy id to the top of the copy menu item in the context menu for a session in the sidebar and move Popup to be the 3rd button after rename and pin". Copy ID is the first row of the Copy submenu again (`copySubmenu`), as on the desktop (gx-core copy.rs); the phone has no popup, so its quick row is Rename, Pin, Voice Call.
  */
-function copyIdRow(session: GhostexSession): SidebarMenuItem | null {
+function copyIdRow(session: CaptainSession): SidebarMenuItem | null {
   const ref = session.globalRef.trim();
   if (ref.length === 0) return null;
   return row('Copy Reference', 'hash', command({ type: 'copyText', text: sessionMentionText(sessionTitle(session), ref) }));
@@ -734,10 +734,10 @@ function copyIdRow(session: GhostexSession): SidebarMenuItem | null {
  * User: Copy Details moves into a Copy submenu next to Copy Branch, Copy Linear ID, Copy PR Link and the like, for normal and work-mode sessions; it stays always available so anyone can hand a session to another agent. The phone's session menu matches the desktop's (2026-10-01), so it has the same submenu.
  *
  * CDXC:ContextMenus 2026-10-31 DECISION:
- * User (GitHub issue #373): a Copy Link row next to Copy Details copies the https page that opens the session (`https://ghostex.dev/open/session#<Global Ref>`), as on the desktop. A link opens on a computer; the phone only copies it for now.
+ * User (GitHub issue #373): a Copy Link row next to Copy Details copies the https page that opens the session (`https://captain.invalid/open/session#<Global Ref>`), as on the desktop. A link opens on a computer; the phone only copies it for now.
  */
 function copySubmenu(
-  session: GhostexSession,
+  session: CaptainSession,
   project: SessionMenuInput['project'],
   layout: SessionMenuLayout,
 ): SidebarMenuItem {
@@ -796,7 +796,7 @@ function copySubmenu(
  * Stop Leading.
  */
 function coordinatorPlaceRows(
-  session: GhostexSession,
+  session: CaptainSession,
   sleepInactive: SidebarMenuItem | null,
   layout: SessionMenuLayout,
 ): SidebarMenuItem[] {
@@ -843,7 +843,7 @@ function coordinatorPlaceRows(
 }
 
 /** The `markThreadDone` place (gx-core `thread_rows`): a thread's Mark Thread Done (disabled while it works or waits on an answer), or Reopen Thread once done. */
-function threadRows(session: GhostexSession, layout: SessionMenuLayout): SidebarMenuItem[] {
+function threadRows(session: CaptainSession, layout: SessionMenuLayout): SidebarMenuItem[] {
   if (session.isDraft === true || session.isCoordinator || (session.coordinatorSessionId ?? '').length === 0) return [];
   const state = session.coordinatorThreadState;
   if (state === 'done') {
@@ -858,7 +858,7 @@ function threadRows(session: GhostexSession, layout: SessionMenuLayout): Sidebar
 }
 
 function coordinatorAction(
-  session: GhostexSession,
+  session: CaptainSession,
   action: 'goal' | 'memory' | 'viewPlaybook' | 'markDone' | 'reopen' | 'makeMain' | 'unlinkLead' | 'stopLeading',
 ): SidebarMenuCommand {
   return { type: 'coordinatorSessionAction', sessionId: session.sessionId, action };
@@ -880,7 +880,7 @@ function layoutSubmenu(layout: SessionMenuLayout, id: string, children: SidebarM
 }
 
 /** A wake time still ahead (gx-core `session_is_snoozed`). */
-function isSnoozedNow(session: GhostexSession): boolean {
+function isSnoozedNow(session: CaptainSession): boolean {
   const wake = Date.parse(session.snoozedUntil ?? '');
   return Number.isFinite(wake) && wake > Date.now();
 }
@@ -1222,10 +1222,10 @@ export type ProjectMenuInput = {
   projectId: string;
   isWorktree: boolean;
   /** The rows the project draws. */
-  sessions: readonly GhostexSession[];
+  sessions: readonly CaptainSession[];
   /** The collection the project belongs to, or null. */
   collectionId: string | null;
-  collections: readonly GhostexProjectCollection[];
+  collections: readonly CaptainProjectCollection[];
   /** The phone's own rows the project shows; one left out is not drawn. */
   own: readonly ProjectOwnAction[];
   /** Own rows drawn but greyed (Move Project Up on the first project…). */
@@ -1274,12 +1274,12 @@ function projectMembershipMenu(input: ProjectMenuInput, layout: SessionMenuLayou
  * user's Q4313 A), filled for this project. A worktree keeps its own short menu (Copy Path, Remove Worktree).
  *
  * Left out: Open Folder (opens Finder on the computer), Rename Project, Rename Worktree, Delete Worktree, New
- * Group and Copy Remote URL (no `ghostex` verb, and the summary carries no git remote), Hide (the desktop's own list
+ * Group and Copy Remote URL (no `captain` verb, and the summary carries no git remote), Hide (the desktop's own list
  * state), and Close Project.
  *
  * CDXC:ContextMenus 2026-09-25 WHY:
  * Close Project parks the project in Recent Projects through gxserver's `/api/closeProjectToRecent`,
- * which no `ghostex` verb reaches. Do not map it to `ghostex remove-project`: that is
+ * which no `captain` verb reaches. Do not map it to `captain remove-project`: that is
  * `/api/removeProject`, the hard delete the desktop uses only for Remove Worktree, and the phone's
  * old Close Project did exactly that while its confirmation promised a park.
  */

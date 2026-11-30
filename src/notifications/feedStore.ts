@@ -105,7 +105,7 @@ type AttentionFeedState = {
   /**
    * The computers that confirmed they accepted this phone's push registration, as the record of announced events
    * keeps them across launches (`pushAccepted`); null until the stored record is read. While the app is out of front
-   * only their pushes announce their events, and Settings says that these computers can notify while Ghostex is
+   * only their pushes announce their events, and Settings says that these computers can notify while Captain is
    * closed.
    */
   pushComputers: readonly string[] | null;

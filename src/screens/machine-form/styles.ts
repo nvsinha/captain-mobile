@@ -9,7 +9,7 @@ import { useAppearance, type Appearance } from '../../theme/useAppearance';
 import { StyleSheet } from 'react-native';
 
 import { SETUP_MONOSPACE } from '../../components/onboarding/SetupPrimitives';
-import { GhostexRadii, GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainRadii, CaptainStrokeWidth } from '../../theme/palette';
 
 const createFormStyles = (appearance: Appearance) => StyleSheet.create({
   page: {
@@ -46,8 +46,8 @@ const createFormStyles = (appearance: Appearance) => StyleSheet.create({
   input: {
     height: 44,
     paddingHorizontal: 12,
-    borderRadius: GhostexRadii.control,
-    borderWidth: GhostexStrokeWidth,
+    borderRadius: CaptainRadii.control,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     backgroundColor: appearance.card,
     color: appearance.foreground,
@@ -80,7 +80,7 @@ const createFormStyles = (appearance: Appearance) => StyleSheet.create({
     alignItems: 'center',
     gap: 12,
     paddingVertical: 10,
-    borderTopWidth: GhostexStrokeWidth,
+    borderTopWidth: CaptainStrokeWidth,
     borderTopColor: appearance.border,
   },
   rowFirst: {
@@ -108,8 +108,8 @@ const createFormStyles = (appearance: Appearance) => StyleSheet.create({
     fontSize: 13,
   },
   rowsCard: {
-    borderRadius: GhostexRadii.section,
-    borderWidth: GhostexStrokeWidth,
+    borderRadius: CaptainRadii.section,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     backgroundColor: appearance.card,
     paddingHorizontal: 14,
@@ -119,8 +119,8 @@ const createFormStyles = (appearance: Appearance) => StyleSheet.create({
     gap: 10,
     paddingHorizontal: 14,
     paddingVertical: 12,
-    borderRadius: GhostexRadii.section,
-    borderWidth: GhostexStrokeWidth,
+    borderRadius: CaptainRadii.section,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.danger,
     backgroundColor: 'rgba(255,107,107,0.08)',
   },
@@ -133,8 +133,8 @@ const createFormStyles = (appearance: Appearance) => StyleSheet.create({
   okCallout: {
     paddingHorizontal: 14,
     paddingVertical: 12,
-    borderRadius: GhostexRadii.section,
-    borderWidth: GhostexStrokeWidth,
+    borderRadius: CaptainRadii.section,
+    borderWidth: CaptainStrokeWidth,
     borderColor: 'rgba(99,209,122,0.4)',
     backgroundColor: 'rgba(99,209,122,0.08)',
   },
@@ -151,12 +151,12 @@ const createFormStyles = (appearance: Appearance) => StyleSheet.create({
     paddingHorizontal: 16,
     paddingTop: 8,
     paddingBottom: 8,
-    borderTopWidth: GhostexStrokeWidth,
+    borderTopWidth: CaptainStrokeWidth,
     borderTopColor: appearance.border,
     backgroundColor: appearance.background,
   },
   divider: {
-    height: GhostexStrokeWidth,
+    height: CaptainStrokeWidth,
     backgroundColor: appearance.border,
     marginTop: 12,
   },

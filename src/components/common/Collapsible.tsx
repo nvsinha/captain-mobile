@@ -14,7 +14,7 @@ import { useAppearance, type Appearance } from '../../theme/useAppearance';
 import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
-import { GhostexRadii, GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainRadii, CaptainStrokeWidth } from '../../theme/palette';
 
 const CHEVRON_TURN_MS = 160;
 
@@ -151,21 +151,21 @@ export function Accordion({
 
 const createStyles = (appearance: Appearance) => StyleSheet.create({
   card: {
-    borderRadius: GhostexRadii.section,
-    borderWidth: GhostexStrokeWidth,
+    borderRadius: CaptainRadii.section,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     backgroundColor: appearance.input,
     overflow: 'hidden',
   },
   accordion: {
-    borderRadius: GhostexRadii.section,
-    borderWidth: GhostexStrokeWidth,
+    borderRadius: CaptainRadii.section,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     backgroundColor: appearance.input,
     overflow: 'hidden',
   },
   accordionRowDivided: {
-    borderTopWidth: GhostexStrokeWidth,
+    borderTopWidth: CaptainStrokeWidth,
     borderTopColor: appearance.border,
   },
   header: {
@@ -197,7 +197,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     paddingBottom: 14,
     paddingTop: 2,
     gap: 12,
-    borderTopWidth: GhostexStrokeWidth,
+    borderTopWidth: CaptainStrokeWidth,
     borderTopColor: appearance.border,
   },
 });

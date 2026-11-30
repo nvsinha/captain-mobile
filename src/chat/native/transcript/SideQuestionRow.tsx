@@ -3,7 +3,7 @@
  * `native_chat/side_question.rs`): folded to one line where it was asked, opening to the answer.
  *
  * CDXC:SessionChat 2026-11-15 DECISION: User, picking Q3402 C on the event cards page
- * (~/.local/share/agent-work/Ghostex/chat-event-cards/more-cards.html): the row is the shared one-line
+ * (~/.local/share/agent-work/Captain/chat-event-cards/more-cards.html): the row is the shared one-line
  * card all the way (`singleLineCard.tsx`): the side question's bubble in the tile, just the question as
  * the title and the time, no chevron and no "Side question" pill; it opens to the answer under the
  * card's hairline, as a message card opens. "Not added to the conversation" and Copy move to a long

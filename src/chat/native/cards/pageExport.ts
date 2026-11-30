@@ -7,7 +7,7 @@
  *
  * CDXC:SessionChat 2026-11-13 WHY:
  * Over-the-air only (user decision on gx-chat-core `questions/page_export.rs`): the iPhone shares through the app's
- * own `GhostexNative.shareFile` (as Files' Share… does, `files/shareSheet.ts`), and Android, which has no file share
+ * own `CaptainNative.shareFile` (as Files' Share… does, `files/shareSheet.ts`), and Android, which has no file share
  * module without a new dependency, writes the file through the system's folder picker (expo-file-system's
  * `Directory.pickDirectoryAsync`), so the person chooses Downloads or anywhere else. The picker for the answers is
  * expo-document-picker, already in the app.
@@ -17,7 +17,7 @@ import * as DocumentPicker from 'expo-document-picker';
 import { Directory, File, Paths } from 'expo-file-system';
 import { Platform } from 'react-native';
 
-import { GhostexNative } from '../../../../modules/ghostex-native/src';
+import { CaptainNative } from '../../../../modules/captain-native/src';
 
 /** The exported answers are at most this long (the core refuses longer). */
 const ANSWERS_MAX_BYTES = 256 * 1024;
@@ -32,7 +32,7 @@ export function readExportedPage(params: unknown): ExportedPageFile | null {
   if (html.length === 0) return null;
   const title = typeof fields.title === 'string' && fields.title.length > 0 ? fields.title : 'Live page';
   const named = typeof fields.fileName === 'string' ? fields.fileName.replace(/[\\/:*?"<>|]/gu, ' ').trim() : '';
-  return { title, fileName: named.length > 0 ? named : 'ghostex-page.html', html };
+  return { title, fileName: named.length > 0 ? named : 'captain-page.html', html };
 }
 
 /**
@@ -60,7 +60,7 @@ export async function shareExportedPage(page: ExportedPageFile): Promise<string 
   file.write(page.html);
   try {
     // Settles once the share sheet is over, shared or cancelled.
-    await GhostexNative.shareFile(file.uri);
+    await CaptainNative.shareFile(file.uri);
   } finally {
     if (root.exists) root.delete();
   }

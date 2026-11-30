@@ -4,7 +4,7 @@
  * desktop's project-collections.ts semantics: one project per collection,
  * "Group N" default titles, and the shared 13-color palette cycled by group number.
  * The modified state is sent whole via
- * `ghostex update-sidebar-project-collections --state-json`; gxserver owns
+ * `captain update-sidebar-project-collections --state-json`; gxserver owns
  * normalization.
  */
 

@@ -1,6 +1,6 @@
 /**
  * New GBot on the phone (the GBots heading's long press, or Main Hub's): a name, a title, an icon and a colour, then
- * `ghostex gbots create`. Added from the phone, gxserver asks for the user's approval first (server/src/server/
+ * `captain gbots create`. Added from the phone, gxserver asks for the user's approval first (server/src/server/
  * security_gates.rs `gbots_add_action`) and the command waits for it, so the sheet says so while it waits. Instructions,
  * the agent and the rest are set afterwards in GBot Settings (GbotSettingsSheet.tsx).
  *

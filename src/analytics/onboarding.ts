@@ -1,7 +1,7 @@
 /**
  * Mobile onboarding / pairing funnel telemetry (`onboarding.step`).
  *
- * Every Ghostex analytics event is delivered to the user's own `gxserver` via
+ * Every Captain analytics event is delivered to the user's own `gxserver` via
  * `POST /api/recordClientEvent` (over the warm `gxserverLink` HTTP forward), never
  * directly from the phone to an analytics service. The computer's own analytics
  * opt-out setting and closed taxonomy (`server/src/telemetry/taxonomy.rs`) decide

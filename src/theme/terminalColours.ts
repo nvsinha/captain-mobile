@@ -9,12 +9,12 @@
  * side receives the colours themselves, not a theme name.
  * SEE-ALSO: apps/desktop/src/terminal_gpui_engine.rs (`apply_ghostty_theme`, `apply_color_scheme`),
  * apps/desktop/src/shared_settings/types.rs (`grid_background_rgb`), shared_settings/normalize.rs
- * (`terminal_background`), modules/ghostex-native/ios/GhosttyTerminal/Ghostty.ConfigBuilder.swift (the config lines).
+ * (`terminal_background`), modules/captain-native/ios/GhosttyTerminal/Ghostty.ConfigBuilder.swift (the config lines).
  */
 
-import type { TerminalColors } from '../../modules/ghostex-native/src/GhostexNative.types';
-import type { GhostexSettings } from '../settings/store';
-import { GhostexPalette, mixHexColors } from './palette';
+import type { TerminalColors } from '../../modules/captain-native/src/CaptainNative.types';
+import type { CaptainSettings } from '../settings/store';
+import { CaptainPalette, mixHexColors } from './palette';
 import {
   contentIsLight,
   isLightBackground,
@@ -26,7 +26,7 @@ import { DEFAULT_TERMINAL_PALETTE, terminalPalette } from './terminalPalettes';
 
 /** The settings the terminal's colours depend on. */
 export type TerminalColourSettings = Pick<
-  GhostexSettings,
+  CaptainSettings,
   | 'darkThemePreset'
   | 'lightThemePreset'
   | 'customSidebarTitlebarBackgroundTintColor'
@@ -115,8 +115,8 @@ const SECONDARY_TEXT_WASH_PERCENT = 8;
 export function terminalChrome(background: string): TerminalChrome {
   const light = isLightBackground(background);
   const drawer = light ? sidebarAppearanceFor(background) : null;
-  const foreground = drawer?.foreground ?? GhostexPalette.FOREGROUND;
-  const designed = drawer?.mutedGlyph ?? GhostexPalette.MUTED;
+  const foreground = drawer?.foreground ?? CaptainPalette.FOREGROUND;
+  const designed = drawer?.mutedGlyph ?? CaptainPalette.MUTED;
   const ink = light ? '#000000' : '#ffffff';
   const surfaces = [background, mixHexColors(ink, background, SECONDARY_TEXT_WASH_PERCENT)];
   return { background, light, foreground, muted: readableSecondaryText(designed, foreground, surfaces), ink };

@@ -1,7 +1,7 @@
 /**
  * How loud the microphone is while Dictate records, for the recording row's waveform
  * (`chat/native/composer/DictationWaveform.tsx`). The native recorder writes every captured chunk
- * straight into its WAV file (`GhostexVoiceRecorder.swift` / `.kt`, 24 kHz mono PCM16), so this
+ * straight into its WAV file (`CaptainVoiceRecorder.swift` / `.kt`, 24 kHz mono PCM16), so this
  * reads back what was written since its last look (`dictationReadPiece`) and turns the newest
  * 50 ms into a level from 0 to 1, mapped and smoothed the way the desktop's waveform is
  * (`apps/desktop/src/app/voice_agent/level_meter.rs`).
@@ -17,7 +17,7 @@
 import { Directory, File, Paths } from 'expo-file-system';
 import { Platform } from 'react-native';
 
-import { GhostexNative } from '../../modules/ghostex-native/src';
+import { CaptainNative } from '../../modules/captain-native/src';
 
 /** How often the level is read, as the desktop's meter: 20 times a second. */
 export const LEVEL_EVERY_MS = 50;
@@ -37,7 +37,7 @@ const CEILING_DBFS = -10;
 const RISE_SECONDS = 0.03;
 const FALL_SECONDS = 0.12;
 /**
- * The native recorders' own level events (`GhostexVoiceRecorder.swift` / `.kt`) are still the old
+ * The native recorders' own level events (`CaptainVoiceRecorder.swift` / `.kt`) are still the old
  * meter: each window's RMS × 4, smoothed rising in 75 ms and falling in 200 ms, one per 50 ms. The
  * window's RMS is recovered from two events in a row so the native level maps like the file's.
  */
@@ -112,7 +112,7 @@ export function watchDictationLevel(id: string, onLevel: (level: number) => void
   let fileReader: (() => void) | null = readLevelsFromFile(id, onLevel);
   const smooth = smoother();
   let previous = 0;
-  const native = GhostexNative.addListener('onVoiceEvent', (event) => {
+  const native = CaptainNative.addListener('onVoiceEvent', (event) => {
     if (event.kind !== 'level' || event.mode !== 'dictation' || event.sessionId !== id) return;
     if (fileReader !== null) {
       fileReader();
@@ -143,7 +143,7 @@ function readLevelsFromFile(id: string, onLevel: (level: number) => void): () =>
     busy = true;
     let target = 0;
     try {
-      const chunk = await GhostexNative.dictationReadPiece(path, offset, MOST_BYTES);
+      const chunk = await CaptainNative.dictationReadPiece(path, offset, MOST_BYTES);
       misses = 0;
       if (chunk.length > 0) {
         const bytes = atob(chunk);

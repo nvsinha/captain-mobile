@@ -31,7 +31,7 @@ import { ApprovalCommandBox } from '../../chat/native/cards/ApprovalText';
 import type * as DeepLinksModule from '../../app/deepLinks';
 import { sessionDeepLink } from '../../app/deepLinkHandler';
 import type { Notice } from '../../components/common/NoticeToast';
-import { runGhostexCli } from '../../components/sessions/cli';
+import { runCaptainCli } from '../../components/sessions/cli';
 import { sessionChatRpc } from '../../chat/rust/transport';
 import { ChevronRightGlyph, CircleCheckGlyph } from '../../components/sessions/icons';
 import { STATUS_DOT_SIZE, useSidebarInk } from '../../components/sessions/rows';
@@ -41,15 +41,15 @@ import {
   agentIconTint,
   hasQuestion,
   resolveAgentIconId,
-  type GhostexSession,
-  type GhostexSummaryCapabilities,
+  type CaptainSession,
+  type CaptainSummaryCapabilities,
 } from '../../contract/mobileSummary';
 import { TriageCopy, WallCopy } from '../../copy';
 import type { MachineRecord } from '../../machines/store';
 import { useSettingsStore } from '../../settings/store';
 import { acknowledgeSessionAttention } from '../../terminal/attention';
 import { attachSessionKey } from '../../terminal/sessions';
-import { colorOver, GhostexRadii, neutralButtonFills, SetupPalette } from '../../theme/palette';
+import { colorOver, CaptainRadii, neutralButtonFills, SetupPalette } from '../../theme/palette';
 import { readableSecondaryText, type SidebarAppearance } from '../../theme/sidebarAppearance';
 import { sessionHasChatView, sessionOpensInChatView } from '../terminal-screen/session-lookups';
 import { sessionTitle } from '../sessions-screen/session-actions';
@@ -71,7 +71,7 @@ export type TriageSectionProps = {
   waiting: readonly TriageWait<MachineRecord>[];
   appearance: SidebarAppearance;
   /** A card's head: the list row's own open. */
-  onOpen: (machine: MachineRecord, session: GhostexSession) => void;
+  onOpen: (machine: MachineRecord, session: CaptainSession) => void;
   /** The message at the bottom of the screen after a send. */
   onNotice: (notice: Omit<Notice, 'id'>) => void;
 };
@@ -144,7 +144,7 @@ export default function TriageSection({ waiting, appearance, onOpen, onNotice }:
   );
 
   const sentTo = useCallback(
-    (key: string, signature: string, session: GhostexSession, title: string): void => {
+    (key: string, signature: string, session: CaptainSession, title: string): void => {
       setAnswered((current) => ({ ...current, [key]: signature }));
       onNotice({ title, message: TriageCopy.sessionLine(sessionTitle(session), session.projectName), error: false });
     },
@@ -152,10 +152,10 @@ export default function TriageSection({ waiting, appearance, onOpen, onNotice }:
   );
 
   const reply = useCallback(
-    async (key: string, signature: string, machine: MachineRecord, session: GhostexSession, text: string) => {
+    async (key: string, signature: string, machine: MachineRecord, session: CaptainSession, text: string) => {
       try {
         await sendShortReply({ machine, session, chatView: sessionOpensInChatView(key, session) }, text, {
-          run: runGhostexCli,
+          run: runCaptainCli,
           sendToTerminal: async (target, terminalSession, reply) => {
             const answer = await sessionChatRpc(target, 'sendSessionMessage', {
               projectId: terminalSession.projectId,
@@ -180,7 +180,7 @@ export default function TriageSection({ waiting, appearance, onOpen, onNotice }:
     [onNotice, sentTo],
   );
 
-  const openQuestion = useCallback((machine: MachineRecord, session: GhostexSession): void => {
+  const openQuestion = useCallback((machine: MachineRecord, session: CaptainSession): void => {
     // The app's link module (with its navigation container) loads on the first question opened here, as on the
     // terminal screen's attention pane: the Sessions screen loads without it, as before.
     const { openDeepLink } = require('../../app/deepLinks') as typeof DeepLinksModule;
@@ -223,9 +223,9 @@ export default function TriageSection({ waiting, appearance, onOpen, onNotice }:
 }
 
 type TriageCardProps = {
-  session: GhostexSession;
+  session: CaptainSession;
   /** The computer's summary capabilities, which the card's status dots read. */
-  capabilities: GhostexSummaryCapabilities;
+  capabilities: CaptainSummaryCapabilities;
   entry: TriageEntry;
   /** The session's chat, for the entries answered through it. */
   chat: TriageChat | undefined;
@@ -621,7 +621,7 @@ const styles = StyleSheet.create({
   empty: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44, paddingHorizontal: 6 },
   emptyText: { fontSize: 14 },
   card: {
-    borderRadius: GhostexRadii.section,
+    borderRadius: CaptainRadii.section,
     borderWidth: StyleSheet.hairlineWidth,
     overflow: 'hidden',
   },
@@ -642,7 +642,7 @@ const styles = StyleSheet.create({
   toneTile: {
     width: 30,
     height: 30,
-    borderRadius: GhostexRadii.control,
+    borderRadius: CaptainRadii.control,
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
@@ -657,7 +657,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 8,
     paddingHorizontal: 14,
-    borderRadius: GhostexRadii.control,
+    borderRadius: CaptainRadii.control,
   },
   primaryPressed: { opacity: 0.88 },
   buttonLabel: { fontSize: 15, fontWeight: '600' },
@@ -672,7 +672,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 10,
     paddingHorizontal: 14,
-    borderRadius: GhostexRadii.control,
+    borderRadius: CaptainRadii.control,
     borderWidth: 1,
     borderColor: 'transparent',
   },
@@ -681,7 +681,7 @@ const styles = StyleSheet.create({
   tail: {
     paddingHorizontal: 12,
     paddingVertical: 6,
-    borderRadius: GhostexRadii.control,
+    borderRadius: CaptainRadii.control,
     borderWidth: StyleSheet.hairlineWidth,
   },
   tailLine: { fontFamily: MONOSPACE, fontSize: 11, lineHeight: 15 },
@@ -692,7 +692,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: GhostexRadii.pill,
+    borderRadius: CaptainRadii.pill,
     borderWidth: StyleSheet.hairlineWidth,
   },
   replyText: { fontSize: 15, fontWeight: '500' },

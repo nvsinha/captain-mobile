@@ -101,7 +101,7 @@ export type UnifiedSessionWork = {
   /** Cleaned up by itself and still reported: whether Undo can put it back; null otherwise. */
   autoCleaned: boolean | null;
   cleanedUp: boolean;
-  /** Why the pass that cleans up by itself kept it (`GhostexSessionWork.autoKept`). */
+  /** Why the pass that cleans up by itself kept it (`CaptainSessionWork.autoKept`). */
   autoKept?: string | null;
 };
 

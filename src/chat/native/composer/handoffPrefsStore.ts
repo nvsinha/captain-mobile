@@ -7,9 +7,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { handoffPrefsJson, parseHandoffPrefs, type HandoffPrefs } from '../../../contract/handoff/handoff';
 
-const PREFS_KEY = 'ghostex.chat.handoffPrefs';
+const PREFS_KEY = 'captain.chat.handoffPrefs';
 /** What the sheet saved before it remembered more than its mode. */
-const OLD_MODE_KEY = 'ghostex.chat.handoffExportMode';
+const OLD_MODE_KEY = 'captain.chat.handoffExportMode';
 
 export async function loadHandoffPrefs(): Promise<HandoffPrefs> {
   try {

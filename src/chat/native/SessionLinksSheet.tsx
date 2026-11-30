@@ -57,9 +57,9 @@ import {
   refreshSessionLinksCommand,
   removeSessionLinkCommand,
   restoreSessionLinkCommand,
-} from '../../commands/ghostexCli';
+} from '../../commands/captainCli';
 import { ChipGlyph } from '../../components/sessions/WorkChips';
-import type { GhostexSession, GhostexSessionLink } from '../../contract/mobileSummary';
+import type { CaptainSession, CaptainSessionLink } from '../../contract/mobileSummary';
 import type { MachineRecord } from '../../machines/store';
 import { runSessionCommand } from '../../sessions/sessionCommands';
 import { useSettingsStore } from '../../settings/store';
@@ -119,7 +119,7 @@ export type SessionLinksSheetProps = {
   visible: boolean;
   onClose: () => void;
   machine: MachineRecord;
-  session: GhostexSession;
+  session: CaptainSession;
   openTarget: 'embedded' | 'external';
   /** Opens a page in the phone's own browser view (WebPreview). */
   openInApp: (url: string) => void;
@@ -266,7 +266,7 @@ export default function SessionLinksSheet({
     });
   };
   /**
-   * Links what the field holds (`ghostex link add`): SPX-123, #123, owner/repo#123 or a URL. The
+   * Links what the field holds (`captain link add`): SPX-123, #123, owner/repo#123 or a URL. The
    * field closes once it is linked and shows what the computer refused otherwise.
    *
    * CDXC:SessionLinks 2026-10-27 DECISION:
@@ -371,7 +371,7 @@ export default function SessionLinksSheet({
   };
 
   /** Every entry's two lines (a linked link, a suggestion, a removed link) with its own action on the right. */
-  const entryRow = (link: GhostexSessionLink, action: ReactElement | null, holdMenu = false) => {
+  const entryRow = (link: CaptainSessionLink, action: ReactElement | null, holdMenu = false) => {
     const look = sessionLinkLook(link);
     /*
      * CDXC:SessionLinks 2026-10-24 DECISION:
@@ -504,7 +504,7 @@ export default function SessionLinksSheet({
     </Pressable>
   );
 
-  const pin = (link: GhostexSessionLink) =>
+  const pin = (link: CaptainSessionLink) =>
     void runSessionCommand(
       machine,
       pinSessionLinkCommand(session.sessionId, session.projectId, link.key, !link.pinned),
@@ -514,7 +514,7 @@ export default function SessionLinksSheet({
     );
   /** A linked entry's pin and ×. */
   /** A pinned entry's filled pin; its actions are in the long-press menu. */
-  const linkedActions = (link: GhostexSessionLink) =>
+  const linkedActions = (link: CaptainSessionLink) =>
     link.pinned ? (
       <View style={styles.remove} accessible accessibilityLabel="Pinned">
         <ChipGlyph glyph="pinFilled" color={P.muted} size={14} />
@@ -526,9 +526,9 @@ export default function SessionLinksSheet({
    * CDXC:SessionLinks 2026-10-24 DECISION:
    * User: "for the linked issues/prs/linear i want to be able to pin a few so they appear on top
    * under "pinned" and they always appear in the sidebar". The long-press menu's Pin or Unpin
-   * (`ghostex link pin|unpin`) pins an entry, and a Pinned group leads the sheet, as on the desktop.
+   * (`captain link pin|unpin`) pins an entry, and a Pinned group leads the sheet, as on the desktop.
    */
-  const inGroup = (link: GhostexSessionLink, id: string) =>
+  const inGroup = (link: CaptainSessionLink, id: string) =>
     id === 'pinned'
       ? link.pinned
       : id === 'loading'

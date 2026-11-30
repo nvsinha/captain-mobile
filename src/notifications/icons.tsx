@@ -147,7 +147,7 @@ export function KindGlyph({ kind, size, color }: GlyphProps & { kind: ListKind |
 }
 
 /**
- * The desktop panel's glyphs (`apps/desktop/assets/titlebar/*.svg` in the Ghostex repo, Tabler outlines): a card's
+ * The desktop panel's glyphs (`apps/desktop/assets/titlebar/*.svg` in the Captain repo, Tabler outlines): a card's
  * kind icon when its session has no agent logo, the card's check, the header actions and the computer chip.
  */
 const PANEL_GLYPH_PATHS = {

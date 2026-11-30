@@ -1,5 +1,5 @@
 /**
- * The Go code in the app: the tailcat bridge of the Ghostex main repo (`apps/mobile/tailcat-bridge`), which
+ * The Go code in the app: the tailcat bridge of the Captain main repo (`apps/mobile/tailcat-bridge`), which
  * gomobile builds into Tailcatbridge.xcframework. The packages are listed the way gomobile compiles the bridge for
  * iOS (GOOS=ios, cgo on) together with the binding runtime gomobile adds (`golang.org/x/mobile/bind/seq`), so
  * packages only other platforms use are left out. The Go standard library and runtime are compiled in as well.
@@ -168,7 +168,7 @@ export function collectGo(repo: string, host: string): Collected[] {
   const embedded: Collected[] = [];
   const embeddedSeen = new Set<string>();
   for (const pkg of listPackages(bridge)) {
-    // The bridge's own packages are the Ghostex main repo's code, not third-party.
+    // The bridge's own packages are the Captain main repo's code, not third-party.
     if (pkg.source === 'main') continue;
     let module = stdlib;
     if (pkg.source !== 'std') {

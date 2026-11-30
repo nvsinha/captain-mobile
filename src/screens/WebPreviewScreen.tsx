@@ -7,7 +7,7 @@
  * and every message here say `localhost:<remotePort>`, which is what the same
  * page is at on the computer.
  *
- * The computer's own gxserver (an agent's `ghostex show` page, which posts its
+ * The computer's own gxserver (an agent's `captain show` page, which posts its
  * answers and draft back to the same origin) is reached through the forward the
  * chat link already holds to it, never one of the preview's own, and that
  * forward stays up when the preview is left (`webPreview/machineLinks.ts`).
@@ -45,7 +45,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { WebView, type WebViewNavigation } from 'react-native-webview';
 import type { ShouldStartLoadRequest, WebViewErrorEvent } from 'react-native-webview/lib/WebViewTypes';
 
-import { GhostexNative } from '../../modules/ghostex-native/src';
+import { CaptainNative } from '../../modules/captain-native/src';
 import { measureInWindow } from '../components/common/measureInWindow';
 import { useLaptopFold } from '../components/common/verticalBar/laptopFold';
 import { bandRowFrame, foldUpperHalfInset } from '../components/common/verticalBar/layout';
@@ -388,7 +388,7 @@ export function WebPreviewView({ page, placement, onClose, onPage, controlInset 
    * tables are forgotten rather than reused.
    */
   useEffect(() => {
-    const subscription = GhostexNative.addListener('onConnectionState', (event) => {
+    const subscription = CaptainNative.addListener('onConnectionState', (event) => {
       if (event.machineId !== machineId) return;
       if (event.state !== 'disconnected' && event.state !== 'failed') return;
       remoteToLocalRef.current.clear();
@@ -587,7 +587,7 @@ export function WebPreviewView({ page, placement, onClose, onPage, controlInset 
     void openRemotePort(page.scheme ?? 'http', page.remotePort ?? 80, page.path ?? '/', page.host ?? 'localhost');
   }, [machineId, openAddress, openRemotePort, page.url, page.path, page.remotePort, page.scheme, page.host, showDemoPage]);
 
-  /** Whether the page on screen is one the computer's gxserver serves (a `ghostex show` page). */
+  /** Whether the page on screen is one the computer's gxserver serves (a `captain show` page). */
   const onGxserverPage = useCallback((): boolean => {
     const parsed = currentUrlRef.current === null ? null : parseHttpUrl(currentUrlRef.current);
     if (parsed === null || parsed.host !== LOOPBACK_HOST) return false;
@@ -602,7 +602,7 @@ export function WebPreviewView({ page, placement, onClose, onPage, controlInset 
       if (parsed === null) return true;
       if (!isLoopbackHost(parsed.host)) {
         /*
-         * A web link on a page the computer's gxserver published (`ghostex show`) goes to the
+         * A web link on a page the computer's gxserver published (`captain show`) goes to the
          * phone's browser, as the desktop's page window sends it to the user's browser, so the
          * page (and the answers being written in it) stays put. Elsewhere an ordinary web link
          * is not on the computer and loads in place.

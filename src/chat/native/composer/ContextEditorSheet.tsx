@@ -4,7 +4,7 @@
  * `contextMore`, `contextReset`, `contextSave`, `contextCancel`); the core keeps the edit until Save.
  *
  * CDXC:SessionChat 2026-11-22 DECISION: no per-row show switch (every row with a value shows in
- * Session details), and the core's More group (the rows the Ghostex UI already shows, `toggle` set)
+ * Session details), and the core's More group (the rows the Captain UI already shows, `toggle` set)
  * draws folded behind a header with its subtitle, a tap on the header unfolding it, as the desktop's
  * `folding_group_header` in context_editor/render.rs does.
  *
@@ -145,7 +145,7 @@ export function ContextEditorSheet({
             {/* The line under the chat box is the computer's while it sends one (gx-chat-core `computer_pins.rs`); the stars here stay this phone's own. */}
             {isTrue(editor, 'statusLineFromComputer') ? (
               <Text style={styles.rowDescription}>
-                The status line under the chat box comes from the Ghostex app on this chat's computer. Stars here are
+                The status line under the chat box comes from the Captain app on this chat's computer. Stars here are
                 used with computers that do not send one.
               </Text>
             ) : null}

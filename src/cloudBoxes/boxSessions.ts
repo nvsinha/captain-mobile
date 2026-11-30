@@ -9,10 +9,10 @@
  * box read) and adds a copy of its rows to the home computer's summary for the lists, renamed into
  * the home project, so both the Project and the Unified lists draw them where the desktop does.
  * SEE-ALSO: packages/gx-core/src/cloud_boxes.rs (`cached_box_snapshot`, the merge rule),
- * server/src/ghostex_cli/sessions/mobile_summary.rs (the summary shape this builds)
+ * server/src/captain_cli/sessions/mobile_summary.rs (the summary shape this builds)
  */
 
-import { parseMobileSummary, type GhostexMobileSummary, type GhostexSession } from '../contract/mobileSummary';
+import { parseMobileSummary, type CaptainMobileSummary, type CaptainSession } from '../contract/mobileSummary';
 import type { CloudBoxEntry } from './store';
 import { cloudBoxMachineId, type CloudBox } from './types';
 
@@ -42,7 +42,7 @@ export function cloudBoxStamp(box: CloudBox, boxProjectId: string): Json {
  * The summary of an up box from its gxserver's `readPresentationSnapshot` answer: the projects and
  * sessions the CLI's mobile summary would carry, in the keys `parseMobileSummary` reads.
  */
-export function boxSummaryFromPresentation(entry: CloudBoxEntry, answer: unknown): GhostexMobileSummary | null {
+export function boxSummaryFromPresentation(entry: CloudBoxEntry, answer: unknown): CaptainMobileSummary | null {
   const snapshot = isObject(answer) && isObject(answer.snapshot) ? answer.snapshot : null;
   if (snapshot === null) return null;
   const rows = (value: unknown): Json[] => (Array.isArray(value) ? value.filter(isObject) : []);
@@ -82,7 +82,7 @@ export function boxSummaryFromPresentation(entry: CloudBoxEntry, answer: unknown
  * The summary of a box that is not up, from the rows its computer cached (`reportBoxSessions`):
  * listed, faded like sleeping sessions, and opening one never wakes the box.
  */
-export function cachedBoxSummary(entry: CloudBoxEntry): GhostexMobileSummary {
+export function cachedBoxSummary(entry: CloudBoxEntry): CaptainMobileSummary {
   const box = entry.box;
   const sessions = box.sessions
     .filter((row) => row.archived !== true)
@@ -108,7 +108,7 @@ export function cachedBoxSummary(entry: CloudBoxEntry): GhostexMobileSummary {
   return parseMobileSummary(JSON.stringify({ sessions, projects: [] })) ?? emptySummary();
 }
 
-function emptySummary(): GhostexMobileSummary {
+function emptySummary(): CaptainMobileSummary {
   return parseMobileSummary('{"sessions":[]}')!;
 }
 
@@ -118,13 +118,13 @@ function emptySummary(): GhostexMobileSummary {
  * keeps its rows only under its own machine.
  */
 export function withBoxSessions(
-  home: GhostexMobileSummary,
+  home: CaptainMobileSummary,
   boxes: readonly CloudBoxEntry[],
-  boxSummaries: Readonly<Record<string, GhostexMobileSummary | null | undefined>>,
-): GhostexMobileSummary {
+  boxSummaries: Readonly<Record<string, CaptainMobileSummary | null | undefined>>,
+): CaptainMobileSummary {
   if (boxes.length === 0) return home;
   const homeSessions = home.sessions.map((session) => withStartedBox(session, boxes));
-  const added: GhostexSession[] = [];
+  const added: CaptainSession[] = [];
   for (const entry of boxes) {
     const homeProjectId = entry.box.homeProjectId ?? '';
     const project = home.projects.find((candidate) => candidate.projectId === homeProjectId);
@@ -157,7 +157,7 @@ export function withBoxSessions(
  * `pending` until the box session replaces it). The phone's twin of gx-core's
  * `SessionCloudBoxBadge::with_started_box`.
  */
-function withStartedBox(session: GhostexSession, boxes: readonly CloudBoxEntry[]): GhostexSession {
+function withStartedBox(session: CaptainSession, boxes: readonly CloudBoxEntry[]): CaptainSession {
   const badge = session.cloudBox;
   if (badge === undefined || badge.state !== 'pending' || badge.boxId.length === 0) return session;
   const started = boxes.find((entry) => entry.box.boxId === badge.boxId)?.box;
@@ -166,7 +166,7 @@ function withStartedBox(session: GhostexSession, boxes: readonly CloudBoxEntry[]
 }
 
 /** The session as its box knows it (its own project id), for a row listed in the home project. */
-export function boxSessionOf(session: GhostexSession): GhostexSession {
+export function boxSessionOf(session: CaptainSession): CaptainSession {
   const box = session.cloudBox;
   if (box === undefined || box.boxProjectId === undefined || box.boxProjectId === session.projectId) return session;
   return { ...session, projectId: box.boxProjectId };

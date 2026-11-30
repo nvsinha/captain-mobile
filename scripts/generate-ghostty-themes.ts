@@ -1,22 +1,22 @@
 /// <reference types="node" />
 /**
  * Writes src/theme/ghosttyThemes.json: the colours of the Ghostty themes the phone offers as terminal palettes next to
- * Ghostex's own twenty palettes in src/theme/ghostexPalettes.json, read the way the Mac reads them
+ * Captain's own twenty palettes in src/theme/captainPalettes.json, read the way the Mac reads them
  * (`gpui_terminal_theme` in apps/desktop/src/terminal_gpui_engine.rs). Usage, from the repo root:
  *
- *   bun run generate:ghostty-themes -- --host <Ghostex main repo checkout> [--kept <file>]
+ *   bun run generate:ghostty-themes -- --host <Captain main repo checkout> [--kept <file>]
  *
  * Inputs, all pinned:
  *   - the names the Mac's Settings offers: the `terminalGhosttyTheme` options in the checkout's
- *     server/src/ghostex_cli/guide/settings-catalog.json, without the "Use terminal config file" sentinel and the
- *     `Ghostex …` palettes (the phone carries those in src/theme/ghostexPalettes.json);
+ *     server/src/captain_cli/guide/settings-catalog.json, without the "Use terminal config file" sentinel and the
+ *     `Captain …` palettes (the phone carries those in src/theme/captainPalettes.json);
  *   - the theme files: the `iterm2_themes` package of the checkout's .dependencies/ghostty/build.zig.zon, the
  *     iTerm2-Color-Schemes release named in the `iterm2ColorSchemes` entry of scripts/notices/pinned.ts, as
  *     `zig build --fetch` put it into .dependencies/ghostty/zig-pkg/<hash>/;
  *   - that collection's licenses.yml at the commit after that release, downloaded and checked against its SHA-256.
  *
  * CDXC:Theming DECISION: the phone bundles only the Ghostty themes with a known
- * licence compatible with the app (GPL-3.0), each with its notice, plus Ghostex's own palettes. A theme is kept when
+ * licence compatible with the app (GPL-3.0), each with its notice, plus Captain's own palettes. A theme is kept when
  * licenses.yml records one of KEPT_LICENCES under its exact name and EXCLUDED does not name it; `nonfree`, `unknown`,
  * GPL-2.0-only and a name without an entry are dropped, and any other licence stops the run until it is classified
  * here. Every kept theme must be listed by an entry of its licence in scripts/notices/pinned.ts (the collection's entry
@@ -36,7 +36,7 @@ const OUTPUT = 'src/theme/ghosttyThemes.json';
 const LICENCES_COMMIT = 'f6fc23cea088fe144ab0d8c604199afcc3c5da8e';
 const LICENCES_URL = `https://raw.githubusercontent.com/mbadolato/iTerm2-Color-Schemes/${LICENCES_COMMIT}/licenses.yml`;
 const LICENCES_SHA256 = '056595904a0f42a439feb908dc75c824c60ff233a34b01e39f28a7b9593ef845';
-const UNMANAGED = '__ghostex_ghostty_theme_unmanaged__';
+const UNMANAGED = '__captain_ghostty_theme_unmanaged__';
 
 /** Licences the app (GPL-3.0) may ship palettes under. */
 export const KEPT_LICENCES: ReadonlySet<string> = new Set([
@@ -230,22 +230,22 @@ function parseArgs(argv: readonly string[]): { host: string; kept: string | null
     const value = argv[at + 1];
     if (argv[at] === '--host' && value !== undefined) host = path.resolve(argv[++at]!);
     else if (argv[at] === '--kept' && value !== undefined) kept = path.resolve(argv[++at]!);
-    else throw new Error(`Unknown argument ${argv[at]}. Usage: --host <Ghostex main repo> [--kept <file>]`);
+    else throw new Error(`Unknown argument ${argv[at]}. Usage: --host <Captain main repo> [--kept <file>]`);
   }
-  if (host === undefined) throw new Error('The Ghostex main repo checkout is missing: pass it with --host <path>.');
+  if (host === undefined) throw new Error('The Captain main repo checkout is missing: pass it with --host <path>.');
   return { host, kept };
 }
 
 async function main(): Promise<void> {
   const { host, kept: keptFile } = parseArgs(process.argv.slice(2));
   const catalog = JSON.parse(
-    readFileSync(path.join(host, 'server/src/ghostex_cli/guide/settings-catalog.json'), 'utf8'),
+    readFileSync(path.join(host, 'server/src/captain_cli/guide/settings-catalog.json'), 'utf8'),
   );
   const row = catalog.settings.find((setting: { key: string }) => setting.key === 'terminalGhosttyTheme');
   if (row === undefined) throw new Error('settings-catalog.json has no terminalGhosttyTheme row');
   const offered: string[] = row.options
     .map((option: { value: string }) => option.value)
-    .filter((value: string) => value !== UNMANAGED && !value.startsWith('Ghostex '));
+    .filter((value: string) => value !== UNMANAGED && !value.startsWith('Captain '));
 
   const release = PINNED.iterm2ColorSchemes.version;
   const zon = readFileSync(path.join(host, '.dependencies/ghostty/build.zig.zon'), 'utf8');

@@ -14,8 +14,8 @@
 import { AppState, type AppStateStatus } from 'react-native';
 
 import { chatMachineLink } from '../chat/rust/machine-link';
-import { holdSessionChatGridCommand } from '../commands/ghostexCli';
-import { runGhostexCli } from '../components/sessions/cli';
+import { holdSessionChatGridCommand } from '../commands/captainCli';
+import { runCaptainCli } from '../components/sessions/cli';
 import { FailureCopy } from '../copy';
 import { useInventoryStore } from '../inventory/store';
 import type { MachineConnectionTarget } from '../machines/credentials';
@@ -35,7 +35,7 @@ let appState: AppStateStatus = AppState.currentState as AppStateStatus;
 let held: Held | null = null;
 let renewTimer: ReturnType<typeof setInterval> | undefined;
 let holderId: string | null = null;
-/** Computers whose Ghostex predates the lease; asking again is noise. */
+/** Computers whose Captain predates the lease; asking again is noise. */
 const unsupportedMachineIds = new Set<string>();
 
 function isForeground(state: AppStateStatus): boolean {
@@ -62,11 +62,11 @@ function machineTarget(machineId: string): MachineConnectionTarget | null {
 function desired(): Held | null {
   if (chatSessionKey === null || !isForeground(appState)) return null;
   const tab = useTerminalStore.getState().tabs.find((entry) => entry.sessionKey === chatSessionKey);
-  if (tab === undefined || tab.kind !== 'attach' || tab.ghostexSessionId === undefined) return null;
+  if (tab === undefined || tab.kind !== 'attach' || tab.captainSessionId === undefined) return null;
   if (unsupportedMachineIds.has(tab.machineId)) return null;
-  const sessionId = tab.ghostexSessionId;
+  const sessionId = tab.captainSessionId;
   const projectId =
-    tab.ghostexProjectId ??
+    tab.captainProjectId ??
     useInventoryStore
       .getState()
       .inventoriesByMachineId[tab.machineId]?.summary?.sessions.find((entry) => entry.sessionId === sessionId)
@@ -93,7 +93,7 @@ async function send(hold: Held, release: boolean): Promise<void> {
     return;
   }
   try {
-    await runGhostexCli(
+    await runCaptainCli(
       target,
       holdSessionChatGridCommand(sessions, { holderId: params.holderId, ttlMs: CHAT_GRID_TTL_MS, release }),
       {

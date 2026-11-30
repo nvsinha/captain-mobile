@@ -1,5 +1,5 @@
 /**
- * GBots' departments as `ghostex gbots department list --json` answers them (server/src/gbots/departments.rs
+ * GBots' departments as `captain gbots department list --json` answers them (server/src/gbots/departments.rs
  * `department_summary`): each with its shared instructions, its lead and its members, and the GBots in none.
  *
  * CDXC:GBots 2026-11-09 SEE-ALSO: the DECISION in contract/gbots.ts (the sub-headings), screens/sessions-screen/

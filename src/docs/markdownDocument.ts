@@ -86,7 +86,7 @@ export function renderMarkdownDocument(
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="${isLightBackground(appearance.background) ? 'light' : 'dark'}">
 <title>${escapeHtml(title)}</title>
-<style id="ghostex-document-theme">${documentAppearanceStyles(appearance)}</style>
+<style id="captain-document-theme">${documentAppearanceStyles(appearance)}</style>
 <style>${MARKDOWN_STYLES}</style>
 </head>
 <body>
@@ -107,7 +107,7 @@ for (const [index, code] of blocks.entries()) {
   const holder = document.createElement('div');
   holder.className = 'mermaid-diagram';
   try {
-    const { svg } = await mermaid.render('ghostex-mermaid-' + index, code.textContent || '');
+    const { svg } = await mermaid.render('captain-mermaid-' + index, code.textContent || '');
     holder.innerHTML = svg;
     code.parentElement.replaceWith(holder);
   } catch {}

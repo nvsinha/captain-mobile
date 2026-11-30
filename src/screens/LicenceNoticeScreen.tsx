@@ -12,7 +12,7 @@ import { LicencesCopy } from '../copy';
 import { useBundledNotices } from '../licences/bundledNotices';
 import { entryHeading, licenceParagraphs, type NoticeEntry } from '../licences/notices';
 import type { RootStackParamList } from '../navigation/types';
-import { GhostexRadii, GhostexStrokeWidth } from '../theme/palette';
+import { CaptainRadii, CaptainStrokeWidth } from '../theme/palette';
 import { useAppearance } from '../theme/useAppearance';
 import { NoticesStatus } from './settings/LicencesPage';
 import { SettingsColumnsFrame } from './settings/SettingsColumns';
@@ -86,8 +86,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 4,
   },
   chip: {
-    borderWidth: GhostexStrokeWidth,
-    borderRadius: GhostexRadii.pill,
+    borderWidth: CaptainStrokeWidth,
+    borderRadius: CaptainRadii.pill,
     paddingHorizontal: 8,
     paddingVertical: 2,
   },
@@ -103,8 +103,8 @@ const styles = StyleSheet.create({
   },
   textBox: {
     padding: 12,
-    borderRadius: GhostexRadii.row,
-    borderWidth: GhostexStrokeWidth,
+    borderRadius: CaptainRadii.row,
+    borderWidth: CaptainStrokeWidth,
   },
   text: {
     fontFamily: MONO_FONT,

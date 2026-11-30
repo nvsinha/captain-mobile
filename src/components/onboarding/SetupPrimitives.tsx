@@ -22,7 +22,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 
-import { GhostexRadii, GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainRadii, CaptainStrokeWidth } from '../../theme/palette';
 
 export const SETUP_MONOSPACE = Platform.select({ ios: 'Menlo', default: 'monospace' });
 
@@ -105,8 +105,8 @@ const createButtonStyles = (appearance: Appearance) => StyleSheet.create({
   base: {
     height: 40,
     paddingHorizontal: 14,
-    borderRadius: GhostexRadii.control,
-    borderWidth: GhostexStrokeWidth,
+    borderRadius: CaptainRadii.control,
+    borderWidth: CaptainStrokeWidth,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -204,9 +204,9 @@ export function SetupRow({
 const createRowStyles = (appearance: Appearance) => StyleSheet.create({
   group: {
     backgroundColor: appearance.card,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
-    borderRadius: GhostexRadii.section,
+    borderRadius: CaptainRadii.section,
     overflow: 'hidden',
   },
   groupPanel: {
@@ -220,7 +220,7 @@ const createRowStyles = (appearance: Appearance) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: 12,
-    borderTopWidth: GhostexStrokeWidth,
+    borderTopWidth: CaptainStrokeWidth,
     borderTopColor: appearance.border,
   },
   rowFirst: {
@@ -289,8 +289,8 @@ const createCalloutStyles = (appearance: Appearance) => StyleSheet.create({
     gap: 10,
     paddingHorizontal: 14,
     paddingVertical: 12,
-    borderRadius: GhostexRadii.section,
-    borderWidth: GhostexStrokeWidth,
+    borderRadius: CaptainRadii.section,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     backgroundColor: appearance.input,
   },
@@ -362,7 +362,7 @@ export function StepNumber({ number, size = 22 }: { number: number; size?: numbe
 const createStepStyles = (appearance: Appearance) => StyleSheet.create({
   circle: {
     backgroundColor: appearance.cardActive,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     alignItems: 'center',
     justifyContent: 'center',

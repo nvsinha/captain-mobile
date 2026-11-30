@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { useColorScheme } from 'react-native';
 import { useShallow } from 'zustand/react/shallow';
 
-import type { TerminalColors } from '../../modules/ghostex-native/src/GhostexNative.types';
+import type { TerminalColors } from '../../modules/captain-native/src/CaptainNative.types';
 import { useSettingsStore } from '../settings/store';
 import { terminalChrome, terminalColours, type TerminalChrome, type TerminalColourSettings } from './terminalColours';
 

@@ -75,7 +75,7 @@ import {
   useMachinesStore,
 } from '../machines/store';
 import type { RootStackParamList } from '../navigation/types';
-import { GhostexRadii, GhostexStrokeWidth, colorWithOpacity } from '../theme/palette';
+import { CaptainRadii, CaptainStrokeWidth, colorWithOpacity } from '../theme/palette';
 import { type Appearance } from '../theme/useAppearance';
 import { useAppearanceHeader } from './settings/useAppearanceHeader';
 import { machineTargetFor } from './terminal-screen/session-lookups';
@@ -981,7 +981,7 @@ const createStyles = (appearance: Appearance) =>
     },
     headerButton: {
       padding: 6,
-      borderRadius: GhostexRadii.control,
+      borderRadius: CaptainRadii.control,
     },
     controls: {
       paddingTop: 10,
@@ -1003,9 +1003,9 @@ const createStyles = (appearance: Appearance) =>
       gap: 6,
       height: 36,
       paddingHorizontal: 10,
-      borderRadius: GhostexRadii.control,
+      borderRadius: CaptainRadii.control,
       backgroundColor: appearance.card,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
     },
     pickerPressed: {
@@ -1028,9 +1028,9 @@ const createStyles = (appearance: Appearance) =>
       marginHorizontal: 12,
       paddingHorizontal: 12,
       paddingVertical: 9,
-      borderRadius: GhostexRadii.control,
+      borderRadius: CaptainRadii.control,
       backgroundColor: colorWithOpacity(appearance.danger, 12),
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: colorWithOpacity(appearance.danger, 35),
     },
     noticeText: {
@@ -1050,9 +1050,9 @@ const createStyles = (appearance: Appearance) =>
     card: {
       paddingHorizontal: 12,
       paddingVertical: 11,
-      borderRadius: GhostexRadii.section,
+      borderRadius: CaptainRadii.section,
       backgroundColor: appearance.card,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
       gap: 5,
     },
@@ -1109,9 +1109,9 @@ const createStyles = (appearance: Appearance) =>
       gap: 10,
       paddingHorizontal: 12,
       paddingVertical: 9,
-      borderRadius: GhostexRadii.control,
+      borderRadius: CaptainRadii.control,
       backgroundColor: appearance.card,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
     },
     filterBannerLabel: {
@@ -1230,7 +1230,7 @@ const createStyles = (appearance: Appearance) =>
       marginTop: 4,
       paddingHorizontal: 14,
       height: 36,
-      borderRadius: GhostexRadii.control,
+      borderRadius: CaptainRadii.control,
       backgroundColor: appearance.neutralFill,
       alignItems: 'center',
       justifyContent: 'center',

@@ -1,7 +1,7 @@
 /**
  * Components whose licence files are not in any source the generator can read at the shipped version, so a copy
  * of each file, taken from the component's own upstream source at exactly that version, lives in
- * `third-party/<id>/`. That covers the prebuilt native code under `modules/ghostex-native/ios/Vendor` and what it
+ * `third-party/<id>/`. That covers the prebuilt native code under `modules/captain-native/ios/Vendor` and what it
  * statically contains, the fonts and generated icon data the app bundles, the prebuilt React Native dependencies,
  * the third-party code inside the prebuilt Hermes engine, an SDK the camera module ships prebuilt, npm packages
  * published without a licence file, the Rust standard library's top-level licence files, what the data files the
@@ -453,7 +453,7 @@ export const PINNED = {
   simpleIcons: {
     name: 'Simple Icons',
     version: '16.36.0',
-    about: `Brand logos of 22 apps that the chat core (WebAssembly) draws on tool-call cards (${SIMPLE_ICONS_LOGOS} in the Ghostex main repo); each logo equals this release's icon apart from its title and role.`,
+    about: `Brand logos of 22 apps that the chat core (WebAssembly) draws on tool-call cards (${SIMPLE_ICONS_LOGOS} in the Captain main repo); each logo equals this release's icon apart from its title and role.`,
     url: 'https://github.com/simple-icons/simple-icons/tree/16.36.0',
     licence: 'CC0-1.0',
     dir: 'simple-icons-16.36.0',
@@ -462,7 +462,7 @@ export const PINNED = {
   simpleIconsSlack: {
     name: 'Simple Icons',
     version: '15.22.0',
-    about: `The Slack logo the chat core (WebAssembly) draws on tool-call cards (${SIMPLE_ICONS_LOGOS}/slack.svg in the Ghostex main repo). The chat core's source names Simple Icons 16.36.0 for its logos, which does not hold for this one: 16.36.0 has no Slack icon. The file equals the Slack icon, apart from its title and role, of every release from 1.9.25 to 15.22.0, the last release that has it.`,
+    about: `The Slack logo the chat core (WebAssembly) draws on tool-call cards (${SIMPLE_ICONS_LOGOS}/slack.svg in the Captain main repo). The chat core's source names Simple Icons 16.36.0 for its logos, which does not hold for this one: 16.36.0 has no Slack icon. The file equals the Slack icon, apart from its title and role, of every release from 1.9.25 to 15.22.0, the last release that has it.`,
     url: 'https://github.com/simple-icons/simple-icons/tree/15.22.0',
     licence: 'CC0-1.0',
     dir: 'simple-icons-15.22.0',
@@ -1047,7 +1047,7 @@ export const PINNED = {
     name: 'altercation/solarized',
     version: '62f656a',
     about:
-      "The terminal palettes Ghostex Solarized Dark and Ghostex Solarized Light (src/theme/ghostexPalettes.json): written from this commit's colour table in README.md, with the roles its iterm2-colors-solarized schemes give those colours.",
+      "The terminal palettes Captain Solarized Dark and Captain Solarized Light (src/theme/captainPalettes.json): written from this commit's colour table in README.md, with the roles its iterm2-colors-solarized schemes give those colours.",
     url: 'https://github.com/altercation/solarized/tree/62f656a02f93c5190a8753159e34b385588d5ff3',
     licence: 'MIT',
     dir: 'altercation-solarized-62f656a',
@@ -1094,7 +1094,7 @@ export const PINNED = {
     name: 'catppuccin/ghostty',
     version: 'b0b03cc',
     about:
-      "The terminal palettes Ghostex Catppuccin Mocha, Macchiato, Frappé and Latte (src/theme/ghostexPalettes.json): this commit's themes/catppuccin-*.conf Ghostty themes, stored as JSON.",
+      "The terminal palettes Captain Catppuccin Mocha, Macchiato, Frappé and Latte (src/theme/captainPalettes.json): this commit's themes/catppuccin-*.conf Ghostty themes, stored as JSON.",
     url: 'https://github.com/catppuccin/ghostty/tree/b0b03ccee7ae8f16b13bd4fdfe267616defdb2b7',
     licence: 'MIT',
     dir: 'catppuccin-ghostty-b0b03cc',
@@ -1192,7 +1192,7 @@ export const PINNED = {
     name: 'dracula/cursor',
     version: '21e4edd',
     about:
-      "The terminal palette Ghostex Alucard (src/theme/ghostexPalettes.json): background, foreground, cursor and the sixteen ANSI colours from this commit's dev/src/alucard.yml.",
+      "The terminal palette Captain Alucard (src/theme/captainPalettes.json): background, foreground, cursor and the sixteen ANSI colours from this commit's dev/src/alucard.yml.",
     url: 'https://github.com/dracula/cursor/tree/21e4edd687bdd5f38e1607c69f19f30cbde22c36',
     licence: 'MIT',
     dir: 'dracula-cursor-21e4edd',
@@ -1202,7 +1202,7 @@ export const PINNED = {
     name: 'dracula/dracula-theme',
     version: '8d33e54',
     about:
-      "The selection colour of the terminal palette Ghostex Alucard (src/theme/ghostexPalettes.json): Alucard's Selection colour in this commit's README.md.",
+      "The selection colour of the terminal palette Captain Alucard (src/theme/captainPalettes.json): Alucard's Selection colour in this commit's README.md.",
     url: 'https://github.com/dracula/dracula-theme/tree/8d33e5492b56740c4857c5ebe7c5d5ab4040caf1',
     licence: 'MIT',
     dir: 'dracula-dracula-theme-8d33e54',
@@ -1212,7 +1212,7 @@ export const PINNED = {
     name: 'dracula/ghostty',
     version: 'b0e6459',
     about:
-      "The terminal palette Ghostex Dracula (src/theme/ghostexPalettes.json): this commit's dracula Ghostty theme, stored as JSON.",
+      "The terminal palette Captain Dracula (src/theme/captainPalettes.json): this commit's dracula Ghostty theme, stored as JSON.",
     url: 'https://github.com/dracula/ghostty/tree/b0e64590232331d9837c82cc1c5138e11ea39f76',
     licence: 'MIT',
     dir: 'dracula-ghostty-b0e6459',
@@ -1327,7 +1327,7 @@ export const PINNED = {
     dir: 'folke-tokyonight.nvim-cdc07ac',
     files: ['LICENSE'],
     themes: ['TokyoNight', 'TokyoNight Day', 'TokyoNight Moon', 'TokyoNight Night', 'TokyoNight Storm'],
-    more: "The terminal palettes Ghostex Tokyo Night Night, Storm, Moon and Day (src/theme/ghostexPalettes.json): this commit's extras/ghostty themes, converted to JSON.",
+    more: "The terminal palettes Captain Tokyo Night Night, Storm, Moon and Day (src/theme/captainPalettes.json): this commit's extras/ghostty themes, converted to JSON.",
   }),
   paletteGdsrosaSubliminalItermcolors: ghosttyThemeSource({
     name: 'gdsrosa/subliminal-itermcolors',
@@ -1663,7 +1663,7 @@ export const PINNED = {
   paletteNordthemeAlacritty: {
     name: 'nordtheme/alacritty',
     version: '9949642',
-    about: "The terminal palette Ghostex Nord (src/theme/ghostexPalettes.json): written from this commit's src/nord.yaml.",
+    about: "The terminal palette Captain Nord (src/theme/captainPalettes.json): written from this commit's src/nord.yaml.",
     url: 'https://github.com/nordtheme/alacritty/tree/9949642f3903e8fcb62bfc03f09410e3d78440c2',
     licence: 'MIT',
     dir: 'nordtheme-alacritty-9949642',
@@ -1786,7 +1786,7 @@ export const PINNED = {
     dir: 'rebelot-kanagawa.nvim-bb85e4b',
     files: ['LICENSE'],
     themes: ['Kanagawa Dragon', 'Kanagawa Wave'],
-    more: "The terminal palettes Ghostex Kanagawa Wave, Dragon and Lotus (src/theme/ghostexPalettes.json): this commit's extras/ghostty themes, stored as JSON.",
+    more: "The terminal palettes Captain Kanagawa Wave, Dragon and Lotus (src/theme/captainPalettes.json): this commit's extras/ghostty themes, stored as JSON.",
   }),
   paletteRelaxedThemeRelaxedTerminalThemes: ghosttyThemeSource({
     name: 'Relaxed-Theme/relaxed-terminal-themes',
@@ -1848,7 +1848,7 @@ export const PINNED = {
     name: 'sainnhe/everforest',
     version: '85a86eb',
     about:
-      "The terminal palettes Ghostex Everforest Dark and Ghostex Everforest Light (src/theme/ghostexPalettes.json): the terminal colours this commit's colors/everforest.vim sets with its default options, its Normal text and its Visual selection; the cursor takes the text colour.",
+      "The terminal palettes Captain Everforest Dark and Captain Everforest Light (src/theme/captainPalettes.json): the terminal colours this commit's colors/everforest.vim sets with its default options, its Normal text and its Visual selection; the cursor takes the text colour.",
     url: 'https://github.com/sainnhe/everforest/tree/85a86eb62409e3ec88713bff3d1b9d7374e112e4',
     licence: 'MIT',
     dir: 'sainnhe-everforest-85a86eb',
@@ -1862,7 +1862,7 @@ export const PINNED = {
     dir: 'sainnhe-gruvbox-material-11d779b',
     files: ['LICENSE'],
     themes: ['Gruvbox Material', 'Gruvbox Material Dark', 'Gruvbox Material Light'],
-    more: "The terminal palettes Ghostex Gruvbox Material Dark and Ghostex Gruvbox Material Light (src/theme/ghostexPalettes.json): the terminal colours this commit's colors/gruvbox-material.vim sets with its default options, its Normal text and its Visual selection; the cursor takes the text colour.",
+    more: "The terminal palettes Captain Gruvbox Material Dark and Captain Gruvbox Material Light (src/theme/captainPalettes.json): the terminal colours this commit's colors/gruvbox-material.vim sets with its default options, its Normal text and its Visual selection; the cursor takes the text colour.",
   }),
   paletteSainnheSonokai: ghosttyThemeSource({
     name: 'sainnhe/sonokai',
@@ -2039,7 +2039,7 @@ export type PinnedId = keyof typeof PINNED;
 type Fingerprinted = { readonly sha256: string; readonly components: readonly PinnedId[] };
 
 /**
- * The folders under `modules/ghostex-native/ios/Vendor`, each fingerprinted (`sha256Tree`) and mapped to what it
+ * The folders under `modules/captain-native/ios/Vendor`, each fingerprinted (`sha256Tree`) and mapped to what it
  * contains. GhosttyKit is one static library holding Ghostty and every library its iOS build links in; the list
  * follows Ghostty's build (src/build/SharedDeps.zig and the pkg folder) at the commit in its version string. Zig
  * packages that only the command-line TUI imports (vaxis, zf) are absent: that code is compiled out on iOS
@@ -2084,7 +2084,7 @@ export const VENDOR_FOLDERS: Readonly<Record<string, Fingerprinted>> = {
 };
 
 /**
- * Vendor folders that the app build writes from the Ghostex main repo (gitignored); their third-party code is
+ * Vendor folders that the app build writes from the Captain main repo (gitignored); their third-party code is
  * listed from its sources (the Go modules of the tailcat bridge).
  */
 export const HOST_BUILT_VENDOR_FOLDERS: Readonly<Record<string, true>> = { 'Tailcatbridge.xcframework': true };
@@ -2097,7 +2097,7 @@ export const FONT_FILES: Readonly<Record<string, Fingerprinted>> = {
   },
   // One glyph (Material Design Icons' image-outline) cut from the font above for the chat box's picture chip
   // (src/chat/native/composer/chipIconFont.ts).
-  'GhostexChipIcons.ttf': {
+  'CaptainChipIcons.ttf': {
     sha256: '98597e38d1d61be45c3f8a9f0039a54598159d364d9c706a673d0a0c134b93f9',
     components: ['jetbrainsMonoNerdFont'],
   },
@@ -2110,8 +2110,8 @@ export const GHOSTTY_THEME_COMPONENTS: readonly PinnedId[] = (Object.keys(PINNED
 });
 
 /**
- * Generated source files that carry third-party data, by repo path, fingerprinted (`sha256File`). Ghostex's own
- * terminal palettes (`Ghostex …`) sit in src/theme/ghostexPalettes.json, each from the project its entry names.
+ * Generated source files that carry third-party data, by repo path, fingerprinted (`sha256File`). Captain's own
+ * terminal palettes (`Captain …`) sit in src/theme/captainPalettes.json, each from the project its entry names.
  */
 export const GENERATED_DATA_FILES: Readonly<Record<string, Fingerprinted>> = {
   'src/assets/tablerIcons.generated.tsx': {
@@ -2122,7 +2122,7 @@ export const GENERATED_DATA_FILES: Readonly<Record<string, Fingerprinted>> = {
     sha256: '4ddc2d6f3ad456a46d64feb0bfdd2d0f4b0fc66dcf044da77f2a72773051b204',
     components: GHOSTTY_THEME_COMPONENTS,
   },
-  'src/theme/ghostexPalettes.json': {
+  'src/theme/captainPalettes.json': {
     sha256: '1a0a87983613c2a1cd5e84f5a437f341209b0485ebef84ab75a17332b95e06f3',
     components: [
       'paletteAltercationSolarized',
@@ -2140,9 +2140,9 @@ export const GENERATED_DATA_FILES: Readonly<Record<string, Fingerprinted>> = {
 };
 
 /**
- * The data files the chat core's Rust code compiles in (`include_str!`, `include_bytes!`), by path in the Ghostex
+ * The data files the chat core's Rust code compiles in (`include_str!`, `include_bytes!`), by path in the Captain
  * main repo, each fingerprinted (`sha256File`) and mapped to the third-party components inside it. A file without
- * components holds only the Ghostex main repo's own work (layout numbers, the agent model catalog).
+ * components holds only the Captain main repo's own work (layout numbers, the agent model catalog).
  */
 export const RUST_EMBEDDED_FILES: Readonly<Record<string, Fingerprinted>> = {
   'agent-model-catalog.json': {

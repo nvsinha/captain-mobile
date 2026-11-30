@@ -76,7 +76,7 @@ import {
 /** The gap below an agent's thinking at Message spacing Default (desktop `THINKING_GAP`). */
 const THINKING_GAP = 13;
 
-/** React caps a secondary block at 18rem (`.ghostex-chat-scroll-cap`). */
+/** React caps a secondary block at 18rem (`.captain-chat-scroll-cap`). */
 const THINKING_CAP = 288;
 
 /**

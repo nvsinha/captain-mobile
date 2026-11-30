@@ -1,6 +1,6 @@
 /**
  * When a coordinator's model or effort may give the user a degraded experience: the phone's copy of
- * `coordinator_model_may_degrade` in packages/gx-protocol/src/coordinator.rs (the Ghostex main repo),
+ * `coordinator_model_may_degrade` in packages/gx-protocol/src/coordinator.rs (the Captain main repo),
  * which the phone cannot link outside the chat core, for the agent step of New Coordinator. Change
  * both together.
  *

@@ -12,7 +12,7 @@ import { useMemo } from 'react';
 import { useAppearance, type Appearance } from '../theme/useAppearance';
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { NO_SUMMARY_CAPABILITIES, type GhostexSession } from '../contract/mobileSummary';
+import { NO_SUMMARY_CAPABILITIES, type CaptainSession } from '../contract/mobileSummary';
 import { PanesCopy } from '../copy';
 import { useInventoryStore } from '../inventory/store';
 import { machineNameById } from '../machines/store';
@@ -34,7 +34,7 @@ export type AgentsPaneProps = {
   machineId: string;
   /** How far its rows stay off the body's edges to keep off a book fold (`PaneFrame.controlInset`). */
   controlInset: PaneBarInset;
-  onPick: (session: GhostexSession) => void;
+  onPick: (session: CaptainSession) => void;
 };
 
 export default function AgentsPane({ machineId, controlInset, onPick }: AgentsPaneProps) {
@@ -45,7 +45,7 @@ export default function AgentsPane({ machineId, controlInset, onPick }: AgentsPa
   const sessions = summary?.sessions ?? [];
   const capabilities = summary?.capabilities ?? NO_SUMMARY_CAPABILITIES;
   const statuses = sessions.map((session) => paneSessionStatus(session, capabilities));
-  const projects = new Map<string, GhostexSession[]>();
+  const projects = new Map<string, CaptainSession[]>();
   for (const session of sessions) {
     const rows = projects.get(session.projectName);
     if (rows === undefined) projects.set(session.projectName, [session]);

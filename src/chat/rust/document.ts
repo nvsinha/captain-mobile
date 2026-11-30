@@ -1,7 +1,7 @@
 /**
  * The "what to draw" contract: the frame the Rust chat core drains and the document inside it.
  *
- * Source of truth: `packages/gx-chat-core/src/document/` in the Ghostex main repo (`frame.rs`,
+ * Source of truth: `packages/gx-chat-core/src/document/` in the Captain main repo (`frame.rs`,
  * `snapshot.rs`, `transcript.rs`, `composer.rs`, `panels.rs`, `queue.rs`, `question.rs`,
  * `view.rs`). Every key below is the serde spelling of that crate, and the desktop renderer
  * (`apps/desktop/src/app/native_chat/`) reads the same JSON by key. Each field says which desktop
@@ -523,7 +523,7 @@ export type ProjectedMessage = {
   collapsedText?: string | null;
   /** `markdownReferences` for `collapsedText`. */
   collapsedReferences?: Json;
-  /** On a message you sent: the messages other sessions held for it with `ghostex agents send
+  /** On a message you sent: the messages other sessions held for it with `captain agents send
    * --with-next` (`{label, notes: [{from, body}]}`), drawn as "2 held notes went in with this
    * message"; null on every other row. Core: `presentation.rs` `held_notes_line`. Desktop:
    * `transcript.rs` `held_notes_line`. */
@@ -689,7 +689,7 @@ export type ChatDocument = {
   /** Ids of turns whose reply is final (per-message actions show only there).
    * Desktop: `message_actions.rs`. */
   finalIds: string[];
-  /** Pages published with `ghostex show` whose answers arrived (gx-chat-core `page_answers.rs`). */
+  /** Pages published with `captain show` whose answers arrived (gx-chat-core `page_answers.rs`). */
   answeredPages?: string[];
   /** Forms and pages whose answers card is the next row after the reply asking them, so their own
    * Answered line is left out (gx-chat-core `page_answers.rs` `answers_below`, Q2995). */
@@ -732,7 +732,7 @@ export type ChatDocument = {
    * phone: `composer/FirstMessageCard.tsx`.
    */
   firstMessageCard?: FirstMessageCard | null;
-  /** Ghostex's own prompt queue above the composer. Desktop: `queue.rs`, `send_control.rs`. */
+  /** Captain's own prompt queue above the composer. Desktop: `queue.rs`, `send_control.rs`. */
   queue: Queue;
   /**
    * The messages the agent itself queued that Back to composer is offered on, oldest first.
@@ -818,8 +818,8 @@ export type ChatDocument = {
   hostActions: HostActionRow[];
   /** The Side chat prefix (`/btw `) when the agent takes side questions, else null (`side_chat.rs`). */
   sideChat?: string | null;
-  /** More actions > Skills: the Ghostex skills the agent has installed (core `ghostex_skills.rs`). */
-  ghostexSkills?: GhostexSkill[];
+  /** More actions > Skills: the Captain skills the agent has installed (core `captain_skills.rs`). */
+  captainSkills?: CaptainSkill[];
 
   // ---- questions and notices --------------------------------------------------------------
 
@@ -855,7 +855,7 @@ export type ChatDocument = {
    * "… isn't answering · checking…" with a spinner. */
   computerNotice?: { title: string; detail?: string; checking?: boolean };
   /** The project's GitHub issues address (`https://github.com/<owner>/<repo>/issues/`) a
-   * `ghostex-issue:<n>` link in the Markdown points at; absent without a GitHub remote, whose
+   * `captain-issue:<n>` link in the Markdown points at; absent without a GitHub remote, whose
    * links draw as plain `#<n>` (gx-chat-core `transcript/issue_links.rs`). */
   issueLinkBase?: string;
   /** With an `unreachable` refusal of a send: the mode (`send`, `queue`, `compact`) Retry submits the box with,
@@ -940,7 +940,7 @@ export type ChatDocument = {
   /** The cards above the chat box the core makes itself, Agent not responding and Branch changed (gx-chat-core `extras/composer_cards.rs`), empty when none. Desktop: `composer_cards.rs`. */
   composerCards?: Json;
   /**
-   * Ghostex Collab (gx-chat-core `extras/collab.rs`): who watches and types, the owner's "Message from"
+   * Captain Collab (gx-chat-core `extras/collab.rs`): who watches and types, the owner's "Message from"
    * cards (`cards`: `{ id, title, text, images, busy, answers?, extraAnswers? }`), or null while the chat is not shared.
    * Desktop: `collab.rs`.
    */
@@ -1008,14 +1008,14 @@ export type ChatDocument = {
   emptyState: EmptyState;
   /** The greeting a brand new session shows, or null. Desktop: `new_session_welcome.rs`. */
   newSessionWelcome: NewSessionWelcome | null;
-  /** Ask Ghostex AI's welcome card in place of the welcome's headline and tips; absent from older cores and every other chat. Desktop: `chief_welcome.rs`. */
+  /** Ask Captain AI's welcome card in place of the welcome's headline and tips; absent from older cores and every other chat. Desktop: `chief_welcome.rs`. */
   chiefWelcome?: ChiefWelcome | null;
   /** `blank`, `indicator` or `retry` while loading; null otherwise. Desktop: `transcript_reveal.rs`. */
   loadingStage: string | null;
   /** What the loading hold says once a read runs long, above its Try now button; null while it
    * stays blank. Desktop: `transcript_reveal.rs`. */
   loadingNotice?: LoadingNotice | null;
-  /** The loading hold draws the skeleton rows: Ghostex is not answering and the core is retrying.
+  /** The loading hold draws the skeleton rows: Captain is not answering and the core is retrying.
    * Desktop: `transcript_reveal.rs`. */
   transcriptSkeleton?: boolean;
   skillsLoading: boolean;
@@ -1486,8 +1486,8 @@ export type HostActionRow = {
   [key: string]: unknown;
 };
 
-/** One row of More actions > Skills (core `composer/ghostex_skills.rs`). */
-export type GhostexSkill = { name: string; description?: string | null; invocation?: string | null };
+/** One row of More actions > Skills (core `composer/captain_skills.rs`). */
+export type CaptainSkill = { name: string; description?: string | null; invocation?: string | null };
 
 export type ApprovalTextSpan = { kind: 'text' | 'marker' | 'gap'; text: string };
 
@@ -1676,7 +1676,7 @@ export type BoostRow = {
   description: string;
   /** What the desktop's preview beside the menu draws. */
   preview: string;
-  /** What the agent is told now: the edited prompt, else Ghostex's; or the user's own. */
+  /** What the agent is told now: the edited prompt, else Captain's; or the user's own. */
   prompt: string;
   edited: boolean;
   /** One of the user's own Boosts. */
@@ -1700,7 +1700,7 @@ export type BoostsDocument = {
   hint: { title: string; text: string } | null;
 };
 
-/** A prompt Ask Ghostex AI's welcome card offers: a tap fills the chat box with `fill`. */
+/** A prompt Ask Captain AI's welcome card offers: a tap fills the chat box with `fill`. */
 export interface ChiefWelcomePrompt {
   label: string;
   icon: string;
@@ -1717,7 +1717,7 @@ export type ChatAnnouncement = {
   politeness: 'polite' | 'assertive';
 };
 
-/** Ask Ghostex AI's welcome card (gx-chat-core `extras/chief_welcome.rs`). */
+/** Ask Captain AI's welcome card (gx-chat-core `extras/chief_welcome.rs`). */
 export interface ChiefWelcome {
   card: 'newUser' | 'setUp';
   title: string;

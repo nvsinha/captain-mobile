@@ -25,24 +25,24 @@ import KeyboardAwareScrollView from '../../components/common/keyboard/KeyboardAw
 import type { HorizontalInsets } from '../../components/common/verticalBar/layout';
 import { useLaptopFold } from '../../components/common/verticalBar/laptopFold';
 import { useHeaderPlacement, useScrollToBarEdges } from '../../components/common/verticalBar/VerticalBarArea';
-import { useSettingsStore, type GhostexSettings } from '../../settings/store';
-import { GhostexRadii, GhostexStrokeWidth } from '../../theme/palette';
+import { useSettingsStore, type CaptainSettings } from '../../settings/store';
+import { CaptainRadii, CaptainStrokeWidth } from '../../theme/palette';
 import { normalizeHexColor } from '../../theme/sidebarAppearance';
 import { useAppearance, type Appearance } from '../../theme/useAppearance';
 import { useAppearanceHeader } from './useAppearanceHeader';
 import { SettingsSearchAnchor, SettingsSearchAnchorsProvider, useSettingsSearchLanding } from './search/SettingsSearchAnchor';
 
 export type BooleanSettingKey = {
-  [Key in keyof GhostexSettings]-?: GhostexSettings[Key] extends boolean ? Key : never;
-}[keyof GhostexSettings];
+  [Key in keyof CaptainSettings]-?: CaptainSettings[Key] extends boolean ? Key : never;
+}[keyof CaptainSettings];
 
 const stylesByAppearance = new WeakMap<Appearance, ReturnType<typeof createSettingsStyles>>();
 
 function createSettingsStyles(appearance: Appearance) {
   const card = {
-    borderRadius: GhostexRadii.row,
+    borderRadius: CaptainRadii.row,
     backgroundColor: appearance.card,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
   } as const;
   return StyleSheet.create({
@@ -136,9 +136,9 @@ function createSettingsStyles(appearance: Appearance) {
     input: {
       minHeight: 40,
       paddingHorizontal: 10,
-      borderRadius: GhostexRadii.row,
+      borderRadius: CaptainRadii.row,
       backgroundColor: appearance.input,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
       color: appearance.foreground,
       fontSize: 14,
@@ -146,8 +146,8 @@ function createSettingsStyles(appearance: Appearance) {
     segments: {
       flexDirection: 'row',
       height: 36,
-      borderRadius: GhostexRadii.row,
-      borderWidth: GhostexStrokeWidth,
+      borderRadius: CaptainRadii.row,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
       backgroundColor: appearance.card,
       overflow: 'hidden',
@@ -158,7 +158,7 @@ function createSettingsStyles(appearance: Appearance) {
       justifyContent: 'center',
     },
     segmentDivider: {
-      borderLeftWidth: GhostexStrokeWidth,
+      borderLeftWidth: CaptainStrokeWidth,
       borderLeftColor: appearance.border,
     },
     segmentOn: {
@@ -184,7 +184,7 @@ function createSettingsStyles(appearance: Appearance) {
       width: 24,
       height: 24,
       borderRadius: 5,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
     },
     radioOuter: {
@@ -213,9 +213,9 @@ function createSettingsStyles(appearance: Appearance) {
     stepperButton: {
       width: 32,
       height: 32,
-      borderRadius: GhostexRadii.pill,
+      borderRadius: CaptainRadii.pill,
       backgroundColor: appearance.background,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
       alignItems: 'center',
       justifyContent: 'center',
@@ -420,7 +420,7 @@ const noticeStyles = StyleSheet.create({
     minHeight: 36,
     justifyContent: 'center',
     paddingHorizontal: 14,
-    borderRadius: GhostexRadii.row,
+    borderRadius: CaptainRadii.row,
   },
 });
 

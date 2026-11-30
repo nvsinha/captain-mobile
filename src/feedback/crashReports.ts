@@ -1,5 +1,5 @@
 /**
- * The crash reports the phone kept (modules/ghostex-native GhostexCrashReports), read back for the
+ * The crash reports the phone kept (modules/captain-native CaptainCrashReports), read back for the
  * next-launch prompt, Send Bug / Feedback and Settings › Connection › Crash reports, and the cleaned text a report
  * adds to the issue, puts on the clipboard (Copy) or hands to the share sheet (Share).
  *
@@ -11,7 +11,7 @@
 import * as Clipboard from 'expo-clipboard';
 import { Platform } from 'react-native';
 
-import GhostexCrashReports from '../../modules/ghostex-native/src/GhostexCrashReports';
+import CaptainCrashReports from '../../modules/captain-native/src/CaptainCrashReports';
 import { shareText, type ShareOutcome, type ShareSheet } from '../files/share';
 import { useMachinesStore, type MachineRecord } from '../machines/store';
 import { FEEDBACK_BODY_MAX_UNITS } from './feedbackDraft';
@@ -92,8 +92,8 @@ function parse(json: string): StoredCrashReport | null {
 
 /** Every stored report, newest first. */
 export async function listCrashReports(): Promise<StoredCrashReport[]> {
-  if (GhostexCrashReports === null) return [];
-  const raw = await GhostexCrashReports.listReports();
+  if (CaptainCrashReports === null) return [];
+  const raw = await CaptainCrashReports.listReports();
   return raw
     .map(parse)
     .filter((report): report is StoredCrashReport => report !== null)
@@ -101,7 +101,7 @@ export async function listCrashReports(): Promise<StoredCrashReport[]> {
 }
 
 export async function deleteCrashReport(id: string): Promise<void> {
-  await GhostexCrashReports?.deleteReport(id);
+  await CaptainCrashReports?.deleteReport(id);
 }
 
 export async function deleteAllCrashReports(): Promise<void> {
@@ -115,7 +115,7 @@ export async function deleteAllCrashReports(): Promise<void> {
  * an off that stores none.
  */
 export function keepingCrashReports(): boolean | null {
-  const native = GhostexCrashReports;
+  const native = CaptainCrashReports;
   if (
     native === null ||
     typeof native.isKeepingReports !== 'function' ||
@@ -132,7 +132,7 @@ export function keepingCrashReports(): boolean | null {
  * the installed app cannot turn it off (`keepingCrashReports() === null`).
  */
 export async function setKeepingCrashReports(keep: boolean): Promise<void> {
-  const native = GhostexCrashReports;
+  const native = CaptainCrashReports;
   if (native === null || keepingCrashReports() === null || typeof native.setKeepingReports !== 'function') {
     throw new Error('This app build cannot stop keeping crash reports.');
   }
@@ -175,15 +175,15 @@ export function crashKindLabel(kind: CrashKind): string {
 }
 
 /**
- * The shared file's name, in the phone's time zone: "ghostex-crash-2026-11-13-1806.txt", or for a MetricKit report the
- * day its period ends, "ghostex-crash-2026-11-15.txt".
+ * The shared file's name, in the phone's time zone: "captain-crash-2026-11-13-1806.txt", or for a MetricKit report the
+ * day its period ends, "captain-crash-2026-11-15.txt".
  */
 export function crashReportFileName(report: Pick<StoredCrashReport, 'at' | 'period'>): string {
   const date = new Date(report.period?.end ?? report.at);
   const day = `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`;
   return report.period === undefined
-    ? `ghostex-crash-${day}-${pad2(date.getHours())}${pad2(date.getMinutes())}.txt`
-    : `ghostex-crash-${day}.txt`;
+    ? `captain-crash-${day}-${pad2(date.getHours())}${pad2(date.getMinutes())}.txt`
+    : `captain-crash-${day}.txt`;
 }
 
 /** Copy: the report's cleaned text, exactly as Share and Send Bug / Feedback hand it on, on the clipboard. */
@@ -240,7 +240,7 @@ export function crashReportText(report: StoredCrashReport): string {
   const lines = [
     `Crash: ${KIND_LABEL[report.kind] ?? report.kind}${report.fatal ? '' : ' (not fatal)'}`,
     `When: ${when}`,
-    `App: Ghostex ${report.appVersion || 'unknown'}${report.appBuild ? ` (${report.appBuild})` : ''}`,
+    `App: Captain ${report.appVersion || 'unknown'}${report.appBuild ? ` (${report.appBuild})` : ''}`,
     `Device: ${[report.os, report.device].filter(Boolean).join(' · ')}`,
   ];
   if (report.route) lines.push(`Screen: ${clean(report.route)}`);
@@ -258,7 +258,7 @@ export function crashReportText(report: StoredCrashReport): string {
 export function crashSummary(report: StoredCrashReport): string {
   const first = cleanReportText(report.error).split('\n')[0]?.trim() ?? '';
   const short = first.length > 90 ? `${first.slice(0, 89)}…` : first;
-  return short ? `Ghostex closed unexpectedly: ${short}` : 'Ghostex closed unexpectedly.';
+  return short ? `Captain closed unexpectedly: ${short}` : 'Captain closed unexpectedly.';
 }
 
 /** The message plus the report, collapsed on GitHub, as the issue's text after the reporter line. */

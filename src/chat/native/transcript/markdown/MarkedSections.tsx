@@ -4,14 +4,14 @@
  * this file only draws them.
  *
  * CDXC:MarkedHandovers 2026-10-11 DECISION:
- * User picked three styles from the mockups (docs/2026-10-11/chat-section-markers/index.html in the Ghostex repo): A, a thin left rule in the kind's colour with the emoji kept; C, a coloured badge naming the kind in place of the emoji, dropping a bold label that only repeats it; D, the emoji kept and the label coloured, the default. The phone cannot read the computer's Marked handovers switch, so its own Settings > Chat entry picks the style and adds Plain text for no colouring. Supersedes the same day's summary strip at the top of the message (user: "let's actually just remove the summary at the top i don't think it's useful at all").
+ * User picked three styles from the mockups (docs/2026-10-11/chat-section-markers/index.html in the Captain repo): A, a thin left rule in the kind's colour with the emoji kept; C, a coloured badge naming the kind in place of the emoji, dropping a bold label that only repeats it; D, the emoji kept and the label coloured, the default. The phone cannot read the computer's Marked handovers switch, so its own Settings > Chat entry picks the style and adds Plain text for no colouring. Supersedes the same day's summary strip at the top of the message (user: "let's actually just remove the summary at the top i don't think it's useful at all").
  *
  * CDXC:MarkedHandovers 2026-10-11 DECISION:
  * User: "add a toggle for emojis in the colorful handover please. and set it to off by default. and if enabled add emojis to all 3." Show marker emojis (Settings > Chat > Marked sections, off by default): off, no style shows the marker emoji and the colour and label carry the kind (a section with no label of its own shows the kind's name as its coloured label); on, all three show it, the badge style before its badge.
- * SEE-ALSO: apps/desktop/src/app/native_chat/marked_look.rs in the Ghostex repo (the desktop look and the same palette).
+ * SEE-ALSO: apps/desktop/src/app/native_chat/marked_look.rs in the Captain repo (the desktop look and the same palette).
  *
  * The kind's colour is drawn at the computer's Handover heading color strength, which the chat core sends as the
- * document's `markedHeadingStrength` (CDXC:MarkedHandovers 2026-10-20 in packages/gx-chat-core/src/transcript/marked_sections.rs in the Ghostex repo).
+ * document's `markedHeadingStrength` (CDXC:MarkedHandovers 2026-10-20 in packages/gx-chat-core/src/transcript/marked_sections.rs in the Captain repo).
  */
 
 import type { ReactNode } from 'react';

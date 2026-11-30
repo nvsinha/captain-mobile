@@ -5,10 +5,10 @@
 
 import { useEffect, useMemo, useState } from 'react';
 
-import type { GhostexSession } from '../contract/mobileSummary';
+import type { CaptainSession } from '../contract/mobileSummary';
 import { nextActiveExpiryMs } from './activeProjects';
 
-export function useActiveProjectsClock(sessions: readonly GhostexSession[], on: boolean): number {
+export function useActiveProjectsClock(sessions: readonly CaptainSession[], on: boolean): number {
   const [tick, setTick] = useState(Date.now);
   const nowMs = useMemo(() => Date.now(), [sessions, tick]);
   useEffect(() => {

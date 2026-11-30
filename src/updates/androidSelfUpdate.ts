@@ -1,9 +1,9 @@
 /**
  * Newer app releases: release lookup and version comparison.
  *
- * Every GitHub release of maddada/Ghostex names the newest app version (the
+ * Every GitHub release of nvsinha/Captain names the newest app version (the
  * iPhone on TestFlight and the Play build read it too), and carries the
- * Android app as its `ghostex-android.apk` asset (tags look like `v8.6.0`, and the
+ * Android app as its `captain-android.apk` asset (tags look like `v8.6.0`, and the
  * installed app reports `8.6.0` through expo-application, which is the
  * `version` field app.config.js writes into the APK). This module fetches the
  * latest release, finds that asset, and decides whether a version is newer than the
@@ -13,9 +13,9 @@
 
 import * as Application from 'expo-application';
 
-export const GITHUB_REPO = 'maddada/Ghostex';
+export const GITHUB_REPO = 'nvsinha/Captain';
 export const LATEST_RELEASE_URL = `https://api.github.com/repos/${GITHUB_REPO}/releases/latest`;
-export const APK_ASSET_NAME = 'ghostex-android.apk';
+export const APK_ASSET_NAME = 'captain-android.apk';
 /** Automatic checks run at most this often; the Settings button ignores it. */
 export const UPDATE_CHECK_INTERVAL_MS = 6 * 60 * 60 * 1000;
 
@@ -27,7 +27,7 @@ export type LatestRelease = {
   /** Tag without the `v` prefix, e.g. `8.6.0`. */
   version: string;
   publishedAt: string;
-  /** The `ghostex-android.apk` asset; only the GitHub APK's updater needs it. */
+  /** The `captain-android.apk` asset; only the GitHub APK's updater needs it. */
   apk: { url: string; size: number } | null;
 };
 

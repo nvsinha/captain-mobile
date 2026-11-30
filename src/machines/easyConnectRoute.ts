@@ -9,7 +9,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 
-import { GhostexNative, type SshConfig } from '../../modules/ghostex-native/src';
+import { CaptainNative, type SshConfig } from '../../modules/captain-native/src';
 import { logAppEvent } from '../app/appLog';
 import {
   getEasyConnectSshKey,
@@ -201,7 +201,7 @@ export function hasEasyConnectRoute(machine: Pick<MachineConnectionTarget, 'id' 
  */
 export function withTailscaleHeadStart(config: SshConfig): SshConfig {
   try {
-    if (GhostexNative.supportsDialTimeout?.() !== true) return config;
+    if (CaptainNative.supportsDialTimeout?.() !== true) return config;
   } catch {
     return config;
   }
@@ -213,7 +213,7 @@ let lastTailscaleOnPhone: boolean | null = null;
 /** Whether Tailscale's VPN is on here; null when this app build can't tell. */
 export async function tailscaleOnPhone(): Promise<boolean | null> {
   try {
-    lastTailscaleOnPhone = await GhostexNative.isTailscaleConnected();
+    lastTailscaleOnPhone = await CaptainNative.isTailscaleConnected();
   } catch {
     lastTailscaleOnPhone = null;
   }
@@ -271,5 +271,5 @@ export async function forgetEasyConnectRoute(machineId: string): Promise<void> {
     setEasyConnectPublicKey(machineId, ''),
     setEasyConnectAddresses(machineId, ''),
   ]);
-  await GhostexNative.stopTailcatForward(machineId).catch(() => undefined);
+  await CaptainNative.stopTailcatForward(machineId).catch(() => undefined);
 }

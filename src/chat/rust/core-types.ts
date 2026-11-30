@@ -1,5 +1,5 @@
 /**
- * The JSON the phone and the Rust chat brain (`packages/gx-chat-core` in the Ghostex main repo)
+ * The JSON the phone and the Rust chat brain (`packages/gx-chat-core` in the Captain main repo)
  * exchange. The brain runs as WebAssembly in the app's hidden WebView (`wasm-core/`); everything
  * crosses as JSON strings, through the same layer the desktop's shapes come from
  * (`packages/gx-chat-json`).

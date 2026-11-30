@@ -1,9 +1,9 @@
 import { cloneCollectionsState } from '../contract/collectionsState';
-import { parseProjectCollections, type GhostexMobileSummary, type GhostexSession } from '../contract/mobileSummary';
+import { parseProjectCollections, type CaptainMobileSummary, type CaptainSession } from '../contract/mobileSummary';
 
 export type OptimisticSessionPatch = Partial<
   Pick<
-    GhostexSession,
+    CaptainSession,
     | 'title'
     | 'displayTitle'
     | 'displayTitleTooltip'
@@ -41,7 +41,7 @@ export type PendingInventoryMutation = {
 };
 
 export type ReconciledInventory = {
-  summary: GhostexMobileSummary;
+  summary: CaptainMobileSummary;
   pending: PendingInventoryMutation[];
   divergentMutationIds: string[];
 };
@@ -87,7 +87,7 @@ function canonicalCollectionsState(raw: unknown): string {
   });
 }
 
-function applyChange(summary: GhostexMobileSummary, change: OptimisticInventoryChange): GhostexMobileSummary {
+function applyChange(summary: CaptainMobileSummary, change: OptimisticInventoryChange): CaptainMobileSummary {
   switch (change.kind) {
     case 'sessionPatch':
       return {
@@ -118,7 +118,7 @@ function applyChange(summary: GhostexMobileSummary, change: OptimisticInventoryC
   }
 }
 
-function changeIsConfirmed(summary: GhostexMobileSummary, change: OptimisticInventoryChange): boolean {
+function changeIsConfirmed(summary: CaptainMobileSummary, change: OptimisticInventoryChange): boolean {
   switch (change.kind) {
     case 'sessionPatch': {
       const session = summary.sessions.find((entry) => entry.sessionId === change.sessionId);
@@ -137,9 +137,9 @@ function changeIsConfirmed(summary: GhostexMobileSummary, change: OptimisticInve
 }
 
 export function applyOptimisticMutations(
-  summary: GhostexMobileSummary,
+  summary: CaptainMobileSummary,
   pending: readonly PendingInventoryMutation[],
-): GhostexMobileSummary {
+): CaptainMobileSummary {
   return pending.reduce((current, mutation) => applyChange(current, mutation.change), summary);
 }
 
@@ -150,7 +150,7 @@ export function applyOptimisticMutations(
  * after that, server truth wins and the divergence is logged by the store.
  */
 export function reconcileOptimisticMutations(
-  serverSummary: GhostexMobileSummary,
+  serverSummary: CaptainMobileSummary,
   pending: PendingInventoryMutation[],
   refreshRevision: number,
 ): ReconciledInventory {

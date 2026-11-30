@@ -5,7 +5,7 @@
  * Box or computer use is done on the computer, like raising its approval level.
  *
  * CDXC:GBots 2026-11-09 DECISION: Coordinator brief for M12: "Show the GBot's computer in GBot Settings (desktop/web
- * and phone)" and "Only the user can give a GBot a computer". The phone reaches the computer through the `ghostex` CLI
+ * and phone)" and "Only the user can give a GBot a computer". The phone reaches the computer through the `captain` CLI
  * over SSH, which gxserver can't tell apart from an agent, so it gets the same turn-off-only rights as the terminal.
  * SEE-ALSO: apps/desktop/src/app/window/gbot_settings_modal/computer.rs (the desktop tab), server/src/gbots/computer/ops.rs.
  */
@@ -14,7 +14,7 @@ import { useCallback, useEffect, useMemo, useState, type ReactElement } from 're
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { GbotComputer } from '../../contract/gbotComputer';
-import { GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainStrokeWidth } from '../../theme/palette';
 import { useGbotFormStyles } from './GbotFormParts';
 
 export type GbotComputerChange = { thisComputer?: true; screen?: false };
@@ -53,7 +53,7 @@ export default function GbotComputerView(props: GbotComputerViewProps): ReactEle
         box: {
           marginTop: 14,
           borderRadius: 8,
-          borderWidth: GhostexStrokeWidth,
+          borderWidth: CaptainStrokeWidth,
           borderColor: appearance.border,
           backgroundColor: appearance.card,
           paddingHorizontal: 12,
@@ -66,7 +66,7 @@ export default function GbotComputerView(props: GbotComputerViewProps): ReactEle
         buttons: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 4 },
         button: {
           borderRadius: 7,
-          borderWidth: GhostexStrokeWidth,
+          borderWidth: CaptainStrokeWidth,
           borderColor: appearance.border,
           backgroundColor: appearance.input,
           paddingHorizontal: 12,
@@ -165,7 +165,7 @@ export default function GbotComputerView(props: GbotComputerViewProps): ReactEle
             ? `${props.name} may open and drive apps on the computer it works on.`
             : props.screenToolsHeld
               ? `${props.name}'s chats start without the screen tools. A Codex GBot at Full permissions can still run their command-line tools from a shell.`
-              : `${props.name} is asked not to use the screen tools. Ghostex can take them away from Claude Code and Codex only.`}
+              : `${props.name} is asked not to use the screen tools. Captain can take them away from Claude Code and Codex only.`}
         </Text>
         {computer.computerUse ? <View style={styles.buttons}>{button('Turn off', { screen: false })}</View> : null}
       </View>

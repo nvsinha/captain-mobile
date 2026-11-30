@@ -31,10 +31,10 @@ export function destructiveButtonFills(destructive: string, light: boolean): But
 }
 
 /**
- * GhostexPalette design tokens.
+ * CaptainPalette design tokens.
  * Source of truth: docs/specs/sessions-drawer.md §0.
  */
-export const GhostexPalette = {
+export const CaptainPalette = {
   /** Page, navigation header, drawer + dialog surface; pill chip fill. */
   BACKGROUND: '#0B0B0B',
   /** Primary text, icons. */
@@ -197,14 +197,14 @@ export const BLOCKED_CARD_WASH = colorWithOpacity(SidebarPalette.ROW_FAILED, 12)
 export const VOICE_MEMORY_HUE = '#A78BFA';
 export const VOICE_MEMORY_WASH = colorWithOpacity(VOICE_MEMORY_HUE, 10);
 
-export type GhostexPaletteToken = keyof typeof GhostexPalette;
+export type CaptainPaletteToken = keyof typeof CaptainPalette;
 
 /**
  * Setup-flow tokens (Welcome, Choose, Scan, Connected and the machine screens
  * that follow them), ported from docs/2026-09-03/mobile-setup/shared.css so
  * the phone matches the desktop Kanban / Automate look: #0b0b0b page,
  * #141414 panels, #191919 cards, hairline borders, one accent used sparingly.
- * Kept separate from GhostexPalette so screens that were not restyled keep
+ * Kept separate from CaptainPalette so screens that were not restyled keep
  * their exact look.
  */
 export const SetupPalette = {
@@ -240,7 +240,7 @@ export const SetupPalette = {
 } as const;
 
 /** Radii per spec §0: cards/rows/inputs 8dp; pills/chips fully rounded. */
-export const GhostexRadii = {
+export const CaptainRadii = {
   card: 8,
   row: 8,
   input: 8,
@@ -253,7 +253,7 @@ export const GhostexRadii = {
 } as const;
 
 /** Stroke width for card/pill borders (1dp). */
-export const GhostexStrokeWidth = 1;
+export const CaptainStrokeWidth = 1;
 
 /**
  * Session-row status dot color, matching the desktop session-card mapping:
@@ -261,11 +261,11 @@ export const GhostexStrokeWidth = 1;
  * (null hides the dot exactly like the desktop's opacity-0 idle state).
  */
 export function statusDotColor(displayStatus: string, _isFocused: boolean): string | null {
-  if (displayStatus === 'working') return GhostexPalette.STATUS_WORKING;
+  if (displayStatus === 'working') return CaptainPalette.STATUS_WORKING;
   if (displayStatus === 'attention' || displayStatus === 'done') {
-    return GhostexPalette.STATUS_ATTENTION;
+    return CaptainPalette.STATUS_ATTENTION;
   }
-  if (displayStatus === 'error') return GhostexPalette.STATUS_ERROR;
+  if (displayStatus === 'error') return CaptainPalette.STATUS_ERROR;
   if (displayStatus === 'sleep' || displayStatus === 'sleeping') {
     return SidebarPalette.SLEEP_DOT;
   }

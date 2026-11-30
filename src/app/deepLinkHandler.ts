@@ -1,10 +1,10 @@
 /**
- * What a ghostex:// or pairing link does, with the app's stores and navigation passed in
+ * What a captain:// or pairing link does, with the app's stores and navigation passed in
  * (`DeepLinkDeps`, wired in `deepLinks.ts`), so the rules are testable under `bun test`.
  *
- * - `ghostex://voice` opens the voice screen (the "Voice mode on" notification).
- * - A pairing link (`https://ghostex.dev/pair#…`) opens the scanner with it.
- * - `ghostex://session?machineId=…&sessionId=…[&title=…][&view=question]` opens the session as a tap in
+ * - `captain://voice` opens the voice screen (the "Voice mode on" notification).
+ * - A pairing link (`https://captain.invalid/pair#…`) opens the scanner with it.
+ * - `captain://session?machineId=…&sessionId=…[&title=…][&view=question]` opens the session as a tap in
  *   the Sessions list does: in its Chat View when it opens there, else its terminal (attached first).
  *   The Android persistent notification's rows, the agent notifications and the Live Activity's rows send it.
  *   A row of the Android persistent notification adds `source=notification`: its tap also marks the session's rows
@@ -27,8 +27,8 @@
 
 import { readPairingCode } from '../machines/pairingCodes';
 
-const SESSION_LINK = 'ghostex://session';
-const ACCOUNTS_LINK = 'ghostex://accounts';
+const SESSION_LINK = 'captain://session';
+const ACCOUNTS_LINK = 'captain://accounts';
 
 export type SessionLinkView = 'question';
 
@@ -48,7 +48,7 @@ export function accountsDeepLink(machineId?: string): string {
     : ACCOUNTS_LINK;
 }
 
-/** Parses `ghostex://accounts[?machineId=...]`, or null for any other link. */
+/** Parses `captain://accounts[?machineId=...]`, or null for any other link. */
 export function parseAccountsLink(url: string): { machineId: string | null } | null {
   if (url !== ACCOUNTS_LINK && !url.startsWith(`${ACCOUNTS_LINK}?`) && !url.startsWith(`${ACCOUNTS_LINK}/`)) {
     return null;
@@ -83,7 +83,7 @@ function queryParam(url: string, name: string): string | null {
   }
 }
 
-/** The session a `ghostex://session` link names, or null for any other link or one without both ids. */
+/** The session a `captain://session` link names, or null for any other link or one without both ids. */
 export function parseSessionLink(url: string): SessionLink | null {
   if (!url.startsWith(SESSION_LINK)) return null;
   const machineId = queryParam(url, 'machineId') ?? '';
@@ -159,7 +159,7 @@ export type DeepLinkDeps = {
       | { name: 'ScanCode'; url: string },
     current?: () => boolean,
   ): void;
-  /** The computer to show when `ghostex://accounts` carries no `machineId` (selected or first enabled computer). */
+  /** The computer to show when `captain://accounts` carries no `machineId` (selected or first enabled computer). */
   defaultMachineId?(): string | undefined;
   /** Runs `retry` again shortly (stores hydrate within moments of launch). */
   later(retry: () => void): void;
@@ -313,7 +313,7 @@ export function handleDeepLink(
   opening?: () => boolean,
 ): void {
   if (url === null) return;
-  if (url.startsWith('ghostex://voice')) {
+  if (url.startsWith('captain://voice')) {
     deps.navigate({ name: 'Voice' });
     return;
   }

@@ -17,7 +17,7 @@ import { hydrateProjectIcons } from '../inventory/projectIcons';
 import { AppState, type AppStateStatus } from 'react-native';
 
 import { Platform } from 'react-native';
-import { GhostexNative } from '../../modules/ghostex-native/src';
+import { CaptainNative } from '../../modules/captain-native/src';
 import { INVENTORY_POLL_INTERVAL_MS, useInventoryStore } from '../inventory/store';
 import { startSummaryRefresh } from '../inventory/summaryRefresh';
 import { selectedMachine, useMachinesStore } from '../machines/store';
@@ -52,8 +52,8 @@ export function initAppLifecycle(): void {
     last = next;
     if (next === 'active' && cameFromBackground) handleAppBecameActive();
   });
-  if (networkChangesHeard(Platform.OS, GhostexNative)) {
-    GhostexNative.addListener('onNetworkChanged', () => {
+  if (networkChangesHeard(Platform.OS, CaptainNative)) {
+    CaptainNative.addListener('onNetworkChanged', () => {
       logAppEvent('App: the network changed');
       recoverConnections('the network changed');
     });

@@ -5,7 +5,7 @@
  * bar or the layer shows while the pill is held. Agent bindings are persisted by the agent-hotkeys settings store.
  */
 
-import type { KeyModifiers, TerminalKey } from '../../../modules/ghostex-native/src';
+import type { KeyModifiers, TerminalKey } from '../../../modules/captain-native/src';
 import {
   formatAgentHotkeySteps,
   type AgentHotkey,

@@ -15,7 +15,7 @@
 
 import { Platform } from 'react-native';
 
-import { GhostexNative } from '../../modules/ghostex-native/src';
+import { CaptainNative } from '../../modules/captain-native/src';
 import { logAppEvent } from '../app/appLog';
 import { enabledMachines, useMachinesStore } from '../machines/store';
 import { useSettingsStore } from '../settings/store';
@@ -23,7 +23,7 @@ import { showAlert } from '../components/common/dialog/alert';
 
 export const PAIRING_ASK_TITLE = 'Get a ping when an agent needs you';
 export const PAIRING_ASK_BODY =
-  'Ghostex can tell you when an agent finishes or has a question, even while the app is closed. You can change it later in Settings > Notifications.';
+  'Captain can tell you when an agent finishes or has a question, even while the app is closed. You can change it later in Settings > Notifications.';
 
 let showing = false;
 let installed = false;
@@ -65,7 +65,7 @@ function ask(askIos: () => Promise<void>): void {
         showing = false;
         remember();
         if (Platform.OS === 'android') {
-          void GhostexNative.requestNotificationPermission().catch((error: unknown) => {
+          void CaptainNative.requestNotificationPermission().catch((error: unknown) => {
             logAppEvent(`Notifications: the Android permission ask failed (${String(error).slice(0, 80)})`);
           });
         } else {

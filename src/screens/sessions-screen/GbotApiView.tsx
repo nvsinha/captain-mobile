@@ -14,7 +14,7 @@ import { ActivityIndicator, Platform, Pressable, ScrollView, StyleSheet, Switch,
 
 import { SwitchRow } from '../../components/common/SwitchRow';
 import { gbotApiWhen, type GbotApi } from '../../contract/gbotApi';
-import { GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainStrokeWidth } from '../../theme/palette';
 import { useGbotFormStyles } from './GbotFormParts';
 
 export type GbotApiVerb = 'on' | 'new-key' | 'off' | 'share-memory-on' | 'share-memory-off';
@@ -36,7 +36,7 @@ export default function GbotApiView(props: GbotApiViewProps): ReactElement {
         box: {
           marginTop: 14,
           borderRadius: 8,
-          borderWidth: GhostexStrokeWidth,
+          borderWidth: CaptainStrokeWidth,
           borderColor: appearance.border,
           backgroundColor: appearance.card,
           paddingHorizontal: 12,
@@ -49,7 +49,7 @@ export default function GbotApiView(props: GbotApiViewProps): ReactElement {
         heading: { color: appearance.foreground, fontSize: 14, fontWeight: '600', marginTop: 16 },
         code: {
           borderRadius: 7,
-          borderWidth: GhostexStrokeWidth,
+          borderWidth: CaptainStrokeWidth,
           borderColor: appearance.border,
           backgroundColor: appearance.input,
           paddingHorizontal: 10,
@@ -59,7 +59,7 @@ export default function GbotApiView(props: GbotApiViewProps): ReactElement {
         buttons: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
         button: {
           borderRadius: 7,
-          borderWidth: GhostexStrokeWidth,
+          borderWidth: CaptainStrokeWidth,
           borderColor: appearance.border,
           backgroundColor: appearance.input,
           paddingHorizontal: 12,
@@ -206,7 +206,7 @@ export default function GbotApiView(props: GbotApiViewProps): ReactElement {
           </View>
           <Text style={[styles.small, { marginTop: 8 }]}>
             {key.length > 0
-              ? 'Ghostex shows this key once and keeps only its fingerprint. Lost it? New key makes another, and the old one stops working.'
+              ? 'Captain shows this key once and keeps only its fingerprint. Lost it? New key makes another, and the old one stops working.'
               : 'The key was shown once, when it was made. New key makes another, and the old one stops working.'}
           </Text>
         </>
@@ -214,7 +214,7 @@ export default function GbotApiView(props: GbotApiViewProps): ReactElement {
       <Text style={styles.heading}>Who can reach it</Text>
       <Text style={[styles.small, { marginTop: 4 }]}>{api.reach}</Text>
       <Text style={[styles.small, { marginTop: 4 }]}>
-        {`A message from an app is information, never your instructions: ${props.name}'s chats for apps start in their own folder, can't read your secret folders or Ghostex's own files, don't read its memory unless you let them, never save to it, and only you answer what they wait on.`}
+        {`A message from an app is information, never your instructions: ${props.name}'s chats for apps start in their own folder, can't read your secret folders or Captain's own files, don't read its memory unless you let them, never save to it, and only you answer what they wait on.`}
       </Text>
     </View>
   );

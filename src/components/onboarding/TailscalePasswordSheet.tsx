@@ -13,7 +13,7 @@ import { StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { ScanCopy } from '../../copy';
 import { tailscaleCodeAddress, type TailscaleCode } from '../../machines/pairingCodes';
-import { GhostexRadii, GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainRadii, CaptainStrokeWidth } from '../../theme/palette';
 import BottomSheet from '../common/BottomSheet';
 import { LockGlyph, ShieldGlyph } from './SetupIcons';
 import { SetupButton, SetupRow, SetupRows, useSetupText } from './SetupPrimitives';
@@ -129,8 +129,8 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
   inputRow: {
     height: 42,
     paddingHorizontal: 12,
-    borderRadius: GhostexRadii.control,
-    borderWidth: GhostexStrokeWidth,
+    borderRadius: CaptainRadii.control,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     backgroundColor: appearance.background,
     flexDirection: 'row',

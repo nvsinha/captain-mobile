@@ -6,7 +6,7 @@
 
 import { StyleSheet } from 'react-native';
 
-import { GhostexRadii, GhostexStrokeWidth, mixHexColors } from '../theme/palette';
+import { CaptainRadii, CaptainStrokeWidth, mixHexColors } from '../theme/palette';
 import { readableSecondaryText } from '../theme/sidebarAppearance';
 import { useAppearance, type Appearance } from '../theme/useAppearance';
 
@@ -33,7 +33,7 @@ function createFindStyles(appearance: Appearance) {
       paddingTop: 8,
       paddingBottom: 6,
       gap: 8,
-      borderBottomWidth: GhostexStrokeWidth,
+      borderBottomWidth: CaptainStrokeWidth,
       borderBottomColor: appearance.border,
     },
     field: {
@@ -42,9 +42,9 @@ function createFindStyles(appearance: Appearance) {
       alignItems: 'center',
       gap: 8,
       paddingHorizontal: 12,
-      borderRadius: GhostexRadii.input,
+      borderRadius: CaptainRadii.input,
       backgroundColor: appearance.input,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
     },
     input: {
@@ -64,8 +64,8 @@ function createFindStyles(appearance: Appearance) {
       alignItems: 'center',
       gap: 6,
       paddingHorizontal: 10,
-      borderRadius: GhostexRadii.control,
-      borderWidth: GhostexStrokeWidth,
+      borderRadius: CaptainRadii.control,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
     },
     chipGrow: {
@@ -106,7 +106,7 @@ function createFindStyles(appearance: Appearance) {
       gap: 4,
       paddingLeft: 10,
       paddingVertical: 8,
-      borderRadius: GhostexRadii.row,
+      borderRadius: CaptainRadii.row,
     },
     rowPressed: {
       backgroundColor: appearance.cardActive,
@@ -163,9 +163,9 @@ function createFindStyles(appearance: Appearance) {
       bottom: 10,
       paddingHorizontal: 10,
       paddingVertical: 4,
-      borderRadius: GhostexRadii.pill,
+      borderRadius: CaptainRadii.pill,
       backgroundColor: appearance.card,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
     },
     countText: {
@@ -176,7 +176,7 @@ function createFindStyles(appearance: Appearance) {
     notice: {
       paddingHorizontal: 14,
       paddingVertical: 9,
-      borderTopWidth: GhostexStrokeWidth,
+      borderTopWidth: CaptainStrokeWidth,
       borderTopColor: appearance.border,
       backgroundColor: appearance.card,
     },
@@ -211,9 +211,9 @@ function createFindStyles(appearance: Appearance) {
       height: 40,
       paddingHorizontal: 12,
       marginBottom: 8,
-      borderRadius: GhostexRadii.input,
+      borderRadius: CaptainRadii.input,
       backgroundColor: appearance.input,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
       color: appearance.foreground,
       fontSize: 15,
@@ -224,7 +224,7 @@ function createFindStyles(appearance: Appearance) {
       alignItems: 'center',
       gap: 10,
       paddingHorizontal: 10,
-      borderRadius: GhostexRadii.row,
+      borderRadius: CaptainRadii.row,
     },
     sheetRowPressed: {
       backgroundColor: appearance.cardActive,

@@ -8,12 +8,12 @@
  *
  * CDXC:Mobile 2026-10-08 DECISION:
  * User picked "Phone: one warm connection" from the chat-open report: each chat request was its
- * own SSH exec + login shell + `ghostex` CLI + HTTP call, with only 3 SSH command slots per
+ * own SSH exec + login shell + `captain` CLI + HTTP call, with only 3 SSH command slots per
  * computer. Hard rule: "pls dont break things for users who set default to terminal at all". So
  * chat traffic (reads, the live stream, sends, prompt answers) rides one socket and plain HTTP over
  * an SSH port forward, which leaves the SSH command slots to
  * inventory and terminals; the terminal attach path is untouched. Old computers keep the exec path
- * (`transport.ts`): the handshake is `ghostex server endpoint` (missing verb or another wire
+ * (`transport.ts`): the handshake is `captain server endpoint` (missing verb or another wire
  * protocol means old) plus the forward's own probe (an sshd that refuses forwarding), decided
  * before any chat request is sent, never by a request failing first.
  *
@@ -27,7 +27,7 @@
 
 import { AppState, type AppStateStatus } from 'react-native';
 
-import { GhostexNative } from '../../../modules/ghostex-native/src';
+import { CaptainNative } from '../../../modules/captain-native/src';
 import { ensureConnected } from '../../inventory/client';
 import type { MachineConnectionTarget } from '../../machines/credentials';
 import { machineNameById } from '../../machines/store';
@@ -67,9 +67,9 @@ const RECONNECT_DELAYS_MS = [500, 1_000, 2_000];
 const BACKGROUND_RECONNECT_DELAYS_MS = [2_000, 5_000, 15_000, 30_000];
 /** Opens that failed in a row before the endpoint is asked for again (port or token may have moved). */
 const FAILED_OPENS_BEFORE_RECHECK = 3;
-/** How long an older Ghostex is taken at its word before the handshake runs again (it may update). */
+/** How long an older Captain is taken at its word before the handshake runs again (it may update). */
 const LEGACY_RECHECK_MS = 10 * 60_000;
-/** How long "Ghostex is not answering" is kept before the handshake runs again. */
+/** How long "Captain is not answering" is kept before the handshake runs again. */
 const UNAVAILABLE_RECHECK_MS = 5_000;
 /** A handshake the computer was too busy to answer (out of channels) is asked again this soon. */
 const BUSY_RECHECK_MS = 1_500;
@@ -133,22 +133,22 @@ const LEDGER_SEND_METHODS = new Set(['sendSessionChatMessage', 'queueSessionChat
  * (`machineName`), never a Java exception.
  */
 export function unreachableMessage(computer: string): string {
-  return `Couldn't reach Ghostex on ${computer}; try again in a moment.`;
+  return `Couldn't reach Captain on ${computer}; try again in a moment.`;
 }
 function timeoutMessage(computer: string): string {
-  return `Ghostex on ${computer} didn't answer in time.`;
+  return `Captain on ${computer} didn't answer in time.`;
 }
 
 /**
- * How this computer's chat traffic travels: `socket` (the warm link), `legacy` (an older Ghostex, or
+ * How this computer's chat traffic travels: `socket` (the warm link), `legacy` (an older Captain, or
  * an sshd that refuses forwarding: one SSH exec per request), or `unavailable` (the handshake could
- * not finish, usually because Ghostex is not running; requests use exec until it is asked again).
+ * not finish, usually because Captain is not running; requests use exec until it is asked again).
  */
 export type ChatRoute = 'socket' | 'legacy' | 'unavailable';
 
 /**
  * `sendLedger`: the daemon advertised `sendRequestLedger`, so a send may be retried under its id.
- * `capabilities`: everything `ghostex server endpoint` listed (`voiceAgent` gates Voice mode).
+ * `capabilities`: everything `captain server endpoint` listed (`voiceAgent` gates Voice mode).
  */
 type Endpoint = {
   port: number;
@@ -342,7 +342,7 @@ class ChatMachineLink {
       if (resumed && this.socket !== null) this.checkResumedSocket();
       else this.reconnectNow();
     });
-    GhostexNative.addListener('onConnectionState', (event) => {
+    CaptainNative.addListener('onConnectionState', (event) => {
       if (event.machineId !== this.machine.id || event.state !== 'connected') return;
       // A new SSH connection means the old forward, and any socket riding it, is gone.
       if (this.socket !== null) this.replaceSocket();
@@ -585,7 +585,7 @@ class ChatMachineLink {
       const localPort =
         endpoint.box !== undefined
           ? await boxForward(this.machine.id, endpoint.box)
-          : (await GhostexNative.startPortForward(this.machine.id, endpoint.port, GXSERVER_FORWARD_HOST)).localPort;
+          : (await CaptainNative.startPortForward(this.machine.id, endpoint.port, GXSERVER_FORWARD_HOST)).localPort;
       const response = await fetch(`http://127.0.0.1:${localPort}/api/health`, { signal: controller.signal });
       await response.text();
       return true;
@@ -632,7 +632,7 @@ class ChatMachineLink {
       if (answer.kind === 'failed') return { route: 'unavailable' };
       // A computer on another wire protocol keeps the exec path, whose CLI speaks its own daemon's.
       if (answer.protocolVersion !== PROTOCOL_VERSION) return { route: 'legacy' };
-      const forward = await GhostexNative.startPortForward(this.machine.id, answer.port, GXSERVER_FORWARD_HOST);
+      const forward = await CaptainNative.startPortForward(this.machine.id, answer.port, GXSERVER_FORWARD_HOST);
       // Once per connection (a new one runs this handshake again): the computer's version, for the log only.
       void readGxserverVersion(this.machine.id, forward.localPort);
       const sendLedger = answer.capabilities.includes('sendRequestLedger');
@@ -717,7 +717,7 @@ class ChatMachineLink {
       if (state.kind === 'socket') {
         this.state = { kind: 'unknown' };
         if (state.endpoint.box !== undefined) await closeBoxForward(this.machine.id, state.endpoint.box);
-        else await GhostexNative.stopPortForward(this.machine.id, state.endpoint.port).catch(() => undefined);
+        else await CaptainNative.stopPortForward(this.machine.id, state.endpoint.port).catch(() => undefined);
       }
       if (!isCloudBoxMachineId(this.machine.id)) {
         await ensureConnected(this.machine, { verify: true, reason: 'the chat link repair' }).catch(() => undefined);
@@ -761,7 +761,7 @@ class ChatMachineLink {
     }
     await ensureConnected(this.machine);
     try {
-      const { localPort } = await GhostexNative.startPortForward(this.machine.id, endpoint.port, GXSERVER_FORWARD_HOST);
+      const { localPort } = await CaptainNative.startPortForward(this.machine.id, endpoint.port, GXSERVER_FORWARD_HOST);
       return localPort;
     } catch (error) {
       // Nothing listens on the old port: gxserver is down or moved.
@@ -872,7 +872,7 @@ class ChatMachineLink {
         // Answered below.
       }
       if (envelope === null) {
-        const message = `Ghostex on ${machineNameById(this.machine.id)} sent an answer the phone couldn't read.`;
+        const message = `Captain on ${machineNameById(this.machine.id)} sent an answer the phone couldn't read.`;
         return { kind: 'answered', answer: { error: { code: null, message, endpoint } } };
       }
       if (envelope.ok === false) {
@@ -881,7 +881,7 @@ class ChatMachineLink {
           message:
             typeof envelope.message === 'string'
               ? envelope.message
-              : "Ghostex on the computer couldn't do that. Try again.",
+              : "Captain on the computer couldn't do that. Try again.",
           endpoint,
           approval:
             typeof envelope.approval === 'object' && envelope.approval !== null
@@ -897,7 +897,7 @@ class ChatMachineLink {
       if (!response.ok || envelope.ok !== true) {
         // CDXC:Notices 2026-11-06: no program name or HTTP code in the chat (Q1410, Q1412).
         console.warn(`[machine-link] ${endpoint} answered HTTP ${response.status}`);
-        const message = "Ghostex on the computer didn't answer properly. Check that it's open there, then try again.";
+        const message = "Captain on the computer didn't answer properly. Check that it's open there, then try again.";
         return { kind: 'answered', answer: { error: { code: null, message, endpoint } } };
       }
       return { kind: 'answered', answer: { result: envelope.result ?? null, error: null } };

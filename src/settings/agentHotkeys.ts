@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 
-import type { KeyModifiers, TerminalKey } from '../../modules/ghostex-native/src/GhostexNative.types';
+import type { KeyModifiers, TerminalKey } from '../../modules/captain-native/src/CaptainNative.types';
 
 const AGENT_HOTKEYS_STORAGE_KEY = 'agentHotkeys.v1';
 

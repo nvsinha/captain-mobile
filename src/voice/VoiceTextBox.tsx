@@ -9,7 +9,7 @@ import { useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Glyph } from '../chat/native/transcript/icons';
-import { GhostexRadii } from '../theme/palette';
+import { CaptainRadii } from '../theme/palette';
 import { useAppearance, type Appearance } from '../theme/useAppearance';
 import { sendVoiceText, useVoiceStore } from './conversation';
 
@@ -87,7 +87,7 @@ const createStyles = (appearance: Appearance) =>
       alignItems: 'flex-end',
       gap: 8,
       backgroundColor: appearance.card,
-      borderRadius: GhostexRadii.section,
+      borderRadius: CaptainRadii.section,
       paddingLeft: 14,
       paddingRight: 6,
       paddingVertical: 6,

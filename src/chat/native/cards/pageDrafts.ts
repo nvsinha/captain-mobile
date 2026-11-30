@@ -9,12 +9,12 @@
  * The user typed answers to every question of a page on the phone over Tailscale while the link
  * reconnected; the page's drafts could not land, Send said "Failed to fetch", and closing the page
  * lost the text. The page keeps retrying its drafts and send itself (server/src/visual_pages/theme.rs)
- * and the forward keeps its phone port (GhostexPortForward.kt), but a page that is closed while the
+ * and the forward keeps its phone port (CaptainPortForward.kt), but a page that is closed while the
  * link is down takes its unsaved text with it, since its WebView goes and a page has no storage of its
  * own; this map is where that text waits.
  */
 
-import { GhostexNative } from '../../../../modules/ghostex-native/src';
+import { CaptainNative } from '../../../../modules/captain-native/src';
 import type { MachineConnectionTarget } from '../../../machines/credentials';
 import { openComputerForward, type ComputerAddress } from '../../../webPreview/machineLinks';
 import { localPreviewUrl } from '../../../webPreview/urls';
@@ -62,7 +62,7 @@ export async function sendUnsavedDraft(machineId: string, pageId: string): Promi
   }
 }
 
-GhostexNative.addListener('onConnectionState', (event) => {
+CaptainNative.addListener('onConnectionState', (event) => {
   if (event.state !== 'connected') return;
   for (const entry of [...unsavedDrafts.values()]) {
     if (entry.machine.id === event.machineId) void sendUnsavedDraft(entry.machine.id, entry.pageId);

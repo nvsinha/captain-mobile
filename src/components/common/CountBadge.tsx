@@ -20,7 +20,7 @@ export type CountBadgeProps = {
 
 /**
  * Shared soft count circle badge: a perfect circle for 1 digit, widening into a rounded
- * rectangle for 2+ digits, matching Ghostex's dark and light themes.
+ * rectangle for 2+ digits, matching Captain's dark and light themes.
  */
 export function CountBadge({
   count,

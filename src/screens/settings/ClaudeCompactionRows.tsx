@@ -11,7 +11,7 @@
  * per-agent page, so they are a Claude Code section of Settings › Chat for the picked computer
  * (the selected one first). Only above showed only while the switch was on (the rule in AGENTS.md)
  * until 2026-11-14 (Q3239): renamed Compact chats above, it shows always, since it also sets the size
- * Ghostex compacts at before carrying a session on (server/src/carry_on_compaction.rs). A computer whose Ghostex is older answers `notFound`: the section says to update it.
+ * Captain compacts at before carrying a session on (server/src/carry_on_compaction.rs). A computer whose Captain is older answers `notFound`: the section says to update it.
  * SEE-ALSO: server/src/agents/claude_idle_compaction.rs (where the user's decision is),
  * apps/desktop/src/app/window/settings_modal/tabs/agents/claude_context.rs.
  */
@@ -57,10 +57,10 @@ type OnlyAbove = (typeof ONLY_ABOVE_OPTIONS)[number]['value'];
 type Values = {
   claudeIdleCompaction: boolean;
   claudeIdleCompactAbove: OnlyAbove;
-  /** Null: the computer's Ghostex predates the switch, so the row is not shown. */
+  /** Null: the computer's Captain predates the switch, so the row is not shown. */
   offerCompactBeforeSending: boolean | null;
   claudeOneHourPromptCache: boolean;
-  /** Null: the computer's Ghostex predates the switch, so the row is not shown. */
+  /** Null: the computer's Captain predates the switch, so the row is not shown. */
   compactWorkersBeforeReturn: boolean | null;
 };
 
@@ -77,7 +77,7 @@ async function readValues(machine: MachineRecord): Promise<Loaded> {
       kind: 'failed',
       message:
         answer.error.code === 'notFound'
-          ? `Update Ghostex on ${machineDisplayLabel(machine)} to change these from the phone.`
+          ? `Update Captain on ${machineDisplayLabel(machine)} to change these from the phone.`
           : answer.error.message,
     };
   }
@@ -176,10 +176,10 @@ export function ClaudeCompactionRows() {
             value={loaded.values.claudeIdleCompaction}
             onValueChange={(next) => change({ claudeIdleCompaction: next })}
           />
-          {/* Shown always: the size also decides which sessions Ghostex compacts before carrying them on
+          {/* Shown always: the size also decides which sessions Captain compacts before carrying them on
               (CDXC:AgentProviders 2026-11-14 in server/src/carry_on_compaction.rs, Q3239). */}
           <Caption>
-            Compact chats above: the size at which Claude Code compacts an idle chat, and Ghostex offers to compact
+            Compact chats above: the size at which Claude Code compacts an idle chat, and Captain offers to compact
             before sending or compacts a session before carrying it on after a restart or a usage-limit reset.
           </Caption>
           <SegmentedRow

@@ -1,5 +1,5 @@
 /**
- * A GBot's memory as `ghostex gbots memory show --json` answers it (server/src/gbots/memory/ops.rs `show`): MEMORY.md
+ * A GBot's memory as `captain gbots memory show --json` answers it (server/src/gbots/memory/ops.rs `show`): MEMORY.md
  * with how full it is against what loads at the start of a chat (200 lines, 24 KB), what else loads, the topic notes,
  * the daily log and the journal of changes.
  * SEE-ALSO: the desktop's window/gbot_settings_modal/memory_model.rs (the same answer, parsed for the Memory tab).

@@ -70,13 +70,13 @@ export async function computerFileLinkPath(
   if (error !== null) {
     // A computer from before one-file links answers that it has no such action.
     if (relative === null && /unsupported files action/iu.test(error)) {
-      throw new Error(`Update Ghostex on the computer to open files outside the project on the phone: ${remotePath}`);
+      throw new Error(`Update Captain on the computer to open files outside the project on the phone: ${remotePath}`);
     }
     throw new Error(error);
   }
   const linkPath = ((answer.result ?? {}) as Record<string, unknown>).linkPath;
   if (typeof linkPath !== 'string' || !linkPath.startsWith('/')) {
-    throw new Error('Update Ghostex on the computer to open its files on the phone.');
+    throw new Error('Update Captain on the computer to open its files on the phone.');
   }
   return linkPath;
 }
@@ -96,8 +96,8 @@ export async function computerFileUrl(
 }
 
 /**
- * The gxserver path of the Ghostex page an HTML file declares itself to be
- * (`<meta name="ghostex-page" content="v2">`): the page served with the page kit, as `ghostex show`
+ * The gxserver path of the Captain page an HTML file declares itself to be
+ * (`<meta name="captain-page" content="v2">`): the page served with the page kit, as `captain show`
  * publishes it (`openPage`, server/src/visual_pages/file_page.rs). Null for any other HTML file, for
  * a viewer opened without its project, and for a computer from before `openPage`: the file then opens
  * as it is.

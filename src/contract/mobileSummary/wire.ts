@@ -1,15 +1,15 @@
 /**
- * The wire types: what `ghostex sessions --json --mobile-summary` emits (everything but sessionId is optional).
+ * The wire types: what `captain sessions --json --mobile-summary` emits (everything but sessionId is optional).
  * Part of the mobile summary contract (`./index.ts`).
  */
 
 import type {
-  GhostexAgentLauncher,
-  GhostexProject,
-  GhostexQuickAction,
-  GhostexRecentProject,
-  GhostexSessionActions,
-  GhostexWorkspaceGroups,
+  CaptainAgentLauncher,
+  CaptainProject,
+  CaptainQuickAction,
+  CaptainRecentProject,
+  CaptainSessionActions,
+  CaptainWorkspaceGroups,
 } from './model';
 
 // ---------------------------------------------------------------------------
@@ -56,7 +56,7 @@ export type MobileSummaryWireSession = {
   sortOrder?: number;
   /** gxserver's `sidebarOrder`: where a pinned session was dragged to, one number across projects. */
   sidebarOrder?: number;
-  /** Prompts held in this session's Ghostex queue; absent/0 hides the badge. */
+  /** Prompts held in this session's Captain queue; absent/0 hides the badge. */
   queuedPromptCount?: number;
   /** How many of those failed to deliver; absent/0 keeps the badge yellow. */
   queuedPromptFailedCount?: number;
@@ -154,18 +154,18 @@ export type MobileSummaryWireSession = {
   quotaWaitState?: 'blocked' | 'waiting' | null;
   /** When a snoozed session wakes; absent when it is not snoozed. */
   snoozedUntil?: string;
-  actions?: Partial<GhostexSessionActions>;
+  actions?: Partial<CaptainSessionActions>;
 };
 
 export type MobileSummaryWireRoot = {
   sessions: MobileSummaryWireSession[];
-  projects?: GhostexProject[];
-  recentProjects?: GhostexRecentProject[];
-  agents?: GhostexAgentLauncher[];
-  quickActionsByProject?: Record<string, GhostexQuickAction[]>;
+  projects?: CaptainProject[];
+  recentProjects?: CaptainRecentProject[];
+  agents?: CaptainAgentLauncher[];
+  quickActionsByProject?: Record<string, CaptainQuickAction[]>;
   /** The computer's Global Actions, in its saved order; absent from a computer that predates them. */
-  globalQuickActions?: GhostexQuickAction[];
-  workspaceGroups?: GhostexWorkspaceGroups;
+  globalQuickActions?: CaptainQuickAction[];
+  workspaceGroups?: CaptainWorkspaceGroups;
   /** Server-normalized colored "Group N" overlay: {order, collections}. */
   sidebarProjectCollections?: unknown;
   /** Server-normalized saved sidebar filters: {order, spaces}. */

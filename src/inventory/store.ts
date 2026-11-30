@@ -12,7 +12,7 @@ import { create } from 'zustand';
 
 import { reportClientHello } from '../analytics/clientHello';
 import { logAppEvent } from '../app/appLog';
-import { withoutGlobalQuickActions, type GhostexMobileSummary } from '../contract/mobileSummary';
+import { withoutGlobalQuickActions, type CaptainMobileSummary } from '../contract/mobileSummary';
 import { hasPassword } from '../machines/credentials';
 import { reconnectMachine, replacedByPhoneSince } from '../remote/connection';
 import { dialWaitMs } from '../remote/dialBackoff';
@@ -58,9 +58,9 @@ function waitingOutBusy(machineId: string): boolean {
   return backoff !== undefined && Date.now() < backoff.until;
 }
 /**
- * While a computer's Ghostex is not answering, its list is read again this soon rather than on the
+ * While a computer's Captain is not answering, its list is read again this soon rather than on the
  * next 5 s poll (CDXC:Sidebar 2026-10-08 in `packages/gx-core/src/sidebar_view/daemon_wait.rs`):
- * the user asked every client to retry every 2 seconds until Ghostex is there. Only while the
+ * the user asked every client to retry every 2 seconds until Captain is there. Only while the
  * summary poll runs, and one pending retry per machine.
  */
 const NOT_ANSWERING_RETRY_MS = 2000;
@@ -69,15 +69,15 @@ const REREAD_AFTER_REPLACE_MS = 500;
 const notAnsweringRetries = new Map<string, ReturnType<typeof setTimeout>>();
 /** Machines whose next refresh must be read after the caller's change (`refreshMachineFresh`). */
 const freshReads = new Set<string>();
-/** When each machine's Ghostex stopped answering, for the "taking longer than usual" line. */
+/** When each machine's Captain stopped answering, for the "taking longer than usual" line. */
 const notAnsweringSince = new Map<string, number>();
 const NOT_ANSWERING_LONG_MS = 30_000;
 
 export type MachineInventory = {
   /** Rendered summary: latest server state with pending mutations applied. */
-  summary: GhostexMobileSummary | null;
+  summary: CaptainMobileSummary | null;
   /** Latest unmodified summary received from the connected machine. */
-  serverSummary: GhostexMobileSummary | null;
+  serverSummary: CaptainMobileSummary | null;
   /** Summarized failure copy (sessions-drawer.md §5), null when healthy. */
   lastError: string | null;
   /** Why `lastError` happened (native error code first, message second); null when healthy. */
@@ -159,9 +159,9 @@ type InventoryState = {
  * its own sidebar settings (settingsSync/sidebarOrganization.ts), so every list rule reads the synced value.
  */
 function applyOptimisticMutations(
-  serverSummary: GhostexMobileSummary,
+  serverSummary: CaptainMobileSummary,
   pending: readonly PendingInventoryMutation[],
-): GhostexMobileSummary {
+): CaptainMobileSummary {
   return organizeSummary(applyMutations(serverSummary, pending));
 }
 
@@ -172,9 +172,9 @@ function applyOptimisticMutations(
  * (the terminal screen, its chat's links) re-renders for any change to any other session, and for none at all.
  */
 export function keepUnchanged(
-  previous: GhostexMobileSummary | null | undefined,
-  next: GhostexMobileSummary,
-): GhostexMobileSummary {
+  previous: CaptainMobileSummary | null | undefined,
+  next: CaptainMobileSummary,
+): CaptainMobileSummary {
   if (previous === null || previous === undefined || previous === next) return next;
   const reuse = <T>(before: readonly T[], after: T[], key: (item: T) => string): { items: T[]; all: boolean } => {
     const held = new Map(before.map((item) => [key(item), item]));
@@ -198,7 +198,7 @@ export function keepUnchanged(
   const projects = reuse(previous.projects, next.projects, (project) => project.projectId);
   const kept = { ...next, sessions: sessions.items, projects: projects.items };
   if (sessions.all && projects.all) {
-    const rest = (summary: GhostexMobileSummary): string =>
+    const rest = (summary: CaptainMobileSummary): string =>
       JSON.stringify({ ...summary, sessions: null, projects: null });
     if (rest(previous) === rest(next)) return previous;
   }
@@ -362,14 +362,14 @@ export const useInventoryStore = create<InventoryState>()((set, get) => {
           if (pairedAgain()) return;
           const failure = summarizeFailureDetailed(error, machineHasPassword);
           noteBusy(machine.id, failure.reasonCode === 'channelsBusy');
-          if (failure.reasonCode === 'ghostexNotAnswering') {
+          if (failure.reasonCode === 'captainNotAnswering') {
             const since = notAnsweringSince.get(machine.id) ?? Date.now();
             notAnsweringSince.set(machine.id, since);
             // The sessions list's own words; other actions keep the general not-answering line.
             failure.message =
               Date.now() - since >= NOT_ANSWERING_LONG_MS
-                ? FailureCopy.ghostexNotAnsweringLong
-                : FailureCopy.ghostexNotAnswering;
+                ? FailureCopy.captainNotAnsweringLong
+                : FailureCopy.captainNotAnswering;
           } else {
             notAnsweringSince.delete(machine.id);
           }
@@ -384,7 +384,7 @@ export const useInventoryStore = create<InventoryState>()((set, get) => {
             lastErrorCode: failure.reasonCode,
           });
           dropGlobalQuickActions(machine.id);
-          if (failure.reasonCode === 'ghostexNotAnswering' && get().polling && !notAnsweringRetries.has(machine.id)) {
+          if (failure.reasonCode === 'captainNotAnswering' && get().polling && !notAnsweringRetries.has(machine.id)) {
             notAnsweringRetries.set(
               machine.id,
               setTimeout(() => {

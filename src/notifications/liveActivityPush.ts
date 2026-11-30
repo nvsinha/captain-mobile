@@ -1,7 +1,7 @@
 /**
  * Hands the phone's Live Activity tokens to its one banner computer (`liveActivityPick.ts`), so the Lock Screen
  * banner stays current while the phone is locked: that computer builds the banner for itself and the computers
- * connected to it and sends it through Ghostex's push relay. Each pass (`sync`):
+ * connected to it and sends it through Captain's push relay. Each pass (`sync`):
  *
  * 1. Asks each enabled computer whose endpoint lists `liveActivityPush` for its status
  *    (`registerLiveActivity {action: 'status'}`: its server id, the computers it can read, whether it holds this

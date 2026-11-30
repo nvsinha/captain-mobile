@@ -5,7 +5,7 @@
 import type { RefObject } from 'react';
 import type { ViewInstance } from 'react-native';
 
-import type { WindowRect } from '../../../modules/ghostex-native/src/GhostexNative.types';
+import type { WindowRect } from '../../../modules/captain-native/src/CaptainNative.types';
 
 /** Measures the view behind `ref` and reports its window frame; nothing while it is not mounted. */
 export function measureInWindow(ref: RefObject<ViewInstance | null>, onFrame: (frame: WindowRect) => void): void {

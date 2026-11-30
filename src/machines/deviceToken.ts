@@ -8,7 +8,7 @@
  * computer's loopback gxserver the chat link uses anyway.
  */
 
-import { GhostexNative } from '../../modules/ghostex-native/src';
+import { CaptainNative } from '../../modules/captain-native/src';
 import {
   getDeviceApiToken,
   getDeviceTokenExpiresAt,
@@ -43,7 +43,7 @@ export async function freshDeviceToken(machineId: string, port: number, forwardH
   const deviceId = useMachinesStore.getState().machines.find((machine) => machine.id === machineId)?.deviceId;
   if (!deviceTokenNeedsRenewal(expiresAtMs, Date.now()) || !deviceId || !hasDeviceKey()) return token;
   try {
-    const { localPort } = await GhostexNative.startPortForward(machineId, port, forwardHost);
+    const { localPort } = await CaptainNative.startPortForward(machineId, port, forwardHost);
     const timestampMs = Date.now();
     const signature = await deviceKeySign(deviceTokenRenewPayload(deviceId, timestampMs));
     const controller = new AbortController();

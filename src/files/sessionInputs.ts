@@ -7,7 +7,7 @@
  * What the session is right now comes from the phone's tabs and the computer's session list (the inventory).
  */
 
-import { GhostexNative } from '../../modules/ghostex-native/src';
+import { CaptainNative } from '../../modules/captain-native/src';
 import { openRustChatHost } from '../chat/rust/host';
 import { useInventoryStore } from '../inventory/store';
 import { usePaneStore } from '../panes/store';
@@ -33,7 +33,7 @@ export function appSessionInputs(machineId: string, projectId: string): SessionI
       return true;
     },
     // Typed in as a paste (bracketed where the agent's input asks for it), no Enter: the prompt editor's insert.
-    pasteIntoTerminal: (session, text) => GhostexNative.sendText(session.sessionKey, text),
+    pasteIntoTerminal: (session, text) => CaptainNative.sendText(session.sessionKey, text),
     current: (session) => ({
       tab: useTerminalStore
         .getState()

@@ -1,12 +1,12 @@
 /**
  * Closed sessions for the Sessions search: fetching a computer's list and
- * bringing one back, both through the computer's own `ghostex` verbs
- * (server/src/ghostex_cli/previous_sessions.rs). Matching and order are in
+ * bringing one back, both through the computer's own `captain` verbs
+ * (server/src/captain_cli/previous_sessions.rs). Matching and order are in
  * ./sessionSearch.ts.
  */
 
-import { runGhostexCli } from '../components/sessions/cli';
-import { previousSessionsCommand, restorePreviousSessionCommand } from '../commands/ghostexCli';
+import { runCaptainCli } from '../components/sessions/cli';
+import { previousSessionsCommand, restorePreviousSessionCommand } from '../commands/captainCli';
 import type { MachineRecord } from '../machines/store';
 import {
   CLOSED_SESSIONS_VISIBLE_WINDOW_MS,
@@ -52,7 +52,7 @@ export async function searchClosedSessions(
   const chatMatches: ChatMatch[] = [];
   let cursor: string | undefined;
   for (let page = 0; page < MAX_WINDOW_PAGES; page += 1) {
-    const result = await runGhostexCli(
+    const result = await runCaptainCli(
       machine,
       previousSessionsCommand({
         query: trimmed,
@@ -84,7 +84,7 @@ export async function restoreClosedSession(
   machine: MachineRecord,
   session: ClosedSession,
 ): Promise<{ projectId: string; sessionId: string }> {
-  const result = await runGhostexCli(machine, restorePreviousSessionCommand(session.projectId, session.sessionId), {
+  const result = await runCaptainCli(machine, restorePreviousSessionCommand(session.projectId, session.sessionId), {
     timeoutMs: RESTORE_TIMEOUT_MS,
   });
   const sessionId = typeof result.json?.sessionId === 'string' ? result.json.sessionId.trim() : '';

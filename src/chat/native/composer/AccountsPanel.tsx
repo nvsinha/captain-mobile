@@ -43,7 +43,7 @@ export function AccountsPanel({ panel, onCommand }: { panel: JsonRecord; onComma
       <View style={styles.panel}>
         <Text style={styles.strong}>Current CLI login</Text>
         <Text style={styles.paragraph}>
-          Add your account to see usage and reset times in Ghostex, even if you only use one account.
+          Add your account to see usage and reset times in Captain, even if you only use one account.
         </Text>
         <FilledButton label="Add account" onPress={() => onCommand({ type: 'openAccountsSettings' }, false)} />
       </View>

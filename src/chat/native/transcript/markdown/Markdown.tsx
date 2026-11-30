@@ -1,6 +1,6 @@
 /**
  * Draws one message body: the blocks `parse.ts` reads out of the core's marked Markdown, in the
- * React chat's prose styles (packages/core-ui/styles/chat.css, `.ghostex-chat-markdown`), the way
+ * React chat's prose styles (packages/core-ui/styles/chat.css, `.captain-chat-markdown`), the way
  * desktop's `rich_markdown.rs`, `markdown_style.rs`, `markdown_links.rs` and `code_block.rs` lay
  * them out. Links and file references dispatch `openMarkdownLink`, the action desktop sends.
  */
@@ -57,24 +57,24 @@ type InlineContext = {
   inlineCode: string;
   /** A table's body text: the row's running text colour. */
   body: string;
-  /** Where a `ghostex-issue:<n>` link goes, its number appended; null keeps it the `#<n>` text. */
+  /** Where a `captain-issue:<n>` link goes, its number appended; null keeps it the `#<n>` text. */
   issueLinkBase: string | null;
 };
 
 /**
- * The core writes each `#123` in prose as a link to `ghostex-issue:123` (gx-chat-core
+ * The core writes each `#123` in prose as a link to `captain-issue:123` (gx-chat-core
  * `transcript/issue_links.rs`, the rule desktop draws by too); the document's `issueLinkBase` says
  * where it goes, the project's GitHub issues, which GitHub forwards to a pull request.
  */
-const ISSUE_LINK_SCHEME = 'ghostex-issue:';
+const ISSUE_LINK_SCHEME = 'captain-issue:';
 
 /**
  * The core writes each hex colour in prose (`#ff8800`), and each code span that names one and
- * nothing else, as a link to `ghostex-color:<hex>` (gx-chat-core `transcript/hex_colors.rs`, the
+ * nothing else, as a link to `captain-color:<hex>` (gx-chat-core `transcript/hex_colors.rs`, the
  * rule desktop draws by too); the phone draws the colour's swatch before its words, which stay as
  * they were written. A colour in a fenced block or among other words in a code span is not marked.
  */
-const COLOR_LINK_SCHEME = 'ghostex-color:';
+const COLOR_LINK_SCHEME = 'captain-color:';
 
 /** A swatch's side: about 0.78 of the text's height, as the desktop sizes it (`swatch_side`). */
 const SWATCH_SIDE = 12;
@@ -92,7 +92,7 @@ function ColorSwatch({ hex }: { hex: string }) {
   );
 }
 
-/** The hex digits of a `ghostex-color:` link, or null for anything a swatch cannot draw. */
+/** The hex digits of a `captain-color:` link, or null for anything a swatch cannot draw. */
 function colorOfHref(href: string): string | null {
   if (!href.startsWith(COLOR_LINK_SCHEME)) return null;
   const hex = href.slice(COLOR_LINK_SCHEME.length);

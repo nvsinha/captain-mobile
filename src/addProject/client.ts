@@ -8,9 +8,9 @@ import { execRemoteCommand } from '../remote/commands';
  * (`createProjectDirectory`) use the machine's warm HTTP link when available
  * and degrade cleanly on older computers (HTTP 404 on `/api/projectPickerPlaces`
  * returns `null` with zero errors; older servers ignore `details: true`;
- * legacy SSH-only computers fall back to `ghostex browse-directories`).
+ * legacy SSH-only computers fall back to `captain browse-directories`).
  *
- * CLI-backed verbs do not reuse `components/sessions/cli.ts::runGhostexCli`
+ * CLI-backed verbs do not reuse `components/sessions/cli.ts::runCaptainCli`
  * because Add Project needs per-command exec timeouts (a clone outlives the
  * 20s inventory budget), the parsed JSON payload even when the CLI exits
  * non-zero (a failed clone job exits 1 while the RPC itself succeeded, and
@@ -28,8 +28,8 @@ import {
   discoverSourceControlCommand,
   lookupRepositoryCommand,
   type SourceControlLookupProvider,
-} from '../commands/ghostexCli';
-import { runGhostexCli } from '../components/sessions/cli';
+} from '../commands/captainCli';
+import { runCaptainCli } from '../components/sessions/cli';
 import { scanJsonObjects } from '../contract/mobileSummary';
 import { AddProjectCopy, FailureCopy } from '../copy';
 import { isDemoMachine } from '../demo/identity';
@@ -84,7 +84,7 @@ export type AddProjectBrowseEntry = {
   branch?: string;
   /** Detected main language from the folder's manifest files. */
   language?: string;
-  /** Registered Ghostex project id when this folder is already in Ghostex. */
+  /** Registered Captain project id when this folder is already in Captain. */
   projectId?: string;
 };
 
@@ -217,7 +217,7 @@ async function runAddProjectCli(
   if (!failed && json !== null) return json;
   const structured = structuredError(json);
   if (structured !== null) {
-    // `ghostex <unknown verb> --json` reports through the JSON envelope, and its
+    // `captain <unknown verb> --json` reports through the JSON envelope, and its
     // `error` carries the CLI's whole usage dump. That is an outdated machine,
     // not an error worth printing.
     throw new Error(isOutdatedMachineFailure(structured) ? FailureCopy.outdatedForFeature : structured);
@@ -344,7 +344,7 @@ function parseAddProjectPlaces(
 async function readDefaultProjectsFolder(machine: MachineConnectionTarget): Promise<string | null> {
   if (isCloudBoxMachineId(machine.id) || isDemoMachine(machine)) return null;
   try {
-    const result = await runGhostexCli(machine, 'ghostex settings get defaultProjectsFolder --json');
+    const result = await runCaptainCli(machine, 'captain settings get defaultProjectsFolder --json');
     const current = result.json?.current;
     if (typeof current !== 'string') return null;
     const trimmed = current.trim();
@@ -767,7 +767,7 @@ export async function cloneRepository(
   return { projectPath: readString(job.projectPath) };
 }
 
-/** Register a directory as a Ghostex project, creating it when asked. */
+/** Register a directory as a Captain project, creating it when asked. */
 export async function addProjectPath(
   machine: MachineConnectionTarget,
   path: string,

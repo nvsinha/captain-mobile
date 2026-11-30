@@ -1,7 +1,7 @@
 /**
  * GBot Settings > Department on the phone: which department the GBot is in (or none), whether it leads it, the
  * department's name and shared instructions with Save and Remove, and a new department the GBot moves into. Each
- * change runs at once as a `ghostex gbots` command, like the Routines tab, never waiting for the sheet's Save.
+ * change runs at once as a `captain gbots` command, like the Routines tab, never waiting for the sheet's Save.
  *
  * CDXC:GBots 2026-11-09 SEE-ALSO: the DECISION in apps/desktop/src/app/window/gbot_settings_modal/department.rs (the
  * desktop's same tab), server/src/gbots/departments.rs (who may change departments: you and Chief of Staff).
@@ -12,7 +12,7 @@ import { ActivityIndicator, Pressable, StyleSheet, Switch, Text, View } from 're
 
 import { SwitchRow } from '../../components/common/SwitchRow';
 import { departmentDetail, type GbotDepartment } from '../../contract/gbotDepartments';
-import { GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainStrokeWidth } from '../../theme/palette';
 import { GbotChoiceChips, GbotTextField, useGbotFormStyles } from './GbotFormParts';
 
 /** The tab's read: the departments, and where this GBot sits. */
@@ -46,7 +46,7 @@ export default function GbotDepartmentView(props: GbotDepartmentViewProps): Reac
         box: {
           marginTop: 14,
           borderRadius: 8,
-          borderWidth: GhostexStrokeWidth,
+          borderWidth: CaptainStrokeWidth,
           borderColor: appearance.border,
           backgroundColor: appearance.card,
           paddingHorizontal: 12,
@@ -60,7 +60,7 @@ export default function GbotDepartmentView(props: GbotDepartmentViewProps): Reac
         buttons: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 4 },
         button: {
           borderRadius: 7,
-          borderWidth: GhostexStrokeWidth,
+          borderWidth: CaptainStrokeWidth,
           borderColor: appearance.border,
           backgroundColor: appearance.input,
           paddingHorizontal: 12,
@@ -158,12 +158,12 @@ export default function GbotDepartmentView(props: GbotDepartmentViewProps): Reac
   );
   const leadNote =
     current === undefined
-      ? 'Ghostex AI hands it work.'
+      ? 'Captain AI hands it work.'
       : state.isLead
         ? `${props.name} hands ${current.name}'s GBots work and may change their instructions.`
         : current.leadName.length > 0
           ? `${current.leadName} leads ${current.name} and hands ${props.name} its work.`
-          : `${current.name} has no lead, so Ghostex AI hands its GBots work.`;
+          : `${current.name} has no lead, so Captain AI hands its GBots work.`;
   return (
     <View>
       {error !== null ? <Text style={form.error}>{error}</Text> : null}

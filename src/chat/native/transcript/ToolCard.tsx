@@ -174,7 +174,7 @@ export function ToolCard({ message }: { message: ProjectedMessage }) {
     <Animated.View
       layout={LinearTransition.duration(ENTER_MS)}
       // CDXC:SessionChat 2026-11-15 DECISION: User, picking Q3400 B on the event cards page
-      // (~/.local/share/agent-work/Ghostex/chat-event-cards/more-cards.html): closed, a tool call card
+      // (~/.local/share/agent-work/Captain/chat-event-cards/more-cards.html): closed, a tool call card
       // is the shared one-line card (the tools icon in the tile with a green check, or a red cross when
       // a call failed, the title in the card's type, the time, no chevron and no stack of round logos);
       // opened, today's rows. Tool call lines keep their look. Desktop `tool_card_shared_header`.

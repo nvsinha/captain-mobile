@@ -12,7 +12,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { GhostexNative, type KeyModifiers, type TerminalKey } from '../../../modules/ghostex-native/src';
+import { CaptainNative, type KeyModifiers, type TerminalKey } from '../../../modules/captain-native/src';
 import { useAgentHotkeysStore } from '../../settings/agentHotkeys';
 import { resolveExtraKeysLayout, useExtraKeysStore, type ResolvedExtraKey } from '../../settings/extraKeys';
 import { agentKeyPage, EXTRA_KEYS_PAGE, type KeyPageItem } from './keyBarPages';
@@ -106,7 +106,7 @@ export default function TerminalKeyBar({ sessionKey, agentId, onDismissKeyboard 
 
   const sendKey = useCallback(
     (key: TerminalKey, mods: KeyModifiers): void => {
-      void GhostexNative.sendKey(sessionKey, key, mods).catch(() => {
+      void CaptainNative.sendKey(sessionKey, key, mods).catch(() => {
         // The native entry may be closed/failed; overlays surface that state.
       });
     },
@@ -131,7 +131,7 @@ export default function TerminalKeyBar({ sessionKey, agentId, onDismissKeyboard 
     handOverPending.current = true;
     void (async () => {
       try {
-        if (!(await GhostexNative.focusTerminal(sessionKey))) {
+        if (!(await CaptainNative.focusTerminal(sessionKey))) {
           console.warn(`Terminal key bar: the terminal refused the keyboard focus for session ${sessionKey}.`);
         }
       } catch (error) {
@@ -146,7 +146,7 @@ export default function TerminalKeyBar({ sessionKey, agentId, onDismissKeyboard 
     if (editorText.length === 0) {
       sendKey('enter', {});
     } else {
-      void GhostexNative.sendText(sessionKey, editorText).catch(() => {
+      void CaptainNative.sendText(sessionKey, editorText).catch(() => {
         // The terminal state overlay owns connection errors.
       });
     }

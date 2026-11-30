@@ -1,7 +1,7 @@
 import { execRemoteCommand } from '../../remote/commands';
 /**
- * Remote Ghostex CLI action runner for the sessions drawer: wraps a builder
- * command from src/commands/ghostexCli.ts in the login shell, executes it over
+ * Remote Captain CLI action runner for the sessions drawer: wraps a builder
+ * command from src/commands/captainCli.ts in the login shell, executes it over
  * the machine's SSH client, and surfaces `{ok:false}` / non-zero exits as
  * summarized failure copy (sessions-drawer.md §5).
  */
@@ -35,7 +35,7 @@ function firstJsonObject(output: string): Record<string, unknown> | null {
  * own output, for a caller that must read what the computer said (New Coordinator's "created, but
  * its agent did not start") and for Details.
  */
-export class GhostexCliFailure extends Error {
+export class CaptainCliFailure extends Error {
   readonly raw: string;
 
   constructor(message: string, raw: string) {
@@ -45,11 +45,11 @@ export class GhostexCliFailure extends Error {
 }
 
 /**
- * Run a ghostex CLI command on the machine. Throws a `GhostexCliFailure` whose message is
+ * Run a captain CLI command on the machine. Throws a `CaptainCliFailure` whose message is
  * already summarized to the §5 failure copy when the command fails (non-zero
  * exit or `{ok:false}` payload), with the raw output kept apart.
  */
-export async function runGhostexCli(
+export async function runCaptainCli(
   machine: MachineConnectionTarget,
   command: string,
   options?: { timeoutMs?: number },
@@ -67,7 +67,7 @@ export async function runGhostexCli(
   } catch (error) {
     const raw = error instanceof Error ? error.message : String(error);
     const machineHasPassword = await hasPassword(machine.id);
-    throw new GhostexCliFailure(summarizeFailure(raw, machineHasPassword), raw);
+    throw new CaptainCliFailure(summarizeFailure(raw, machineHasPassword), raw);
   }
 }
 

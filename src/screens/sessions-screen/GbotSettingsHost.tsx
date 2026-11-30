@@ -1,5 +1,5 @@
 /**
- * GBot Settings for one GBot on one computer: the sheet (GbotSettingsSheet.tsx) wired to the `ghostex gbots` commands
+ * GBot Settings for one GBot on one computer: the sheet (GbotSettingsSheet.tsx) wired to the `captain gbots` commands
  * that read and save it. The sessions list opens it from a GBot's long press (use-gbots.tsx) and a chat opens it from
  * the "GBot added" card's Open settings (chat/native/NativeChatScreen.tsx, the core's `openGbotSettings`), so both
  * read and save the same way.
@@ -10,7 +10,7 @@
 
 import type { ReactElement } from 'react';
 
-import { runGhostexCli } from '../../components/sessions/cli';
+import { runCaptainCli } from '../../components/sessions/cli';
 import {
   chiefStatusCommand,
   gbotsDepartmentCreateCommand,
@@ -28,7 +28,7 @@ import {
   gbotsPlaceCommand,
   gbotsShowCommand,
   gbotsVoiceSetCommand,
-} from '../../commands/ghostexCli';
+} from '../../commands/captainCli';
 import { parseGbotApi, type GbotApi } from '../../contract/gbotApi';
 import { parseGbotComputer, type GbotComputer } from '../../contract/gbotComputer';
 import { parseGbotDepartments } from '../../contract/gbotDepartments';
@@ -65,8 +65,8 @@ export default function GbotSettingsHost({
   onChanged,
 }: GbotSettingsHostProps): ReactElement {
   const readDepartments = async (): Promise<GbotDepartmentState> => {
-    const departments = parseGbotDepartments((await runGhostexCli(target, gbotsDepartmentListCommand())).json);
-    const details = parseGbotDetails((await runGhostexCli(target, gbotsShowCommand(botId))).json);
+    const departments = parseGbotDepartments((await runCaptainCli(target, gbotsDepartmentListCommand())).json);
+    const details = parseGbotDetails((await runCaptainCli(target, gbotsShowCommand(botId))).json);
     if (departments === null || details === null) {
       throw new Error(`${name}'s department could not be read. Try again in a moment.`);
     }
@@ -75,40 +75,40 @@ export default function GbotSettingsHost({
   const actDepartment = async (action: GbotDepartmentAction): Promise<GbotDepartmentState> => {
     switch (action.kind) {
       case 'move':
-        await runGhostexCli(target, gbotsPlaceCommand(botId, action.departmentId));
+        await runCaptainCli(target, gbotsPlaceCommand(botId, action.departmentId));
         break;
       case 'lead':
-        await runGhostexCli(target, gbotsPlaceCommand(botId, null, action.lead));
+        await runCaptainCli(target, gbotsPlaceCommand(botId, null, action.lead));
         break;
       case 'edit':
-        await runGhostexCli(
+        await runCaptainCli(
           target,
           gbotsDepartmentEditCommand(action.departmentId, { name: action.name, instructions: action.instructions }),
         );
         break;
       case 'remove':
-        await runGhostexCli(target, gbotsDepartmentRemoveCommand(action.departmentId));
+        await runCaptainCli(target, gbotsDepartmentRemoveCommand(action.departmentId));
         break;
       case 'create':
-        await runGhostexCli(target, gbotsDepartmentCreateCommand(action.name));
-        await runGhostexCli(target, gbotsPlaceCommand(botId, action.name));
+        await runCaptainCli(target, gbotsDepartmentCreateCommand(action.name));
+        await runCaptainCli(target, gbotsPlaceCommand(botId, action.name));
         break;
     }
     onChanged?.();
     return readDepartments();
   };
   const readRoutines = async (): Promise<GbotRoutine[]> => {
-    const routines = parseGbotRoutines((await runGhostexCli(target, gbotsRoutineListCommand(botId))).json);
+    const routines = parseGbotRoutines((await runCaptainCli(target, gbotsRoutineListCommand(botId))).json);
     if (routines === null) throw new Error(`${name}'s routines could not be read. Try again in a moment.`);
     return routines;
   };
   const readComputer = async (): Promise<GbotComputer> => {
-    const computer = parseGbotComputer((await runGhostexCli(target, gbotsComputerCommand(botId))).json);
+    const computer = parseGbotComputer((await runCaptainCli(target, gbotsComputerCommand(botId))).json);
     if (computer === null) throw new Error(`Where ${name} works could not be read. Try again in a moment.`);
     return computer;
   };
   const readMemory = async (): Promise<GbotMemory> => {
-    const memory = parseGbotMemory((await runGhostexCli(target, gbotsMemoryShowCommand(botId))).json);
+    const memory = parseGbotMemory((await runCaptainCli(target, gbotsMemoryShowCommand(botId))).json);
     if (memory === null) throw new Error(`${name}'s memory could not be read. Try again in a moment.`);
     return memory;
   };
@@ -116,42 +116,42 @@ export default function GbotSettingsHost({
     <GbotSettingsSheet
       name={name}
       load={async () => {
-        const result = await runGhostexCli(target, gbotsShowCommand(botId));
+        const result = await runCaptainCli(target, gbotsShowCommand(botId));
         const details = parseGbotDetails(result.json);
         if (details === null) throw new Error(`${name} could not be read. Try again in a moment.`);
         return details;
       }}
-      loadAgents={async () => parseGbotAgents((await runGhostexCli(target, chiefStatusCommand())).json)}
+      loadAgents={async () => parseGbotAgents((await runCaptainCli(target, chiefStatusCommand())).json)}
       onSave={async (fields: GbotFields) => {
-        await runGhostexCli(target, gbotsEditCommand(botId, fields));
+        await runCaptainCli(target, gbotsEditCommand(botId, fields));
         onClose();
         onSaved(fields.name ?? name);
       }}
       onCancel={onClose}
       loadMemory={readMemory}
       undoMemory={async (change: string) => {
-        await runGhostexCli(target, gbotsMemoryUndoCommand(botId, change));
+        await runCaptainCli(target, gbotsMemoryUndoCommand(botId, change));
         return readMemory();
       }}
       loadRoutines={readRoutines}
       actRoutine={async (verb, id) => {
-        await runGhostexCli(target, gbotsRoutineActCommand(verb, id));
+        await runCaptainCli(target, gbotsRoutineActCommand(verb, id));
         return readRoutines();
       }}
       loadComputer={readComputer}
       actComputer={async (change) => {
-        await runGhostexCli(target, gbotsComputerSetCommand(botId, change));
+        await runCaptainCli(target, gbotsComputerSetCommand(botId, change));
         onChanged?.();
         return readComputer();
       }}
       loadApi={async (): Promise<GbotApi> => {
-        const api = parseGbotApi((await runGhostexCli(target, gbotsApiCommand('status', botId))).json);
+        const api = parseGbotApi((await runCaptainCli(target, gbotsApiCommand('status', botId))).json);
         if (api === null) throw new Error(`${name}'s Bot API could not be read. Try again in a moment.`);
         return api;
       }}
       actApi={async (verb): Promise<GbotApi> => {
         // Turning it on and a new key wait for the user's approval in the command (as adding a GBot does).
-        const result = await runGhostexCli(target, gbotsApiCommand(verb, botId), { timeoutMs: 5 * 60 * 1000 });
+        const result = await runCaptainCli(target, gbotsApiCommand(verb, botId), { timeoutMs: 5 * 60 * 1000 });
         const api = parseGbotApi(result.json);
         if (api === null) throw new Error(`${name}'s Bot API could not be read. Try again in a moment.`);
         return api;
@@ -160,7 +160,7 @@ export default function GbotSettingsHost({
       actDepartment={actDepartment}
       initialTab={initialTab}
       saveVoice={async (voice) => {
-        const answer = parseGbotVoiceAnswer((await runGhostexCli(target, gbotsVoiceSetCommand(botId, voice))).json);
+        const answer = parseGbotVoiceAnswer((await runCaptainCli(target, gbotsVoiceSetCommand(botId, voice))).json);
         if (answer === null) throw new Error(`${name}'s voice could not be read. Try again in a moment.`);
         return answer;
       }}

@@ -10,7 +10,7 @@
  * is remembered for its project, its Space and as the last pick, so changing the setting later starts
  * from what was really picked; with Spaces off there is no Space, so Per Space reads as Everywhere.
  * SEE-ALSO: packages/gx-core/src/sidebar_menu/agent_choice.rs (the desktop's same rule),
- * server/src/ghostex_cli/sessions/mobile_summary.rs (`newSessionAgentScope`).
+ * server/src/captain_cli/sessions/mobile_summary.rs (`newSessionAgentScope`).
  */
 
 /** The computer's `newSessionAgentScope`. */

@@ -9,7 +9,7 @@
  * their state from this screen, continue below the fold's band, and no row or section title is drawn on the knick, at
  * rest or while scrolling.
  * The same browser (`DocsBrowser`) fills a files pane on the iPhone Duo (`src/panes/PaneContentView.tsx`), without the
- * screen's header; a file opened there opens as from the screen, in the same full-screen viewer (a Ghostex page in
+ * screen's header; a file opened there opens as from the screen, in the same full-screen viewer (a Captain page in
  * the Web preview).
  *
  * CDXC:Docs 2026-09-24 DECISION:
@@ -157,7 +157,7 @@ export default function DocsScreen({ navigation, route }: Props) {
 export type DocsBrowserProps = RootStackParamList['Docs'] & {
   /**
    * The Files screen, whose header and side bar take Refresh and the Files menu, or a files pane on the iPhone Duo
-   *, which pulls to refresh. Both open a file in the full-screen viewer, and a Ghostex page in the Web preview
+   *, which pulls to refresh. Both open a file in the full-screen viewer, and a Captain page in the Web preview
    * (`openComputerPage`). A pane's search row and its failure card
    * keep off a book fold by `controlInset`; the file list may run across it.
    */
@@ -298,7 +298,7 @@ export function DocsBrowser({ machineId, projectId, projectName, projectPath, se
     [machineId, projectId, projectPath, showNotice],
   );
 
-  // A Ghostex page opens as its page (`openComputerPage`); every other file opens in the Docs viewer, which applies
+  // A Captain page opens as its page (`openComputerPage`); every other file opens in the Docs viewer, which applies
   // the browser's preview policy.
   // A search result carries no size, so it is measured first: a file over 2 MB never opens its content. A browser
   // opened from an agent session hands that session on, for the preview's Add to Session Context.

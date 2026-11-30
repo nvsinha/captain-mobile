@@ -31,13 +31,13 @@ import { MAX_BLURRED_DATA_URI_CHARS, type BlurredArtwork } from './pageArtBackdr
  * when gxserver refused them, so a page reloaded meanwhile sends them again ({@link resendScript}).
  */
 export const PAGE_SCRIPT = `(() => {
-  if (window.top !== window || window.__ghostexPageSheetScript) return;
-  Object.defineProperty(window, '__ghostexPageSheetScript', { value: true });
+  if (window.top !== window || window.__captainPageSheetScript) return;
+  Object.defineProperty(window, '__captainPageSheetScript', { value: true });
   try { history.scrollRestoration = 'manual'; } catch (_) {}
   const send = (message) => { try { window.ReactNativeWebView.postMessage(JSON.stringify(message)); } catch (_) {} };
   // The page closes itself once its answers are sent (gx-floating=1); the WebView reports no close.
   window.close = () => send({ type: 'close' });
-  // The page's Send (server/src/visual_pages/theme.rs \`ghostex.submit\`) posts to its \`/answers\`:
+  // The page's Send (server/src/visual_pages/theme.rs \`captain.submit\`) posts to its \`/answers\`:
   // the app keeps the answers until the page closes, or gxserver refused them for good.
   const pageFetch = window.fetch && window.fetch.bind(window);
   if (pageFetch) {
@@ -179,14 +179,14 @@ export type PageMessage =
   | ({ type: 'blurredArt' } & BlurredArtwork);
 
 /**
- * Asks the page for its draft that has not reached gxserver yet (`ghostex.__pending()`,
+ * Asks the page for its draft that has not reached gxserver yet (`captain.__pending()`,
  * server/src/visual_pages/theme.rs), when the sheet closes or the page moves to a new phone port, so
  * nothing typed during a dropped link goes with the WebView (pageDrafts.ts keeps it).
  * A page from an older gxserver has no such call and answers `null`.
  */
 export const PENDING_DRAFT_SCRIPT = `(() => {
   let draft = null;
-  try { draft = window.ghostex && typeof ghostex.__pending === 'function' ? ghostex.__pending() : null; } catch (_) {}
+  try { draft = window.captain && typeof captain.__pending === 'function' ? captain.__pending() : null; } catch (_) {}
   try { window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'draft', draft })); } catch (_) {}
 })();
 true;`;
@@ -198,7 +198,7 @@ true;`;
  * its draft, as the desktop's window reloads (apps/desktop/src/app/window/visual_page_modal/source.rs).
  */
 export const RELOAD_SCRIPT = `(() => {
-  try { if (window.ghostex && typeof ghostex.__flush === 'function') ghostex.__flush(); } catch (_) {}
+  try { if (window.captain && typeof captain.__flush === 'function') captain.__flush(); } catch (_) {}
   try {
     if (document.documentElement.hasAttribute('data-gx-floating')) {
       history.replaceState(history.state, '', location.pathname + location.search + '#gx-floating=1');
@@ -213,7 +213,7 @@ true;`;
  * moved to a new phone port, or Refresh): `body` is what the page posted to `/answers`. Answers the
  * first try already stored come back as already sent (409), which a page in the sheet counts as
  * sent, so either way the page closes the sheet once gxserver has them. A page from an older
- * gxserver without `ghostex.submit` is left as it is.
+ * gxserver without `captain.submit` is left as it is.
  *
  * CDXC:SessionStatus 2026-11-26 DECISION:
  * User: "I wanted it to be gone as soon as I answer", on the phone and the computer. A Send the
@@ -224,7 +224,7 @@ export function resendScript(body: string): string {
   return `(() => {
   try {
     const answers = JSON.parse(${JSON.stringify(body)}).answers;
-    if (window.ghostex && typeof ghostex.submit === 'function') ghostex.submit(answers).catch(() => {});
+    if (window.captain && typeof captain.submit === 'function') captain.submit(answers).catch(() => {});
   } catch (_) {}
 })();
 true;`;

@@ -13,7 +13,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { CHIEF_LABEL, CHIEF_NAME, chiefCounts, chiefHasDot as hasDot, type ChiefRowModel } from '../../contract/chief';
-import type { GhostexSession } from '../../contract/mobileSummary';
+import type { CaptainSession } from '../../contract/mobileSummary';
 import { ChevronRightGlyph, FlowerGlyph } from './icons';
 import { ComputerIconGlyph } from './ComputerIconGlyph';
 import { useComputerTabIcon } from '../../machines/computerIcons';
@@ -31,7 +31,7 @@ export default function ChiefRow({
   /** contract/chief.ts `chiefRows`: the selected computer's first. */
   rows: readonly ChiefRowModel[];
   /** Opens a Chief's chat. */
-  onOpen: (row: ChiefRowModel & { session: GhostexSession }) => void;
+  onOpen: (row: ChiefRowModel & { session: CaptainSession }) => void;
   /** The selected computer's Chief was never opened: ask which agent runs it. */
   onPickAgent: (machineId: string) => void;
   /** Long press: New Chat, Earlier Chats, Change Agent. */
@@ -192,8 +192,8 @@ const chiefStyles = inkStyleSheets((ink) =>
  * (apps/desktop/src/app/native_sidebar/chief.rs `render_native_sidebar_chief_placeholder`).
  */
 /**
- * Ghostex AI's row before its first open: like the opened row, the computer's name and icon (CDXC:Chief 2026-11-27 in
- * components/sessions/drawerModel.ts `nameHomeMachineRows`), else Ask Ghostex AI and the flower.
+ * Captain AI's row before its first open: like the opened row, the computer's name and icon (CDXC:Chief 2026-11-27 in
+ * components/sessions/drawerModel.ts `nameHomeMachineRows`), else Ask Captain AI and the flower.
  */
 export function ChiefPlaceholderRow({
   onPress,

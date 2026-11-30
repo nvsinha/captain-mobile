@@ -45,7 +45,7 @@ import { ACTIVE_SPACE_COLOR, ACTIVE_SPACE_ICON, ACTIVE_SPACE_ID } from '../../sp
 import { OTHER_SIDEBAR_SPACE_ICON, OTHER_SIDEBAR_SPACE_ID, OTHER_SIDEBAR_SPACE_LABEL } from '../../spaces/otherSpace';
 import { tileStatusLines, type TileStatusCounts } from '../../contract/grouping';
 import type { SpaceRowItem } from '../../spaces/spaceFilter';
-import { GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainStrokeWidth } from '../../theme/palette';
 import { inkStyleSheets, SIDEBAR_BACKGROUND, useSidebarInk, type SidebarInk } from './rows';
 import { StarGlyph } from './icons';
 import { TileCornerDot, tileStatusColor } from './StatusDotStack';
@@ -198,7 +198,7 @@ export default function SpaceTabs({
               )}
             </View>
             {hasStatus ? (
-              <TileCornerDot counts={counts} ringColor={ink.light ? '#FFFFFF' : SIDEBAR_BACKGROUND} border={GhostexStrokeWidth} />
+              <TileCornerDot counts={counts} ringColor={ink.light ? '#FFFFFF' : SIDEBAR_BACKGROUND} border={CaptainStrokeWidth} />
             ) : null}
           </Pressable>
         );
@@ -253,7 +253,7 @@ const spaceStyles = inkStyleSheets((ink) =>
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: 8,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: ink.light ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.08)',
     },
     /** selectors.rs `space_tile_selected_colors`. */

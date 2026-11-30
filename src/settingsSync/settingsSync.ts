@@ -23,7 +23,7 @@ import { isCloudBoxMachineId } from '../cloudBoxes/types';
 import { pairingDeviceName } from '../machines/pairing';
 import { useMachinesStore } from '../machines/store';
 import { useInventoryStore } from '../inventory/store';
-import { useSettingsStore, type GhostexSettings } from '../settings/store';
+import { useSettingsStore, type CaptainSettings } from '../settings/store';
 import {
   extractSyncedAppearancePatch,
   isAppearanceSyncActive,
@@ -156,7 +156,7 @@ async function round(): Promise<void> {
         EXCHANGE_TIMEOUT_MS,
       );
       if (answer.error !== null) {
-        // A computer that removed this phone says so; an older Ghostex has no settings sync.
+        // A computer that removed this phone says so; an older Captain has no settings sync.
         if (answer.error.code === 'syncRemoved') state.refused[machine.id] = answer.error.message;
         continue;
       }
@@ -338,7 +338,7 @@ export function setSidebarSetting<K extends SidebarOrganizationKey>(key: K, valu
  * `windowArtLight`, `windowArtDim`, `themeRoles`, colours and palettes) to the next exchange.
  * Desktop-only window transparency keys are never written by the phone.
  */
-export function patchThemeSettings(patch: Partial<GhostexSettings>): void {
+export function patchThemeSettings(patch: Partial<CaptainSettings>): void {
   useSettingsStore.getState().patchSettings(patch);
   if (!useSettingsStore.getState().settings.settingsSyncThroughPhone) return;
   const { categoriesByMachine, values } = useSyncedEntriesStore.getState();

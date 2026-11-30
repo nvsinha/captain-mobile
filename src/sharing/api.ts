@@ -163,7 +163,7 @@ export async function sharingRpc<T = SharingState>(
     return {
       result: null,
       error: unknown
-        ? `Update Ghostex on ${machineNameById(machine.id)} to share links from your phone.`
+        ? `Update Captain on ${machineNameById(machine.id)} to share links from your phone.`
         : answer.error.message,
     };
   } catch (failure) {
@@ -198,7 +198,7 @@ const BLOCKED_PROCESSES = [
 ];
 
 export function isPortShareBlocked(port: number, command?: string | null): string | null {
-  if (port >= 58744 && port <= 58760) return 'Ghostex internal port';
+  if (port >= 58744 && port <= 58760) return 'Captain internal port';
   if (BLOCKED_PORTS.has(port)) return 'Protected system or database port';
   if (command) {
     const lower = command.toLowerCase();

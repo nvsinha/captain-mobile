@@ -24,7 +24,7 @@ index 80c68034b193a47bedb56ca527352de9548e8ac6..61fd68a19aa1578c00a8052aa0c24721
      protected ProgressChangedFilter progressChangedFilter;
  
 +    /**
-+     * Ghostex patch (androidCacheAssetFolder): serves one folder of the app's cache at
++     * Captain patch (androidCacheAssetFolder): serves one folder of the app's cache at
 +     * https://appassets.androidplatform.net/<folder>/, read by RNCWebViewClient.shouldInterceptRequest
 +     * on WebView's network thread, hence volatile. Null: the host is left alone.
 +     */
@@ -70,7 +70,7 @@ index 209b85525f0ceadae168b7575de00eafe4dba1d0..51e9a8019cc3a6498ba8779bdb2f3960
      }
  
 +    /**
-+     * Ghostex patch (androidCacheAssetFolder): a WebView with a cache asset folder gets that folder's
++     * Captain patch (androidCacheAssetFolder): a WebView with a cache asset folder gets that folder's
 +     * files from https://appassets.androidplatform.net/<folder>/ and a 404 for every other URL on
 +     * that host, so nothing for it ever reaches the network.
 +     */
@@ -168,7 +168,7 @@ index f666e8142adcf0e976d60024065291fb291ec012..a68e523883684e58c407937b1f1a1e36
       */
      allowFileAccess?: boolean;
 +    /**
-+     * Ghostex patch: serves the files in this folder of the app's cache directory at
++     * Captain patch: serves the files in this folder of the app's cache directory at
 +     * `https://appassets.androidplatform.net/<folder>/` through androidx.webkit's
 +     * WebViewAssetLoader, so a page can load its sibling files with file access turned off.
 +     * Every other URL on that host answers 404 and never reaches the network.
@@ -199,7 +199,7 @@ index 4e7247f82e2bc418b495196132add7b416780a08..322a891de120f6cfea9a712355fc0d60
    allowFileAccess?: boolean;
  
 +  /**
-+   * Ghostex patch: serves the files in this folder of the app's cache directory at
++   * Captain patch: serves the files in this folder of the app's cache directory at
 +   * `https://appassets.androidplatform.net/<folder>/` through androidx.webkit's
 +   * WebViewAssetLoader, so a page can load its sibling files with file access turned off.
 +   * Every other URL on that host answers 404 and never reaches the network.

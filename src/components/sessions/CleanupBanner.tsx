@@ -10,7 +10,7 @@
 import type { ReactElement } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import type { WorkCleanupThreadsAnswer } from '../../commands/ghostexCli';
+import type { WorkCleanupThreadsAnswer } from '../../commands/captainCli';
 import type { CleanupBannerModel } from '../../contract/grouping';
 import { SessionCopy } from '../../copy';
 import { SidebarPalette } from '../../theme/palette';

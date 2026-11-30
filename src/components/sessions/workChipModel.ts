@@ -10,7 +10,7 @@
  */
 
 import { gitHostTerms, resolveGitHostProvider } from '../../contract/gitProvider';
-import type { GhostexSessionWork } from '../../contract/mobileSummary';
+import type { CaptainSessionWork } from '../../contract/mobileSummary';
 import { SidebarPalette } from '../../theme/palette';
 
 export type WorkChipGlyph =
@@ -102,7 +102,7 @@ function joinParts(parts: readonly string[]): string {
  * draws no Clean up / Keep of its own. No session row draws these chips since 2026-11-25 (option D): the offer is the
  * row's merge badge and MergedPrSheet.tsx.
  */
-export function workChips(work: GhostexSessionWork | undefined, cleanupInBanner = false): WorkChip[] {
+export function workChips(work: CaptainSessionWork | undefined, cleanupInBanner = false): WorkChip[] {
   if (work === undefined) return [];
   const chips: WorkChip[] = [];
   const prNumber = work.pullRequestNumber;
@@ -146,7 +146,7 @@ export function workChips(work: GhostexSessionWork | undefined, cleanupInBanner 
       label: 'Keep',
       url: '',
       cleanupAnswer: 'keep',
-      description: `Keep this session and its worktree. Ghostex won't ask again for this ${prTerms.short}.`,
+      description: `Keep this session and its worktree. Captain won't ask again for this ${prTerms.short}.`,
     });
   }
   const firstLinear = work.linearIssues[0];

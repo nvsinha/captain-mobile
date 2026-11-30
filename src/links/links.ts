@@ -1,15 +1,15 @@
 /**
  * The phone's own saved links: what each one keeps, how a typed address becomes a page address, and what a row shows.
- * The rules are the desktop's (packages/gx-core/src/custom_links.rs in the Ghostex main repo), ported line for line so
+ * The rules are the desktop's (packages/gx-core/src/custom_links.rs in the Captain main repo), ported line for line so
  * an address reads the same on both: `localhost:8317` opens over http, `example.com/admin` over https.
  *
  * CDXC:Sidebar 2026-11-22 DECISION:
- * The user said yes to links on the phone, after the desktop got them in its sidebar ⋯ menu (Ghostex 660896af5). The
+ * The user said yes to links on the phone, after the desktop got them in its sidebar ⋯ menu (Captain 660896af5). The
  * phone keeps its own list (./store.ts), apart from every computer's `customLinks`, which stays unsynced on purpose: a
  * `localhost` link names the computer it was saved on. So a phone link to a loopback address remembers the computer it
  * opens on (`machineId`), and its page opens through that computer's forward in the Web Preview, which is where
  * `localhost` means that computer (src/screens/WebPreviewScreen.tsx). "Copy links from <computer>" reads a computer's
- * `customLinks` with `ghostex settings get customLinks --json` (./copyFromComputer.ts).
+ * `customLinks` with `captain settings get customLinks --json` (./copyFromComputer.ts).
  * SEE-ALSO: ./LinksSheet.tsx (the ☰ menu's Links page, its row menu and the Add link / Edit link dialog).
  */
 

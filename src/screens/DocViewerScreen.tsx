@@ -293,7 +293,7 @@ export default function DocViewerScreen({ navigation, route }: Props) {
 
   const themedSource = useMemo(
     () => page?.kind === 'source'
-      ? { html: page.html.replace(/(<style id="ghostex-document-theme">)[\s\S]*?(<\/style>)/u, `$1${documentAppearanceStyles(appearance)}$2`) }
+      ? { html: page.html.replace(/(<style id="captain-document-theme">)[\s\S]*?(<\/style>)/u, `$1${documentAppearanceStyles(appearance)}$2`) }
       : source,
     [appearance, page, source],
   );

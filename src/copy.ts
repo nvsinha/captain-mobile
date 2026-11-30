@@ -5,7 +5,7 @@
  * Keep these strings exactly as specified; screens must import from here.
  *
  * CDXC:Copy 2026-09-03:
- * User decision: Ghostex-owned user-facing copy in the desktop, web, and mobile apps uses no em dashes; use punctuation that preserves the sentence's natural reading instead.
+ * User decision: Captain-owned user-facing copy in the desktop, web, and mobile apps uses no em dashes; use punctuation that preserves the sentence's natural reading instead.
  */
 
 import { gitHostTerms, type GitHostProvider } from './contract/gitProvider';
@@ -13,7 +13,7 @@ import { plural } from './plural';
 
 /** The first screen, shown while no computer is saved: the app's name over the connect steps. */
 export const WelcomeCopy = {
-  headline: 'Ghostex',
+  headline: 'Captain',
   subheadline: 'Your agents, from your pocket.',
 } as const;
 
@@ -24,7 +24,7 @@ export const WelcomeCopy = {
  * CDXC:RemotePairing 2026-11-10 DECISION:
  * The user picked the suggested first screen of the pairing page (Q2181) with "add 1 more item there please and i
  * like having icons like in the old one", and the suggested chooser without the demo (Q2182, "remove try a demo
- * computer from here pls"): three steps with icons (getting Ghostex on the computer is the third, since nothing
+ * computer from here pls"): three steps with icons (getting Captain on the computer is the third, since nothing
  * else on the screen works without it), Scan the code as the one button, and Paste a code and Use Tailscale as a
  * sheet behind "Other ways to connect". The demo stays a small link on the first screen only, where App Review
  * finds it.
@@ -35,15 +35,15 @@ export const ConnectStartCopy = {
   steps: [
     {
       key: 'install',
-      title: 'Get Ghostex on your computer',
+      title: 'Get Captain on your computer',
       lead: 'Free at ',
-      link: 'ghostex.dev',
+      link: 'captain.invalid',
       tail: '. Skip this if it is already there.',
     },
     {
       key: 'computer',
       title: 'On your computer',
-      lead: 'Open the Ghostex menu and click Connect a Phone.',
+      lead: 'Open the Captain menu and click Connect a Phone.',
       link: '',
       tail: '',
     },
@@ -55,7 +55,7 @@ export const ConnectStartCopy = {
       tail: '',
     },
   ],
-  installUrl: 'https://ghostex.dev',
+  installUrl: 'https://captain.invalid',
   scanButton: 'Scan the code',
   otherWays: 'Other ways to connect',
   /** The quiet link beside "Other ways to connect": type the computer's SSH details instead of a code. */
@@ -80,11 +80,11 @@ export const ConnectStartCopy = {
 export const ScanCopy = {
   title: 'Scan the code',
   steps: {
-    computer: { title: '1. On your computer', detail: 'Open the Ghostex menu and click Connect a Phone.' },
+    computer: { title: '1. On your computer', detail: 'Open the Captain menu and click Connect a Phone.' },
     phone: { title: '2. On this phone', detail: 'Point the camera at the code it shows.' },
   },
   stillTile: 'The camera opens over this screen.',
-  cameraOff: 'The camera is off for Ghostex.',
+  cameraOff: 'The camera is off for Captain.',
   pasteButton: 'Paste a code instead',
   openScanner: 'Open the scanner',
   lightOn: 'Turn on the light',
@@ -103,34 +103,34 @@ export const ScanCopy = {
       detail: 'On the computer, click the Copy button under the code, send the text to this phone and paste it.',
     },
     olderComputer:
-      "No Connect a Phone in the computer's menu? Ghostex 11.6 and earlier call it Connect a Device (11.3: Connect a phone); on 11.2 or earlier, click Mobile & Remote, then Connect.",
+      "No Connect a Phone in the computer's menu? Captain 11.6 and earlier call it Connect a Device (11.3: Connect a phone); on 11.2 or earlier, click Mobile & Remote, then Connect.",
     paste: 'Paste a code',
   },
   found: (computer: string) => `Found ${computer}`,
   connecting: 'Connecting…',
   tailscaleFound: (user: string, address: string) => `Tailscale code · ${user}@${address}`,
   rejected: {
-    title: "That's not a Ghostex code",
+    title: "That's not a Captain code",
     detail: "Point at the code in the computer's Connect a device window.",
   },
   outdated: {
-    title: 'This code needs a newer Ghostex app',
-    detail: 'Update Ghostex on this phone, or click Copy the code on the computer and paste the code here.',
+    title: 'This code needs a newer Captain app',
+    detail: 'Update Captain on this phone, or click Copy the code on the computer and paste the code here.',
   },
-  cameraDenied: 'Camera access is off for Ghostex, so paste the code instead.',
+  cameraDenied: 'Camera access is off for Captain, so paste the code instead.',
   cameraDeniedSettingsLink: 'Allow the camera in Settings',
   paste: {
     title: 'Paste an Easy Connect code',
-    ledePrefix: 'On the computer, open the Ghostex menu and click Connect a Phone, then click ',
+    ledePrefix: 'On the computer, open the Captain menu and click Connect a Phone, then click ',
     ledeStrong: 'Copy the code',
     ledeSuffix: ', and send the text to this phone.',
-    placeholder: 'ghostex-ec1:…',
+    placeholder: 'captain-ec1:…',
     validEasyConnect: (user: string, computer: string) => `Looks like an Easy Connect code for ${user} on ${computer}`,
     validTailscale: (user: string, computer: string) =>
-      `Looks like a Ghostex Tailscale code for ${user} on ${computer}`,
+      `Looks like a Captain Tailscale code for ${user} on ${computer}`,
     validLegacy: 'Looks like a pairing address. You will be asked for the computer name and user next.',
-    invalid: "That doesn't look like a Ghostex code.",
-    outdated: 'This code is from a newer Ghostex. Update Ghostex on this phone to pair with it.',
+    invalid: "That doesn't look like a Captain code.",
+    outdated: 'This code is from a newer Captain. Update Captain on this phone to pair with it.',
     button: 'Pair',
   },
   tailscalePassword: {
@@ -189,7 +189,7 @@ export const PairingCopy = {
     dropped: {
       title: 'The computer stopped waiting',
       body: (computer: string) =>
-        `${computer} let go of this phone's request before anyone approved it, for example because Ghostex there restarted. Click Connect a Phone there again, then scan the new code.`,
+        `${computer} let go of this phone's request before anyone approved it, for example because Captain there restarted. Click Connect a Phone there again, then scan the new code.`,
     },
     expired: {
       title: 'That code is used up',
@@ -208,11 +208,11 @@ export const PairingCopy = {
       title: 'The words did not match',
       body: 'So pairing stopped, to keep this phone safe. On the computer, click Connect a Phone again, then scan the new code.',
     },
-    needsUpdate: { title: 'Update Ghostex on this phone' },
-    computerTooOld: { title: 'Update Ghostex on the computer' },
+    needsUpdate: { title: 'Update Captain on this phone' },
+    computerTooOld: { title: 'Update Captain on the computer' },
     unreachable: {
       title: (computer: string) => `Can't reach ${computer}`,
-      body: 'Keep Ghostex open on the computer and check that both have internet, then scan again.',
+      body: 'Keep Captain open on the computer and check that both have internet, then scan again.',
     },
     rejected: { title: (computer: string) => `Couldn't pair with ${computer}` },
   },
@@ -225,7 +225,7 @@ export const PairingCopy = {
 
 export const SessionCopy = {
   /** Row/menu title fallback when a session has no display title. */
-  fallbackTitle: 'Ghostex Session',
+  fallbackTitle: 'Captain Session',
   /** A worktree session's branch, as its badge reads to a screen reader (the Project list's row, a Session Wall tile). */
   inWorktree: (branch: string) => `In worktree ${branch}`,
   /** A Unified card's third line for a session whose folder is not under git. */
@@ -260,7 +260,7 @@ export const SessionCopy = {
       ? 'Remove the worktree of this thread and put it to sleep. A worktree with uncommitted changes is kept.'
       : `Remove the worktrees of these ${count} threads and put them to sleep. A worktree with uncommitted changes is kept.`,
   keepWorktrees: 'Keep',
-  keepWorktreesHint: "Keep these threads and their worktrees. Ghostex won't ask again for these PRs.",
+  keepWorktreesHint: "Keep these threads and their worktrees. Captain won't ask again for these PRs.",
   cleanedUpWorktrees: (count: number) => (count === 1 ? 'Cleaned up 1 worktree' : `Cleaned up ${count} worktrees`),
   /** Why the computer kept merged threads' worktrees (gx-core `CleanupKept::words`). */
   keptWorktrees: (count: number, reasons: readonly string[]): string => {
@@ -457,13 +457,13 @@ export const FindPromptsCopy = {
 export const StateCardCopy = {
   noMachines: {
     title: 'Add your computer',
-    body: 'Add the computer that runs Ghostex and its sessions.',
+    body: 'Add the computer that runs Captain and its sessions.',
     actionHint: 'Open Machines, then tap Add, or open Tutorial from Machines.',
-    status: 'Add a machine to connect to Ghostex over Tailscale.',
+    status: 'Add a machine to connect to Captain over Tailscale.',
   },
   connecting: {
     title: 'Connecting',
-    body: (label: string) => `Opening SSH to ${label} and loading its Ghostex sessions.`,
+    body: (label: string) => `Opening SSH to ${label} and loading its Captain sessions.`,
     actionHint: 'Keep Tailscale online on both devices.',
   },
   failure: {
@@ -474,7 +474,7 @@ export const StateCardCopy = {
   empty: {
     title: 'No sessions yet',
     body: 'The computer is connected and has no active sessions.',
-    actionHint: 'Start or resume sessions in Ghostex on the remote machine, then tap Retry.',
+    actionHint: 'Start or resume sessions in Captain on the remote machine, then tap Retry.',
   },
   /** Active projects with nothing in it (src/spaces/activeProjects.ts). */
   activeProjectsEmpty: {
@@ -511,7 +511,7 @@ export const EasyConnectFallbackCopy = {
   waiting: (computer: string) => `Asking ${computer} to add this phone to Easy Connect.`,
   notAdded: (computer: string) => `${computer} hasn't added this phone to Easy Connect yet.`,
   computerOff: (computer: string) =>
-    `Easy Connect is off on ${computer}. Turn it on in Ghostex Settings › Remote there.`,
+    `Easy Connect is off on ${computer}. Turn it on in Captain Settings › Remote there.`,
   askAgain: 'Ask again',
 } as const;
 
@@ -534,7 +534,7 @@ export const ConnectionsCopy = {
     notConnected: 'Not connected',
   },
   tailscaleOff: 'Tailscale is off on this phone.',
-  tailscaleOffFix: 'Turn it on in the Tailscale app, then come back. Ghostex reconnects by itself.',
+  tailscaleOffFix: 'Turn it on in the Tailscale app, then come back. Captain reconnects by itself.',
   slowRoundTrip: (ms: number) => `Each round trip takes about ${ms} ms.`,
   slowDrops: (count: number) => `Its connection dropped ${count} times in the last 5 minutes.`,
   slowHint: 'If it stays slow, send the logs so the developer can see why.',
@@ -571,9 +571,9 @@ export const LogsCopy = {
 export const SendLogsCopy = {
   button: 'Send to developer',
   title: 'Send these logs?',
-  lede: 'They go to the Ghostex developer as a bug report. Check what is in them first; nothing is sent until you press Send.',
+  lede: 'They go to the Captain developer as a bug report. Check what is in them first; nothing is sent until you press Send.',
   public:
-    'The report becomes a GitHub issue in the public Ghostex repository (github.com/maddada/Ghostex), where anyone can read it.',
+    'The report becomes a GitHub issue in the public Captain repository (github.com/nvsinha/Captain), where anyone can read it.',
   included: {
     events: "This phone's connection and status events",
     device: 'The app version and the phone system (such as iOS 27)',
@@ -610,51 +610,51 @@ export const FailureCopy = {
   unreachable:
     'Could not reach the computer. Confirm both devices are online and the computer is awake. For a Tailscale connection, check Tailscale on both devices.',
   timedOut:
-    "The computer didn't answer. The connection timed out; check that the computer is awake and Ghostex is open.",
+    "The computer didn't answer. The connection timed out; check that the computer is awake and Captain is open.",
   /** A Tailscale computer while Tailscale is off on this phone: it isn't dialled (src/remote/tailscaleOff.ts). */
-  tailscaleOff: 'Tailscale is off on this phone. Turn it on in the Tailscale app and Ghostex connects by itself.',
+  tailscaleOff: 'Tailscale is off on this phone. Turn it on in the Tailscale app and Captain connects by itself.',
   /** The SSH socket closed under a running command (libssh2's socket errors, "Exec read failed: -43"). */
   connectionDropped:
-    'The connection to the computer dropped. Ghostex reconnects by itself; if it keeps dropping, check that the computer is awake and on the network.',
+    'The connection to the computer dropped. Captain reconnects by itself; if it keeps dropping, check that the computer is awake and on the network.',
   /** The computer refused a new channel on a working connection, or the phone's own slots were full. */
   channelsBusy:
-    "Ghostex is busy on the computer and tries again by itself. If it stays busy, Reset connection frees it up; programs running in terminals that aren't agents end, and those terminals need opening again.",
-  /** The sessions list's line while Ghostex on the computer starts; the store sets it there. */
-  ghostexNotAnswering: "They'll appear in a moment.",
-  /** Any other action that failed because Ghostex on the computer didn't answer. */
-  ghostexNotRunning: "Ghostex on the computer isn't answering yet. Open it there, or try again in a moment.",
-  /** Ghostex on the computer was too busy to finish (its database stayed locked); trying again works. */
-  computerBusy: "Ghostex on the computer was busy and couldn't finish that. Try again in a moment.",
+    "Captain is busy on the computer and tries again by itself. If it stays busy, Reset connection frees it up; programs running in terminals that aren't agents end, and those terminals need opening again.",
+  /** The sessions list's line while Captain on the computer starts; the store sets it there. */
+  captainNotAnswering: "They'll appear in a moment.",
+  /** Any other action that failed because Captain on the computer didn't answer. */
+  captainNotRunning: "Captain on the computer isn't answering yet. Open it there, or try again in a moment.",
+  /** Captain on the computer was too busy to finish (its database stayed locked); trying again works. */
+  computerBusy: "Captain on the computer was busy and couldn't finish that. Try again in a moment.",
   /** An action the computer refused for a reason the phone doesn't recognise; the raw text goes to the app log. */
   computerRefused:
-    "Ghostex on the computer couldn't do that. Try again; if it keeps failing, check Ghostex on the computer.",
+    "Captain on the computer couldn't do that. Try again; if it keeps failing, check Captain on the computer.",
   /** The same failure after about 30 s, the sidebar's and the chat's long-wait line. */
-  ghostexNotAnsweringLong: 'Sessions are taking longer than usual to load. If this keeps happening, restart Ghostex.',
+  captainNotAnsweringLong: 'Sessions are taking longer than usual to load. If this keeps happening, restart Captain.',
   noCli:
-    'Connected over SSH, but the computer could not find the Ghostex CLI. Install Ghostex CLI and make sure ghostex is available in the SSH login shell.',
+    'Connected over SSH, but the computer could not find the Captain CLI. Install Captain CLI and make sure captain is available in the SSH login shell.',
   oldCli:
-    'Connected over SSH, but this computer has an older Ghostex CLI. Update Ghostex so ghostex android-check --json is available.',
+    'Connected over SSH, but this computer has an older Captain CLI. Update Captain so captain android-check --json is available.',
   outdatedForFeature:
-    "This machine's Ghostex is too old for this feature. Update Ghostex on the machine, then try again.",
+    "This machine's Captain is too old for this feature. Update Captain on the machine, then try again.",
   persistenceNotZmx:
-    'One setting on the computer needs changing: open Ghostex Settings there and turn on keeping terminals running in the background.',
-  zmxMissing: 'Part of Ghostex is missing on the computer. Reinstall Ghostex there, then try again.',
-  wslUnavailable: 'Initialize the WSL distribution selected in Windows Ghostex settings.',
+    'One setting on the computer needs changing: open Captain Settings there and turn on keeping terminals running in the background.',
+  zmxMissing: 'Part of Captain is missing on the computer. Reinstall Captain there, then try again.',
+  wslUnavailable: 'Initialize the WSL distribution selected in Windows Captain settings.',
   emptyOutput: 'Could not connect to the machine.',
-  noJson: 'Ghostex CLI did not return JSON.',
-  incompleteJson: 'Ghostex CLI returned incomplete JSON.',
+  noJson: 'Captain CLI did not return JSON.',
+  incompleteJson: 'Captain CLI returned incomplete JSON.',
 } as const;
 
 /** Machine list/editor copy, sessions-drawer.md §4. */
 export const MachineCopy = {
   emptyCard: {
     title: 'No computers yet',
-    body: 'Add the computer that runs Ghostex and its sessions.',
+    body: 'Add the computer that runs Captain and its sessions.',
   },
   editor: {
     addTitle: 'Add a computer',
     editTitle: 'Edit machine',
-    body: 'Ghostex connects over SSH, then runs the Ghostex CLI on this computer to list and attach its sessions.',
+    body: 'Captain connects over SSH, then runs the Captain CLI on this computer to list and attach its sessions.',
     passwordBody:
       'Leave the password empty to use SSH keys or Tailscale SSH. If entered without saving, it stays only in memory for this app run.',
     savePasswordCheckbox: 'Save password securely on this device',
@@ -731,7 +731,7 @@ export const ActionCopy = {
 
 /**
  * Add Project flow copy,
- * adapted to Ghostex mobile: the machine is chosen by the entry-point context
+ * adapted to Captain mobile: the machine is chosen by the entry-point context
  * menu, and there is no in-app source-control settings screen to deep-link to.
  */
 export const AddProjectCopy = {
@@ -794,7 +794,7 @@ export const AddProjectCopy = {
   pinFolderButton: 'Pin',
   pinnedFolderButton: 'Pinned',
   unpinAccessibilityLabel: (name: string) => `Unpin ${name}`,
-  inGhostexBadge: 'In Ghostex',
+  inCaptainBadge: 'In Captain',
   gitBadge: 'Git',
   newFolderButton: 'New folder',
   newFolderPlaceholder: 'Folder name',
@@ -829,7 +829,7 @@ export const AddProjectCopy = {
 /** Rename prompt copy, sessions-drawer.md §2. */
 export const RenameCopy = {
   title: 'Rename session',
-  body: 'This updates the session title in Ghostex on the connected computer.',
+  body: 'This updates the session title in Captain on the connected computer.',
   inputHint: 'Session title',
   emptyTitleError: 'Enter a session title.',
 } as const;
@@ -872,7 +872,7 @@ export const WebPreviewCopy = {
   listeningFailedTitle: 'Could not list the computer’s ports',
   listeningFailedHint: 'Enter an address or port above to open it anyway.',
   oldCli:
-    'The computer’s ghostex CLI is too old to list ports. Update Ghostex on the computer, or enter a port manually.',
+    'The computer’s captain CLI is too old to list ports. Update Captain on the computer, or enter a port manually.',
   machineMissing: 'This machine is no longer saved on this device.',
   connecting: (port: number) => `Forwarding localhost:${port} from the computer…`,
   loadingAddress: (url: string) => `Loading ${url}…`,
@@ -944,8 +944,8 @@ export const MachineNoticeCopy = {
   cannotReach: (name: string) => `Can't reach ${name}`,
   cannotSignIn: (name: string) => `Can't sign in to ${name}`,
   setupNeeded: (name: string) => `${name} needs remote setup`,
-  reconnecting: (name: string) => `Waiting for Ghostex on ${name}`,
-  busy: (name: string) => `Ghostex is busy on ${name}`,
+  reconnecting: (name: string) => `Waiting for Captain on ${name}`,
+  busy: (name: string) => `Captain is busy on ${name}`,
   /** Unified, more than one computer not connected. */
   several: (count: number) => (count === 1 ? "1 computer isn't connected" : `${count} computers aren't connected`),
   /** After the title while the list is the copy read before the failure. */
@@ -968,7 +968,7 @@ export const MachinesCopy = {
     notConnected: 'Not connected',
   },
   detail: {
-    /** "Easy Connect · madda · paired Sep 3". */
+    /** "Easy Connect · nvsinha · paired Sep 3". */
     paired: (date: string) => `paired ${date}`,
   },
   swipe: {
@@ -1029,7 +1029,7 @@ export const SshAccessCopy = {
         'Turn on Remote Login.',
         'Under Remote Login, make sure your user is allowed access.',
       ],
-      note: 'Or let Ghostex do it: on the computer, Settings → Remote → Turn on SSH access. macOS asks for an admin password once.',
+      note: 'Or let Captain do it: on the computer, Settings → Remote → Turn on SSH access. macOS asks for an admin password once.',
     },
     windows: {
       title: 'Turn on SSH access on Windows',
@@ -1038,7 +1038,7 @@ export const SshAccessCopy = {
         'Install OpenSSH Server.',
         'Open Services, start OpenSSH SSH Server, and set its startup type to Automatic.',
       ],
-      note: 'Or let Ghostex do it: on the computer, Settings → Remote → Turn on SSH access. Windows asks for admin approval once.',
+      note: 'Or let Captain do it: on the computer, Settings → Remote → Turn on SSH access. Windows asks for admin approval once.',
     },
     linux: {
       title: 'Turn on SSH access on Linux',
@@ -1046,7 +1046,7 @@ export const SshAccessCopy = {
         'Install the OpenSSH server: sudo apt install openssh-server (Debian, Ubuntu) or sudo dnf install openssh-server (Fedora).',
         'Start it and keep it on: sudo systemctl enable --now ssh (or sshd on Fedora).',
       ],
-      note: 'Or let Ghostex do it: on the computer, Settings → Remote → Turn on SSH access. It asks for sudo once.',
+      note: 'Or let Captain do it: on the computer, Settings → Remote → Turn on SSH access. It asks for sudo once.',
     },
   },
 } as const;
@@ -1056,7 +1056,7 @@ export const TailscaleFormCopy = {
   navTitle: 'Tailscale',
   eyebrow: 'Connect your computer',
   title: 'Connect over Tailscale',
-  lede: 'Ghostex connects to your computer over SSH through your tailnet.',
+  lede: 'Captain connects to your computer over SSH through your tailnet.',
   prechecksLabel: 'Before you start',
   precheck: {
     tailscaleOnPhone: 'Tailscale is connected on this phone',
@@ -1066,7 +1066,7 @@ export const TailscaleFormCopy = {
     tailscaleOnPhoneOn: 'Connected',
     sshAccess: 'SSH access is on, on the computer',
     sshAccessDetail:
-      "Ghostex on the computer can turn it on: Settings → Remote → Turn on SSH access. To do it by hand, pick the computer's system:",
+      "Captain on the computer can turn it on: Settings → Remote → Turn on SSH access. To do it by hand, pick the computer's system:",
   },
   computerLabel: 'Your computer',
   scanInstead: 'Scan the code from the computer instead',
@@ -1077,7 +1077,7 @@ export const TailscaleFormCopy = {
     address: 'Address',
     addressPlaceholder: '100.x.y.z or name.tailnet.ts.net',
     addressHint:
-      'Ghostex on the computer shows this under Settings → Remote → Tailscale, or copy it from the Tailscale menu.',
+      'Captain on the computer shows this under Settings → Remote → Tailscale, or copy it from the Tailscale menu.',
     username: 'Username',
     usernamePlaceholder: 'Your username on that computer',
     password: 'Password',
@@ -1137,8 +1137,8 @@ export const TailscaleFormCopy = {
     hostKeyResetDone: 'Host key cleared. The next connection pins it again.',
     pairingAddress: 'Pairing address',
     copyAddress: 'Copy',
-    ghostexPort: 'Ghostex port on the computer',
-    ghostexPortDetail: 'Only change if you changed it on the computer too.',
+    captainPort: 'Captain port on the computer',
+    captainPortDetail: 'Only change if you changed it on the computer too.',
     phoneKey: "This phone's key",
     phoneKeyDetail: 'ed25519 · registered on the computer when you paired. Removing it there unpairs this phone.',
     phoneKeyNone: 'No key on this phone. Re-pair to create one.',
@@ -1147,9 +1147,9 @@ export const TailscaleFormCopy = {
     button: 'Test connection',
     testing: 'Testing…',
     success: (name: string, user: string, version: string, sessions: number) =>
-      `Reached ${name}. SSH as ${user} works. Ghostex ${version} is installed and has ${sessions} ${sessions === 1 ? 'session' : 'sessions'}.`,
+      `Reached ${name}. SSH as ${user} works. Captain ${version} is installed and has ${sessions} ${sessions === 1 ? 'session' : 'sessions'}.`,
     successNoCli: (name: string, user: string) =>
-      `Reached ${name}. SSH as ${user} works, but Ghostex is not installed for this user.`,
+      `Reached ${name}. SSH as ${user} works, but Captain is not installed for this user.`,
   },
   connect: 'Connect',
 } as const;
@@ -1160,9 +1160,9 @@ export const TailscaleFormCopy = {
  * the Tailscale form without its Tailscale checks.
  *
  * CDXC:RemotePairing 2026-11-16 DECISION:
- * User: "i dont always wanna use the ghostex code". The wording is the desktop's Add a computer dialog's (SSH
+ * User: "i dont always wanna use the captain code". The wording is the desktop's Add a computer dialog's (SSH
  * host, SSH username, SSH password, "Enter a machine name and SSH host first.", the Tailscale code hint), from
- * apps/desktop/src/app/window/settings_modal/tabs/remote/machines.rs and model.rs in the Ghostex repo.
+ * apps/desktop/src/app/window/settings_modal/tabs/remote/machines.rs and model.rs in the Captain repo.
  */
 export const SshDetailsFormCopy = {
   navTitle: 'SSH details',
@@ -1217,7 +1217,7 @@ export const ComputerPageCopy = {
     easyConnectDetail: (inUse: boolean) => (inUse ? 'In use' : "When Tailscale doesn't answer"),
     /** Easy Connect is off on the computer: this phone can't use it, whatever key it holds. */
     easyConnectOff: (computer: string) =>
-      `Off on ${computer}. Turn it on in Ghostex Settings › Remote there to use it.`,
+      `Off on ${computer}. Turn it on in Captain Settings › Remote there to use it.`,
     /** The computer hasn't said yet whether Easy Connect is on there. */
     easyConnectUnknown: 'Not checked yet',
     /** Fall back to Easy Connect is off (or not chosen yet) for this computer. */
@@ -1234,7 +1234,7 @@ export const ComputerPageCopy = {
     name: { easyConnect: 'Name and Sessions tab', tailscale: 'Name, address and password' },
     shown: 'shown in Sessions',
     hidden: 'not shown in Sessions',
-    updates: 'Ghostex updates',
+    updates: 'Captain updates',
     updatesReading: 'Reading the version…',
     updatesUnknown: 'Connect to see the version',
     updatesByItself: 'updates by itself',
@@ -1249,7 +1249,7 @@ export const ComputerPageCopy = {
   sectionTitles: {
     name: 'Name and Sessions tab',
     nameTailscale: 'Name, address and password',
-    updates: 'Ghostex updates',
+    updates: 'Captain updates',
     tools: 'Agents, skills and tools',
     advanced: 'Advanced',
   },
@@ -1279,10 +1279,10 @@ export const EditMachineCopy = {
     remove: 'Remove',
     cancel: 'Cancel',
     thisPhone: (name: string) => `This phone (${name})`,
-    legacy: 'Paired before Ghostex 11.1.0, so it no longer connects. Pair it again, or remove it.',
+    legacy: 'Paired before Captain 11.1.0, so it no longer connects. Pair it again, or remove it.',
     removeTitle: (name: string) => `Remove ${name}?`,
     removeDetail: (computer: string) =>
-      `It loses its access to ${computer} at once: its sign-in key and its Ghostex token are removed.`,
+      `It loses its access to ${computer} at once: its sign-in key and its Captain token are removed.`,
     removeSelfDetail: (computer: string) =>
       `This phone loses its access to ${computer} at once. To use it again, show a code on ${computer} and pair again.`,
     removeFailed: "Couldn't remove the device",
@@ -1310,7 +1310,7 @@ export const EditMachineCopy = {
   },
   easyConnect: {
     title: 'Easy Connect',
-    /** "Paired as madda · Sep 3 · connected now" */
+    /** "Paired as nvsinha · Sep 3 · connected now" */
     pairedAs: (user: string) => `Paired as ${user}`,
     connectedNow: 'connected now',
     notConnected: 'not connected',
@@ -1318,10 +1318,10 @@ export const EditMachineCopy = {
   },
   showInSessions: 'Show in Sessions',
   showInSessionsDetail: (computer: string) => `Shows ${computer}'s tab at the top of Sessions.`,
-  /** The computer's Ghostex row; the status wording lives in src/machines/appUpdate.ts with the desktop's. */
+  /** The computer's Captain row; the status wording lives in src/machines/appUpdate.ts with the desktop's. */
   appUpdate: {
-    label: 'Ghostex',
-    reading: 'Reading the Ghostex version…',
+    label: 'Captain',
+    reading: 'Reading the Captain version…',
     copyCommand: 'Copy command',
     copied: 'Copied',
     releasePage: 'Release page',
@@ -1329,13 +1329,13 @@ export const EditMachineCopy = {
     runInTerminalFailed: 'Could not open a terminal',
     autoUpdate: 'Keep this machine up to date',
     autoUpdateDetail:
-      'Installs Ghostex updates on that computer by itself while none of its agents is working. Sessions keep running through the restart.',
+      'Installs Captain updates on that computer by itself while none of its agents is working. Sessions keep running through the restart.',
   },
   /** Agent CLIs and Skills and tools of the computer; row wording lives in src/machines/machineToolsView.ts. */
   machineTools: {
     agentsLabel: 'Agent CLIs',
     toolsLabel: 'Skills and tools',
-    /** Beside a failed install (the same button as the Ghostex row's). */
+    /** Beside a failed install (the same button as the Captain row's). */
     runInTerminal: 'Run in terminal',
     runInTerminalFailed: 'Could not open a terminal',
     reading: 'Reading what is installed there…',
@@ -1344,14 +1344,14 @@ export const EditMachineCopy = {
     skills: 'Skills',
     desktopControl: 'Desktop control',
     tools: 'Tools',
-    ghostexCli: 'Ghostex CLI',
+    captainCli: 'Captain CLI',
     cliFound: (path: string) => `New terminals there run ${path}`,
-    cliMissing: "New terminals there don't find a ghostex command",
-    /** The computer's ~/.local/bin is off PATH and Repair can add the line (gxserver `ghostexCli.pathFix`). */
+    cliMissing: "New terminals there don't find a captain command",
+    /** The computer's ~/.local/bin is off PATH and Repair can add the line (gxserver `captainCli.pathFix`). */
     cliOffPath: (files: string) =>
-      `~/.local/bin isn't on PATH there, so new terminals don't find ghostex. Repair adds it to ${files}.`,
+      `~/.local/bin isn't on PATH there, so new terminals don't find captain. Repair adds it to ${files}.`,
     repair: 'Repair',
-    cliPathAdded: (files: string) => `Added ~/.local/bin to PATH in ${files}. New terminals there will find ghostex.`,
+    cliPathAdded: (files: string) => `Added ~/.local/bin to PATH in ${files}. New terminals there will find captain.`,
     cliPathAlready: (files: string) => `${files} already adds ~/.local/bin to PATH. Open a new terminal there.`,
   },
   errorPrefix: (name: string) => `Can't reach ${name}. `,
@@ -1378,11 +1378,11 @@ export const CantReachCopy = {
     awake: {
       title: 'Is the computer awake?',
       detail:
-        "A sleeping computer can't answer. Ghostex can keep it awake while sessions run (Keep awake in Settings → General), but a closed lid on battery still sleeps.",
+        "A sleeping computer can't answer. Captain can keep it awake while sessions run (Keep awake in Settings → General), but a closed lid on battery still sleeps.",
     },
-    ghostexOpen: {
-      title: 'Is Ghostex open on the computer?',
-      detail: 'Easy Connect runs inside Ghostex. If Ghostex quit or updated, reopen it.',
+    captainOpen: {
+      title: 'Is Captain open on the computer?',
+      detail: 'Easy Connect runs inside Captain. If Captain quit or updated, reopen it.',
     },
     easyConnectOn: {
       title: 'Is Easy Connect still on?',
@@ -1410,7 +1410,7 @@ export const CantReachCopy = {
     awake: {
       title: 'Is the computer awake?',
       detail:
-        'A sleeping computer drops off the tailnet. Ghostex can keep it awake while sessions run (Keep awake in Settings → General).',
+        'A sleeping computer drops off the tailnet. Captain can keep it awake while sessions run (Keep awake in Settings → General).',
     },
     address: {
       title: 'Is the address still right?',
@@ -1422,7 +1422,7 @@ export const CantReachCopy = {
       awake: {
         title: 'Is the computer awake?',
         detail:
-          "A sleeping computer can't answer. Ghostex can keep it awake while sessions run (Keep awake in Settings → General).",
+          "A sleeping computer can't answer. Captain can keep it awake while sessions run (Keep awake in Settings → General).",
       },
       address: {
         title: 'Is the address still right?',
@@ -1482,7 +1482,7 @@ export const ChangesCopy = {
   scopeMenu: 'Choose which changes to show',
   loading: 'Reading this project’s changes…',
   loadFailed: 'Could not read this project’s changes',
-  oldCli: 'Update Ghostex on the computer to see a project’s changes from the phone.',
+  oldCli: 'Update Captain on the computer to see a project’s changes from the phone.',
   notRepo: 'This project is not a Git repository.',
   noChangesAgainstBase: 'This branch has no changes against its base.',
   noUncommitted: 'No uncommitted changes.',
@@ -1526,8 +1526,8 @@ export const BeadsCopy = {
   staleList: 'This is the list from the last read. Try again; Details has what went wrong.',
   retry: 'Retry',
   reload: 'Reload',
-  oldComputer: 'Update Ghostex on that computer to see its beads from the phone.',
-  oldComputerTitle: 'Update Ghostex there',
+  oldComputer: 'Update Captain on that computer to see its beads from the phone.',
+  oldComputerTitle: 'Update Captain there',
   machineMissing: 'This computer is no longer saved on this phone.',
   noWorkspaceTitle: 'No beads here yet',
   noWorkspace: (folder: string | null) =>
@@ -1539,7 +1539,7 @@ export const BeadsCopy = {
   failedTitle: 'Beads didn’t answer',
   failedBody: 'Beads couldn’t read this project’s workspace. Try again; Details has what it said.',
   coreFailed:
-    'This phone’s Ghostex couldn’t lay it out. Try again; if it keeps failing, update the app. Details has what it said.',
+    'This phone’s Captain couldn’t lay it out. Try again; if it keeps failing, update the app. Details has what it said.',
   listFailedTitle: 'Couldn’t show the beads',
   pageFailedTitle: 'Couldn’t show this bead',
   backToList: 'Back to the list',
@@ -1592,7 +1592,7 @@ export const BeadsCopy = {
   changeLink: 'Change',
   progress: 'Progress',
   clearLink: 'Remove',
-  linksReadOnly: 'Update Ghostex on that computer to edit links.',
+  linksReadOnly: 'Update Captain on that computer to edit links.',
   epic: 'Epic',
   claimedBy: 'Claimed by',
   nobody: 'Nobody yet',
@@ -1661,14 +1661,14 @@ export const DocsCopy = {
   contextNotSent: 'Not sent yet. Write your message there and send it.',
   contextFailed: (name: string) => `Can't add ${name}`,
   contextNoSession: 'No active agent session is available.',
-  contextNoText: 'The computer sent no text for this file. Update Ghostex on the computer and try again.',
+  contextNoText: 'The computer sent no text for this file. Update Captain on the computer and try again.',
   // Share… in the row menu and on the name-and-size view, Share in a text preview's header.
   share: 'Share…',
   shareButton: 'Share',
   shareFetching: (name: string) => `Getting ${name}…`,
   shareFetchingDetail: (size: string | null) => (size === null ? 'From the computer' : `${size} from the computer`),
   shareFailed: (name: string) => `Can't share ${name}`,
-  shareNoData: 'The computer sent no file. Update Ghostex on the computer and try again.',
+  shareNoData: 'The computer sent no file. Update Captain on the computer and try again.',
   // Why a share failed, could not open or was interrupted (`shareSheet.ts`); a plain cancel shows nothing.
   shareSheetUnavailable: 'The share sheet could not open. Try again.',
   shareActivityFailed: 'The app you picked could not share the file.',
@@ -1677,7 +1677,7 @@ export const DocsCopy = {
   folderLoading: 'Folder not loaded yet',
   folderFailed: (message: string) => `This folder could not load: ${message}`,
   listFailed: 'Could not list this project’s files',
-  oldCli: 'Update Ghostex on the computer to list its files from the phone.',
+  oldCli: 'Update Captain on the computer to list its files from the phone.',
   retry: 'Retry',
   machineMissing: 'This machine is no longer saved on this device.',
   opening: 'Opening…',
@@ -1734,7 +1734,7 @@ export const DocsCopy = {
  */
 /**
  * The ☰ menu's Links: the phone's own saved links (src/links/), worded like the desktop's sidebar ⋯ menu and its
- * Add link dialog (apps/desktop/src/app/window/custom_link_modal.rs in the Ghostex main repo).
+ * Add link dialog (apps/desktop/src/app/window/custom_link_modal.rs in the Captain main repo).
  */
 export const LinksCopy = {
   menuLabel: 'Links',
@@ -1749,7 +1749,7 @@ export const LinksCopy = {
   updatedIcons: (count: number, computer: string) =>
     count === 1 ? `Updated 1 link icon from ${computer}.` : `Updated ${count} link icons from ${computer}.`,
   nothingNew: (computer: string) => `${computer} has no links this phone lacks.`,
-  tooOld: (computer: string) => `Update Ghostex on ${computer} to copy its links.`,
+  tooOld: (computer: string) => `Update Captain on ${computer} to copy its links.`,
   copyFailed: (computer: string, message: string) => `Could not read ${computer}’s links. ${message}`,
   rowOptions: 'Link options',
   edit: 'Edit…',
@@ -1781,9 +1781,9 @@ export const FeedbackCopy = {
   title: 'Send Bug / Feedback',
   menuLabel: 'Send Bug / Feedback',
   intro:
-    'Tell us what is broken, confusing or missing. You review the issue before it is posted publicly on the Ghostex GitHub.',
+    'Tell us what is broken, confusing or missing. You review the issue before it is posted publicly on the Captain GitHub.',
   introAgent:
-    'Tell us what is broken, confusing or missing. Start Agent opens a session on your computer where an agent gathers the details and drafts the issue for the Ghostex GitHub.',
+    'Tell us what is broken, confusing or missing. Start Agent opens a session on your computer where an agent gathers the details and drafts the issue for the Captain GitHub.',
   usernameLabel: 'GitHub username',
   usernamePlaceholder: 'name or @name',
   usernameHint: "Required. The issue mentions you, so GitHub lets you know when it's fixed.",
@@ -1796,11 +1796,11 @@ export const FeedbackCopy = {
   removeImage: 'Remove screenshot',
   agentLabel: 'Collect more data with an agent',
   agentDescription:
-    'An agent on your computer reads its Ghostex logs and settings, looks into the problem without changing anything, and shows you the issue before it posts it.',
+    'An agent on your computer reads its Captain logs and settings, looks into the problem without changing anything, and shows you the issue before it posts it.',
   review: 'Review',
   startAgent: 'Start Agent',
   reviewTitle: 'Review Issue',
-  reviewIntro: 'This is exactly what will be posted publicly on the Ghostex GitHub. Edit anything before you send it.',
+  reviewIntro: 'This is exactly what will be posted publicly on the Captain GitHub. Edit anything before you send it.',
   issueTitleLabel: 'Title',
   issueBodyLabel: 'Description',
   back: 'Back',
@@ -1819,11 +1819,11 @@ export const FeedbackCopy = {
   updateReady: 'An update is ready. Please restart to update first: it may already be fixed.',
   updateNow: 'Update now',
   restartNow: 'Restart to update',
-  agentUnsupported: (computer: string) => `Update Ghostex on ${computer} to start the feedback agent from the phone.`,
-  agentNoSession: 'The agent started, but Ghostex did not say which session it is in.',
+  agentUnsupported: (computer: string) => `Update Captain on ${computer} to start the feedback agent from the phone.`,
+  agentNoSession: 'The agent started, but Captain did not say which session it is in.',
   crashAttached: 'Crash report attached',
   crashAttachedHint: (when: string | null) =>
-    `${when === null ? '' : `${when} · Saved on this phone when Ghostex closed. `}Personal details such as names, addresses, emails and keys are removed; you see the exact text in Review.`,
+    `${when === null ? '' : `${when} · Saved on this phone when Captain closed. `}Personal details such as names, addresses, emails and keys are removed; you see the exact text in Review.`,
   crashAgentHint: 'The agent gets this report too and removes anything personal it still finds.',
   attachCrash: (when: string | null) => `Attach Crash Report${when === null ? '' : ` (${when})`}`,
   removeCrash: 'Remove',
@@ -1834,14 +1834,14 @@ export const FeedbackCopy = {
 /** The one-time notice on a TestFlight install: 11.8.0 is the last TestFlight build (src/updates/testFlightNotice.ts). */
 export const TestFlightNoticeCopy = {
   title: 'Switch to the App Store version',
-  body: 'This is the last TestFlight build. New versions of Ghostex come only on the App Store now, so please switch. Install it from the App Store without deleting this app first, and your computers and sessions stay as they are.',
+  body: 'This is the last TestFlight build. New versions of Captain come only on the App Store now, so please switch. Install it from the App Store without deleting this app first, and your computers and sessions stay as they are.',
   open: 'Open the App Store',
   later: 'Later',
 } as const;
 
 /** The next-launch offer to send the crash report the last run left behind. */
 export const CrashReportCopy = {
-  title: 'Ghostex closed unexpectedly',
+  title: 'Captain closed unexpectedly',
   body: (when: string | null) =>
     `${when === null ? '' : `It closed on ${when}. `}A crash report is saved on this phone; sending it helps us fix the cause. You review it first, and personal details are removed.`,
   send: 'Send Report',
@@ -1963,7 +1963,7 @@ export const UsageCopy = {
   /** The amber line at the top of a signed-out account's section. */
   signedOutOn: (computer: string) => `Signed out on ${computer}`,
   /** The amber line for a signed-out usage-only account, which reconnects in desktop Settings > Accounts. */
-  signedOutUsageOnly: (computer: string) => `Signed out on ${computer}. Reconnect in Ghostex there.`,
+  signedOutUsageOnly: (computer: string) => `Signed out on ${computer}. Reconnect in Captain there.`,
   /** Its button: the Accounts screen on that computer, with the account's sign-in started. */
   signInAgain: 'Sign in again',
   /** The x beside it: the computer stops warning about this account until it signs in there again. */
@@ -1973,7 +1973,7 @@ export const UsageCopy = {
   undo: 'Undo',
   /** No saved and enabled account to show: none saved, or every saved one turned off on the computer. */
   noAccounts: (computer: string) =>
-    `No account is enabled in Ghostex on ${computer}. Enable or add one there to see its usage and reset times here.`,
+    `No account is enabled in Captain on ${computer}. Enable or add one there to see its usage and reset times here.`,
   /** A meter for VoiceOver, as the Accounts panel reads it. */
   meter: (name: string, value: string, resetIn: string) =>
     `${name} ${value}${resetIn.length > 0 ? `, resets in ${resetIn}` : ''}`,
@@ -2011,7 +2011,7 @@ export const CliProxyCopy = {
   extensionOffBody:
     'Enable CLIProxyAPI in desktop Settings > Accounts (or Extensions) on that computer to connect a hub and view its Claude and Codex accounts here.',
   multiMachineNote:
-    'Built-in Ghostex accounts work well for 1 to 2 accounts on 1 to 2 machines. With more accounts or several machines, running CLIProxyAPI on one always-on machine keeps you from constantly re-logging in.',
+    'Built-in Captain accounts work well for 1 to 2 accounts on 1 to 2 machines. With more accounts or several machines, running CLIProxyAPI on one always-on machine keeps you from constantly re-logging in.',
   warningTitle: 'Important warnings',
   warningBody:
     'Do not add Antigravity to CLIProxyAPI (account bans). Using 2 accounts of the same provider on the same PC is also not recommended.',
@@ -2053,14 +2053,14 @@ export const AccountsCopy = {
   loading: (computer: string) => `Reading the accounts on ${computer}…`,
   /** Q2781: the honest line in place of buttons that can't work. */
   unreachable: (computer: string) =>
-    `Can't reach ${computer} right now. Its accounts sign in on ${computer}: reconnect there in Ghostex, or come back when it's connected.`,
+    `Can't reach ${computer} right now. Its accounts sign in on ${computer}: reconnect there in Captain, or come back when it's connected.`,
   cliProxyButton: 'CLIProxyAPI status',
   cliProxyDescription: 'Check connected CLIProxyAPI hubs, account cooldowns, and session affinity.',
   tryAgain: 'Try again',
-  noAccounts: (computer: string) => `No account is saved in Ghostex on ${computer} yet.`,
+  noAccounts: (computer: string) => `No account is saved in Captain on ${computer} yet.`,
   provider: { claude: 'Claude', codex: 'Codex' },
   usageOnlyHeading: 'Usage only',
-  reconnectOnComputer: (computer: string) => `Sign in again in Ghostex on ${computer}.`,
+  reconnectOnComputer: (computer: string) => `Sign in again in Captain on ${computer}.`,
   addAccount: (provider: string) => `Add ${provider} account`,
   reconnect: 'Reconnect',
   turnedOff: 'Turned off',
@@ -2083,24 +2083,24 @@ export const AccountsCopy = {
   close: 'Close',
 } as const;
 
-/** What Ghostex reads, at the top of Accounts (src/accounts/AgentReadsSection.tsx); the desktop's words. */
+/** What Captain reads, at the top of Accounts (src/accounts/AgentReadsSection.tsx); the desktop's words. */
 export const AgentReadsCopy = {
-  heading: 'What Ghostex reads',
+  heading: 'What Captain reads',
   signInsTitle: 'Claude and Codex sign-ins',
   askLine:
-    'Ghostex reads them to show your usage and limits, switch accounts when one hits its limit, claim free limit resets, open Claude cloud sessions and use ChatGPT for voice.',
+    'Captain reads them to show your usage and limits, switch accounts when one hits its limit, claim free limit resets, open Claude cloud sessions and use ChatGPT for voice.',
   detailsLine:
     'It reads the sign-in files Claude Code and Codex keep, the copies Claude Swap and Codex Swap save and, on a Mac, their Keychain items. They go to Anthropic or OpenAI, and your Codex sign-in also to your cloud boxes.',
   allow: 'Allow',
   deny: "Don't allow",
   details: 'Details',
   lessDetails: 'Less',
-  allowedLine: 'Allowed. Ghostex shows your usage and limits.',
+  allowedLine: 'Allowed. Captain shows your usage and limits.',
   deniedLine:
     'Not allowed. Usage and limits, account switching and badges, limit resets, Claude cloud sessions and ChatGPT voice are off, and Allow turns them back on. Cloud boxes already running keep their copy of your Codex sign-in.',
-  outsideChatsTitle: 'Read chats from outside Ghostex',
+  outsideChatsTitle: 'Read chats from outside Captain',
   outsideChatsLine:
-    'Search by Prompt, Import Sessions, session search and the Last 30 days chart also use the chats you had outside Ghostex. Off: only chats started in Ghostex.',
+    'Search by Prompt, Import Sessions, session search and the Last 30 days chart also use the chats you had outside Captain. Off: only chats started in Captain.',
   cantReach: "Couldn't reach the computer.",
   saveFailed: (error: string) => `Couldn't save it: ${error}`,
 } as const;
@@ -2123,12 +2123,12 @@ export const SettingsCopy = {
  * for a post on X. Both open the phone's own browser, where the reader is signed in.
  */
 export const StarRequestCopy = {
-  starTitle: 'Star Ghostex on GitHub',
-  starDescription: 'Ghostex is free and open source. A star helps more people find it.',
-  postTitle: 'Post about Ghostex on X',
+  starTitle: 'Star Captain on GitHub',
+  starDescription: 'Captain is free and open source. A star helps more people find it.',
+  postTitle: 'Post about Captain on X',
   postDescription: 'Thanks for the star! Tell people what you like about it.',
   /** What the X compose box starts with; the reader finishes the sentence. Same words as the desktop's card. */
-  postText: "I've been using Ghostex, a free, open source workspace for coding agents. What I like about it:",
+  postText: "I've been using Captain, a free, open source workspace for coding agents. What I like about it:",
 } as const;
 
 /** The search at the top of the Settings list, worded as the desktop's Settings search. */
@@ -2352,7 +2352,7 @@ export const NotificationsCopy = {
   cantLoadTitle: 'Can’t load notifications',
   cantLoadText: (machine: string) => `The list loads again as soon as the phone reaches ${machine}.`,
   tooOld: (machine: string) =>
-    `${machine} runs a Ghostex that can’t share its notifications with the phone. Update Ghostex on that computer.`,
+    `${machine} runs a Captain that can’t share its notifications with the phone. Update Captain on that computer.`,
   bell: 'Notifications',
   bellNeedsYou: (count: number) => `Notifications, ${plural(count, 'needs you', 'need you')}`,
   /** The bell while one of the waits it counts comes from a computer that cannot be reached now. */
@@ -2390,10 +2390,10 @@ export const NotificationsCopy = {
     sectionAgents: 'Agent notifications',
     master: 'Notifications',
     limit:
-      'Ghostex can notify you only while it is running: open, or briefly in the background. Once iOS pauses it, for example a while after you lock the phone, nothing arrives until you open Ghostex again. The bell on the Sessions screen then shows what needs you, what finished and what failed.',
+      'Captain can notify you only while it is running: open, or briefly in the background. Once iOS pauses it, for example a while after you lock the phone, nothing arrives until you open Captain again. The bell on the Sessions screen then shows what needs you, what finished and what failed.',
     /** Instead of `limit` while an enabled computer accepted this phone's push registration, or that is not read yet. */
     limitWithPush:
-      'Ghostex notifies you while it is running. A computer that accepted this iPhone for push can also notify you while Ghostex is closed or paused: iOS decides when a push arrives, and one can come late or not at all. Finished, Waiting for you and Ended with an error also apply to pushes. A computer that Ghostex cannot reach when you change one keeps the earlier choice until it next accepts this iPhone, for example when you open Ghostex again. The bell on the Sessions screen shows what needs you, what finished and what failed.',
+      'Captain notifies you while it is running. A computer that accepted this iPhone for push can also notify you while Captain is closed or paused: iOS decides when a push arrives, and one can come late or not at all. Finished, Waiting for you and Ended with an error also apply to pushes. A computer that Captain cannot reach when you change one keeps the earlier choice until it next accepts this iPhone, for example when you open Captain again. The bell on the Sessions screen shows what needs you, what finished and what failed.',
     finished: 'Finished',
     finishedDetail: 'An agent finished its turn.',
     waiting: 'Waiting for you',
@@ -2413,7 +2413,7 @@ export const NotificationsCopy = {
     soundDetail: 'Plays a sound when a session on your computer finishes or needs your attention.',
     blockedTitle: 'Blocked in iOS Settings',
     blockedText:
-      'iOS doesn’t allow Ghostex to notify you, so the switches below have no effect. Turn on Allow Notifications in iOS Settings › Apps › Ghostex › Notifications.',
+      'iOS doesn’t allow Captain to notify you, so the switches below have no effect. Turn on Allow Notifications in iOS Settings › Apps › Captain › Notifications.',
     openSettings: 'Open iOS Settings',
     hideProjectNamesToggle: 'Hide project names in notifications',
     hideProjectNamesCaption:
@@ -2443,20 +2443,20 @@ export const NotificationChoicesCopy = {
   kindsCaption:
     'Silent shows the notification without a sound. Several notices close together come as one sound, and the notices of one session stack together. Nothing notifies for a session open on screen, or for an agent starting or working.',
   pushCaption:
-    'A computer that accepted this iPhone for push follows these choices too, also while Ghostex is closed. iOS decides when a push arrives, and one can come late or not at all.',
+    'A computer that accepted this iPhone for push follows these choices too, also while Captain is closed. iOS decides when a push arrives, and one can come late or not at all.',
   quietHours:
-    'For quiet hours, use an iOS Focus (iOS Settings › Focus): it holds Ghostex’s notifications until it ends.',
+    'For quiet hours, use an iOS Focus (iOS Settings › Focus): it holds Captain’s notifications until it ends.',
   test: 'Send a test notification',
-  testSent: 'Sent. Leave Ghostex or lock the phone: it shows in 5 seconds.',
-  testFailed: 'iOS did not take the test notification. Check iOS Settings › Apps › Ghostex › Notifications.',
-  testTitle: 'Ghostex',
+  testSent: 'Sent. Leave Captain or lock the phone: it shows in 5 seconds.',
+  testFailed: 'iOS did not take the test notification. Check iOS Settings › Apps › Captain › Notifications.',
+  testTitle: 'Captain',
   testBody: 'Test notification',
 } as const;
 
 /**
  * Settings › Live Activity (approved mockup). The activity's own words (working,
  * waiting, has a question, finished, "+N more", "Updated <time>") are drawn by the widget extension
- * (modules/ghostex-live-activity/ios/Extension); the preview here repeats them.
+ * (modules/captain-live-activity/ios/Extension); the preview here repeats them.
  */
 export const LiveActivityCopy = {
   /** The page's row on the Settings home and its title (`src/screens/settings/pages.ts`). */
@@ -2467,11 +2467,11 @@ export const LiveActivityCopy = {
     'Shows working and waiting agents on the Lock Screen and in the Dynamic Island. It starts when an agent starts working and ends 15 minutes after the last one stops.',
   // The design also says "or briefly in the background": that needs silent pushes, which this build
   // does not have, so it claims only what it does (updates while the app is open).
-  freshnessCaption: 'Ghostex updates it while the app is open. Later it can show an older state and then says so.',
+  freshnessCaption: 'Captain updates it while the app is open. Later it can show an older state and then says so.',
   lockedUpdatesToggle: 'Keep it updated while locked',
   lockedUpdatesCaption:
-    'New. While your phone is locked, one of your computers keeps this Live Activity up to date through Ghostex’s push service, for itself and the computers connected to it. Off, it updates only while Ghostex is open, as before.',
-  offCaption: 'Off. Ghostex ends the current Live Activity and starts no new one.',
+    'New. While your phone is locked, one of your computers keeps this Live Activity up to date through Captain’s push service, for itself and the computers connected to it. Off, it updates only while Captain is open, as before.',
+  offCaption: 'Off. Captain ends the current Live Activity and starts no new one.',
   sessionNamesToggle: 'Show session names',
   sessionNamesCaption:
     'Rows show the session’s name, as in the Sessions list, instead of the agent’s; the icon still tells which agent it is. This also applies to the Home Screen widgets. Anyone who sees your Lock Screen can read the names.',
@@ -2481,14 +2481,14 @@ export const LiveActivityCopy = {
    */
   needsUpdate: (names: readonly string[]) =>
     names.length === 1
-      ? `${names[0]} needs a newer Ghostex for the Live Activity. Update Ghostex on that Mac; until then no Live Activity starts.`
-      : `${names.join(', ')} need a newer Ghostex for the Live Activity. Update Ghostex on those Macs; until then no Live Activity starts.`,
+      ? `${names[0]} needs a newer Captain for the Live Activity. Update Captain on that Mac; until then no Live Activity starts.`
+      : `${names.join(', ')} need a newer Captain for the Live Activity. Update Captain on those Macs; until then no Live Activity starts.`,
   previewTitle: 'Preview',
   previewLabel:
-    'Preview of the Live Activity: 1 working, 2 waiting, one more agent. Claude Code in ghostex-mobile has a question, Codex in homeserver is waiting, Codex in ghostex-mobile is working, omp in Ghostex finished.',
+    'Preview of the Live Activity: 1 working, 2 waiting, one more agent. Claude Code in captain-mobile has a question, Codex in homeserver is waiting, Codex in captain-mobile is working, omp in Captain finished.',
   /** The same preview while "Show session names" is on: each row's session, and the agent its mark shows. */
   previewLabelWithSessionNames:
-    'Preview of the Live Activity: 1 working, 2 waiting, one more agent. Widget refresh, Claude Code, in ghostex-mobile has a question. Backup script, Codex, in homeserver is waiting. Release notes, Codex, in ghostex-mobile is working. Sidebar search, omp, in Ghostex finished.',
+    'Preview of the Live Activity: 1 working, 2 waiting, one more agent. Widget refresh, Claude Code, in captain-mobile has a question. Backup script, Codex, in homeserver is waiting. Release notes, Codex, in captain-mobile is working. Sidebar search, omp, in Captain finished.',
   more: (count: number) => `+${count} more`,
   /**
    * Sample rows of the preview: agent, its artwork, session name, project, state and time, as the design's Lock
@@ -2499,7 +2499,7 @@ export const LiveActivityCopy = {
       agent: 'Claude Code',
       icon: 'claude',
       session: 'Widget refresh',
-      project: 'ghostex-mobile',
+      project: 'captain-mobile',
       state: 'question',
       time: '4m',
     },
@@ -2508,11 +2508,11 @@ export const LiveActivityCopy = {
       agent: 'Codex',
       icon: 'codex',
       session: 'Release notes',
-      project: 'ghostex-mobile',
+      project: 'captain-mobile',
       state: 'working',
       time: '12m',
     },
-    { agent: 'omp', icon: 'omp', session: 'Sidebar search', project: 'Ghostex', state: 'finished', time: '18m' },
+    { agent: 'omp', icon: 'omp', session: 'Sidebar search', project: 'Captain', state: 'finished', time: '18m' },
   ],
 } as const;
 
@@ -2542,9 +2542,9 @@ export const LicencesCopy = {
  */
 /*
 CDXC:RemotePairing 2026-11-09 WHY:
-User (Android, 11.2.1, two tall "Pair this phone with madda@100.77.81.4" / "Pair this phone with W"
+User (Android, 11.2.1, two tall "Pair this phone with nvsinha@100.77.81.4" / "Pair this phone with W"
 cards): "i don't understand as a user what the heck I need to do here". The card now says it
-plainly: this phone isn't approved on that computer yet; Ghostex on the computer (named as the
+plainly: this phone isn't approved on that computer yet; Captain on the computer (named as the
 person named it, or as the computer names itself, not by its address) shows "Is this your phone?"
 with the same words, and Approve is the step; reading works meanwhile and replying, Stop and typing
 wait. Several computers share one compact card. The computer's notice carries the same title
@@ -2555,13 +2555,13 @@ export const SshPairingCopy = {
   approveTitle: (computer: string) => `Approve this phone on ${computer}`,
   approveTitleMany: (count: number) => `Approve this phone on ${plural(count, 'computer', 'computers')}`,
   pendingSteps: (computer: string) =>
-    `This phone isn't approved on ${computer} yet. Ghostex on ${computer} shows “Is this your phone?” with these words. If they match, choose Approve there.`,
+    `This phone isn't approved on ${computer} yet. Captain on ${computer} shows “Is this your phone?” with these words. If they match, choose Approve there.`,
   pendingStepsEasyConnect: (computer: string) =>
-    `Ghostex on ${computer} shows “Is this your phone?” with these words. If they match, choose Approve there, and this phone also reaches ${computer} through Easy Connect when Tailscale can't.`,
+    `Captain on ${computer} shows “Is this your phone?” with these words. If they match, choose Approve there, and this phone also reaches ${computer} through Easy Connect when Tailscale can't.`,
   pendingStepsMany:
-    "This phone isn't approved on these computers yet. Ghostex on each one shows “Is this your phone?” with the words next to its name. If they match, choose Approve there.",
+    "This phone isn't approved on these computers yet. Captain on each one shows “Is this your phone?” with the words next to its name. If they match, choose Approve there.",
   lapsedSteps: (computer: string) =>
-    `This phone isn't approved on ${computer} yet, and nobody approved its last request in time. Tap Ask again, then approve it in Ghostex on ${computer}.`,
+    `This phone isn't approved on ${computer} yet, and nobody approved its last request in time. Tap Ask again, then approve it in Captain on ${computer}.`,
   lapsedRow: 'Not approved in time',
   meanwhile: 'Until then you can read everything here. Replying, Stop and typing wait for approval on the computer.',
   hideHint: (computer: string) => `Hide puts this away. To see it again, open Machines and tap ${computer}.`,
@@ -2594,11 +2594,11 @@ export const ApprovalsCopy = {
   approve: 'Approve',
   deny: 'Deny',
   waitingForComputer: (computer: string) =>
-    `First approve "Add this phone to ${computer}?" in Ghostex on ${computer}, then try again.`,
+    `First approve "Add this phone to ${computer}?" in Captain on ${computer}, then try again.`,
   loadFailed: 'Could not read the requests',
   notApproved: 'Not approved',
   couldNotDeny: 'Could not deny it',
-  updateApp: 'This version of Ghostex can’t approve. Update the app.',
+  updateApp: 'This version of Captain can’t approve. Update the app.',
   /** The computer's "Require … to approve" switch (its Settings > Security), on a computer that approves plainly. */
   requirePresence: (ios: boolean) => (ios ? 'Require Face ID to approve' : 'Require your fingerprint to approve'),
   requirePresenceFailed: 'Could not change it',
@@ -2668,8 +2668,8 @@ export const AutomationsCopy = {
   emptyAutomationsTitle: 'No automations yet',
   emptyAutomationsBody: (scope: string) =>
     scope === 'All projects'
-      ? 'No scheduled automations are set up on this computer yet. Create one in Ghostex on desktop.'
-      : `No scheduled automations in ${scope}. Create one in Ghostex on desktop.`,
+      ? 'No scheduled automations are set up on this computer yet. Create one in Captain on desktop.'
+      : `No scheduled automations in ${scope}. Create one in Captain on desktop.`,
   emptyRunsTitle: 'No runs yet',
   emptyRunsBody: 'Runs appear here when automations run on their schedule or when you tap Run now.',
   emptyTriageTitle: 'Nothing needs triage',

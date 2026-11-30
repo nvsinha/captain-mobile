@@ -1,6 +1,6 @@
 /**
  * How the phone reaches a box's gxserver: the handshake and the forward the chat link
- * (`chat/rust/machine-link.ts`) runs for a `cloudbox:` machine instead of `ghostex server endpoint`
+ * (`chat/rust/machine-link.ts`) runs for a `cloudbox:` machine instead of `captain server endpoint`
  * and an SSH port forward.
  *
  * CDXC:CloudBoxes 2026-11-02 WHY:
@@ -15,7 +15,7 @@
  * server/src/cloud_boxes/lifecycle.rs (`connect_info`)
  */
 
-import { GhostexNative } from '../../modules/ghostex-native/src';
+import { CaptainNative } from '../../modules/captain-native/src';
 import { useMachinesStore } from '../machines/store';
 import { ensureConnected } from '../remote/connection';
 import { chatMachineLink } from '../chat/rust/machine-link';
@@ -87,7 +87,7 @@ export async function boxForward(machineId: string, endpoint: BoxEndpoint): Prom
     if (info.tailcatAddress === undefined || info.tailcatAddress.length === 0) {
       throw new Error('The box has no Easy Connect address yet.');
     }
-    const { localPort } = await GhostexNative.startTailcatForward(machineId, info.tailcatAddress, info.gxserverPort);
+    const { localPort } = await CaptainNative.startTailcatForward(machineId, info.tailcatAddress, info.gxserverPort);
     return localPort;
   }
   if (info.transport === 'direct') {
@@ -96,7 +96,7 @@ export async function boxForward(machineId: string, endpoint: BoxEndpoint): Prom
     const home = homeMachineOf(boxId);
     if (port === null || home === null) throw new Error('This box is reached through its computer, which is not saved here.');
     await ensureConnected(home);
-    const { localPort } = await GhostexNative.startPortForward(home.id, port, LOOPBACK);
+    const { localPort } = await CaptainNative.startPortForward(home.id, port, LOOPBACK);
     return localPort;
   }
   throw new Error(`Unknown box transport ${info.transport}.`);
@@ -105,17 +105,17 @@ export async function boxForward(machineId: string, endpoint: BoxEndpoint): Prom
 /** Closes a box's forward so the next handshake opens a fresh one. */
 export async function closeBoxForward(machineId: string, endpoint: BoxEndpoint | null): Promise<void> {
   if (endpoint === null || endpoint.info.transport === 'tailcat') {
-    await GhostexNative.stopTailcatForward(machineId).catch(() => undefined);
+    await CaptainNative.stopTailcatForward(machineId).catch(() => undefined);
     return;
   }
   const port = directPort(endpoint.info);
   const home = homeMachineOf(boxIdOfMachine(machineId) ?? '');
-  if (port !== null && home !== null) await GhostexNative.stopPortForward(home.id, port).catch(() => undefined);
+  if (port !== null && home !== null) await CaptainNative.stopPortForward(home.id, port).catch(() => undefined);
 }
 
 /** A box that is gone: its forward and stored token go too. */
 export async function forgetBoxLink(machineId: string): Promise<void> {
-  await GhostexNative.stopTailcatForward(machineId).catch(() => undefined);
+  await CaptainNative.stopTailcatForward(machineId).catch(() => undefined);
   const boxId = boxIdOfMachine(machineId);
   if (boxId !== null) await forgetConnectInfo(boxId);
 }

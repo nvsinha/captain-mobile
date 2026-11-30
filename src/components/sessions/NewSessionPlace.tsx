@@ -1,6 +1,6 @@
 /**
  * The agent menu's top row: the project a session starts in and, with more than one computer, the
- * computer it starts on ("Ghostex · Windows"); a tap opens the project list, where each project
+ * computer it starts on ("Captain · Windows"); a tap opens the project list, where each project
  * shows its computers as chips (`ProjectPickerSheet`).
  *
  * CDXC:Sidebar 2026-11-03 DECISION:

@@ -5,11 +5,11 @@
  *   Firefly Forest, Ember Forge, Synthwave '84, Inkstone, Orchid Dusk.
  *
  * Every built-in look after Default defaults to its still artwork (`windowArt`, downloaded on demand from
- * `ghostex-components` via `artworks.ts` so the OTA stays small). Polar sits third with crisp ice-blue
+ * `captain-components` via `artworks.ts` so the OTA stays small). Polar sits third with crisp ice-blue
  * accents (`#7cb8f7` and `#7cb8f724` selection).
  */
 
-import type { GhostexSettings } from '../settings/store';
+import type { CaptainSettings } from '../settings/store';
 import { THEME_CONTRAST_FULL_POINTS } from './sidebarAppearance';
 import { DEFAULT_TERMINAL_PALETTE } from './terminalPalettes';
 import { defaultThemeRoles, type ThemeRoleMap, type ThemeRolesByAppearance } from './themeRoles';
@@ -63,7 +63,7 @@ export type ThemeLook = {
     readonly gradient?: readonly [string, string, string];
   };
   /** Settings patch applied when tapping this look. */
-  readonly patch: Partial<GhostexSettings>;
+  readonly patch: Partial<CaptainSettings>;
   /** Exact dark tint and accent for matching whether this look is active. */
   readonly matchTint: string | null;
   readonly matchAccent: string | null;
@@ -270,7 +270,7 @@ export const ART_THEME_LOOKS: readonly ThemeLook[] = [
     accent: '#b9d6e7',
     text: '#e5eaf0',
     mutedText: '#a0adbd',
-    terminalPalette: 'Ghostex Nord',
+    terminalPalette: 'Captain Nord',
   }),
   stillArtLook({
     id: 'polar-night',
@@ -288,7 +288,7 @@ export const ART_THEME_LOOKS: readonly ThemeLook[] = [
     success: '#a3c48e',
     warning: '#dcbd7a',
     danger: '#d9827c',
-    terminalPalette: 'Ghostex Nord',
+    terminalPalette: 'Captain Nord',
   }),
   artLook({
     id: 'glasshouse',
@@ -302,7 +302,7 @@ export const ART_THEME_LOOKS: readonly ThemeLook[] = [
     success: '#94c49a',
     warning: '#d8b878',
     danger: '#dc8a84',
-    terminalPalette: 'Ghostex Everforest Dark',
+    terminalPalette: 'Captain Everforest Dark',
   }),
   artLook({
     id: 'red-earth',
@@ -313,7 +313,7 @@ export const ART_THEME_LOOKS: readonly ThemeLook[] = [
     accent: '#e2a68d',
     text: '#f0e4da',
     mutedText: '#b4a19b',
-    terminalPalette: 'Ghostex Gruvbox Material Dark',
+    terminalPalette: 'Captain Gruvbox Material Dark',
   }),
   artLook({
     id: 'deep-current',
@@ -324,7 +324,7 @@ export const ART_THEME_LOOKS: readonly ThemeLook[] = [
     accent: '#7ecdc5',
     text: '#e0ecea',
     mutedText: '#95adaa',
-    terminalPalette: 'Ghostex Kanagawa Wave',
+    terminalPalette: 'Captain Kanagawa Wave',
   }),
   artLook({
     id: 'night-garden',
@@ -346,7 +346,7 @@ export const ART_THEME_LOOKS: readonly ThemeLook[] = [
     accent: '#ddb985',
     text: '#f0e7d9',
     mutedText: '#b5a898',
-    terminalPalette: 'Ghostex Gruvbox Material Dark',
+    terminalPalette: 'Captain Gruvbox Material Dark',
   }),
 ];
 
@@ -366,7 +366,7 @@ export const AGENT_THEME_LOOKS: readonly ThemeLook[] = [
     success: '#9cc48c',
     warning: '#d9b46a',
     danger: '#e06c75',
-    terminalPalette: 'Ghostex Everforest Dark',
+    terminalPalette: 'Captain Everforest Dark',
   }),
   stillArtLook({
     id: 'ember-forge',
@@ -382,7 +382,7 @@ export const AGENT_THEME_LOOKS: readonly ThemeLook[] = [
     success: '#a8bf7c',
     warning: '#ddb36a',
     danger: '#e06c6c',
-    terminalPalette: 'Ghostex Gruvbox Material Dark',
+    terminalPalette: 'Captain Gruvbox Material Dark',
   }),
   stillArtLook({
     id: 'synthwave-84',
@@ -399,7 +399,7 @@ export const AGENT_THEME_LOOKS: readonly ThemeLook[] = [
     success: '#8fcfae',
     warning: '#e0c47a',
     danger: '#e6707a',
-    terminalPalette: 'Ghostex Dracula',
+    terminalPalette: 'Captain Dracula',
   }),
   stillArtLook({
     id: 'inkstone',
@@ -415,7 +415,7 @@ export const AGENT_THEME_LOOKS: readonly ThemeLook[] = [
     success: '#9cbf8c',
     warning: '#d9b46a',
     danger: '#e06c75',
-    terminalPalette: 'Ghostex Kanagawa Dragon',
+    terminalPalette: 'Captain Kanagawa Dragon',
   }),
   stillArtLook({
     id: 'orchid-dusk',
@@ -449,7 +449,7 @@ export function themeLookById(id: string): ThemeLook | undefined {
 /** Whether `settings` currently matches a built-in ThemeLook (even if the user switched artwork afterwards). */
 export function themeLookMatches(
   settings: Pick<
-    GhostexSettings,
+    CaptainSettings,
     | 'darkThemePreset'
     | 'lightThemePreset'
     | 'customSidebarTitlebarBackgroundTintColor'
@@ -484,7 +484,7 @@ export function themeLookMatches(
 }
 
 /** Builds a clean patch that applies `look` while preserving any light-mode role overrides. */
-export function themeLookPatch(look: ThemeLook, currentRoles: ThemeRolesByAppearance): Partial<GhostexSettings> {
+export function themeLookPatch(look: ThemeLook, currentRoles: ThemeRolesByAppearance): Partial<CaptainSettings> {
   if (look.kind === 'default') {
     return { ...look.patch, themeRoles: defaultThemeRoles() };
   }
@@ -500,8 +500,8 @@ export function themeLookPatch(look: ThemeLook, currentRoles: ThemeRolesByAppear
   };
 }
 
-/** Resets every theme-related phone setting back to Ghostex's built-in default without touching SSH/connection/chat behaviour. */
-export function resetThemeToDefaultPatch(): Partial<GhostexSettings> {
+/** Resets every theme-related phone setting back to Captain's built-in default without touching SSH/connection/chat behaviour. */
+export function resetThemeToDefaultPatch(): Partial<CaptainSettings> {
   return {
     ...DEFAULT_THEME_LOOK.patch,
     themeRoles: defaultThemeRoles(),

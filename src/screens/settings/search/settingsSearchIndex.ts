@@ -339,8 +339,8 @@ export const SETTINGS_SEARCH_ENTRIES: readonly SettingsSearchEntry[] = [
     page: 'sessionsList',
     section: 'settings:sessions-list:spaces',
     group: 'Spaces',
-    title: 'Show Ghostex AI on all Spaces',
-    description: 'Ghostex AI stays at the top of every Space.',
+    title: 'Show Captain AI on all Spaces',
+    description: 'Captain AI stays at the top of every Space.',
     catalog: 'chiefShowOnAllSpaces',
   },
   {
@@ -443,7 +443,7 @@ export const SETTINGS_SEARCH_ENTRIES: readonly SettingsSearchEntry[] = [
     group: 'Claude Code',
     title: 'Compact chats above',
     description:
-      'The size at which Claude Code compacts an idle chat, and Ghostex offers to compact before sending or before carrying a session on.',
+      'The size at which Claude Code compacts an idle chat, and Captain offers to compact before sending or before carrying a session on.',
     catalog: 'claudeIdleCompactAbove',
   },
   {
@@ -806,7 +806,7 @@ export const SETTINGS_SEARCH_ENTRIES: readonly SettingsSearchEntry[] = [
     group: 'Memory',
     title: 'Stop sessions that run the computer out of memory',
     description:
-      'When the computer is about to run out of memory, Ghostex stops what an agent started that uses the most.',
+      'When the computer is about to run out of memory, Captain stops what an agent started that uses the most.',
     catalog: 'memoryGuardEnabled',
     keywords: ['memory guard', 'out of memory', 'ram', 'oom'],
   },
@@ -816,7 +816,7 @@ export const SETTINGS_SEARCH_ENTRIES: readonly SettingsSearchEntry[] = [
     group: 'Memory',
     title: 'Notify me when it steps in',
     description:
-      'A notification whenever Ghostex stops or restarts something to free memory. Shown while the memory guard is on.',
+      'A notification whenever Captain stops or restarts something to free memory. Shown while the memory guard is on.',
     catalog: 'memoryGuardNotify',
   },
   {
@@ -935,14 +935,14 @@ export const SETTINGS_SEARCH_ENTRIES: readonly SettingsSearchEntry[] = [
     // The section is titled by the computer's name (CollabPage), so the search lands on its first row.
     title: 'Collab on your computer',
     anchor: row('Uninstall Collab'),
-    keywords: ['ghostex collab', 'this computer'],
+    keywords: ['captain collab', 'this computer'],
     catalog: 'collabEnabled',
   },
   {
     page: 'collab',
     section: 'settings:collab:switch',
     group: 'Collab on your computer',
-    formerGroup: 'Ghostex Collab',
+    formerGroup: 'Captain Collab',
     title: 'Uninstall Collab',
   },
   {

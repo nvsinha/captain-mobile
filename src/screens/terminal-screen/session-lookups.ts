@@ -6,7 +6,7 @@
 import { useRef } from 'react';
 
 import { findMachineRecord } from '../../cloudBoxes/store';
-import { resolveAgentIconId, type GhostexMobileSummary, type GhostexSession } from '../../contract/mobileSummary';
+import { resolveAgentIconId, type CaptainMobileSummary, type CaptainSession } from '../../contract/mobileSummary';
 import { isSessionChatSupportedAgent } from '../../chat/session-chat-helpers';
 import { claudeCloudTakesTask } from '../../contract/claudeCloud';
 import { useInventoryStore } from '../../inventory/store';
@@ -23,19 +23,19 @@ export type AgentOverlay =
   /** The ⋯ menu's Skills list; `rows` is null while gxserver's skill read runs. */
   | { kind: 'skills'; rows: TerminalSkillRow[] | null; error: string | null };
 
-/** One Ghostex skill the terminal's Skills list types into the agent's input. */
+/** One Captain skill the terminal's Skills list types into the agent's input. */
 export type TerminalSkillRow = { name: string; invocation: string };
 
 /**
- * The Ghostex skills among `ghostex read-session-chat-skills` output: the ones gxserver marks
- * `ghostex`, each once, by name (gx-chat-core `composer/ghostex_skills.rs` keeps the same rule).
+ * The Captain skills among `captain read-session-chat-skills` output: the ones gxserver marks
+ * `captain`, each once, by name (gx-chat-core `composer/captain_skills.rs` keeps the same rule).
  */
 export function terminalSkillRows(output: unknown): TerminalSkillRow[] {
   const skills = (output as { skills?: unknown } | null)?.skills;
   const rows: TerminalSkillRow[] = [];
   for (const skill of Array.isArray(skills) ? skills : []) {
-    const { ghostex, name, invocation } = (skill ?? {}) as { ghostex?: unknown; name?: unknown; invocation?: unknown };
-    if (ghostex !== true || typeof name !== 'string' || typeof invocation !== 'string') continue;
+    const { captain, name, invocation } = (skill ?? {}) as { captain?: unknown; name?: unknown; invocation?: unknown };
+    if (captain !== true || typeof name !== 'string' || typeof invocation !== 'string') continue;
     if (!rows.some((row) => row.name === name)) rows.push({ name, invocation });
   }
   return rows.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
@@ -123,10 +123,10 @@ function sameMachineTarget(a: MachineConnectionTarget | null, b: MachineConnecti
 export function sessionFolderFor(tab: TerminalTab | null): string {
   if (tab === null) return '';
   if (tab.kind === 'shell') return tab.cwd ?? '';
-  if (tab.ghostexSessionId === undefined) return '';
+  if (tab.captainSessionId === undefined) return '';
   const summary = useInventoryStore.getState().inventoriesByMachineId[tab.machineId]?.summary;
   if (summary === null || summary === undefined) return '';
-  const session = summary.sessions.find((entry) => entry.sessionId === tab.ghostexSessionId);
+  const session = summary.sessions.find((entry) => entry.sessionId === tab.captainSessionId);
   if (session === undefined) return '';
   const project = summary.projects.find((entry) => entry.projectId === session.projectId);
   return project?.path ?? '';
@@ -138,10 +138,10 @@ export function sessionFolderFor(tab: TerminalTab | null): string {
  * layer (iOS) and the key bar's agent-hotkey page (Android). Pure so the
  * screen can subscribe to it as an inventory selector.
  */
-export function sessionAgentIdFor(tab: TerminalTab | null, summary: GhostexMobileSummary | null | undefined): string {
-  if (tab === null || tab.ghostexSessionId === undefined) return 'terminal';
-  const session = summary?.sessions.find((entry) => entry.sessionId === tab.ghostexSessionId);
-  if (session === undefined) return tab.ghostexAgentId ?? 'terminal';
+export function sessionAgentIdFor(tab: TerminalTab | null, summary: CaptainMobileSummary | null | undefined): string {
+  if (tab === null || tab.captainSessionId === undefined) return 'terminal';
+  const session = summary?.sessions.find((entry) => entry.sessionId === tab.captainSessionId);
+  if (session === undefined) return tab.captainAgentId ?? 'terminal';
   return resolveAgentIconId(session.agentIcon, session.agentName.length > 0 ? session.agentName : session.agent);
 }
 
@@ -150,7 +150,7 @@ export function sessionAgentIdFor(tab: TerminalTab | null, summary: GhostexMobil
  * agentbox box, or a Claude cloud session waiting for its task (CDXC:ClaudeCloud in
  * contract/claudeCloud.ts). The Terminal screen's `chatCapable` rule.
  */
-export function sessionHasChatView(session: GhostexSession): boolean {
+export function sessionHasChatView(session: CaptainSession): boolean {
   if (session.projectId.length === 0) return false;
   if (claudeCloudTakesTask(session.claudeCloud)) return true;
   const agentId = resolveAgentIconId(
@@ -166,7 +166,7 @@ export function sessionHasChatView(session: GhostexSession): boolean {
  * `chatCapable` and `chatModeActive` (`sessionHasChatView`, and Chat View chosen for the tab or by the
  * Default Agent View setting).
  */
-export function sessionOpensInChatView(sessionKey: string, session: GhostexSession): boolean {
+export function sessionOpensInChatView(sessionKey: string, session: CaptainSession): boolean {
   if (!sessionHasChatView(session)) return false;
   // A Claude cloud session waiting for its task takes it in Chat View, unless this session was
   // switched to its terminal.
@@ -181,10 +181,10 @@ export function sessionOpensInChatView(sessionKey: string, session: GhostexSessi
  * has not resolved it) — the Session Chat CLI verbs address sessions by the
  * (projectId, sessionId) pair.
  */
-export function sessionProjectIdFor(tab: TerminalTab | null, summary: GhostexMobileSummary | null | undefined): string {
-  if (tab === null || tab.ghostexSessionId === undefined) return '';
-  const session = summary?.sessions.find((entry) => entry.sessionId === tab.ghostexSessionId);
-  return session?.projectId ?? tab.ghostexProjectId ?? '';
+export function sessionProjectIdFor(tab: TerminalTab | null, summary: CaptainMobileSummary | null | undefined): string {
+  if (tab === null || tab.captainSessionId === undefined) return '';
+  const session = summary?.sessions.find((entry) => entry.sessionId === tab.captainSessionId);
+  return session?.projectId ?? tab.captainProjectId ?? '';
 }
 
 /**
@@ -195,11 +195,11 @@ export function sessionProjectIdFor(tab: TerminalTab | null, summary: GhostexMob
  */
 export function sessionRecordFor(
   tab: TerminalTab | null,
-  summary: GhostexMobileSummary | null | undefined,
-): GhostexSession | null {
-  if (tab === null || tab.ghostexSessionId === undefined) return null;
+  summary: CaptainMobileSummary | null | undefined,
+): CaptainSession | null {
+  if (tab === null || tab.captainSessionId === undefined) return null;
   if (summary === null || summary === undefined) return null;
-  return summary.sessions.find((entry) => entry.sessionId === tab.ghostexSessionId) ?? null;
+  return summary.sessions.find((entry) => entry.sessionId === tab.captainSessionId) ?? null;
 }
 
 /**
@@ -209,8 +209,8 @@ export function sessionRecordFor(
  * here and it stays on its terminal; a draft whose box only starts with its first message (`pending`) keeps chat until
  * that message.
  */
-export function tabChatCapable(tab: TerminalTab | null, summary: GhostexMobileSummary | null | undefined): boolean {
-  if (tab === null || tab.kind !== 'attach' || tab.ghostexSessionId === undefined) return false;
+export function tabChatCapable(tab: TerminalTab | null, summary: CaptainMobileSummary | null | undefined): boolean {
+  if (tab === null || tab.kind !== 'attach' || tab.captainSessionId === undefined) return false;
   if (sessionProjectIdFor(tab, summary).length === 0) return false;
   if (!isSessionChatSupportedAgent(sessionAgentIdFor(tab, summary))) return false;
   const session = sessionRecordFor(tab, summary);

@@ -1,9 +1,9 @@
 /**
  * Path-submission rules shared by the local and destination screens
- * plus Ghostex's client-known duplicate check.
+ * plus Captain's client-known duplicate check.
  */
 
-import type { GhostexProject } from '../contract/mobileSummary';
+import type { CaptainProject } from '../contract/mobileSummary';
 import { useInventoryStore } from '../inventory/store';
 import { hasTrailingPathSeparator, isAbsoluteRemotePath, remotePathIdentity } from './paths';
 import type { DirectoryBrowseState } from './useDirectoryBrowse';
@@ -40,7 +40,7 @@ export function willCreateSubmittedPath(query: string, browse: DirectoryBrowseSt
  * `~` expansion happens on the server, so a still-unexpanded query is left to
  * gxserver's own idempotent add.
  */
-export function duplicateProjectFor(machineId: string, path: string): GhostexProject | null {
+export function duplicateProjectFor(machineId: string, path: string): CaptainProject | null {
   if (!isAbsoluteRemotePath(path)) return null;
   const normalized = remotePathIdentity(path);
   const projects = useInventoryStore.getState().inventoriesByMachineId[machineId]?.summary?.projects ?? [];

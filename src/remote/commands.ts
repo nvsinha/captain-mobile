@@ -1,7 +1,7 @@
-import { GhostexNative, type ExecResult } from '../../modules/ghostex-native/src';
+import { CaptainNative, type ExecResult } from '../../modules/captain-native/src';
 import { isDemoMachineId } from '../demo/identity';
 import { execDemoCommand } from '../demo/world';
-import { loginShellCommand, shellQuote } from '../commands/ghostexCli';
+import { loginShellCommand, shellQuote } from '../commands/captainCli';
 import { FailureCopy } from '../copy';
 import {
   WSL_PROBE_MARKER,
@@ -49,7 +49,7 @@ function exec(machineId: string, command: string, timeoutMs: number): Promise<Ex
     machineId,
     command,
     withCommandChannel(machineId, timeoutMs, () =>
-      noteLinkAnswer(machineId, GhostexNative.exec(machineId, command, timeoutMs)),
+      noteLinkAnswer(machineId, CaptainNative.exec(machineId, command, timeoutMs)),
     ),
   );
 }
@@ -59,15 +59,15 @@ function execWithInput(machineId: string, command: string, input: string, timeou
     machineId,
     command,
     withCommandChannel(machineId, timeoutMs, () =>
-      noteLinkAnswer(machineId, GhostexNative.execWithInput(machineId, command, input, timeoutMs)),
+      noteLinkAnswer(machineId, CaptainNative.execWithInput(machineId, command, input, timeoutMs)),
     ),
   );
 }
 
-/** The verb of a command for the log (`ghostex sessions`), never its arguments. */
+/** The verb of a command for the log (`captain sessions`), never its arguments. */
 function commandVerb(command: string): string {
-  const ghostex = /\bghostex(?:\.exe)?\s+([a-z][a-z-]*)/u.exec(command);
-  if (ghostex !== null) return `ghostex ${ghostex[1]}`;
+  const captain = /\bcaptain(?:\.exe)?\s+([a-z][a-z-]*)/u.exec(command);
+  if (captain !== null) return `captain ${captain[1]}`;
   return command.trim().split(/\s+/u)[0]?.slice(0, 24) ?? 'command';
 }
 
@@ -192,7 +192,7 @@ function uploadNatively(machineId: string, localPath: string, remotePath: string
   const upload = withCommandChannel(machineId, MAX_ADMISSION_WAIT_MS, () =>
     trackLinkTransfer(machineId, deadlineMs, () => {
       startDeadline();
-      return GhostexNative.uploadFile(machineId, localPath, remotePath);
+      return CaptainNative.uploadFile(machineId, localPath, remotePath);
     }),
   );
   return Promise.race([upload, late]).finally(() => clearTimeout(timer));
@@ -224,7 +224,7 @@ async function uploadToWindows(
           command,
           withCommandChannel(machineId, MAX_ADMISSION_WAIT_MS, () =>
             trackLinkTransfer(machineId, timeoutMs, () =>
-              GhostexNative.execWithInput(machineId, command, base64Bytes(piece), timeoutMs),
+              CaptainNative.execWithInput(machineId, command, base64Bytes(piece), timeoutMs),
             ),
           ),
         ),
@@ -275,14 +275,14 @@ export function remoteEnvironment(machineId: string): Promise<RemoteEnvironment>
 
 async function probeEnvironment(machineId: string): Promise<RemoteEnvironment> {
   // A direct SSH login inside WSL stays POSIX, even if Windows interop is available.
-  const unix = await exec(machineId, "printf '__GHOSTEX_POSIX__'; uname -s", PROBE_TIMEOUT);
-  if (unix.exitCode === 0 && /__GHOSTEX_POSIX__(Linux|Darwin)/u.test(unix.stdout)) return { kind: 'posix' };
+  const unix = await exec(machineId, "printf '__CAPTAIN_POSIX__'; uname -s", PROBE_TIMEOUT);
+  if (unix.exitCode === 0 && /__CAPTAIN_POSIX__(Linux|Darwin)/u.test(unix.stdout)) return { kind: 'posix' };
   const windows = readableResult(await exec(machineId, powershellCommand(windowsEnvironmentProbe), PROBE_TIMEOUT));
-  const line = windows.stdout.split(/\r?\n/u).find((value) => value.startsWith('__GHOSTEX_REMOTE_WINDOWS__'));
+  const line = windows.stdout.split(/\r?\n/u).find((value) => value.startsWith('__CAPTAIN_REMOTE_WINDOWS__'));
   if (windows.exitCode !== 0 || line === undefined) {
     throw new Error(windows.stderr.trim() || unix.stderr.trim() || 'Could not identify the remote SSH shell.');
   }
-  const settings = JSON.parse(line.slice('__GHOSTEX_REMOTE_WINDOWS__'.length)) as {
+  const settings = JSON.parse(line.slice('__CAPTAIN_REMOTE_WINDOWS__'.length)) as {
     backend?: string;
     distribution?: string;
   };
@@ -293,7 +293,7 @@ async function probeEnvironment(machineId: string): Promise<RemoteEnvironment> {
     '--exec',
     'sh',
     '-c',
-    'printf "__GHOSTEX_WSL__%s\\n" "$WSL_DISTRO_NAME"',
+    'printf "__CAPTAIN_WSL__%s\\n" "$WSL_DISTRO_NAME"',
   ];
   const raw = readableResult(
     await exec(
@@ -305,8 +305,8 @@ async function probeEnvironment(machineId: string): Promise<RemoteEnvironment> {
   const wsl = parseRawProcessResult(raw, WSL_PROBE_MARKER);
   const distribution = wsl.stdout
     .split(/\r?\n/u)
-    .find((value) => value.startsWith('__GHOSTEX_WSL__'))
-    ?.slice('__GHOSTEX_WSL__'.length)
+    .find((value) => value.startsWith('__CAPTAIN_WSL__'))
+    ?.slice('__CAPTAIN_WSL__'.length)
     .trim();
   if (wsl.exitCode !== 0 || !distribution) {
     const detail = wslProbeFailureDetail(wsl.stderr, wsl.stdout);

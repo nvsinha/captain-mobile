@@ -7,13 +7,13 @@
 # when the app is sitting on the dev launcher.
 set -euo pipefail
 
-bundle_id="${GHOSTEX_IOS_BUNDLE_ID:-com.maddada.ghostex.ios}"
+bundle_id="${CAPTAIN_IOS_BUNDLE_ID:-com.nvsinha.captain.ios}"
 metro="${METRO_URL:-http://localhost:8081}"
 maestro_bin="${MAESTRO_BIN:-$HOME/.maestro/bin/maestro}"
 
 encoded=$(printf '%s' "$metro" | sed -e 's|:|%3A|g' -e 's|/|%2F|g')
 
-flow=$(mktemp /tmp/ghostex-sim-reload.XXXXXX.yaml)
+flow=$(mktemp /tmp/captain-sim-reload.XXXXXX.yaml)
 trap 'rm -f "$flow"' EXIT
 
 cat > "$flow" <<EOF
@@ -27,7 +27,7 @@ appId: $bundle_id
     commands:
       - tapOn: 'Open'
 - extendedWaitUntil:
-    visible: 'Ghostex'
+    visible: 'Captain'
     timeout: 60000
 EOF
 

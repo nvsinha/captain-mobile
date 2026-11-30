@@ -1,5 +1,5 @@
 /**
- * Ask Ghostex AI's welcome card, the phone's copy of desktop `native_chat/chief_welcome.rs` (the rules are gx-chat-core
+ * Ask Captain AI's welcome card, the phone's copy of desktop `native_chat/chief_welcome.rs` (the rules are gx-chat-core
  * `extras/chief_welcome.rs`): the clipboard ghost, then First steps for a new user or the live status and prompts once
  * they are set up. A step, chip or prompt fills the chat box; the ask card only focuses it. One column on a phone; the
  * chips wrap.

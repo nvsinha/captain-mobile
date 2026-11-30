@@ -23,7 +23,7 @@ import {
 } from 'react-native';
 import { useShallow } from 'zustand/react/shallow';
 
-import { useSettingsStore, type GhostexSettings } from '../../../settings/store';
+import { useSettingsStore, type CaptainSettings } from '../../../settings/store';
 import { colorOver, colorWithOpacity, destructiveButtonFills, mixHexColors, neutralButtonFills, primaryButtonFills } from '../../../theme/palette';
 import {
   contentIsLight,
@@ -420,7 +420,7 @@ type ChatThemeSettings = ThemeColourSettings & {
   sessionChatTheme: ContentColorScheme;
 };
 
-function chatThemeSettings(settings: GhostexSettings): ChatThemeSettings {
+function chatThemeSettings(settings: CaptainSettings): ChatThemeSettings {
   return {
     ...themeColourSettings(settings),
     sidebarTheme: settings.sidebarTheme,

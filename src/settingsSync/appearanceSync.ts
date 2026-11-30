@@ -12,7 +12,7 @@
 
 import {
   TERMINAL_BACKGROUND_MODES,
-  type GhostexSettings,
+  type CaptainSettings,
   type TerminalBackgroundMode,
 } from '../settings/store';
 import { sanitizeWindowArt } from '../theme/artworks';
@@ -100,64 +100,64 @@ function oneOf<T extends string>(value: unknown, options: readonly T[]): T | und
 export function sanitizeSyncedAppearanceValue<K extends AppearanceSyncKey>(
   key: K,
   raw: unknown,
-): GhostexSettings[K] | undefined {
+): CaptainSettings[K] | undefined {
   if (raw === undefined || raw === null) return undefined;
   switch (key) {
     case 'sidebarTheme':
-      return oneOf<SidebarThemeSetting>(raw, SIDEBAR_THEME_OPTIONS) as GhostexSettings[K] | undefined;
+      return oneOf<SidebarThemeSetting>(raw, SIDEBAR_THEME_OPTIONS) as CaptainSettings[K] | undefined;
     case 'darkThemePreset':
-      return oneOf<DarkThemePreset>(raw, DARK_THEME_PRESETS) as GhostexSettings[K] | undefined;
+      return oneOf<DarkThemePreset>(raw, DARK_THEME_PRESETS) as CaptainSettings[K] | undefined;
     case 'lightThemePreset':
-      return oneOf<LightThemePreset>(raw, LIGHT_THEME_PRESETS) as GhostexSettings[K] | undefined;
+      return oneOf<LightThemePreset>(raw, LIGHT_THEME_PRESETS) as CaptainSettings[K] | undefined;
     case 'customSidebarTitlebarBackgroundTintColor':
     case 'customSidebarTitlebarLightBackgroundTintColor': {
       const normalized = normalizeHexColor(raw, '');
-      return (normalized !== '' ? normalized : undefined) as GhostexSettings[K] | undefined;
+      return (normalized !== '' ? normalized : undefined) as CaptainSettings[K] | undefined;
     }
     case 'customSidebarTitlebarBackgroundDarknessPercent': {
       const n = parseFiniteNumber(raw);
-      return (n !== undefined ? clampDarkThemeDepth(n) : undefined) as GhostexSettings[K] | undefined;
+      return (n !== undefined ? clampDarkThemeDepth(n) : undefined) as CaptainSettings[K] | undefined;
     }
     case 'customSidebarTitlebarLightBackgroundLightnessPercent': {
       const n = parseFiniteNumber(raw);
-      return (n !== undefined ? clampLightThemeDepth(n) : undefined) as GhostexSettings[K] | undefined;
+      return (n !== undefined ? clampLightThemeDepth(n) : undefined) as CaptainSettings[K] | undefined;
     }
     case 'themeSidebarContrast':
     case 'themeWorkAreaContrast': {
       const n = parseFiniteNumber(raw);
-      return (n !== undefined ? roundThemeContrastPoints(n) : undefined) as GhostexSettings[K] | undefined;
+      return (n !== undefined ? roundThemeContrastPoints(n) : undefined) as CaptainSettings[K] | undefined;
     }
     case 'themeRoles': {
       if (typeof raw !== 'object' || Array.isArray(raw)) return undefined;
-      return sanitizeThemeRoles(raw) as GhostexSettings[K];
+      return sanitizeThemeRoles(raw) as CaptainSettings[K];
     }
     case 'windowArt':
     case 'windowArtLight': {
       if (typeof raw !== 'string') return undefined;
-      return sanitizeWindowArt(raw, 'none') as GhostexSettings[K];
+      return sanitizeWindowArt(raw, 'none') as CaptainSettings[K];
     }
     case 'windowArtDim': {
       const n = parseFiniteNumber(raw);
       return (n !== undefined ? Math.min(100, Math.max(0, Math.round(n))) : undefined) as
-        | GhostexSettings[K]
+        | CaptainSettings[K]
         | undefined;
     }
     case 'sessionChatTheme':
     case 'terminalColorScheme':
-      return oneOf<ContentColorScheme>(raw, CONTENT_COLOR_SCHEMES) as GhostexSettings[K] | undefined;
+      return oneOf<ContentColorScheme>(raw, CONTENT_COLOR_SCHEMES) as CaptainSettings[K] | undefined;
     case 'terminalGhosttyTheme':
     case 'terminalGhosttyLightTheme': {
       if (typeof raw !== 'string') return undefined;
       const trimmed = raw.trim();
-      return (trimmed !== '' ? trimmed : undefined) as GhostexSettings[K] | undefined;
+      return (trimmed !== '' ? trimmed : undefined) as CaptainSettings[K] | undefined;
     }
     case 'terminalBackgroundMode':
-      return oneOf<TerminalBackgroundMode>(raw, TERMINAL_BACKGROUND_MODES) as GhostexSettings[K] | undefined;
+      return oneOf<TerminalBackgroundMode>(raw, TERMINAL_BACKGROUND_MODES) as CaptainSettings[K] | undefined;
     case 'workspaceBackgroundColor': {
       if (typeof raw !== 'string') return undefined;
-      if (raw.trim() === '') return '' as GhostexSettings[K];
+      if (raw.trim() === '') return '' as CaptainSettings[K];
       const normalized = normalizeHexColor(raw, '');
-      return (normalized !== '' ? normalized : undefined) as GhostexSettings[K] | undefined;
+      return (normalized !== '' ? normalized : undefined) as CaptainSettings[K] | undefined;
     }
     default:
       return undefined;
@@ -171,7 +171,7 @@ export function sanitizeSyncedAppearanceValue<K extends AppearanceSyncKey>(
 export function extractSyncedAppearancePatch(
   entries: Record<string, AppearanceSyncEntryLike>,
   appliedHlcs: Record<string, string>,
-): { patch: Partial<GhostexSettings>; nextAppliedHlcs: Record<string, string>; changed: boolean } {
+): { patch: Partial<CaptainSettings>; nextAppliedHlcs: Record<string, string>; changed: boolean } {
   const patch: Partial<Record<AppearanceSyncKey, unknown>> = {};
   const nextAppliedHlcs: Record<string, string> = { ...appliedHlcs };
   let changed = false;
@@ -190,14 +190,14 @@ export function extractSyncedAppearancePatch(
   }
 
   return {
-    patch: patch as Partial<GhostexSettings>,
+    patch: patch as Partial<CaptainSettings>,
     nextAppliedHlcs,
     changed,
   };
 }
 
 /** Filters a local settings patch down to the Appearance keys that belong in Settings Sync. */
-export function pickAppearanceSyncUpdates(patch: Partial<GhostexSettings>): Array<[string, unknown]> {
+export function pickAppearanceSyncUpdates(patch: Partial<CaptainSettings>): Array<[string, unknown]> {
   const updates: Array<[string, unknown]> = [];
   for (const [key, value] of Object.entries(patch)) {
     if (!APPEARANCE_SYNC_KEY_SET.has(key) || value === undefined) continue;

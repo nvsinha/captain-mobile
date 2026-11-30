@@ -6,7 +6,7 @@
 import { useMemo, type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { GhostexRadii, GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainRadii, CaptainStrokeWidth } from '../../theme/palette';
 import { useAppearance, type Appearance } from '../../theme/useAppearance';
 import BottomSheet from '../common/BottomSheet';
 import { StepNumber, useSetupText } from './SetupPrimitives';
@@ -47,9 +47,9 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
   steps: {
     marginTop: 16,
     backgroundColor: appearance.card,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
-    borderRadius: GhostexRadii.section,
+    borderRadius: CaptainRadii.section,
     overflow: 'hidden',
   },
   step: {
@@ -57,7 +57,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     gap: 12,
     paddingHorizontal: 14,
     paddingVertical: 12,
-    borderTopWidth: GhostexStrokeWidth,
+    borderTopWidth: CaptainStrokeWidth,
     borderTopColor: appearance.border,
   },
   stepFirst: {

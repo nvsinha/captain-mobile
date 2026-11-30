@@ -3,7 +3,7 @@
  * it) and Settings › Licences (which parses the copy bundled into the app). Keeping both directions in one module
  * means the page reads exactly what the generator writes; the round trip is tested.
  *
- * The layout follows the notices file of the Ghostex main repo: a title, one intro sentence, then one `## ` entry
+ * The layout follows the notices file of the Captain main repo: a title, one intro sentence, then one `## ` entry
  * per component with a line that says what it is, its source and its licence, and its licence files verbatim in
  * fenced blocks. Entry headings are `name@version`, so a heading names the exact version its texts belong to.
  * Kept free of React Native so it runs under `bun test` and in the generator.
@@ -12,7 +12,7 @@
 export const NOTICES_TITLE = 'Third-party notices';
 
 export const NOTICES_INTRO =
-  'Ghostex includes the third-party software below. Each part keeps its own licence; this file reproduces the notices those licences require for binary distribution.';
+  'Captain includes the third-party software below. Each part keeps its own licence; this file reproduces the notices those licences require for binary distribution.';
 
 /** One licence file of a component, as it reads in the component's source. */
 export type NoticeText = { readonly file: string; readonly text: string };

@@ -294,7 +294,7 @@ function SinglePageAnswersCard({
                 ? delivery.waitReason
                 : 'Delivers when the current reply ends.'
               : delivery.state === 'reconnecting'
-                ? "Reconnecting to Ghostex… your answers go out as soon as it's back."
+                ? "Reconnecting to Captain… your answers go out as soon as it's back."
                 : 'Sending to the agent…'}
           </Text>
           {removable ? removeAction : null}

@@ -3,7 +3,7 @@
  * gx-core's `machine_notice` (packages/gx-core/src/sidebar_view/machine_connection.rs).
  *
  * CDXC:RemoteMachines 2026-11-12 DECISION:
- * User, on a "madda@100.77.81.4: Cannot reach mac…" pill floating over the first project rows under a
+ * User, on a "nvsinha@100.77.81.4: Cannot reach mac…" pill floating over the first project rows under a
  * "Session refresh failed: …" status line: "error blocks the top rows please fix this best way", then
  * "Also no need to show floating connecting there". Nothing floats over the list any more. A computer's
  * connection state has one place, the status line above the search row, in the screen's flow: one
@@ -40,7 +40,7 @@ export type MachineNotice =
 
 /**
  * The name the line uses: the name the user gave, else the one the computer reported when paired,
- * else its address without the user ("100.77.81.4", not "madda@100.77.81.4").
+ * else its address without the user ("100.77.81.4", not "nvsinha@100.77.81.4").
  */
 export function machineShortName(
   machine: Pick<MachineRecord, 'name' | 'computerName' | 'host' | 'username' | 'transport'>,
@@ -57,10 +57,10 @@ function failureTitle(code: FailureReasonCode, name: string): string {
   switch (code) {
     case 'authFailed':
       return MachineNoticeCopy.cannotSignIn(name);
-    case 'ghostexMissing':
+    case 'captainMissing':
       return MachineNoticeCopy.setupNeeded(name);
-    // SSH worked but the computer's Ghostex did not answer yet; the store retries on its own.
-    case 'ghostexNotAnswering':
+    // SSH worked but the computer's Captain did not answer yet; the store retries on its own.
+    case 'captainNotAnswering':
       return MachineNoticeCopy.reconnecting(name);
     case 'channelsBusy':
       return MachineNoticeCopy.busy(name);

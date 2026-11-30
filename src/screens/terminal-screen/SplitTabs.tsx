@@ -237,7 +237,7 @@ export function SplitPaneChat({
       key={tab.sessionKey}
       machine={machine}
       projectId={projectId}
-      sessionId={tab.ghostexSessionId ?? ''}
+      sessionId={tab.captainSessionId ?? ''}
       onSwitchToTerminal={() => onSwitchToTerminal(tab.sessionKey)}
       hostActions={hostActions}
       onHostAction={onHostAction}

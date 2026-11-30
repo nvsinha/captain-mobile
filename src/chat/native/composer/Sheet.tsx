@@ -1,6 +1,6 @@
 /**
  * The composer's bottom sheet: the phone form of the chat's popup menus (desktop draws them as
- * child windows, `option_menu/window.rs`; React as `ghostex-session-chat-popup` dropdowns). Dimmed
+ * child windows, `option_menu/window.rs`; React as `captain-session-chat-popup` dropdowns). Dimmed
  * backdrop, a panel in the chat's menu tone, a grabber (dragging it down closes the sheet), an optional
  * title row with a back arrow for nested pages, and keyboard avoidance so a search field inside stays
  * visible.

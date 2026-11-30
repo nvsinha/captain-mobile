@@ -11,7 +11,7 @@
  * - The draft save outbox holds every `setSessionChatDraft` until gxserver acknowledges it.
  *
  * CDXC:Mobile 2026-09-24 WHY:
- * The desktop host also writes draft recovery checkpoints (`ghostex.sessionChat.recovery.`) and
+ * The desktop host also writes draft recovery checkpoints (`captain.sessionChat.recovery.`) and
  * folds their dismissals. The phone has no surface that reads them, and the outbox below already
  * keeps an unsent revision until the daemon has it, so the phone host does not write them.
  */
@@ -19,7 +19,7 @@
 import type { ChatStorageKey } from './events';
 import { readRecord, scanRecords, writeRecord } from './storage';
 
-/** `ghostex.sessionChat.sent.` keeps the last 50 sent prompts across every session. */
+/** `captain.sessionChat.sent.` keeps the last 50 sent prompts across every session. */
 export const MAX_SENT_MESSAGES = 50;
 
 export type DraftVersion = { draftId: string; revision: number };

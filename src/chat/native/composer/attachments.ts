@@ -58,7 +58,7 @@ export async function pickAttachments(source: AttachSource): Promise<PickedFile[
   }
   if (source === 'camera') {
     const permission = await ImagePicker.requestCameraPermissionsAsync();
-    if (!permission.granted) throw new Error('Ghostex needs camera access to take a photo. Turn it on in Settings.');
+    if (!permission.granted) throw new Error('Captain needs camera access to take a photo. Turn it on in Settings.');
   }
   const options: ImagePicker.ImagePickerOptions = {
     mediaTypes: ['images'],

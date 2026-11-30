@@ -1,12 +1,12 @@
 /**
- * ghostex:// deep links. The Android persistent notification's session rows and the agent
- * notifications fire `ghostex://session?machineId=…&sessionId=…`; handling one opens the session the
+ * captain:// deep links. The Android persistent notification's session rows and the agent
+ * notifications fire `captain://session?machineId=…&sessionId=…`; handling one opens the session the
  * way a tap in the Sessions list does (reusing the warm tab when it exists) and navigates to the
  * Terminal screen, including from a cold start, where handling waits for the stores that decide or
  * overwrite the session's view (`deepLinkStoresReady`) and for navigation readiness. The rules live in
  * `deepLinkHandler.ts`; this file wires them to the stores.
  *
- * Pairing links: the computer's QR is `https://ghostex.dev/pair#ghostex-ec1:…` (an Android App Link
+ * Pairing links: the computer's QR is `https://captain.invalid/pair#captain-ec1:…` (an Android App Link
  * and iOS Universal Link this app claims in app.json), so scanning it with the phone's own camera
  * opens the app here; the Scan code screen then pairs exactly as if its scanner had read the QR.
  */
@@ -180,7 +180,7 @@ const appDeps: DeepLinkDeps = {
 };
 
 /**
- * Opens a ghostex:// link from inside the app: an agent notification's tap (with its opening's check `current`, and
+ * Opens a captain:// link from inside the app: an agent notification's tap (with its opening's check `current`, and
  * `opening`, the entry-path opening begun at the tap, see `handleDeepLink`) or an attention-list row.
  */
 export function openDeepLink(url: string, current?: () => boolean, opening?: () => boolean): void {

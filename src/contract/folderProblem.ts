@@ -12,7 +12,7 @@
  */
 
 /** Why the folder is missing, as the computer read it from its disk. */
-export type GhostexPathProblem = {
+export type CaptainPathProblem = {
   /** `renamed`, `link`, `drive` or `gone`. */
   cause: string;
   /** The folder most likely to be the missing one now (offered as Use). */
@@ -56,7 +56,7 @@ function useLabelPath(found: string, renamedTo: string | undefined): string {
 }
 
 /** Reads `pathProblem` off a summary project entry. */
-export function parsePathProblem(value: unknown): GhostexPathProblem | undefined {
+export function parsePathProblem(value: unknown): CaptainPathProblem | undefined {
   if (typeof value !== 'object' || value === null) return undefined;
   const entry = value as Record<string, unknown>;
   const text = (key: string): string | undefined => {
@@ -79,7 +79,7 @@ export function folderProblemOf(
   title: string,
   path: string,
   pathState: string | undefined,
-  problem: GhostexPathProblem | undefined,
+  problem: CaptainPathProblem | undefined,
 ): FolderProblemView | undefined {
   if (pathState !== 'missing' && pathState !== 'notDirectory') return undefined;
   const folder = path.trim();
@@ -102,9 +102,9 @@ export function folderProblemOf(
       ) {
         line = `The folder it was in, ${baseName(missing)}, is now ${baseName(renamedTo)}, and ${name} is inside it.`;
       } else if (renamedTo !== undefined) {
-        line = `Ghostex found a folder with a close name where it was: ${baseName(renamedTo)}.`;
+        line = `Captain found a folder with a close name where it was: ${baseName(renamedTo)}.`;
       } else {
-        line = 'Ghostex found a folder with a close name where it was.';
+        line = 'Captain found a folder with a close name where it was.';
       }
       break;
     case 'link':
@@ -152,9 +152,9 @@ export function folderFixedWords(title: string, folder: string): string {
 /** What Ask AI to fix stages in the new chat. */
 export function folderAskAiPrompt(title: string, problem: FolderProblemView): string {
   return (
-    `Fix my missing project folder. The Ghostex project "${title.trim()}" can't find its folder ${problem.folder}. ` +
-    `Ghostex says: ${problem.title}. ${problem.line}` +
+    `Fix my missing project folder. The Captain project "${title.trim()}" can't find its folder ${problem.folder}. ` +
+    `Captain says: ${problem.title}. ${problem.line}` +
     (problem.useFolder !== undefined ? `\n- Found: ${problem.useFolder}` : '') +
-    '\nFind out what happened and fix it. Ask me before you change anything on disk or in Ghostex.'
+    '\nFind out what happened and fix it. Ask me before you change anything on disk or in Captain.'
   );
 }

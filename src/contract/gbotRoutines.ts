@@ -1,5 +1,5 @@
 /**
- * A GBot's routines as `ghostex gbots routine list --json` answers them (server/src/automations/routines_api.rs
+ * A GBot's routines as `captain gbots routine list --json` answers them (server/src/automations/routines_api.rs
  * `routine_view`): the schedule and the check in words, the next run, and the last run.
  */
 

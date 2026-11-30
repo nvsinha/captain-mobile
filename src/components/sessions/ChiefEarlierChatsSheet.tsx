@@ -1,6 +1,6 @@
 /**
- * Earlier Chats sheet for Ask Ghostex AI: lists the earlier Ask Ghostex AI chats still open
- * (asleep, from `ghostex chief status --json` `earlierChats`), newest first, with title and date;
+ * Earlier Chats sheet for Ask Captain AI: lists the earlier Ask Captain AI chats still open
+ * (asleep, from `captain chief status --json` `earlierChats`), newest first, with title and date;
  * a tap opens one. The last row, History, opens Main Hub's closed sessions.
  *
  * Mirrors the desktop's Earlier Chats menu (apps/desktop/src/app/native_sidebar/chief.rs
@@ -12,18 +12,18 @@ import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-nati
 
 import { formatChiefEarlierChatDate, HOME_LABEL, type ChiefEarlierChat } from '../../contract/chief';
 import { sessionMenuIcon } from '../../session-menu/glyphs';
-import { GhostexRadii, GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainRadii, CaptainStrokeWidth } from '../../theme/palette';
 import { useAppearance, type Appearance } from '../../theme/useAppearance';
 import BottomSheet from '../common/BottomSheet';
 import { ChevronRightGlyph, MessageCircleGlyph } from './icons';
 
 export type ChiefEarlierChatsSheetProps = {
   visible: boolean;
-  /** Optional subtitle (for example, the computer name when viewing another computer's Ask Ghostex AI). */
+  /** Optional subtitle (for example, the computer name when viewing another computer's Ask Captain AI). */
   subtitle?: string;
   /** Preloaded list from the status call that opened the menu, or `null` to fetch on open. */
   initialChats?: readonly ChiefEarlierChat[] | null;
-  /** Loads earlier chats from `ghostex chief status --json` when not already preloaded. */
+  /** Loads earlier chats from `captain chief status --json` when not already preloaded. */
   load: () => Promise<ChiefEarlierChat[]>;
   /** Opens one of the earlier chats (waking it if asleep). */
   onOpenChat: (chat: ChiefEarlierChat) => void;
@@ -196,9 +196,9 @@ const createStyles = (appearance: Appearance) =>
       gap: 10,
       paddingHorizontal: 12,
       paddingVertical: 10,
-      borderRadius: GhostexRadii.row,
+      borderRadius: CaptainRadii.row,
       backgroundColor: appearance.card,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
     },
     rowPressed: {
@@ -224,7 +224,7 @@ const createStyles = (appearance: Appearance) =>
       fontSize: 12,
     },
     separator: {
-      height: GhostexStrokeWidth,
+      height: CaptainStrokeWidth,
       backgroundColor: appearance.border,
       marginVertical: 4,
     },

@@ -13,7 +13,7 @@ import { useAppearance, type Appearance } from '../../theme/useAppearance';
 import { Animated, Modal, Pressable, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { GhostexStrokeWidth, SetupPalette } from '../../theme/palette';
+import { CaptainStrokeWidth, SetupPalette } from '../../theme/palette';
 import { useFoldSheetMaxHeight } from './foldAvoidance';
 import { useKeyboardTop } from './keyboard/keyboardFrame';
 import { useVerticalBarSpace } from './verticalBar/VerticalBarArea';
@@ -99,7 +99,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     backgroundColor: appearance.input,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
-    borderTopWidth: GhostexStrokeWidth,
+    borderTopWidth: CaptainStrokeWidth,
     borderTopColor: appearance.border,
     paddingHorizontal: 16,
     maxHeight: '88%',

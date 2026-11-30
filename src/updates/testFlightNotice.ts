@@ -1,6 +1,6 @@
 /**
  * The TestFlight goodbye: 11.8.0 is the last TestFlight build, so a TestFlight install says once that
- * new versions come only on the App Store and offers to open Ghostex there. Shown only when iOS says
+ * new versions come only on the App Store and offers to open Captain there. Shown only when iOS says
  * this install came from TestFlight (resolveInstallSource: StoreKit's AppTransaction environment is
  * `sandbox`); App Store installs (`production`), Android, development builds and the simulator
  * (`xcode`, or no update server) never see it, and an install StoreKit can't answer for yet (offline)

@@ -42,7 +42,7 @@ export type ActionFields = {
   /** One of a board card's answers, sent to the coordinator ("B4: Yes"). A pick-several ask's Send
    * names its ticked answers in `picks` instead ("W5 Q12: macOS, Windows"). */
   coordinatorBoardAnswer: { key: string; label: string; text: string; picks?: string[] };
-  /** Run an allowlisted Ghostex command attached to an open Needs you card on the connected computer. */
+  /** Run an allowlisted Captain command attached to an open Needs you card on the connected computer. */
   runNeedsYouCommand: { key: string; item: string; ask?: string };
   /** Stop an in-flight Needs you command running on the connected computer. */
   stopNeedsYouCommand: { key: string; item: string; ask?: string };
@@ -185,7 +185,7 @@ export type ActionFields = {
   removeAttachment: { text: string; start: number; end: number };
   /** Side chat on or off: adds or removes the `/btw ` prefix on `text` (core `side_chat.rs`). */
   toggleSideChat: { text: string };
-  /** More actions > Skills: the Ghostex skill's pill at the selection, not sent (core `ghostex_skills.rs`). */
+  /** More actions > Skills: the Captain skill's pill at the selection, not sent (core `captain_skills.rs`). */
   insertSkill: { name: string; text: string; start: number; end: number };
   /** Read an image's bytes for a thumbnail or the viewer; answered as a `chatImage` request. */
   loadImage: { path: string };

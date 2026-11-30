@@ -7,7 +7,7 @@
  *   the system prompt and approves it.
  * - `denyRequest`: no prompt; saying no only closes a door.
  *
- * Contract: ai/security-tokens-and-approvals.md in the Ghostex repo.
+ * Contract: ai/security-tokens-and-approvals.md in the Captain repo.
  *
  * CDXC:Security 2026-11-10 DECISION:
  * User (Q2140 = B): "thinking of removing all these dumb blocks because they're adding friction and a lot
@@ -15,7 +15,7 @@
  * security". A computer that says `plainApprovals` takes Approve as one tap: no approver key, no
  * signature. When its "Require Face ID to approve" switch is on (`requirePresence`, shared with the
  * computer's Settings > Security), the phone asks for Face ID or the fingerprint first. A computer from
- * before plain approvals (Ghostex 11.2.2 and earlier) still gets the signed approval below; delete that
+ * before plain approvals (Captain 11.2.2 and earlier) still gets the signed approval below; delete that
  * path, `ensureEnrolled` and `waitForApproval` once those computers no longer matter.
  */
 
@@ -94,7 +94,7 @@ async function serverStatus(machine: MachineConnectionTarget): Promise<{ serverI
   const error = failed(answer);
   if (error !== null) throw error;
   const result = answer.result as { serverId?: string; approverKeys?: Array<{ keyId: string; publicKey: string }> };
-  if (typeof result?.serverId !== 'string') throw new Error('The computer did not say which Ghostex it is.');
+  if (typeof result?.serverId !== 'string') throw new Error('The computer did not say which Captain it is.');
   return { serverId: result.serverId, keys: result.approverKeys ?? [] };
 }
 
@@ -154,7 +154,7 @@ async function ensureEnrolled(machine: MachineConnectionTarget, onWaiting: () =>
 
 /**
  * What this phone's cards word in their own way (`security/plainAsk.ts`): a server link's ask as a
- * link (Ghostex GitHub #674). gxserver lets a link in only through an approval that says so; an
+ * link (Captain GitHub #674). gxserver lets a link in only through an approval that says so; an
  * older gxserver ignores the field.
  */
 const UNDERSTANDS = ['serverLink'];
@@ -169,7 +169,7 @@ export async function approveRequest(
   if (mode.plain) {
     // The computer's Face ID switch: the system prompt first (the approver key's own prompt, over a
     // payload nobody checks), then the same one-tap approval.
-    if (mode.requirePresence) await approverKeySign(`ghostex-approve-check\n${request.id}`, request.summary);
+    if (mode.requirePresence) await approverKeySign(`captain-approve-check\n${request.id}`, request.summary);
     const error = failed(await rpc(machine, 'approveApprovalRequest', { id: request.id, understands: UNDERSTANDS }));
     if (error !== null) throw error;
     return;

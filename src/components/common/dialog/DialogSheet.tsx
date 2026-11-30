@@ -1,5 +1,5 @@
 /**
- * The shell every Ghostex dialog draws in: a bottom sheet over a blurred and dimmed screen. `showAlert()` questions,
+ * The shell every Captain dialog draws in: a bottom sheet over a blurred and dimmed screen. `showAlert()` questions,
  * `ConfirmDialog`, `PromptDialog` and `ActionSheet` all put their content in it, so they look the same on Android
  * and iOS.
  *
@@ -24,7 +24,7 @@ import { BlurView } from 'expo-blur';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useAppearance, type Appearance } from '../../../theme/useAppearance';
-import { GhostexRadii, mixHexColors } from '../../../theme/palette';
+import { CaptainRadii, mixHexColors } from '../../../theme/palette';
 import { useFoldSheetMaxHeight } from '../foldAvoidance';
 import { useKeyboardTop } from '../keyboard/keyboardFrame';
 import KeyboardAvoidingContainer from '../keyboard/KeyboardAvoidingContainer';
@@ -40,7 +40,7 @@ export const WIDE_WINDOW_MIN_WIDTH = 560;
 export const WIDE_MAX_WIDTH = 480;
 /** How far the floating sheet stands above the bottom safe area. */
 const FLOAT_GAP = 16;
-const RADIUS = GhostexRadii.section;
+const RADIUS = CaptainRadii.section;
 
 export type DialogSheetProps = {
   visible: boolean;

@@ -6,11 +6,11 @@
  * testable under `bun test`.
  *
  * CDXC:VoiceMode 2026-11-05 DECISION: User (Q1275): the phone manages Dictate per computer in Settings › Voice, with a computer picker at the top, because the paired computer's gxserver is what transcribes.
- * CDXC:Dictate 2026-11-08 DECISION: User (Q1709 "Drop local now"): Ghostex's own local engine is gone and Hex is the recommended engine, "hex used even on the phone": the phone records and the computer transcribes, so the phone's dictation uses Hex on that computer. A computer still on an older Ghostex may answer `local`; the phone says to update Ghostex there.
+ * CDXC:Dictate 2026-11-08 DECISION: User (Q1709 "Drop local now"): Captain's own local engine is gone and Hex is the recommended engine, "hex used even on the phone": the phone records and the computer transcribes, so the phone's dictation uses Hex on that computer. A computer still on an older Captain may answer `local`; the phone says to update Captain there.
  * CDXC:VoiceMode 2026-11-05 SEE-ALSO: the routes and shapes are gxserver's `server/src/voice_agent/speech/http.rs`; the desktop's Voice page draws the same settings.
  */
 
-/** `local` only from a computer whose Ghostex predates Hex replacing the local engine. */
+/** `local` only from a computer whose Captain predates Hex replacing the local engine. */
 export type DictateEngineId = 'local' | 'openai' | 'xai' | 'hex' | 'superwhisper';
 
 export type DictateSettings = {
@@ -33,7 +33,7 @@ export type DictateEngine = {
 /**
  * Where the user stands with Hex 3 on a computer (`hex` in `/api/readDictateSettings`, from
  * gxserver's `speech/hex.rs`): not offered where Hex 3 has no build, then not installed, not
- * running, a problem (a version Ghostex doesn't speak), or ready with the models Hex has ready.
+ * running, a problem (a version Captain doesn't speak), or ready with the models Hex has ready.
  */
 export type HexState = 'unsupported' | 'notInstalled' | 'notRunning' | 'problem' | 'ready';
 
@@ -68,9 +68,9 @@ export type DictateOverview = {
   engine: DictateEngine;
   keys: Record<'xai' | 'openai', { configured: boolean; unreadable: boolean }>;
   languages: { code: string; label: string }[];
-  /** Missing on a computer whose Ghostex predates the Hex engine. */
+  /** Missing on a computer whose Captain predates the Hex engine. */
   hex?: HexView;
-  /** Missing on a computer whose Ghostex predates the Superwhisper engine. */
+  /** Missing on a computer whose Captain predates the Superwhisper engine. */
   superwhisper?: SuperwhisperView;
 };
 
@@ -113,13 +113,13 @@ export function phoneDictationNote(computer: string): string {
 
 /** The Hex block's caption on the phone: what transcribes, or what to do on the computer. */
 export function hexCaption(hex: HexView | undefined, computer: string): string {
-  if (hex === undefined) return `Ghostex on ${computer} is too old for Hex. Update Ghostex on that computer.`;
+  if (hex === undefined) return `Captain on ${computer} is too old for Hex. Update Captain on that computer.`;
   switch (hex.state) {
     case 'unsupported':
       return hex.problem?.message ?? `Hex 3 has no build for ${computer}.`;
     case 'notInstalled':
       return hex.olderVersion
-        ? `${computer} has Hex ${hex.olderVersion}, which can't transcribe for Ghostex. Install Hex 3 there.`
+        ? `${computer} has Hex ${hex.olderVersion}, which can't transcribe for Captain. Install Hex 3 there.`
         : `Hex 3 isn't installed on ${computer}. Install Hex, then open it on ${computer}, allow the microphone and download a model in Hex's settings.`;
     case 'notRunning':
       return `Hex isn't running on ${computer}. Open Hex there, then check again. Turning on Open at login in Hex keeps dictation working after a restart.`;
@@ -168,11 +168,11 @@ export function engineStatusLine(engine: DictateEngine, computer: string): strin
     case 'superwhisperNotInstalled':
       return `Superwhisper isn't installed on ${computer}. Install it there, or pick another engine in Voice settings.`;
     case 'superwhisperUnsupported':
-      return `Superwhisper works with Ghostex on Linux only. Pick another engine in Voice settings.`;
+      return `Superwhisper works with Captain on Linux only. Pick another engine in Voice settings.`;
     case 'noKey':
-      return `${computer} has no key for it yet. Add it in Ghostex Settings › Dictation there.`;
+      return `${computer} has no key for it yet. Add it in Captain Settings › Dictation there.`;
     case 'keyUnreadable':
-      return `${computer} can't read its key anymore. Paste it again in Ghostex Settings › Dictation there.`;
+      return `${computer} can't read its key anymore. Paste it again in Captain Settings › Dictation there.`;
     default:
       return engine.problem?.message ?? '';
   }
@@ -192,11 +192,11 @@ export function engineCaption(
   if (engine.engine === 'hex') return hexCaption(overview.hex, computer);
   if (engine.engine === 'superwhisper') return superwhisperCaption(overview.superwhisper, computer);
   if (engine.engine === 'local')
-    return `${computer} still dictates with Ghostex's own speech model, which newer Ghostex replaces with Hex. Update Ghostex on ${computer}, or pick another engine.`;
+    return `${computer} still dictates with Captain's own speech model, which newer Captain replaces with Hex. Update Captain on ${computer}, or pick another engine.`;
   const provider = engine.engine === 'xai' ? 'xAI' : 'OpenAI';
   const key = keys[engine.engine];
   if (key?.unreadable)
-    return `${computer} can't read its ${provider} key anymore. Paste it again in Ghostex Settings › Dictation there.`;
-  if (key?.configured !== true) return `${computer} has no ${provider} key yet. Add it in Ghostex Settings › Dictation there.`;
+    return `${computer} can't read its ${provider} key anymore. Paste it again in Captain Settings › Dictation there.`;
+  if (key?.configured !== true) return `${computer} has no ${provider} key yet. Add it in Captain Settings › Dictation there.`;
   return `Recordings go to ${provider} with the key saved on ${computer}.`;
 }

@@ -41,8 +41,8 @@ export function SwitchToNativeSheet({
 
   const agentName = offer?.agentName ?? 'this agent';
   const body = working
-    ? `${agentName} is replying now. Ghostex will switch to Native mode automatically as soon as this reply finishes, keeping your chat history.`
-    : `Ghostex will reopen ${agentName} in Native mode. Your chat history stays, and you can switch back to Terminal-based anytime.`;
+    ? `${agentName} is replying now. Captain will switch to Native mode automatically as soon as this reply finishes, keeping your chat history.`
+    : `Captain will reopen ${agentName} in Native mode. Your chat history stays, and you can switch back to Terminal-based anytime.`;
 
   return (
     <SwitchModeSheet
@@ -96,8 +96,8 @@ export function SwitchToTerminalSheet({
       title={working ? 'Interrupt and switch to Terminal-based?' : 'Switch to Terminal-based?'}
       body={
         working
-          ? 'This session is running in Native mode and currently working. Switching to Terminal-based is not instant: Ghostex will interrupt the active turn and reopen the agent in Terminal-based mode.'
-          : 'This session is running in Native mode. Switching to Terminal-based is not instant: Ghostex will stop the Native host and reopen the agent in Terminal-based mode.'
+          ? 'This session is running in Native mode and currently working. Switching to Terminal-based is not instant: Captain will interrupt the active turn and reopen the agent in Terminal-based mode.'
+          : 'This session is running in Native mode. Switching to Terminal-based is not instant: Captain will stop the Native host and reopen the agent in Terminal-based mode.'
       }
       confirmLabel={working ? 'Interrupt & Switch' : 'Switch to Terminal-based'}
       busy={false}

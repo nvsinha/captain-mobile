@@ -1,7 +1,7 @@
 /**
  * Shared Add Project screen primitives rendered with the
- * Ghostex mobile design tokens: card /
- * row / input radii from GhostexRadii, GhostexPalette surfaces, 1dp strokes.
+ * Captain mobile design tokens: card /
+ * row / input radii from CaptainRadii, CaptainPalette surfaces, 1dp strokes.
  */
 
 import { useMemo, type ReactElement, type ReactNode } from 'react';
@@ -16,9 +16,9 @@ import { useScrollToBarEdges } from '../components/common/verticalBar/VerticalBa
 import { CaretRightGlyph } from '../components/sessions/icons';
 import {
   colorWithOpacity,
-  GhostexPalette,
-  GhostexRadii,
-  GhostexStrokeWidth,
+  CaptainPalette,
+  CaptainRadii,
+  CaptainStrokeWidth,
   mixHexColors,
 } from '../theme/palette';
 import { readableSecondaryText } from '../theme/sidebarAppearance';
@@ -409,8 +409,8 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
   },
   listSection: {
     overflow: 'hidden',
-    borderRadius: GhostexRadii.card,
-    borderWidth: GhostexStrokeWidth,
+    borderRadius: CaptainRadii.card,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     backgroundColor: appearance.card,
   },
@@ -438,7 +438,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     justifyContent: 'center',
   },
   listRowDivided: {
-    borderTopWidth: GhostexStrokeWidth,
+    borderTopWidth: CaptainStrokeWidth,
     borderTopColor: appearance.border,
   },
   listRowDisabled: {
@@ -450,7 +450,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
   listRowIcon: {
     width: 28,
     height: 28,
-    borderRadius: GhostexRadii.pill,
+    borderRadius: CaptainRadii.pill,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: appearance.cardActive,
@@ -480,8 +480,8 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    borderRadius: GhostexRadii.pill,
-    borderWidth: GhostexStrokeWidth,
+    borderRadius: CaptainRadii.pill,
+    borderWidth: CaptainStrokeWidth,
     paddingHorizontal: 7,
     paddingVertical: 2,
     maxWidth: 160,
@@ -516,7 +516,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 5,
-    borderRadius: GhostexRadii.pill,
+    borderRadius: CaptainRadii.pill,
     paddingHorizontal: 11,
     paddingVertical: 6,
     minHeight: 30,
@@ -553,8 +553,8 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     color: appearance.accent,
   },
   badge: {
-    borderRadius: GhostexRadii.pill,
-    borderWidth: GhostexStrokeWidth,
+    borderRadius: CaptainRadii.pill,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.working,
     paddingHorizontal: 8,
     paddingVertical: 3,
@@ -568,7 +568,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
   },
   primaryButton: {
     height: 48,
-    borderRadius: GhostexRadii.card,
+    borderRadius: CaptainRadii.card,
     backgroundColor: appearance.primaryFill,
     alignItems: 'center',
     justifyContent: 'center',
@@ -583,8 +583,8 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
   },
   pathInput: {
     backgroundColor: appearance.input,
-    borderRadius: GhostexRadii.input,
-    borderWidth: GhostexStrokeWidth,
+    borderRadius: CaptainRadii.input,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     color: appearance.foreground,
     paddingHorizontal: 12,
@@ -593,15 +593,15 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     fontFamily: MONOSPACE,
   },
   errorBanner: {
-    borderRadius: GhostexRadii.card,
-    borderWidth: GhostexStrokeWidth,
+    borderRadius: CaptainRadii.card,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.danger,
     backgroundColor: 'rgba(232,92,92,0.08)',
     padding: 12,
   },
   errorText: {
-    color: readableSecondaryText(GhostexPalette.DANGER, appearance.foreground, [
-      mixHexColors(GhostexPalette.DANGER, appearance.background, 8),
+    color: readableSecondaryText(CaptainPalette.DANGER, appearance.foreground, [
+      mixHexColors(CaptainPalette.DANGER, appearance.background, 8),
     ]),
     fontSize: 13,
     lineHeight: 18,
@@ -618,8 +618,8 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     flex: 1,
   },
   repositoryCard: {
-    borderRadius: GhostexRadii.card,
-    borderWidth: GhostexStrokeWidth,
+    borderRadius: CaptainRadii.card,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     backgroundColor: appearance.card,
     paddingHorizontal: 14,

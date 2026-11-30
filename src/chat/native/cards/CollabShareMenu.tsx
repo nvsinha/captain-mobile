@@ -1,5 +1,5 @@
 /**
- * The phone's Share sheet (Ghostex Collab), opened from the chat's Share pill. The same design as
+ * The phone's Share sheet (Captain Collab), opened from the chat's Share pill. The same design as
  * the desktop's Share popover (apps/desktop/src/app/window/share_popover_view.rs), with touch-size
  * rows and the system share sheet for the link:
  *
@@ -324,13 +324,13 @@ export function CollabShareMenu({
   );
 
   if (stage.kind === 'loading') {
-    return <Text style={styles.note}>{error ?? 'Reading Ghostex Collab…'}</Text>;
+    return <Text style={styles.note}>{error ?? 'Reading Captain Collab…'}</Text>;
   }
 
   if (stage.kind === 'notInstalled') {
     return (
       <View style={styles.menu}>
-        <Band icon="puzzle" title="Collab isn't installed" subtitle="It's an extension: Ghostex downloads it once" />
+        <Band icon="puzzle" title="Collab isn't installed" subtitle="It's an extension: Captain downloads it once" />
         <View style={styles.body}>
           {facts(false)}
           {stage.canInstall ? (
@@ -344,7 +344,7 @@ export function CollabShareMenu({
             />
           ) : (
             <Text style={styles.small}>
-              {`Ghostex on ${machine !== null ? machineNameById(machine.id) : 'the computer'} has no Collab component to install.`}
+              {`Captain on ${machine !== null ? machineNameById(machine.id) : 'the computer'} has no Collab component to install.`}
             </Text>
           )}
           <Text style={[styles.small, styles.center]}>

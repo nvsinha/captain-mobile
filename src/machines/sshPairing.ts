@@ -1,7 +1,7 @@
 /**
- * Pairing over SSH (GitHub #495, Ghostex 11.1.0): a computer this phone signs in to over Tailscale,
+ * Pairing over SSH (GitHub #495, Captain 11.1.0): a computer this phone signs in to over Tailscale,
  * the local network or plain SSH reaches gxserver with the token file the SSH login reads, which
- * Ghostex treats like an agent on that computer: answering an agent's question, Stop and typing
+ * Captain treats like an agent on that computer: answering an agent's question, Stop and typing
  * wait for the owner's approval there. So the phone pairs through that same login, as strongly as
  * an Easy Connect phone:
  *
@@ -21,7 +21,7 @@
  *
  * CDXC:RemotePairing 2026-11-08 DECISION: User (GitHub #495, Q1850-Q1852): "Trust this phone" for
  * Tailscale / LAN / SSH phones, with the matching words.
- * SEE-ALSO: server/src/remote_access/pair_device.rs `begin_ssh_pairing` in the Ghostex repo.
+ * SEE-ALSO: server/src/remote_access/pair_device.rs `begin_ssh_pairing` in the Captain repo.
  */
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -34,7 +34,7 @@ import { setHeldAnswerHandler, type RpcAnswer } from '../chat/rust/transport';
 import { approvalIdOf, notePlainApprovals } from '../security/approvals';
 import { SshPairingCopy } from '../copy';
 import { APPROVER_KEY_ALGORITHM, approverKeyPublic, hasApproverKey } from '../security/approverKey';
-import { GhostexNative } from '../../modules/ghostex-native/src';
+import { CaptainNative } from '../../modules/captain-native/src';
 import {
   getDeviceApiToken,
   getEasyConnectPublicKey,
@@ -53,11 +53,11 @@ import { pairingDeviceName } from './pairing';
 import { matchWords, pairingStatusPayload, sameWords } from './pairingWords';
 import { machineDisplayLabel, useMachinesStore } from './store';
 
-/** What `ghostex server endpoint` lists when the computer takes `/api/pairOverSsh`. */
+/** What `captain server endpoint` lists when the computer takes `/api/pairOverSsh`. */
 export const PAIR_OVER_SSH_CAPABILITY = 'pairOverSsh';
 
 /**
- * What `ghostex server endpoint` lists when `/api/pairOverSsh` also pairs for Easy Connect when the
+ * What `captain server endpoint` lists when `/api/pairOverSsh` also pairs for Easy Connect when the
  * person asks for it (Fall back to Easy Connect), and refuses while Easy Connect is off there
  * (CDXC:RemotePairing 2026-11-13 in server/src/remote_access/tailnet_owner.rs). A computer offering
  * only 11.6.0's `pairOverSshEasyConnect` is never asked: it would take the key with Easy
@@ -65,7 +65,7 @@ export const PAIR_OVER_SSH_CAPABILITY = 'pairOverSsh';
  */
 export const PAIR_OVER_SSH_EASY_CONNECT_CAPABILITY = 'pairOverSshEasyConnectOnRequest';
 
-/** What `ghostex server endpoint` lists when the computer takes Approve as one tap (option B). */
+/** What `captain server endpoint` lists when the computer takes Approve as one tap (option B). */
 export const PLAIN_APPROVALS_CAPABILITY = 'plainApprovals';
 const RPC_TIMEOUT_MS = 20_000;
 const POLL_MS = 1_500;
@@ -494,15 +494,15 @@ export async function dropRevokedSshDeviceToken(machine: MachineConnectionTarget
 async function easyConnectKeys(machineId: string): Promise<{ sshPublicKey: string; tailcatClientKey: string }> {
   let [privateKey, sshPublicKey] = await Promise.all([getEasyConnectSshKey(machineId), getEasyConnectPublicKey(machineId)]);
   if (!privateKey || !sshPublicKey) {
-    const key = await GhostexNative.generateSshKey('ed25519', SSH_KEY_COMMENT);
+    const key = await CaptainNative.generateSshKey('ed25519', SSH_KEY_COMMENT);
     privateKey = key.privateKey;
     sshPublicKey = key.publicKey;
     // Saved before asking: an approval that lands after a restart still matches this key.
     await Promise.all([setEasyConnectSshKey(machineId, privateKey), setEasyConnectPublicKey(machineId, sshPublicKey)]);
   }
   const tailcatClientKey = nativeHasMachineKeys()
-    ? await GhostexNative.tailcatMachineClientKey!(machineId)
-    : await GhostexNative.tailcatClientPublicKey();
+    ? await CaptainNative.tailcatMachineClientKey!(machineId)
+    : await CaptainNative.tailcatClientPublicKey();
   return { sshPublicKey, tailcatClientKey };
 }
 
@@ -511,7 +511,7 @@ async function saveSecondRoute(machineId: string, addresses: unknown): Promise<v
   const [privateKey, publicKey] = await Promise.all([getEasyConnectSshKey(machineId), getEasyConnectPublicKey(machineId)]);
   if (!privateKey || !publicKey) return;
   if (nativeHasMachineKeys()) {
-    const accepted = await GhostexNative.tailcatMachineClientKey!(machineId);
+    const accepted = await CaptainNative.tailcatMachineClientKey!(machineId);
     await saveRegistered((current) => ({ ...current, [machineId]: accepted }));
   }
   await saveEasyConnectRoute(machineId, { privateKey, publicKey }, () =>
@@ -520,7 +520,7 @@ async function saveSecondRoute(machineId: string, addresses: unknown): Promise<v
 }
 
 /** The comment on the SSH key line the computer writes for this phone's Easy Connect route. */
-const SSH_KEY_COMMENT = 'ghostex-mobile';
+const SSH_KEY_COMMENT = 'captain-mobile';
 
 /** Same answer pairing.ts gives the computer. */
 function pairingPlatform(): 'ios' | 'android' {

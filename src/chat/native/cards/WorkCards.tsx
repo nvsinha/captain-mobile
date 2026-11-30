@@ -1717,7 +1717,7 @@ function CommandStrip({
     hint =
       adaptedHint.length > 0
         ? adaptedHint
-        : `Use Touch ID or enter your password on ${targetHost} to approve. Ghostex will finish automatically once you approve.`;
+        : `Use Touch ID or enter your password on ${targetHost} to approve. Captain will finish automatically once you approve.`;
     showStop = true;
   } else if (runState === 'succeeded') {
     dotColor = '#30a46c';
@@ -1814,7 +1814,7 @@ function CommandStrip({
 }
 
 /**
- * A Needs you to-do's command under its title (`ghostex needs-you add --command`; desktop
+ * A Needs you to-do's command under its title (`captain needs-you add --command`; desktop
  * `dock_command_chip`): the chat's monospace in a quiet chip, a tap copying it and saying Copied
  * for a moment. The row's long-press menu has Copy command too (`workMenuRows`).
  */
@@ -2413,7 +2413,7 @@ const TURN_TITLE_GAP = 6;
  * CDXC:SessionChat 2026-11-15 DECISION: User, of a phone screenshot where "Work item added: Before
  * a …" was an outlined line with an orange dot beside filled "Message from" cards: "The work item
  * added card looks different from the other cards. We need to make them all look the same", then
- * Q3298 A on the event cards page (~/.local/share/agent-work/Ghostex/chat-event-cards/event-cards.html):
+ * Q3298 A on the event cards page (~/.local/share/agent-work/Captain/chat-event-cards/event-cards.html):
  * every event card wears the message card's look. The phone drew these with `WorkFoldLine`, the
  * quiet line meant for an item's earlier card, because the core marks them `folded`; a card with a
  * `lead` is this card instead, as on the desktop. The item's title is cut, never collapsed: on a

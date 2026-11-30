@@ -1,5 +1,5 @@
 /**
- * Team files and presets on the phone (server/src/gbots/team_file/): what `ghostex gbots team import --dry-run --json`,
+ * Team files and presets on the phone (server/src/gbots/team_file/): what `captain gbots team import --dry-run --json`,
  * `team import --json`, `team export --json` and `preset list --json` answer, read into plain shapes the sheets draw.
  * The rules (names taken get " 2", routines arrive paused, what a file may hold) are gxserver's; this only reads them.
  */
@@ -109,7 +109,7 @@ export function parseTeamPreview(json: Json | null): TeamPreview | null {
       { title: 'Read this', lines: strings(preview.warnings), danger: true },
       { title: 'Names', lines: strings(preview.notes), danger: false },
       { title: 'Left out of the file', lines: strings(preview.leftOut), danger: false },
-      { title: "Ignored (this Ghostex doesn't know these fields)", lines: strings(preview.ignored), danger: false },
+      { title: "Ignored (this Captain doesn't know these fields)", lines: strings(preview.ignored), danger: false },
       { title: "Can't import", lines: problems, danger: true },
     ].filter((entry) => entry.lines.length > 0),
     canImport: preview.canImport === true,

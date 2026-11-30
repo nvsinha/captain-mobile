@@ -35,7 +35,7 @@ import { BLOCKED_PILL } from './CoordinatorBoard';
 import { INTRO_PILL, coordinatorIntro } from './CoordinatorIntro';
 import type { UserAction } from '../../rust/actions';
 import type { RustChat } from '../../rust/useRustChat';
-import type { GhostexSessionLinks } from '../../../contract/mobileSummary';
+import type { CaptainSessionLinks } from '../../../contract/mobileSummary';
 import { FlowerGlyph } from '../../../components/sessions/icons';
 import { Glyph as ComposerGlyph } from '../composer/icons';
 import { sessionLinksChatPill } from '../sessionLinks';
@@ -63,7 +63,7 @@ export type DraftStripToggles = {
 
 /** The session's links and the Links pill's tap, from the screen that knows the session (`TerminalScreen`). */
 export type PillsStripLinks = {
-  links: GhostexSessionLinks | undefined;
+  links: CaptainSessionLinks | undefined;
   /** Whether a suggestions-only session shows the "N suggested" pill (false for coordinators, Chief and coordinator threads). */
   showSuggested?: boolean;
   onOpen: () => void;

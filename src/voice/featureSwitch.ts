@@ -6,7 +6,7 @@
  * not ask. A call that is running when it is turned off is ended by the computer (`ended` with
  * reason `turnedOff`).
  *
- * CDXC:VoiceMode 2026-10-25 WHY: `builtInFeatures` cannot carry it: a feature missing there counts as off, and a computer built before the voice agent had a switch leaves it out while its voice agent works. Such a computer sends no `builtInFeaturesOff`, so the phone reads the voice agent as off only when the computer says so (server/src/ghostex_cli/sessions/mobile_summary.rs).
+ * CDXC:VoiceMode 2026-10-25 WHY: `builtInFeatures` cannot carry it: a feature missing there counts as off, and a computer built before the voice agent had a switch leaves it out while its voice agent works. Such a computer sends no `builtInFeaturesOff`, so the phone reads the voice agent as off only when the computer says so (server/src/captain_cli/sessions/mobile_summary.rs).
  */
 
 /** The voice agent's built-in feature id, as the computer lists it. */

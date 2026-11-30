@@ -1,6 +1,6 @@
 /**
  * "How to use coordinators": the sheet the coordinator tips' pill opens. The text comes from the
- * core (`coordinatorIntro`, packages/gx-chat-core/src/extras/coordinator_intro.rs in the Ghostex main
+ * core (`coordinatorIntro`, packages/gx-chat-core/src/extras/coordinator_intro.rs in the Captain main
  * repo, where the user's decision lives): each tip is its own card in the Settings style (an icon
  * tile, a title and a muted line) with a line to type that a tap puts in the chat box. "Don't show
  * again" is a checkbox that applies when the sheet closes (`PillMenuSheet`): gxserver then drops the

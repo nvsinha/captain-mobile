@@ -41,7 +41,7 @@ import { DocsCopy } from '../../copy';
 import { openAgentClisScreen, reportMissingAgentError } from '../../agents/missingAgent';
 import { openComputerFile, phoneOpensFile } from '../../docs/openComputerFile';
 import { remotePathForChatFile } from '../../docs/openDoc';
-import GhostexImageIntakeView from '../../../modules/ghostex-native/src/GhostexImageIntakeView';
+import CaptainImageIntakeView from '../../../modules/captain-native/src/CaptainImageIntakeView';
 import { useInventoryStore } from '../../inventory/store';
 import { openStartedBoxChat } from '../../cloudBoxes/open';
 import type { MachineConnectionTarget } from '../../machines/credentials';
@@ -148,7 +148,7 @@ export type NativeChatScreenProps = {
   openSearchRequestId?: number;
   /** Bumped by the header's Session Note; each new value opens the note. */
   openSessionNoteRequestId?: number;
-  /** The Ghostex queue's length, for the terminal view's "Queued: N" button. Never called before
+  /** The Captain queue's length, for the terminal view's "Queued: N" button. Never called before
    * the machine reports a queue at all. */
   onQueueCountChange?: (count: number) => void;
   /**
@@ -877,7 +877,7 @@ export default function NativeChatScreen({
         <DictatedFormBoxes chat={chat} />
         <ChatPlacementProvider value={placement}>
           {/* An Expo view takes no `pointerEvents`, so the preloading chat's stays on the view inside. */}
-          <GhostexImageIntakeView
+          <CaptainImageIntakeView
             style={[styles.root, style, !visible && (parked ? styles.parked : styles.preloading)]}
             dropTarget={visible && composerShown}
             onImages={receiveImages}
@@ -1117,7 +1117,7 @@ export default function NativeChatScreen({
                 </View>
               ) : null}
             </View>
-          </GhostexImageIntakeView>
+          </CaptainImageIntakeView>
         </ChatPlacementProvider>
       </ForkFromMessageProvider>
     </NativeChatUiProvider>
@@ -1327,10 +1327,10 @@ function useChatViewRequests(
               navigation.navigate('MachineSection', { machineId, section: 'tools' });
             } else if (request.action === 'openSettingsPage' && pageOf(request.params) === 'connectors') {
               // The Session details panel's Connectors Manage: the phone has no Connectors settings.
-              show('Open Settings › Connectors in Ghostex on your computer.', false, 'Connectors');
+              show('Open Settings › Connectors in Captain on your computer.', false, 'Connectors');
             } else if (request.action === 'openSettingsPage') {
               // Connecting a provider and managing snapshots stay on the computer (D7).
-              show('Open Settings › Cloud Boxes in Ghostex on your computer.', false, 'Cloud Boxes');
+              show('Open Settings › Cloud Boxes in Captain on your computer.', false, 'Cloud Boxes');
             } else if (request.action === 'openAgentsHubSkill') {
               // A skill in the Session details sheet opens at its SKILL.md, as the phone opens any
               // other document of the computer; the phone has no Agents Hub.
@@ -1338,7 +1338,7 @@ function useChatViewRequests(
               if (typeof path === 'string' && path.length > 0) {
                 openComputerFile(navigation, machineId, path, { projectId, notify: show, openPage: onOpenPage });
               } else {
-                show('Open it in Agents Hub in Ghostex on your computer.', false, 'Skill');
+                show('Open it in Agents Hub in Captain on your computer.', false, 'Skill');
               }
             } else if (request.action === 'reviewChanges') {
               // The Session details sheet's Changes: the phone's Changes view of this project, which
@@ -1417,7 +1417,7 @@ function useChatViewRequests(
             } else if (request.action === 'runInTerminal' || request.action === 'pasteInTerminal') {
               // A command in a reply: the project's Commands panel terminal on the computer (or a new
               // terminal in this session's folder) runs it (or, for Paste, only types it), opened as
-              // its tab so the user can answer what it asks (`ghostex run-in-terminal`).
+              // its tab so the user can answer what it asks (`captain run-in-terminal`).
               const params = (
                 typeof request.params === 'object' && request.params !== null ? request.params : {}
               ) as Record<string, unknown>;
@@ -1427,7 +1427,7 @@ function useChatViewRequests(
               void runCommandInTerminal(machine, projectId, sessionId, command, paste).catch((error: unknown) =>
                 show(
                   error instanceof Error && /unknown command|run-in-terminal/i.test(error.message)
-                    ? 'Update Ghostex on the computer to run commands from the chat.'
+                    ? 'Update Captain on the computer to run commands from the chat.'
                     : 'The terminal could not be started. Try again.',
                   true,
                   'Could not run the command',

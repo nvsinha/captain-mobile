@@ -26,7 +26,7 @@ import { useAppearance, type Appearance } from '../../theme/useAppearance';
 
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
-import { GhostexNative } from '../../../modules/ghostex-native/src';
+import { CaptainNative } from '../../../modules/captain-native/src';
 import { CommandPadCopy } from '../../copy';
 import { useTerminalStore } from '../../terminal/sessions';
 import { sendTextEditorDraft } from '../../terminal/notSentText';
@@ -62,7 +62,7 @@ export function useTerminalTextEditor(sessionKey: string | null): TerminalTextEd
     handOverPending.current = true;
     void (async () => {
       try {
-        if (!(await GhostexNative.focusTerminal(sessionKey))) {
+        if (!(await CaptainNative.focusTerminal(sessionKey))) {
           console.warn(`Terminal text editor: the terminal refused the keyboard focus for session ${sessionKey}.`);
         }
       } catch (error) {
@@ -113,7 +113,7 @@ export default function TerminalTextEditor({ sessionKey, onClose, onSent }: Term
 
   const send = (): void => {
     if (text.length === 0) {
-      void GhostexNative.sendKey(sessionKey, 'enter', {}).catch(ignoreClosedTerminal);
+      void CaptainNative.sendKey(sessionKey, 'enter', {}).catch(ignoreClosedTerminal);
       onSent?.();
       return;
     }
@@ -131,8 +131,8 @@ export default function TerminalTextEditor({ sessionKey, onClose, onSent }: Term
   const forwardEditingKey = (key: string): void => {
     // Once the draft is empty, editing keys keep their terminal meaning; held keys repeat their events.
     if (text.length !== 0) return;
-    if (key === 'Backspace') void GhostexNative.sendKey(sessionKey, 'backspace', {}).catch(ignoreClosedTerminal);
-    if (key === 'Delete') void GhostexNative.sendKey(sessionKey, 'delete', {}).catch(ignoreClosedTerminal);
+    if (key === 'Backspace') void CaptainNative.sendKey(sessionKey, 'backspace', {}).catch(ignoreClosedTerminal);
+    if (key === 'Delete') void CaptainNative.sendKey(sessionKey, 'delete', {}).catch(ignoreClosedTerminal);
   };
 
   return (

@@ -7,7 +7,7 @@
  * can never disagree about what a Space — or the built-in Other — contains.
  */
 
-import type { GhostexMobileSummary, GhostexSidebarSpace, GhostexSidebarSpaces } from '../contract/mobileSummary';
+import type { CaptainMobileSummary, CaptainSidebarSpace, CaptainSidebarSpaces } from '../contract/mobileSummary';
 import { isAutopilotProject, withoutGbots } from '../contract/gbotsFilter';
 import { countTileStatus, type TileStatusCounts } from '../contract/grouping';
 import { ACTIVE_SPACE_ID, filterSummaryForActiveProjects, type ActiveProjectsContext } from './activeProjects';
@@ -25,7 +25,7 @@ export type SpaceRowItem = {
 };
 
 /** Spaces in `order`, ignoring ids the daemon no longer knows. */
-export function orderedSpaces(spaces: GhostexSidebarSpaces): GhostexSidebarSpace[] {
+export function orderedSpaces(spaces: CaptainSidebarSpaces): CaptainSidebarSpace[] {
   return spaces.order.flatMap((spaceId) => {
     const space = spaces.spaces[spaceId];
     return space === undefined ? [] : [space];
@@ -40,7 +40,7 @@ export function orderedSpaces(spaces: GhostexSidebarSpaces): GhostexSidebarSpace
  * "unfiltered" view.
  */
 export function resolveSelectedSpaceId(
-  spaces: GhostexSidebarSpaces,
+  spaces: CaptainSidebarSpaces,
   storedSpaceId: string | undefined,
   activeProjects = false,
 ): string {
@@ -63,7 +63,7 @@ export function resolveSelectedSpaceId(
  * worktree inheritance — mirroring `createProjectCollectionIdByProjectId` in
  * packages/core-ui/sidebar-app/drag-drop-geometry.ts.
  */
-export function collectionIdByProjectId(summary: GhostexMobileSummary): Map<string, string> {
+export function collectionIdByProjectId(summary: CaptainMobileSummary): Map<string, string> {
   const result = new Map<string, string>();
   for (const collection of summary.projectCollections) {
     for (const projectId of collection.projectIds) result.set(projectId, collection.collectionId);
@@ -85,10 +85,10 @@ export function collectionIdByProjectId(summary: GhostexMobileSummary): Map<stri
  * alone would then be every project, and the row is hidden.
  */
 export function filterSummaryForSpace(
-  whole: GhostexMobileSummary,
+  whole: CaptainMobileSummary,
   selectedSpaceId: string,
   active?: ActiveProjectsContext,
-): GhostexMobileSummary {
+): CaptainMobileSummary {
   if (selectedSpaceId === ACTIVE_SPACE_ID) {
     const collections = collectionIdByProjectId(withoutGbots(whole));
     return filterSummaryForActiveProjects(whole, active ?? { nowMs: Date.now(), focusedSessionId: null }, (projectId) =>
@@ -177,7 +177,7 @@ export function filterSummaryForSpace(
  * A Space hidden on the desktop is left off the phone's row; the phone has no Show hidden, so it is unhidden there.
  * Its projects stay its members, so they do not move to Other (`filterSummaryForSpace` still reads every Space).
  */
-export function spaceRowItems(spaces: GhostexSidebarSpaces): SpaceRowItem[] {
+export function spaceRowItems(spaces: CaptainSidebarSpaces): SpaceRowItem[] {
   return orderedSpaces(spaces).filter((space) => space.hidden !== true).map((space) => ({
     spaceId: space.spaceId,
     name: space.name,
@@ -193,7 +193,7 @@ export function spaceRowItems(spaces: GhostexSidebarSpaces): SpaceRowItem[] {
  * assemble.rs, the Space rows), for every Space plus Other.
  */
 export function spaceSessionCounts(
-  summary: GhostexMobileSummary | null,
+  summary: CaptainMobileSummary | null,
   spaceIds: readonly string[],
   active?: ActiveProjectsContext,
 ): Record<string, TileStatusCounts> {

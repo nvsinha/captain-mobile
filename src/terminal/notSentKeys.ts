@@ -10,7 +10,7 @@
 
 import { create } from 'zustand';
 
-import { GhostexNative } from '../../modules/ghostex-native/src';
+import { CaptainNative } from '../../modules/captain-native/src';
 import type { NotSentKeyCounts } from '../copy/terminal';
 import { useTerminalStore } from './sessions';
 import { currentTabToken } from './tabTokens';
@@ -79,13 +79,13 @@ let installed = false;
 export function initNotSentKeys(): void {
   if (installed) return;
   installed = true;
-  GhostexNative.addListener('onTerminalInputNotSent', (event) => {
+  CaptainNative.addListener('onTerminalInputNotSent', (event) => {
     // A paste answered after its tab was closed makes no sign, neither now nor on a tab opened later for the session.
     if (!useTerminalStore.getState().tabs.some((tab) => tab.sessionKey === event.sessionKey)) return;
     if (event.tabToken !== undefined && event.tabToken !== currentTabToken(event.sessionKey)) return;
     noteKeysNotSent(event.sessionKey, event);
   });
-  GhostexNative.addListener('onTerminalInputSent', (event) => clearKeysNotSent(event.sessionKey));
+  CaptainNative.addListener('onTerminalInputSent', (event) => clearKeysNotSent(event.sessionKey));
   // A closed tab takes its sign along, so the same session opened later starts without one.
   useTerminalStore.subscribe((state, previous) => {
     if (state.tabs === previous.tabs) return;

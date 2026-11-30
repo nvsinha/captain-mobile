@@ -10,7 +10,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { GbotIcon } from '../components/sessions/gbotIcons';
 import { GBOT_DEFAULT_ICON, gbotColorHex } from '../contract/gbots';
 import { useInventoryStore } from '../inventory/store';
-import { GhostexRadii } from '../theme/palette';
+import { CaptainRadii } from '../theme/palette';
 import { useAppearance, type Appearance } from '../theme/useAppearance';
 import { useVoiceStore, voiceActive } from './conversation';
 import { callGbotId } from './focus';
@@ -69,7 +69,7 @@ function createStyles(appearance: Appearance) {
       paddingHorizontal: 14,
       paddingVertical: 8,
       minHeight: 48,
-      borderRadius: GhostexRadii.section,
+      borderRadius: CaptainRadii.section,
       backgroundColor: appearance.card,
     },
     text: { flex: 1 },

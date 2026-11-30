@@ -2,10 +2,10 @@ import { useMemo } from 'react';
 import { useColorScheme } from 'react-native';
 import { useShallow } from 'zustand/react/shallow';
 
-import { useSettingsStore, type GhostexSettings } from '../settings/store';
+import { useSettingsStore, type CaptainSettings } from '../settings/store';
 import {
   ATTENTION_ROW_WASH, BLOCKED_CARD_WASH, VOICE_MEMORY_WASH, colorOver, destructiveButtonFills,
-  GhostexPalette, mixHexColors, neutralButtonFills, primaryButtonFills,
+  CaptainPalette, mixHexColors, neutralButtonFills, primaryButtonFills,
 } from './palette';
 import {
   appearanceIsLight,
@@ -91,7 +91,7 @@ export function resolveAppearance(settings: ThemeColourSettings, light: boolean)
   const fills = neutralButtonFills(light);
   const primaryFills = primaryButtonFills(light);
   const customDanger = resolveRoleOverBase(activeRoles.danger, light, roleBase);
-  const dangerBase = customDanger ?? GhostexPalette.DANGER;
+  const dangerBase = customDanger ?? CaptainPalette.DANGER;
   const dangerFills = destructiveButtonFills(dangerBase, light);
   const surfaces = [
     sidebar.background,
@@ -117,15 +117,15 @@ export function resolveAppearance(settings: ThemeColourSettings, light: boolean)
   const text = (designed: string) => readableSecondaryText(designed, foreground, surfaces);
   const baseMuted = resolveRoleOverBase(activeRoles.mutedText, light, roleBase) ?? sidebar.muted;
   const customAccent = resolveRoleOverBase(activeRoles.accent, light, roleBase);
-  const accent = customAccent ?? text(light ? LIGHT_ACCENT : GhostexPalette.ACCENT);
+  const accent = customAccent ?? text(light ? LIGHT_ACCENT : CaptainPalette.ACCENT);
   const accentForeground =
     customAccent !== null
       ? isLightBackground(accent)
         ? '#141518'
         : '#ffffff'
       : light
-        ? GhostexPalette.FOREGROUND
-        : GhostexPalette.ACCENT_FOREGROUND;
+        ? CaptainPalette.FOREGROUND
+        : CaptainPalette.ACCENT_FOREGROUND;
   const danger = text(dangerBase);
   const customSuccess = resolveRoleOverBase(activeRoles.success, light, roleBase);
   const customWarning = resolveRoleOverBase(activeRoles.warning, light, roleBase);
@@ -151,17 +151,17 @@ export function resolveAppearance(settings: ThemeColourSettings, light: boolean)
     dangerHue: dangerBase,
     dangerFill: dangerFills.rest,
     dangerFillPressed: dangerFills.pressed,
-    attention: text(customAccent ?? GhostexPalette.STATUS_ATTENTION),
-    working: text(customWarning ?? GhostexPalette.STATUS_WORKING),
-    connected: text(customSuccess ?? GhostexPalette.STATUS_CONNECTED),
-    sleeping: text(GhostexPalette.STATUS_SLEEPING),
+    attention: text(customAccent ?? CaptainPalette.STATUS_ATTENTION),
+    working: text(customWarning ?? CaptainPalette.STATUS_WORKING),
+    connected: text(customSuccess ?? CaptainPalette.STATUS_CONNECTED),
+    sleeping: text(CaptainPalette.STATUS_SLEEPING),
   };
   lastResolved = { key, appearance };
   return appearance;
 }
 
 /** The colour keys of the settings, for a shallow store selector (the drawer, Settings and the chat read the same). */
-export function themeColourSettings(settings: GhostexSettings): ThemeColourSettings {
+export function themeColourSettings(settings: CaptainSettings): ThemeColourSettings {
   return {
     darkThemePreset: settings.darkThemePreset,
     lightThemePreset: settings.lightThemePreset,

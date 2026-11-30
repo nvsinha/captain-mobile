@@ -141,7 +141,7 @@ export function createActivityController<Handle>(deps: ActivityControllerDeps<Ha
       wasInFront = inFront;
 
       if (!enabled || !hostsCurrent) {
-        const reason = enabled ? 'a computer needs a Ghostex update' : 'switched off in Settings';
+        const reason = enabled ? 'a computer needs a Captain update' : 'switched off in Settings';
         if (running || adapter.hasActivity() === true) endActivity(reason);
         held = false;
         refusedIn = null;

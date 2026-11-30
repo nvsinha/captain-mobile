@@ -1,5 +1,5 @@
 /**
- * Edit machine's Ghostex block: the version that computer runs and what its updater is doing, the
+ * Edit machine's Captain block: the version that computer runs and what its updater is doing, the
  * action (Update to <version>, Check for updates, Retry), and the "Keep this machine up to date"
  * switch, the desktop's machine dialog row (`dialog_update_section`) on the phone.
  */

@@ -1,6 +1,6 @@
 import { Linking, Platform } from 'react-native';
 
-import { GhostexNative } from '../../modules/ghostex-native/src';
+import { CaptainNative } from '../../modules/captain-native/src';
 
 const TAILSCALE_URL = 'tailscale://';
 const TAILSCALE_DOWNLOAD_URL = 'https://tailscale.com/download';
@@ -15,7 +15,7 @@ const TAILSCALE_DOWNLOAD_URL = 'https://tailscale.com/download';
 async function openTailscaleApp(): Promise<boolean> {
   if (Platform.OS === 'android') {
     try {
-      return await GhostexNative.openTailscale();
+      return await CaptainNative.openTailscale();
     } catch {
       return false;
     }

@@ -1,11 +1,11 @@
 /**
- * A computer's Ghostex version and its Update button on the phone: reads and drives that computer's
+ * A computer's Captain version and its Update button on the phone: reads and drives that computer's
  * `/api/appUpdate*` (server/src/app_update/) through the gxserver forward the chat link already
  * holds, follows an install through the restart, and words the row the way the desktop does.
  *
  * CDXC:RemoteMachines 2026-10-17 DECISION:
  * User (#245) said yes to the phone part: where the phone lists its computers (Machines and Edit
- * machine), show the Ghostex version that computer runs, that an update is available, an Update
+ * machine), show the Captain version that computer runs, that an update is available, an Update
  * button with the desktop's progress steps and ending, and the "Keep this machine up to date"
  * switch, with the desktop's wording. The install is that computer's own updater; the phone only
  * asks gxserver, and while the new build replaces gxserver the forward dies, so failed reads are
@@ -34,7 +34,7 @@ export const APP_UPDATE_FRESH_MS = 60_000;
 const DAY_MS = 24 * 60 * 60_000;
 
 function tooOldMessage(computer: string): string {
-  return `Ghostex on ${computer} is too old to update from here; update it there once.`;
+  return `Captain on ${computer} is too old to update from here; update it there once.`;
 }
 
 /** `compose_status` in server/src/app_update/status.rs, as far as the phone reads it. */
@@ -163,12 +163,12 @@ export function appUpdateView(update: RemoteAppUpdate, computer: string): AppUpd
   } else if (phase === 'installing') {
     detail = 'Installing the update…';
   } else if (phase === 'restarting') {
-    detail = 'Restarting Ghostex there…';
+    detail = 'Restarting Captain there…';
   } else if (phase === 'checking') {
     detail = 'Checking for updates…';
   } else if (phase === 'appNotRunning') {
     tone = 'warning';
-    detail = `Ghostex is not open on ${computer}; open it there to update from here.`;
+    detail = `Captain is not open on ${computer}; open it there to update from here.`;
   } else if (phase === 'failed') {
     tone = 'warning';
     detail = text(status.message) ?? 'The update failed.';
@@ -188,7 +188,7 @@ export function appUpdateView(update: RemoteAppUpdate, computer: string): AppUpd
           : LINUX_COMMAND_LINE;
     detail = reason === null ? null : `${available} is out. ${reason}`;
   } else if (available !== null) {
-    detail = `Ghostex ${available} is available`;
+    detail = `Captain ${available} is available`;
   } else if (phase === 'upToDate') {
     detail = 'Up to date';
   } else if (!supported) {
@@ -203,7 +203,7 @@ export function appUpdateView(update: RemoteAppUpdate, computer: string): AppUpd
       action = { label: 'Check for updates', op: 'check', enabled: !update.busy };
   }
   return {
-    versionText: version === null ? null : `Ghostex ${version}`,
+    versionText: version === null ? null : `Captain ${version}`,
     detail,
     tone,
     action,

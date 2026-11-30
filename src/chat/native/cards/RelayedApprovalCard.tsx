@@ -169,7 +169,7 @@ const SETTLED_BADGE: Record<string, { fill: string; icon: GlyphName }> = {
  * sentence and the command it asked about.
  *
  * CDXC:SessionChat 2026-11-15 DECISION: User, picking Q3401 B on the event cards page
- * (~/.local/share/agent-work/Ghostex/chat-event-cards/more-cards.html): a settled approval is the
+ * (~/.local/share/agent-work/Captain/chat-event-cards/more-cards.html): a settled approval is the
  * shared card that opens, not the smaller tinted line whose sentence wrapped to two lines. Desktop
  * `relayed_settled_row` (native_chat/relayed_approval.rs).
  */

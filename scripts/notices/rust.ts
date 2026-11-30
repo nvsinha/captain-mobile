@@ -1,9 +1,9 @@
 /**
- * The Rust code in the chat core: the app embeds `packages/gx-chat-wasm` of the Ghostex main repo as WebAssembly
+ * The Rust code in the chat core: the app embeds `packages/gx-chat-wasm` of the Captain main repo as WebAssembly
  * (`assets/chat-core/chat-core.html`). Its crates come from `cargo metadata` resolved for the wasm target, so
  * crates that only other platforms use are left out. The Rust standard library is compiled in too: its in-tree
  * licence files come from the toolchain the crate pins (`rust-toolchain.toml`) plus `third-party/`, and the
- * crates.io crates it uses from that toolchain's own copy of their sources. The data files the Ghostex main repo's
+ * crates.io crates it uses from that toolchain's own copy of their sources. The data files the Captain main repo's
  * own crates compile in (`include_str!`, `include_bytes!`) ship in the WebAssembly as well; each must be listed in
  * RUST_EMBEDDED_FILES (pinned.ts) with the third-party components inside it.
  */
@@ -106,7 +106,7 @@ function reachable(metadata: Metadata, root: string, throughMacros: boolean): Se
   return seen;
 }
 
-/** The registry (or git) crates among `ids`; crates without a source are the Ghostex main repo's own. */
+/** The registry (or git) crates among `ids`; crates without a source are the Captain main repo's own. */
 function thirdPartyCrates(metadata: Metadata, ids: ReadonlySet<string>): Record<string, unknown>[] {
   return [...ids].flatMap((id) => {
     const crate = metadata.packages.get(id);
@@ -206,7 +206,7 @@ function depInfoInputs(text: string): string[] {
 }
 
 /**
- * The entries of the third-party components inside the data files the Ghostex main repo's own crates compile into
+ * The entries of the third-party components inside the data files the Captain main repo's own crates compile into
  * the chat core. The compiler records every file a crate reads in its dep-info, so a `cargo check` with the target
  * and profile of the WebAssembly build (`cargo xtask build-mobile-chat-wasm`) lists them; the Rust sources are the
  * crates' own code, and files outside the checkout belong to crates.io crates, which have entries of their own.
@@ -241,13 +241,13 @@ function embeddedDataEntries(
     const known = RUST_EMBEDDED_FILES[file];
     if (known === undefined) {
       fail(
-        `The chat core compiles in ${file} of the Ghostex main repo, which the notices generator does not know: find ` +
+        `The chat core compiles in ${file} of the Captain main repo, which the notices generator does not know: find ` +
           'the third-party components inside it, put their licence copies under third-party/ and add the file to ' +
           'RUST_EMBEDDED_FILES in scripts/notices/pinned.ts.',
       );
     }
     checkFingerprint(
-      `${file} of the Ghostex main repo`,
+      `${file} of the Captain main repo`,
       sha256File(path.join(root, file)),
       known.sha256,
       'RUST_EMBEDDED_FILES',

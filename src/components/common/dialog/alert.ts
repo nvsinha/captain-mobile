@@ -1,7 +1,7 @@
 /**
  * `showAlert(title, message, buttons, options)`: the app's own replacement for React Native's `Alert.alert`, with the
  * same arguments, so a call site changes only its import. It queues the question and `AlertHost` shows it as a
- * Ghostex dialog sheet (`DialogSheet`), one at a time in the order asked, like the system alerts did.
+ * Captain dialog sheet (`DialogSheet`), one at a time in the order asked, like the system alerts did.
  *
  * CDXC:PhoneDialogs 2026-11-28 DECISION:
  * User: "I don't like the default look of [modals] of Android. Please fix it so that we have consistently good
@@ -53,7 +53,7 @@ export function alertState(): State {
   return state;
 }
 
-/** Ask a question or show a notice as a Ghostex dialog sheet. Same arguments as React Native's `Alert.alert`. */
+/** Ask a question or show a notice as a Captain dialog sheet. Same arguments as React Native's `Alert.alert`. */
 export function showAlert(title: string, message?: string, buttons?: AlertButton[], options?: AlertOptions): void {
   const request: AlertRequest = {
     id: nextId++,

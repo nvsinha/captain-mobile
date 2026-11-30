@@ -1,12 +1,12 @@
 import { execRemoteCommand } from '../remote/commands';
 /**
- * Web preview port discovery: runs `ghostex ports --json` on the machine over
+ * Web preview port discovery: runs `captain ports --json` on the machine over
  * the same SSH transport and failure mapping as the session inventory
  * (src/inventory/client.ts), and folds the CLI's per-(port, address) rows into
  * one row per port, which is the only thing the phone can forward.
  */
 
-import { portsListCommand } from '../commands/ghostexCli';
+import { portsListCommand } from '../commands/captainCli';
 import { scanJsonObjects } from '../contract/mobileSummary';
 import { FailureCopy, WebPreviewCopy } from '../copy';
 import {
@@ -119,8 +119,8 @@ function parsePortsPayload(stdout: string): RemoteListeningPort[] | null {
 
 /**
  * List the machine's listening ports. Throws an Error whose message is already
- * user-facing copy; a machine whose Ghostex predates the `ports` verb gets the
- * specific "update Ghostex, or enter a port manually" line instead of the
+ * user-facing copy; a machine whose Captain predates the `ports` verb gets the
+ * specific "update Captain, or enter a port manually" line instead of the
  * generic outdated-machine one, because manual entry still works here.
  */
 export async function fetchRemotePorts(

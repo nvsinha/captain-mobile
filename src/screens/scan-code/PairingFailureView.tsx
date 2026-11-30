@@ -9,7 +9,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { AlertTriangleGlyph, CameraGlyph, PasteGlyph } from '../../components/onboarding/SetupIcons';
 import { SETUP_MONOSPACE, SetupButton, useSetupText } from '../../components/onboarding/SetupPrimitives';
 import { PairingCopy } from '../../copy';
-import { GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainStrokeWidth } from '../../theme/palette';
 import { useAppearance, type Appearance } from '../../theme/useAppearance';
 import type { FailureText } from './pairingFailure';
 
@@ -80,7 +80,7 @@ const createStyles = (appearance: Appearance) =>
       height: 68,
       borderRadius: 34,
       backgroundColor: appearance.card,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
       alignItems: 'center',
       justifyContent: 'center',

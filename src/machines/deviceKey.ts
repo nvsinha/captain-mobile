@@ -5,22 +5,22 @@
  * An app build from before 2026-11-08 has no device key, and such a phone can't pair any more.
  */
 
-import { GhostexNative } from '../../modules/ghostex-native/src';
+import { CaptainNative } from '../../modules/captain-native/src';
 
 export const DEVICE_KEY_ALGORITHM = 'ecdsaP256Sha256';
 
 export function hasDeviceKey(): boolean {
-  return typeof GhostexNative.deviceKeyPublic === 'function' && typeof GhostexNative.deviceKeySign === 'function';
+  return typeof CaptainNative.deviceKeyPublic === 'function' && typeof CaptainNative.deviceKeySign === 'function';
 }
 
 /** The public half (65-byte uncompressed point, base64), creating the key on first use. */
 export async function deviceKeyPublic(): Promise<string> {
-  if (!GhostexNative.deviceKeyPublic) throw new Error('This app build has no device key; update Ghostex.');
-  return GhostexNative.deviceKeyPublic();
+  if (!CaptainNative.deviceKeyPublic) throw new Error('This app build has no device key; update Captain.');
+  return CaptainNative.deviceKeyPublic();
 }
 
 /** Base64 ASN.1 DER signature over `payload` (UTF-8). */
 export async function deviceKeySign(payload: string): Promise<string> {
-  if (!GhostexNative.deviceKeySign) throw new Error('This app build has no device key; update Ghostex.');
-  return GhostexNative.deviceKeySign(payload);
+  if (!CaptainNative.deviceKeySign) throw new Error('This app build has no device key; update Captain.');
+  return CaptainNative.deviceKeySign(payload);
 }

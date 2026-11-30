@@ -1,6 +1,6 @@
 /**
  * The commands a reply offers to run in a terminal, read out of the core's marked Markdown: a fence
- * whose header carries `run`, and an inline span the core wrapped in a `ghostex-run:` link.
+ * whose header carries `run`, and an inline span the core wrapped in a `captain-run:` link.
  *
  * CDXC:SessionChat 2026-10-24 SEE-ALSO: which commands qualify and the text each runs is decided in
  * packages/gx-chat-core/src/transcript/run_command.rs; the desktop draws its buttons in
@@ -12,13 +12,13 @@
 
 import { parseMarkdown, type Block, type Inline } from './parse';
 
-const RUN_COMMAND_HREF_PREFIX = 'ghostex-run:';
+const RUN_COMMAND_HREF_PREFIX = 'captain-run:';
 /**
  * A span that is a command only by its shape (an unknown program with a flag or a path, gx-chat-core
  * `SHAPE_COMMAND_HREF_PREFIX`): drawn as a command chip like the others, but never the reply's one
  * command in its long-press menu, so a looser span does not take a real command's rows away.
  */
-const SHAPE_COMMAND_HREF_PREFIX = 'ghostex-run-shape:';
+const SHAPE_COMMAND_HREF_PREFIX = 'captain-run-shape:';
 
 function encodedCommand(href: string): string | null {
   if (href.startsWith(RUN_COMMAND_HREF_PREFIX)) return href.slice(RUN_COMMAND_HREF_PREFIX.length);
@@ -36,7 +36,7 @@ export function isShapeCommandHref(href: string): boolean {
 }
 
 /**
- * The command a `ghostex-run:` href carries, or null. The core writes only one-line commands there,
+ * The command a `captain-run:` href carries, or null. The core writes only one-line commands there,
  * so one holding a line break or other control character is not the core's and is refused, as
  * `command_from_href` in packages/gx-chat-core/src/transcript/run_command.rs does.
  */
@@ -103,7 +103,7 @@ function blockCommands(blocks: readonly Block[], out: MessageCommand[]): void {
 
 /** Every distinct command in a message's marked Markdown, in the order they appear. */
 export function messageCommands(markdown: string): MessageCommand[] {
-  if (!markdown.includes('"run"') && !markdown.includes('ghostex-run')) return [];
+  if (!markdown.includes('"run"') && !markdown.includes('captain-run')) return [];
   const out: MessageCommand[] = [];
   blockCommands(parseMarkdown(markdown), out);
   const seen = new Set<string>();

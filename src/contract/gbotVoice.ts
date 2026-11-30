@@ -1,6 +1,6 @@
 /**
- * A GBot's voice as gxserver answers it: `ghostex gbots show --json` (`bot.voice`, `bot.voiceChoices`) and
- * `ghostex gbots voice <bot> --json` (server/src/gbots/call.rs `voice_view`). `voice` null means the Voice agent's own.
+ * A GBot's voice as gxserver answers it: `captain gbots show --json` (`bot.voice`, `bot.voiceChoices`) and
+ * `captain gbots voice <bot> --json` (server/src/gbots/call.rs `voice_view`). `voice` null means the Voice agent's own.
  */
 
 /** The voices a GBot can answer calls in: the provider calls use now, its voice when none is picked, every provider's. */
@@ -38,7 +38,7 @@ function voiceOf(value: unknown): string | null {
   return typeof value === 'string' && value.length > 0 ? value : null;
 }
 
-/** From `show`'s `bot`: null when the computer's Ghostex has no GBot voices yet (no `voiceChoices`). */
+/** From `show`'s `bot`: null when the computer's Captain has no GBot voices yet (no `voiceChoices`). */
 export function parseGbotVoiceFromBot(bot: Record<string, unknown>): GbotVoiceState | null {
   const choices = parseChoices(bot.voiceChoices);
   return choices === null ? null : { voice: voiceOf(bot.voice), choices };

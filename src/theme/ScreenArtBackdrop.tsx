@@ -3,7 +3,7 @@
  * Settings > Themes live preview).
  *
  * Paints the active appearance's still artwork (`windowArt` in dark mode, `windowArtLight` in light mode),
- * downloaded on demand from `ghostex-components` and cached locally, fading in smoothly once ready.
+ * downloaded on demand from `captain-components` and cached locally, fading in smoothly once ready.
  * Over the image sits a dimming wash (`windowArtDim`) plus a surface tint veil in `baseColor` so text,
  * badges and rows stay crisp and readable in both dark and light modes. Offline or while downloading,
  * renders nothing so the screen stays solid in the theme's colour.

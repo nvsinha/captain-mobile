@@ -20,7 +20,7 @@ import { useFoldSheetMaxHeight } from '../common/foldAvoidance';
 import { useVerticalBarSpace } from '../common/verticalBar/VerticalBarArea';
 import * as Clipboard from 'expo-clipboard';
 
-import { GhostexRadii, GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainRadii, CaptainStrokeWidth } from '../../theme/palette';
 
 export type ExportTranscriptSheetProps = {
   visible: boolean;
@@ -132,7 +132,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     backgroundColor: appearance.background,
     borderTopLeftRadius: 12,
     borderTopRightRadius: 12,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     paddingTop: 14,
     paddingBottom: 24,
@@ -154,7 +154,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
   pathBox: {
     marginTop: 10,
     maxHeight: 120,
-    borderRadius: GhostexRadii.input,
+    borderRadius: CaptainRadii.input,
     backgroundColor: appearance.input,
   },
   pathContent: {
@@ -180,9 +180,9 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 10,
     paddingVertical: 8,
-    borderRadius: GhostexRadii.row,
+    borderRadius: CaptainRadii.row,
     backgroundColor: appearance.card,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
   },
   rowPressed: {

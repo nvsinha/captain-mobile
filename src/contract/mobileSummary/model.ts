@@ -1,4 +1,4 @@
-import type { GhostexPathProblem } from '../folderProblem';
+import type { CaptainPathProblem } from '../folderProblem';
 import type { GitHostProvider } from '../gitProvider';
 
 /**
@@ -16,7 +16,7 @@ import type { GitHostProvider } from '../gitProvider';
  * repository ships (discovered server-side), then a typed Tabler glyph, then a
  * folder/worktree fallback.
  */
-export type GhostexProjectIcon = {
+export type CaptainProjectIcon = {
   /** Hand-attached image; wins over everything else. */
   imageDataUrl: string;
   /** The repository's own favicon/app icon, discovered by gxserver. */
@@ -35,11 +35,11 @@ export type GhostexProjectIcon = {
   isWorktree: boolean;
 };
 
-export type GhostexProject = {
+export type CaptainProject = {
   projectId: string;
   name?: string;
   path?: string;
-  /** The project at the computer's home folder, whose header is Ghostex AI's row (server/src/chief/home.rs). */
+  /** The project at the computer's home folder, whose header is Captain AI's row (server/src/chief/home.rs). */
   isHome?: boolean;
   /**
    * The No project project (`isNoProject`, server/src/no_project/project.rs): every chat started without a project,
@@ -53,14 +53,14 @@ export type GhostexProject = {
    */
   gbotsProject?: boolean;
   /** The GBot this project is the folder of (`gbotsBot`), only while GBots are on: drawn as its row under Main Hub. */
-  gbotsBot?: GhostexGbotsBot;
+  gbotsBot?: CaptainGbotsBot;
   /**
    * Autopilot's own "Autopilot" project, the folder of its supervisor (`autopilotSupervisorProject`, server/src/autopilot/
    * supervisor.rs); only sent when true, and not by a computer from before it. The desktop hides it from the sidebar until
    * the user shows it; the phone has no hiding, so no list or picker shows it (contract/gbotsFilter.ts).
    */
   autopilotSupervisorProject?: boolean;
-  icon: GhostexProjectIcon;
+  icon: CaptainProjectIcon;
   /** Workspace theme color ("#rrggbb"), or "": tints the project rail. */
   themeColor: string;
   /**
@@ -98,7 +98,7 @@ export type GhostexProject = {
   repos?: string[];
   /** `launchSettings.workspaceId`; absent = the default workspace (a worktree follows its parent's). */
   workspaceId?: string;
-  /** Shown in every workspace (the Ghostex config folder's project, where Help chats live). */
+  /** Shown in every workspace (the Captain config folder's project, where Help chats live). */
   everyWorkspace?: boolean;
   /**
    * The project's git origin as the computer probed it, raw; the Unified list names the project by
@@ -123,11 +123,11 @@ export type GhostexProject = {
    * slashed computer from them (contract/folderProblem.ts).
    */
   pathState?: string;
-  pathProblem?: GhostexPathProblem;
+  pathProblem?: CaptainPathProblem;
 };
 
 /** A GBot's look and place, as the computer publishes it on its project (`gbotsBot`). */
-export type GhostexGbotsBot = {
+export type CaptainGbotsBot = {
   id: string;
   name: string;
   title: string;
@@ -145,29 +145,29 @@ export type GhostexGbotsBot = {
   isLead?: boolean;
   paused?: boolean;
   /** Where its chats run when not on that computer, or that it may use the screen (server/src/gbots/computer/). */
-  computer?: GhostexGbotsComputer;
+  computer?: CaptainGbotsComputer;
 };
 
 /** Where a GBot's chats run (`gbotsBot.computer`): a connected computer or a Cloud Box, by name. */
-export type GhostexGbotsComputer = { kind: 'this' | 'computer' | 'cloudBox'; name: string; computerUse: boolean };
+export type CaptainGbotsComputer = { kind: 'this' | 'computer' | 'cloudBox'; name: string; computerUse: boolean };
 
 /** A GBot chat's bot and who opened it (`gbotsChat`): `user`, `chief`, later others. */
-export type GhostexGbotsChat = { botId: string; openedBy: string };
+export type CaptainGbotsChat = { botId: string; openedBy: string };
 
-export type GhostexRecentProject = {
+export type CaptainRecentProject = {
   projectId: string;
   title?: string;
   path?: string;
   sessionCount?: number;
 };
 
-export type GhostexAgentLauncher = {
+export type CaptainAgentLauncher = {
   agentId: string;
   icon?: string;
   name?: string;
 };
 
-export type GhostexQuickAction = {
+export type CaptainQuickAction = {
   actionType: 'browser' | 'terminal';
   commandId?: string;
   url?: string;
@@ -182,13 +182,13 @@ export type GhostexQuickAction = {
  */
 export type QuickActionScope = 'project' | 'global';
 
-export type GhostexSessionGroup = {
+export type CaptainSessionGroup = {
   groupId: string;
   title: string;
   sessionIds: string[];
 };
 
-export type GhostexWorkspaceGroups = {
+export type CaptainWorkspaceGroups = {
   projectOrder?: string[];
   projects?: Record<string, { groups?: { groupId: string; title?: string; sessionIds?: string[] }[] }>;
 };
@@ -197,7 +197,7 @@ export type GhostexWorkspaceGroups = {
  * Colored project collection ("Group N") mirrored from the desktop sidebar.
  * Collections render before ungrouped projects, in this array order.
  */
-export type GhostexProjectCollection = {
+export type CaptainProjectCollection = {
   collectionId: string;
   title: string;
   /** "#rrggbb" (desktop SIDEBAR_PROJECT_COLLECTION_COLORS). */
@@ -212,7 +212,7 @@ export type GhostexProjectCollection = {
  * that resolve to nothing are tolerated because gxserver prunes them
  * asynchronously.
  */
-export type GhostexSidebarSpace = {
+export type CaptainSidebarSpace = {
   spaceId: string;
   name: string;
   /** SIDEBAR_COMMAND_ICON_IDS glyph name; the server defaults it to "stack". */
@@ -233,19 +233,19 @@ export type GhostexSidebarSpace = {
 };
 
 /** Ordered Space set for one machine. Empty `order` means the daemon has none. */
-export type GhostexSidebarSpaces = {
+export type CaptainSidebarSpaces = {
   order: string[];
-  spaces: Record<string, GhostexSidebarSpace>;
+  spaces: Record<string, CaptainSidebarSpace>;
 };
 
-export const EMPTY_SIDEBAR_SPACES: GhostexSidebarSpaces = { order: [], spaces: {} };
+export const EMPTY_SIDEBAR_SPACES: CaptainSidebarSpaces = { order: [], spaces: {} };
 
 /**
  * One user-defined session tag, mirroring `CustomSessionTag` in
  * packages/shared/session-tags.ts. gxserver owns the catalog per daemon and
  * ships the resolved hex color and icon id, so the phone needs no palette mirror.
  */
-export type GhostexCustomSessionTag = {
+export type CaptainCustomSessionTag = {
   /** `custom-` plus a random token; the value a session's `sessionTag` stores. */
   tagId: string;
   name: string;
@@ -256,18 +256,18 @@ export type GhostexCustomSessionTag = {
 };
 
 /** Ordered custom tag catalog for one machine. Empty `order` means the daemon has none. */
-export type GhostexCustomSessionTags = {
+export type CaptainCustomSessionTags = {
   order: string[];
-  tags: Record<string, GhostexCustomSessionTag>;
+  tags: Record<string, CaptainCustomSessionTag>;
 };
 
-export const EMPTY_CUSTOM_SESSION_TAGS: GhostexCustomSessionTags = { order: [], tags: {} };
+export const EMPTY_CUSTOM_SESSION_TAGS: CaptainCustomSessionTags = { order: [], tags: {} };
 
 /**
  * One of the computer's workspaces (gx-protocol `SidebarWorkspace`): a company (`work`) or
  * Personal, each with its own projects and Spaces.
  */
-export type GhostexWorkspace = {
+export type CaptainWorkspace = {
   workspaceId: string;
   name: string;
   /** "#rrggbb" the workspace tile is filled with. */
@@ -292,15 +292,15 @@ export type GhostexWorkspace = {
 };
 
 /** The computer's workspaces (gx-protocol `SidebarWorkspacesState`). */
-export type GhostexWorkspaces = {
+export type CaptainWorkspaces = {
   /** The workspace a project or Space with no (or an unknown) `workspaceId` belongs to. */
   defaultWorkspaceId: string;
   /** Display order; every id names a workspace in `workspaces`. */
   order: string[];
-  workspaces: Record<string, GhostexWorkspace>;
+  workspaces: Record<string, CaptainWorkspace>;
 };
 
-export type GhostexSessionActions = {
+export type CaptainSessionActions = {
   acknowledgeAttention: boolean;
   attach: boolean;
   focus: boolean;
@@ -313,7 +313,7 @@ export type GhostexSessionActions = {
 };
 
 /** One PR, GitHub issue, Linear ticket or other ticket a session is linked to (`GxserverPresentationSessionLink`). */
-export type GhostexSessionLink = {
+export type CaptainSessionLink = {
   /** `pr:owner/repo#318`, `issue:owner/repo#305`, `linear:GHX-142` or `fixture:ACM-12`: what removing it sends. */
   key: string;
   /** `ticket` is any other source's ticket (a workspace's ticket command, whose id is its wire kind). */
@@ -340,20 +340,20 @@ export type GhostexSessionLink = {
 };
 
 /** A session's links, open work first, and the PR and issue URLs its chat only mentioned. */
-export type GhostexSessionLinks = {
-  items: GhostexSessionLink[];
+export type CaptainSessionLinks = {
+  items: CaptainSessionLink[];
   /** Drawn like linked ones: `sourceLabel` is "Mentioned in the chat"; no checks or review. */
-  suggested: GhostexSessionLink[];
+  suggested: CaptainSessionLink[];
   /** Links a person removed, newest first, which the sheet offers to restore; `sourceLabel` says
    * where each came from (or "Removed"). */
-  removed: GhostexSessionLink[];
+  removed: CaptainSessionLink[];
 };
 
 /**
  * The links of a work-mode session that the Copy submenu copies (gx-core `SessionWork`); every
  * field is empty when the session has no such link.
  */
-export type GhostexSessionWork = {
+export type CaptainSessionWork = {
   branch: string;
   pullRequestUrl: string;
   /** The linked PR/MR's number, or null; the Link to submenu shows it as `#123` or `!123`. */
@@ -393,7 +393,7 @@ export type GhostexSessionWork = {
   offerCleanup: boolean;
   /**
    * The computer answers the offer for all of a coordinator's threads at once
-   * (`ghostex issues cleanup-threads`), so the offer goes in the coordinator's banner instead of on
+   * (`captain issues cleanup-threads`), so the offer goes in the coordinator's banner instead of on
    * the row. Older computers never send it and the offer stays on the row.
    */
   offerCleanupAll: boolean;
@@ -417,7 +417,7 @@ export type GhostexSessionWork = {
  * `boxProjectId` the box's own, which every request to the box uses; `machineId` is the box's
  * hidden machine (`cloudbox:<boxId>`).
  */
-export type GhostexSessionCloudBox = {
+export type CaptainSessionCloudBox = {
   boxId: string;
   provider: string;
   state: string;

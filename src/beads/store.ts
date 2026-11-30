@@ -27,7 +27,7 @@ export type BeadsEntry = {
   epoch: number;
   loading: boolean;
   error: string | null;
-  /** The computer's Ghostex has no Beads view for the phone. */
+  /** The computer's Captain has no Beads view for the phone. */
   unsupported: boolean;
   notice: BeadsNotice | null;
   writes: number;
@@ -254,7 +254,7 @@ export async function runBeads(
   } catch (failure) {
     if (!owned()) return null;
     if (failure instanceof BeadsUnsupportedError) {
-      patch(key, { notice: { title: failureTitle, message: 'Update Ghostex on that computer to change beads from the phone.', details: null } });
+      patch(key, { notice: { title: failureTitle, message: 'Update Captain on that computer to change beads from the phone.', details: null } });
     } else if (isWrite) {
       patch(key, { notice: { title: failureTitle, message: failure instanceof Error ? failure.message : String(failure), details: null } });
     }

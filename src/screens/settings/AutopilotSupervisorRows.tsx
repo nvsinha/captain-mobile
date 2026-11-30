@@ -114,7 +114,7 @@ export function AutopilotSupervisorRows({
         if (id !== reads.current) return false;
         const next = answer?.menu;
         if (next === null || typeof next !== 'object') {
-          onError('Ghostex has no model lineup yet.');
+          onError('Captain has no model lineup yet.');
           return false;
         }
         setMenu(next as JsonRecord);

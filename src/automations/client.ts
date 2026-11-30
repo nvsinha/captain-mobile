@@ -3,7 +3,7 @@
  * directly on the computer that owns the project.
  *
  * Uses the computer's warm gxserver HTTP link (`POST /api/readAutomationState`, etc.) when
- * available, and falls back to the existing `ghostex automation-*` CLI commands over SSH when
+ * available, and falls back to the existing `captain automation-*` CLI commands over SSH when
  * the computer has no warm forward (legacy SSH-only links). Because both paths already exist
  * on gxserver (including 11.13.0 headless servers), this works over the air with no server update.
  */
@@ -16,8 +16,8 @@ import {
   automationRunNowCommand,
   automationSetEnabledCommand,
   automationStateCommand,
-} from '../commands/ghostexCli';
-import { runGhostexCli } from '../components/sessions/cli';
+} from '../commands/captainCli';
+import { runCaptainCli } from '../components/sessions/cli';
 import { isDemoMachineId } from '../demo/identity';
 import type { MachineConnectionTarget } from '../machines/credentials';
 import { machineNameById } from '../machines/store';
@@ -74,7 +74,7 @@ function scopeParams(project?: AutomationProjectRef): Record<string, unknown> {
 
 /**
  * Sends one automation RPC to `machine` (never to another computer): warm HTTP forward first,
- * then `ghostex automation-*` over SSH when no forward is available.
+ * then `captain automation-*` over SSH when no forward is available.
  */
 async function callAutomationEndpoint(
   machine: MachineConnectionTarget,
@@ -97,7 +97,7 @@ async function callAutomationEndpoint(
       }
       const payload = extractAutomationStatePayload(sent.answer.result);
       if (payload === null) {
-        throw new AutomationsClientError(`Ghostex on ${machineNameById(machine.id)} did not return automation data.`);
+        throw new AutomationsClientError(`Captain on ${machineNameById(machine.id)} did not return automation data.`);
       }
       return parseAutomationState(payload);
     }
@@ -108,10 +108,10 @@ async function callAutomationEndpoint(
   }
 
   try {
-    const reply = await runGhostexCli(machine, cliCommand, { timeoutMs });
+    const reply = await runCaptainCli(machine, cliCommand, { timeoutMs });
     const payload = extractAutomationStatePayload(reply.json);
     if (payload === null) {
-      throw new AutomationsClientError(`Ghostex on ${machineNameById(machine.id)} did not return automation data.`);
+      throw new AutomationsClientError(`Captain on ${machineNameById(machine.id)} did not return automation data.`);
     }
     return parseAutomationState(payload);
   } catch (error) {

@@ -1,6 +1,6 @@
 /**
- * Posting a reviewed feedback issue straight from the phone to the Ghostex feedback relay
- * (`POST https://feedback.ghostex.dev/v1/feedback`), which stores the screenshots and files
+ * Posting a reviewed feedback issue straight from the phone to the Captain feedback relay
+ * (`POST https://feedback.captain.invalid/v1/feedback`), which stores the screenshots and files
  * the GitHub issue.
  *
  * CDXC:Feedback 2026-10-16 WHY:
@@ -18,10 +18,10 @@ import { Platform } from 'react-native';
 import { runningAppVersion } from '../updates/overTheAir';
 import type { FeedbackImage } from './feedbackImages';
 
-/** `EXPO_PUBLIC_GHOSTEX_FEEDBACK_RELAY_URL` points a development build at a local mock relay,
- * as `GHOSTEX_FEEDBACK_RELAY_URL` does for gxserver. */
+/** `EXPO_PUBLIC_CAPTAIN_FEEDBACK_RELAY_URL` points a development build at a local mock relay,
+ * as `CAPTAIN_FEEDBACK_RELAY_URL` does for gxserver. */
 const FEEDBACK_RELAY_URL = (
-  process.env.EXPO_PUBLIC_GHOSTEX_FEEDBACK_RELAY_URL || 'https://feedback.ghostex.dev'
+  process.env.EXPO_PUBLIC_CAPTAIN_FEEDBACK_RELAY_URL || 'https://feedback.captain.invalid'
 ).replace(/\/+$/, '');
 const FEEDBACK_RELAY_APP_KEY = 'gxfb_300d19442e7005ed9fdda519';
 /** Five screenshots of 5 MB on a slow mobile uplink need minutes. */
@@ -51,7 +51,7 @@ export function feedbackClient(): FeedbackClient {
 
 /** The line the relay writes under the issue, so the Review step can show it. */
 export function feedbackFooter(client: FeedbackClient): string {
-  return `Sent from Ghostex feedback · Mobile ${client.version} · ${client.os}`;
+  return `Sent from Captain feedback · Mobile ${client.version} · ${client.os}`;
 }
 
 export interface FeedbackRequest {
@@ -99,7 +99,7 @@ export async function sendFeedback(request: FeedbackRequest): Promise<{ issueNum
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'X-Ghostex-App-Key': FEEDBACK_RELAY_APP_KEY,
+        'X-Captain-App-Key': FEEDBACK_RELAY_APP_KEY,
       },
       body: JSON.stringify(request),
       signal: controller.signal,
@@ -147,7 +147,7 @@ function relayErrorMessage(status: number, error: RelayError, retryAfter?: numbe
     return rateLimitMessage(error.limit, error.retryAfterSeconds ?? retryAfter);
   }
   if (status === 401 || code === 'unauthorized') {
-    return 'This version of Ghostex can no longer send feedback. Update Ghostex and try again.';
+    return 'This version of Captain can no longer send feedback. Update Captain and try again.';
   }
   if (status === 413 || code === 'payload_too_large') return relaySaid('an image is larger than 5 MB.');
   if (status === 415 || code === 'unsupported_media_type') {

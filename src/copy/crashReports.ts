@@ -7,8 +7,8 @@
 export const CrashReportsSettingsCopy = {
   /** Settings › Connection › Troubleshooting, under Logs, and the page's title. */
   title: 'Crash reports',
-  rowDescription: 'Saved when Ghostex closed unexpectedly. Copy, share or delete them.',
-  pageIntro: 'What Ghostex saved on this phone when it closed unexpectedly.',
+  rowDescription: 'Saved when Captain closed unexpectedly. Copy, share or delete them.',
+  pageIntro: 'What Captain saved on this phone when it closed unexpectedly.',
   /** Settings › Connection's one-line intro while the page has the row. */
   connectionIntro: 'Your computers, their routes, reconnecting, memory, logs and crash reports.',
   keep: 'Keep crash reports',

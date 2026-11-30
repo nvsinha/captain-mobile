@@ -115,7 +115,7 @@ export async function syncCloudKit(machineId: string, force = false): Promise<vo
       }
       await forgetCloudKit(machineId);
     }
-    // Unreachable, or an older Ghostex without the action: keep what the phone has.
+    // Unreachable, or an older Captain without the action: keep what the phone has.
     return;
   }
   const kit = answer.result as CloudKit | null;

@@ -4,7 +4,7 @@
  * carries no rows; the phone reads the feed again (`api.rs`: `/api/readNotificationFeed` stays the one
  * projection).
  *
- * Opened only when the computer's `ghostex server endpoint` lists the capability `notificationStream`:
+ * Opened only when the computer's `captain server endpoint` lists the capability `notificationStream`:
  * a gxserver without that capability treats any `stream` other than `sessionChat` as the whole unfiltered event hub
  * (`server/src/server/ws.rs` at 86b287b1), which would pour every presentation change and chat frame
  * through the SSH forward. Without it the phone polls the feed (`eventSource.ts`).

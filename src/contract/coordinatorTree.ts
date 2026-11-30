@@ -15,7 +15,7 @@
  * actually 'hide' them please"). Both change only when the user taps them.
  */
 
-import { hasQuestion, type GhostexSession, type GhostexSummaryCapabilities } from './mobileSummary';
+import { hasQuestion, type CaptainSession, type CaptainSummaryCapabilities } from './mobileSummary';
 
 /** Deeper trees are drawn flat past this, as on the desktop. */
 const MAX_THREAD_DEPTH = 3;
@@ -163,8 +163,8 @@ export type FoldedStatus = {
 
 function addFoldedStatus(
   status: FoldedStatus,
-  session: GhostexSession,
-  capabilities: GhostexSummaryCapabilities,
+  session: CaptainSession,
+  capabilities: CaptainSummaryCapabilities,
 ): void {
   // Stuck, or failed, is the same red: it needs someone to look (gx-core `FoldedStatus::add`). A program's
   // error counts once its turn is over, as the Unified list reads it (contract/unified/fromSummary.ts).
@@ -206,11 +206,11 @@ export type CoordinatorBadgeTone = 'idle' | 'working' | 'waiting' | 'approval';
 export type CoordinatorBadge = { count: number; tone: CoordinatorBadgeTone };
 
 /** A session's key in the tree, and the key a coordinator's fold is remembered under. */
-export function coordinatorRowKey(session: Pick<GhostexSession, 'projectId' | 'sessionId'>): string {
+export function coordinatorRowKey(session: Pick<CaptainSession, 'projectId' | 'sessionId'>): string {
   return JSON.stringify([session.projectId, session.sessionId]);
 }
 
-function parentKey(session: GhostexSession): string | null {
+function parentKey(session: CaptainSession): string | null {
   if ((session.coordinatorProjectId ?? '').length > 0 && (session.coordinatorSessionId ?? '').length > 0) {
     return JSON.stringify([session.coordinatorProjectId, session.coordinatorSessionId]);
   }
@@ -221,7 +221,7 @@ function parentKey(session: GhostexSession): string | null {
   return null;
 }
 
-function isBrowser(session: GhostexSession): boolean {
+function isBrowser(session: CaptainSession): boolean {
   return session.kind === 'browser' || session.surface === 'browser';
 }
 
@@ -252,12 +252,12 @@ export function staysUnderCoordinator(session: {
  * lead's parked or snoozed linked session stays in its own section (parking read through the section: a parked
  * session is an ordinary one while parking is off).
  */
-function isNestableThread(session: GhostexSession, ownSection: unknown): boolean {
+function isNestableThread(session: CaptainSession, ownSection: unknown): boolean {
   if (staysUnderCoordinator(session)) return true;
   return parentKey(session) !== null && !isBrowser(session) && ownSection !== 'parked' && ownSection !== 'snoozed';
 }
 
-function isBusyThread(session: GhostexSession): boolean {
+function isBusyThread(session: CaptainSession): boolean {
   return (
     session.coordinatorThreadState === 'working' ||
     session.coordinatorThreadState === 'waiting' ||
@@ -271,7 +271,7 @@ function isBusyThread(session: GhostexSession): boolean {
  *
  * CDXC:WorkMode 2026-11-20 SEE-ALSO: the user's decision in server/src/server/work_cleanup_threads.rs (Q4286, B and C): finished threads fold away behind the coordinator's older-threads row however recently they were active, the row reads "N finished threads" while every thread it holds is finished, and a coordinator's merged-PR offers go in one "N merged worktrees" banner after its threads (`offerInBanner`; drawn by src/components/sessions/CleanupBanner.tsx, the desktop's in apps/desktop/src/app/native_sidebar/cleanup_banner.rs).
  */
-export function isFinishedThread(session: GhostexSession, capabilities: GhostexSummaryCapabilities): boolean {
+export function isFinishedThread(session: CaptainSession, capabilities: CaptainSummaryCapabilities): boolean {
   const work = session.work;
   if (work === undefined || !(work.cleanedUp || work.pullRequestState === 'merged')) return false;
   const needsYou =
@@ -282,7 +282,7 @@ export function isFinishedThread(session: GhostexSession, capabilities: GhostexS
 }
 
 /** A thread an expanded coordinator lists without its "N older threads" row; a finished one never is. */
-function isRecentThread(session: GhostexSession, nowMs: number, capabilities: GhostexSummaryCapabilities): boolean {
+function isRecentThread(session: CaptainSession, nowMs: number, capabilities: CaptainSummaryCapabilities): boolean {
   if (isBusyThread(session)) return true;
   if (isFinishedThread(session, capabilities)) return false;
   const activeAt = Date.parse(session.lastActiveAt);
@@ -295,7 +295,7 @@ function isRecentThread(session: GhostexSession, nowMs: number, capabilities: Gh
  * `offer_in_banner`). In one computer's list every row is on that computer; in the one list of every computer a
  * thread on another computer is one the coordinator names in `coordinatorRemoteThreads` (mergedComputers.ts).
  */
-function offerInBanner(thread: GhostexSession, coordinator: GhostexSession): boolean {
+function offerInBanner(thread: CaptainSession, coordinator: CaptainSession): boolean {
   if (thread.work?.offerCleanup !== true || !thread.work.offerCleanupAll) return false;
   const ref = thread.globalRef;
   return ref.length === 0 || !(coordinator.coordinatorRemoteThreads ?? []).some((remote) => remote.globalRef === ref);
@@ -306,7 +306,7 @@ function offerInBanner(thread: GhostexSession, coordinator: GhostexSession): boo
  * linked to a lead has no coordinator thread state, so its own activity stands in: working while it works, waiting
  * while it waits on an approval or question (matching coordinator `"waiting"`, never an unread finished turn).
  */
-function talliedState(session: GhostexSession, capabilities: GhostexSummaryCapabilities): string | undefined {
+function talliedState(session: CaptainSession, capabilities: CaptainSummaryCapabilities): string | undefined {
   const state = session.coordinatorThreadState ?? undefined;
   const leadLinked =
     !((session.coordinatorProjectId ?? '').length > 0 && (session.coordinatorSessionId ?? '').length > 0) &&
@@ -329,7 +329,7 @@ function talliedState(session: GhostexSession, capabilities: GhostexSummaryCapab
  * coordinator's icon and style, and the link icon is kept for PR, issue and ticket links.
  */
 export function crewBadgeOf(
-  session: GhostexSession,
+  session: CaptainSession,
   badges: Map<string, CoordinatorBadge>,
   nesting?: RowNesting,
 ): CoordinatorBadge | undefined {
@@ -343,8 +343,8 @@ export function crewBadgeOf(
 
 /** Every coordinator's badge, from all of the machine's sessions (a worktree thread sits in another project). */
 export function coordinatorBadges(
-  sessions: readonly GhostexSession[],
-  capabilities: GhostexSummaryCapabilities,
+  sessions: readonly CaptainSession[],
+  capabilities: CaptainSummaryCapabilities,
   nowMs: number = Date.now(),
 ): Map<string, CoordinatorBadge> {
   const seen = new Set<string>();
@@ -399,7 +399,7 @@ export function coordinatorBadges(
 
 export type NestedSessions<S> = {
   /** The rows in display order: each thread right after its coordinator (folded ones included). */
-  sessions: GhostexSession[];
+  sessions: CaptainSession[];
   /** The section each row is drawn under, by coordinatorRowKey: a thread takes its coordinator's. */
   sections: Map<string, S>;
   /** Rows that sit in a tree, by coordinatorRowKey; a row absent here is an ordinary top-level row. */
@@ -414,13 +414,13 @@ export type NestedSessions<S> = {
  * `capabilities` are the computer's, which a folded stack's question dot reads.
  */
 export function nestCoordinatorThreads<S>(
-  sessions: readonly GhostexSession[],
-  capabilities: GhostexSummaryCapabilities,
+  sessions: readonly CaptainSession[],
+  capabilities: CaptainSummaryCapabilities,
   expandedCoordinators: ReadonlySet<string>,
-  sectionOf: (session: GhostexSession) => S,
+  sectionOf: (session: CaptainSession) => S,
   olderShown: ReadonlySet<string> = new Set<string>(),
   nowMs: number = Date.now(),
-  isActive: (session: GhostexSession) => boolean = () => false,
+  isActive: (session: CaptainSession) => boolean = () => false,
 ): NestedSessions<S> {
   const keys = sessions.map(coordinatorRowKey);
   const baseSections = sessions.map(sectionOf);

@@ -43,7 +43,7 @@ export function parseDocAssetsMessage(data: string): DocAssetsMessage | null {
  */
 export function assetLoaderInjectionScript(): string {
   return `(function () {
-  if (window.__GHOSTEX_DOCS_ASSETS__) return;
+  if (window.__CAPTAIN_DOCS_ASSETS__) return;
   // What the viewer can place: a mirror file, any other file path, a Windows path (read as a
   // one-letter scheme), and the loopback addresses that name the computer. On Android the mirror
   // and a path the page wrote (\`/Users/…\`) load from the Docs loader's origin (DOCS_LOADER_ORIGIN).
@@ -124,7 +124,7 @@ export function assetLoaderInjectionScript(): string {
     queued.push(url);
     if (!timer) timer = setTimeout(flush, 40);
   }, true);
-  window.__GHOSTEX_DOCS_ASSETS__ = {
+  window.__CAPTAIN_DOCS_ASSETS__ = {
     answer: function (asked, replacements) {
       asked.forEach(function (url) {
         var elements = waiting[url] || [];
@@ -148,6 +148,6 @@ export function assetLoaderAnswerScript(
   asked: readonly string[],
   replacements: Readonly<Record<string, string>>,
 ): string {
-  return `window.__GHOSTEX_DOCS_ASSETS__ && window.__GHOSTEX_DOCS_ASSETS__.answer(${JSON.stringify(asked)}, ${JSON.stringify(replacements)});
+  return `window.__CAPTAIN_DOCS_ASSETS__ && window.__CAPTAIN_DOCS_ASSETS__.answer(${JSON.stringify(asked)}, ${JSON.stringify(replacements)});
 true;`;
 }

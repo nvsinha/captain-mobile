@@ -14,7 +14,7 @@
 import { useInventoryStore } from '../../../inventory/store';
 import { machineDisplayLabel, useMachinesStore } from '../../../machines/store';
 import { computerIconDrawing, useComputerIconsStore } from '../../../machines/computerIcons';
-import type { GhostexSession } from '../../../contract/mobileSummary/session';
+import type { CaptainSession } from '../../../contract/mobileSummary/session';
 
 export type MentionState = 'Working' | 'Needs you' | 'Idle' | 'Sleeping';
 
@@ -39,7 +39,7 @@ export function serverOfRef(globalRef: string): string {
 
 /** The state word gx-chat-core's `session_choice` gives a session (the `+` picker's). */
 export function mentionState(
-  session: Pick<GhostexSession, 'activity' | 'isSleeping' | 'status'> & Partial<Pick<GhostexSession, 'nonCliMode'>>,
+  session: Pick<CaptainSession, 'activity' | 'isSleeping' | 'status'> & Partial<Pick<CaptainSession, 'nonCliMode'>>,
 ): MentionState {
   // A released Native chat reads Idle (CDXC:SessionSleep 2026-11-27 in components/sessions/SessionRow.tsx).
   if (session.nonCliMode !== true && (session.isSleeping || session.status === 'sleeping')) return 'Sleeping';
@@ -57,7 +57,7 @@ function lookUp(
   inventories: Inventories,
   homeMachineId: string | null,
   target: MentionTarget,
-): { session: GhostexSession; machineId: string } | null {
+): { session: CaptainSession; machineId: string } | null {
   const ref = (target.globalRef ?? '').trim();
   const parts = ref.split(':');
   const projectId = target.projectId ?? (parts.length === 3 ? parts[1]! : '');

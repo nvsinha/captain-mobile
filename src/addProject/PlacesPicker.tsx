@@ -22,8 +22,8 @@ import {
 import { AddProjectCopy } from '../copy';
 import {
   colorWithOpacity,
-  GhostexRadii,
-  GhostexStrokeWidth,
+  CaptainRadii,
+  CaptainStrokeWidth,
   mixHexColors,
 } from '../theme/palette';
 import { useAppearance, type Appearance } from '../theme/useAppearance';
@@ -411,8 +411,8 @@ const createStyles = (appearance: Appearance) =>
       flexDirection: 'row',
       alignItems: 'center',
       gap: 6,
-      borderRadius: GhostexRadii.pill,
-      borderWidth: GhostexStrokeWidth,
+      borderRadius: CaptainRadii.pill,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
       backgroundColor: appearance.card,
       paddingHorizontal: 11,
@@ -452,7 +452,7 @@ const createStyles = (appearance: Appearance) =>
     unpinButton: {
       width: 28,
       height: 28,
-      borderRadius: GhostexRadii.pill,
+      borderRadius: CaptainRadii.pill,
       alignItems: 'center',
       justifyContent: 'center',
     },

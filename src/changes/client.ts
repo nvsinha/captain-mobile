@@ -1,11 +1,11 @@
 /**
  * Reads a project's Changes diff from its computer: gxserver's `runGitAction` with `changesDiff`,
  * the call behind the desktop Changes tab, over the computer's warm chat link (a direct
- * `POST /api/runGitAction`) or, on an older link, `ghostex session-chat-rpc runGitAction`, which
+ * `POST /api/runGitAction`) or, on an older link, `captain session-chat-rpc runGitAction`, which
  * lets only `changesDiff` through.
  *
  * SEE-ALSO: server/src/typed_operations/git_changes.rs (`changesDiff`),
- * server/src/ghostex_cli/session_chat_rpc.rs (`READ_ONLY_GIT_ACTIONS`)
+ * server/src/captain_cli/session_chat_rpc.rs (`READ_ONLY_GIT_ACTIONS`)
  */
 
 import { sessionChatRpc } from '../chat/rust/transport';
@@ -15,7 +15,7 @@ import { changesAnswerFrom, type ChangesAnswer, type ChangesScope } from './mode
 /** A large repository's diff and its untracked files can take a while to read. */
 const DIFF_TIMEOUT_MS = 60_000;
 
-/** The error a computer whose Ghostex predates the phone's Changes screen answers with. */
+/** The error a computer whose Captain predates the phone's Changes screen answers with. */
 export class ChangesUnsupportedError extends Error {}
 
 export async function readChanges(

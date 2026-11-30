@@ -69,7 +69,7 @@ export type TitleFit = { showTime: boolean; showMarks: boolean };
  * computer icon with their gaps. Desktop `SingleLineCard::title_fit` (cards.rs).
  *
  * CDXC:SessionChat 2026-11-15 DECISION: User, picking Q3300 A on the event cards page
- * (~/.local/share/agent-work/Ghostex/chat-event-cards/event-cards.html), of "Message from" cards
+ * (~/.local/share/agent-work/Captain/chat-event-cards/event-cards.html), of "Message from" cards
  * whose session name shrank to nothing while its agent logo, Arch logo and status dot painted over
  * "7:27 PM": cut the name, never collapse it. The name keeps at least `nameMin` and ends in "…";
  * when the row is too tight the time steps aside first (the opened message still has it), then the

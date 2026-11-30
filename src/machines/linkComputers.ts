@@ -8,8 +8,8 @@
  * which answers a paired phone), hands it to the second (`connectBackToComputer`, where this phone's own sign-in
  * proves who asks), approves the second computer's request on the first with this phone's usual Approve (Face ID when
  * that computer asks for it), and waits until the second has added the first. A computer from before this answers the
- * route as unknown, and the phone says to update Ghostex there. JavaScript only, so it ships over the air.
- * SEE-ALSO: server/src/remote_access/connect_back.rs in the Ghostex repo (the computers' side).
+ * route as unknown, and the phone says to update Captain there. JavaScript only, so it ships over the air.
+ * SEE-ALSO: server/src/remote_access/connect_back.rs in the Captain repo (the computers' side).
  */
 
 import { chatMachineLink } from '../chat/rust/machine-link';
@@ -68,7 +68,7 @@ function text(value: unknown): string | null {
   return typeof value === 'string' && value.trim().length > 0 ? value.trim() : null;
 }
 
-/** A route an older Ghostex doesn't have ("No gxserver endpoint for POST …", `notFound`). */
+/** A route an older Captain doesn't have ("No gxserver endpoint for POST …", `notFound`). */
 function unknownRoute(error: unknown): boolean {
   if (!(error instanceof LinkError)) return false;
   return error.code === 'notFound' || /no gxserver endpoint|not found/i.test(error.message);
@@ -94,7 +94,7 @@ async function codeOf(host: LinkComputer): Promise<Record<string, unknown>> {
     throw new LinkError(`Easy Connect is off on ${host.name}. Turn it on there, then try again.`);
   }
   if (fields.secret === null) {
-    throw new LinkError(`${host.name} didn't give this phone a code. Update Ghostex there, then try again.`);
+    throw new LinkError(`${host.name} didn't give this phone a code. Update Captain there, then try again.`);
   }
   return fields;
 }
@@ -108,7 +108,7 @@ async function addOneWay(host: LinkComputer, joiner: LinkComputer, onProgress: (
   try {
     started = record(await call(joiner, 'connectBackToComputer', code, START_TIMEOUT_MS));
   } catch (error) {
-    if (unknownRoute(error)) throw new LinkError(`Update Ghostex on ${joiner.name} first, then try again.`);
+    if (unknownRoute(error)) throw new LinkError(`Update Captain on ${joiner.name} first, then try again.`);
     throw error;
   }
   const pendingId = text(started?.pendingId);
@@ -134,11 +134,11 @@ async function addOneWay(host: LinkComputer, joiner: LinkComputer, onProgress: (
     const status = record(await call(joiner, 'computerPairingStatus', { pendingId }, STATUS_TIMEOUT_MS));
     const state = text(status?.status);
     if (state === 'approved') {
-      if (status?.machineAdded !== true) throw new LinkError(`Open Ghostex on ${joiner.name}, then try again.`);
+      if (status?.machineAdded !== true) throw new LinkError(`Open Captain on ${joiner.name}, then try again.`);
       // An older host didn't keep the joiner's key: the joiner can only sign in there with a password.
       if (status?.sshKeyInstalled !== true) {
         throw new LinkError(
-          `${joiner.name} added ${host.name}, but ${host.name} runs an older Ghostex. Update Ghostex there, or enter its password on ${joiner.name}.`,
+          `${joiner.name} added ${host.name}, but ${host.name} runs an older Captain. Update Captain there, or enter its password on ${joiner.name}.`,
         );
       }
       return;

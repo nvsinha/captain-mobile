@@ -15,7 +15,7 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { Keyboard, Platform, useWindowDimensions, type KeyboardEvent } from 'react-native';
 
-import { GhostexNative } from '../../../modules/ghostex-native/src';
+import { CaptainNative } from '../../../modules/captain-native/src';
 import { useKeyboardState } from '../common/keyboard/keyboardFrame';
 import { KEYBOARD_HIDE_MOTION } from '../common/keyboard/keyboardMotion';
 import { useReduceMotion } from '../common/reduceMotion';
@@ -95,7 +95,7 @@ export function useKeyboardMetrics({ slides = false, onAppear }: KeyboardMetrics
 
   useEffect(() => {
     if (Platform.OS !== 'android') return;
-    const subscription = GhostexNative.addListener('onVisibleWindowFrameChange', (event) => {
+    const subscription = CaptainNative.addListener('onVisibleWindowFrameChange', (event) => {
       setVisibleWindowBottom(event.bottom);
     });
     return () => subscription.remove();

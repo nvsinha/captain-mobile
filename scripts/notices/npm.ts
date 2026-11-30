@@ -55,7 +55,7 @@ export function bundledPackageDirs(repo: string, scratch: string): string[] {
   if (!isFile(path.join(repo, CHAT_CORE_PAGE))) {
     fail(
       `${CHAT_CORE_PAGE} is missing; Metro cannot bundle the app without it. Build it with ` +
-        '`cargo xtask build-mobile-chat-wasm` in the Ghostex main repo.',
+        '`cargo xtask build-mobile-chat-wasm` in the Captain main repo.',
     );
   }
   if (!isFile(path.join(repo, NOTICES_FILE))) {

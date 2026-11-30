@@ -33,7 +33,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import * as Haptics from 'expo-haptics';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { GhostexNative } from '../../modules/ghostex-native/src';
+import { CaptainNative } from '../../modules/captain-native/src';
 import { reportMissingAgentError } from '../agents/missingAgent';
 import { logAppEvent } from '../app/appLog';
 import { openTailscaleOrDownload } from '../app/tailscale';
@@ -103,7 +103,7 @@ import { useExtensionPanels } from '../extensions/useExtensionPanels';
 import ChiefRow, { CHIEF_LABEL, CHIEF_NAME } from '../components/sessions/ChiefRow';
 import ChiefEarlierChatsSheet from '../components/sessions/ChiefEarlierChatsSheet';
 import { NativeModeAnnounceSheet } from '../components/sessions/NativeModeAnnounceSheet';
-import { runGhostexCli } from '../components/sessions/cli';
+import { runCaptainCli } from '../components/sessions/cli';
 import { moveChatToProject, moveToProjectChoicesNow } from './sessions-screen/move-to-project';
 import { openSessionTab } from '../chat/native/sessionShell';
 import {
@@ -125,7 +125,7 @@ import {
   chiefSetAgentCommand,
   chiefStatusCommand,
   chiefStopAskingCommand,
-} from '../commands/ghostexCli';
+} from '../commands/captainCli';
 import WorkspaceTile, { workspaceMenuItems } from '../components/sessions/WorkspaceTile';
 import { agentChoicePlace, parseAgentChoiceScope, type AgentChoiceContext } from '../components/sessions/agentChoice';
 import { useLauncherStore } from '../components/sessions/launcherStore';
@@ -150,7 +150,7 @@ import {
   delayedSendCommand,
   relocateProjectCommand,
   removeProjectCommand,
-} from '../commands/ghostexCli';
+} from '../commands/captainCli';
 import { stateWithCollectionTitle } from '../contract/collectionsState';
 import {
   countTileStatus,
@@ -159,7 +159,7 @@ import {
   tileStatusLines,
   type TileStatusCounts,
 } from '../contract/grouping';
-import { EMPTY_SIDEBAR_SPACES, NO_SUMMARY_CAPABILITIES, type GhostexSession } from '../contract/mobileSummary';
+import { EMPTY_SIDEBAR_SPACES, NO_SUMMARY_CAPABILITIES, type CaptainSession } from '../contract/mobileSummary';
 import {
   ContextMenuCopy,
   DuoChromeCopy,
@@ -219,7 +219,7 @@ import { restoreClosedSession } from '../sessions/closedSessions';
 import { filterSummaryForWorkspace, resolveWorkspaceId, workspaceSwitchTarget } from '../workspaces/workspaceFilter';
 import { useSettingsStore, type SessionListView } from '../settings/store';
 import { attachSessionKey, useTerminalStore } from '../terminal/sessions';
-import { GhostexPalette } from '../theme/palette';
+import { CaptainPalette } from '../theme/palette';
 import { useStatusBarStyle } from '../theme/statusBar';
 import { useAppearance } from '../theme/useAppearance';
 import { HeaderBackdrop } from '../theme/HeaderBackdrop';
@@ -271,7 +271,7 @@ function closeDialogCopy(ctx: SessionContext): { title: string; body: string } {
   return (
     closeConfirmCopy(session, sessions, summary?.capabilities ?? NO_SUMMARY_CAPABILITIES) ?? {
       title: 'Close session?',
-      body: 'This closes the selected Ghostex session on the connected machine.',
+      body: 'This closes the selected Captain session on the connected machine.',
     }
   );
 }
@@ -461,7 +461,7 @@ export default function SessionsScreen({ navigation }: Props) {
         }
       };
       const refreshTailscaleStatus = (): void => {
-        void GhostexNative.isTailscaleConnected()
+        void CaptainNative.isTailscaleConnected()
           .then(applyTailscaleState)
           .catch(() => applyTailscaleState(false));
       };
@@ -868,7 +868,7 @@ export default function SessionsScreen({ navigation }: Props) {
   // -------------------------------------------------------------------------
 
   const openSessionTerminal = useCallback(
-    (target: MachineRecord, session: GhostexSession): Promise<void> => attach(target, session, { terminal: true }),
+    (target: MachineRecord, session: CaptainSession): Promise<void> => attach(target, session, { terminal: true }),
     [attach],
   );
   // The Unified list's Snooze and Unsnooze (./sessions-screen/use-unified-list.tsx).
@@ -1108,20 +1108,20 @@ export default function SessionsScreen({ navigation }: Props) {
   );
   /** The menu Chief's row opens: its first-open agent picker, or New Chat, Earlier Chats and Change Agent. */
   const [chiefMenu, setChiefMenu] = useState<{ title: string; items: ContextMenuItem[] } | null>(null);
-  /** Earlier Ask Ghostex AI chats sheet (desktop commit f76c9a478 `show_native_sidebar_chief_earlier`). */
+  /** Earlier Ask Captain AI chats sheet (desktop commit f76c9a478 `show_native_sidebar_chief_earlier`). */
   const [chiefEarlierSheet, setChiefEarlierSheet] = useState<{
     target: MachineRecord;
     machineLabel: string;
     initialChats: ChiefEarlierChat[] | null;
   } | null>(null);
 
-  /** Runs `ghostex chief open|new-chat|set-agent` on `target` and opens the chat it answers with. */
+  /** Runs `captain chief open|new-chat|set-agent` on `target` and opens the chat it answers with. */
   const runChief = useCallback(
     async (target: MachineRecord, command: string): Promise<void> => {
       setChiefMenu(null);
       setProgress(`Starting ${CHIEF_NAME}…`);
       try {
-        const result = await runGhostexCli(target, command);
+        const result = await runCaptainCli(target, command);
         setProgress(null);
         const chief = (result.json as { chief?: { sessionId?: unknown } } | null)?.chief;
         if (typeof chief?.sessionId === 'string') await attachCreated(target, chief.sessionId);
@@ -1162,7 +1162,7 @@ export default function SessionsScreen({ navigation }: Props) {
       setChiefConfirm(null);
       if (pending === null || !start) return;
       if (pending.dontAskAgain) {
-        void runGhostexCli(pending.target, chiefStopAskingCommand())
+        void runCaptainCli(pending.target, chiefStopAskingCommand())
           .then(() => refreshMachine(pending.target))
           .catch(() => {});
       }
@@ -1178,7 +1178,7 @@ export default function SessionsScreen({ navigation }: Props) {
       command: (agentId: string) => string,
       current: string,
     ): Promise<ContextMenuItem[]> => {
-      const status = await runGhostexCli(target, chiefStatusCommand());
+      const status = await runCaptainCli(target, chiefStatusCommand());
       return parseChiefAgents(status.json).map((agent): ContextMenuItem => ({
         kind: 'item',
         key: `chief-agent-${agent.agentId}`,
@@ -1192,12 +1192,12 @@ export default function SessionsScreen({ navigation }: Props) {
 
   /**
    * First open. CDXC:Chief 2026-11-21 DECISION: Chief of Staff starts on the computer's default agent with no
-   * question (server/src/chief/model.rs); a computer whose Ghostex predates that still asks which agent (Q1740).
+   * question (server/src/chief/model.rs); a computer whose Captain predates that still asks which agent (Q1740).
    */
   const openChiefPicker = useCallback(
     async (target: MachineRecord): Promise<void> => {
       try {
-        const defaultAgent = parseChiefDefaultAgent((await runGhostexCli(target, chiefStatusCommand())).json);
+        const defaultAgent = parseChiefDefaultAgent((await runCaptainCli(target, chiefStatusCommand())).json);
         if (defaultAgent !== null) {
           void runChief(target, chiefOpenCommand(defaultAgent));
           return;
@@ -1223,7 +1223,7 @@ export default function SessionsScreen({ navigation }: Props) {
       let agents: ContextMenuItem[] = [];
       let earlierChats: ChiefEarlierChat[] | null = null;
       try {
-        const status = await runGhostexCli(target, chiefStatusCommand());
+        const status = await runCaptainCli(target, chiefStatusCommand());
         earlierChats = parseChiefEarlierChats(status.json);
         if (row.session !== null) {
           const current = row.session.agent;
@@ -1298,7 +1298,7 @@ export default function SessionsScreen({ navigation }: Props) {
     [machine?.id, runChiefAsking, sidebarAppearance.foreground],
   );
 
-  /** Opens an earlier Ask Ghostex AI chat (asleep, still open) from the Earlier Chats sheet. */
+  /** Opens an earlier Ask Captain AI chat (asleep, still open) from the Earlier Chats sheet. */
   const openChiefEarlierChat = useCallback(
     (target: MachineRecord, chat: ChiefEarlierChat): void => {
       setChiefEarlierSheet(null);
@@ -1477,7 +1477,7 @@ export default function SessionsScreen({ navigation }: Props) {
 
   const listRefreshControl = (
     <RefreshControl
-      colors={[GhostexPalette.ACCENT]}
+      colors={[CaptainPalette.ACCENT]}
       tintColor={sidebarAppearance.mutedGlyph}
       progressBackgroundColor={sidebarAppearance.background}
       refreshing={pullRefreshing}
@@ -1772,7 +1772,7 @@ export default function SessionsScreen({ navigation }: Props) {
           }}
           style={styles.titlePressable}
         >
-          <Text style={[styles.title, { color: sidebarAppearance.foreground }]}>Ghostex</Text>
+          <Text style={[styles.title, { color: sidebarAppearance.foreground }]}>Captain</Text>
         </Pressable>
         {wallOffered && !inRail ? (
           <WallSwitch view={sessionListView} appearance={sidebarAppearance} onChange={chooseListView} />
@@ -1964,7 +1964,7 @@ export default function SessionsScreen({ navigation }: Props) {
           subtitle={chiefEarlierSheet.target.id !== machine?.id ? chiefEarlierSheet.machineLabel : undefined}
           initialChats={chiefEarlierSheet.initialChats}
           load={async () =>
-            parseChiefEarlierChats((await runGhostexCli(chiefEarlierSheet.target, chiefStatusCommand())).json)
+            parseChiefEarlierChats((await runCaptainCli(chiefEarlierSheet.target, chiefStatusCommand())).json)
           }
           onOpenChat={(chat) => openChiefEarlierChat(chiefEarlierSheet.target, chat)}
           onOpenHistory={
@@ -2387,7 +2387,7 @@ export default function SessionsScreen({ navigation }: Props) {
       {overlay.kind === 'appMenu' ? (
         <ContextMenu
           visible
-          title="Ghostex"
+          title="Captain"
           items={[
             ...(unified.on
               ? [
@@ -2664,7 +2664,7 @@ export default function SessionsScreen({ navigation }: Props) {
         <ConfirmDialog
           visible
           title="Kill project sessions?"
-          body={`This stops ${overlay.ctx.header.sessionCount} Ghostex sessions in this project on the connected machine.`}
+          body={`This stops ${overlay.ctx.header.sessionCount} Captain sessions in this project on the connected machine.`}
           confirmLabel="Kill"
           destructive
           onConfirm={() => void runProjectSessionsAction(overlay.ctx, 'kill')}
@@ -2706,7 +2706,7 @@ export default function SessionsScreen({ navigation }: Props) {
               items.push({
                 key: 'ask-ai',
                 label: 'Ask AI to fix',
-                detail: `Starts a chat in ${HOME_LABEL} with what Ghostex found`,
+                detail: `Starts a chat in ${HOME_LABEL} with what Captain found`,
                 onPress: () => {
                   setOverlay(NONE);
                   const agentName = agent.name !== undefined && agent.name.length > 0 ? agent.name : agent.agentId;
@@ -2720,7 +2720,7 @@ export default function SessionsScreen({ navigation }: Props) {
             }
             items.push({
               key: 'remove',
-              label: overlay.confirmRemove ? `Remove ${header.title} from Ghostex` : 'Remove project',
+              label: overlay.confirmRemove ? `Remove ${header.title} from Captain` : 'Remove project',
               detail: overlay.confirmRemove ? 'Tap again to remove it. Its folder on disk is not touched.' : undefined,
               destructive: true,
               onPress: () => {

@@ -13,7 +13,7 @@
 import { create } from 'zustand';
 
 import { withCommandChannel } from '../remote/channelBudget';
-import { GhostexNative } from '../../modules/ghostex-native/src';
+import { CaptainNative } from '../../modules/captain-native/src';
 import { logAppEvent } from '../app/appLog';
 import { chatMachineLink, onChatLinkCutOff } from '../chat/rust/machine-link';
 import { isCloudBoxMachineId } from '../cloudBoxes/types';
@@ -101,7 +101,7 @@ async function roundTrip(machine: MachineRecord): Promise<number | null> {
     // one (`E_BUSY`) is no sample, like any other failed check below.
     return await new Promise<number>((resolve, reject) => {
       withCommandChannel(machine.id, CHECK_TIMEOUT_MS, () => {
-        const echo = GhostexNative.exec(machine.id, 'echo __GHOSTEX_CONNECTED__', CHECK_TIMEOUT_MS);
+        const echo = CaptainNative.exec(machine.id, 'echo __CAPTAIN_CONNECTED__', CHECK_TIMEOUT_MS);
         timed(() => echo).then(resolve, reject);
         return echo;
       }).catch(reject);
@@ -115,11 +115,11 @@ async function roundTrip(machine: MachineRecord): Promise<number | null> {
 async function readPath(machine: MachineRecord): Promise<void> {
   const onEasyConnect =
     machine.transport === 'tailcat' || useMachineRoutes.getState().active[machine.id] === 'easyConnect';
-  const read = GhostexNative.tailcatPath;
+  const read = CaptainNative.tailcatPath;
   let path: EasyConnectPath | null = null;
   if (onEasyConnect && typeof read === 'function') {
     path = await read
-      .call(GhostexNative, machine.id)
+      .call(CaptainNative, machine.id)
       .then(readEasyConnectPath)
       .catch(() => null);
   }

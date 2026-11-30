@@ -18,7 +18,7 @@
 
 import { useEffect, useState } from 'react';
 
-import type { GhostexSession } from '../../contract/mobileSummary';
+import type { CaptainSession } from '../../contract/mobileSummary';
 import { useInventoryStore } from '../../inventory/store';
 import {
   assembleSessionMenu,
@@ -67,7 +67,7 @@ export type TerminalMenuProps = {
   /** The session's own rows only exist for a resolved gxserver session. */
   agentActionsEnabled: boolean;
   /** The resolved session and its computer, whose rows the long-press menu shares (Coordinator, Copy, Tag As…). */
-  session: GhostexSession | null;
+  session: CaptainSession | null;
   machineId: string | null;
   /** Flips the lifecycle row between Sleep and Wake. */
   sleeping: boolean;
@@ -89,7 +89,7 @@ export type TerminalMenuProps = {
   disconnectEnabled: boolean;
   /** Kill Session needs a resolved gxserver session identity. */
   killSessionEnabled: boolean;
-  /** Skills lists the agent's Ghostex skills and types one into its terminal input. */
+  /** Skills lists the agent's Captain skills and types one into its terminal input. */
   skillsEnabled: boolean;
   onSelect: (id: TerminalMenuActionId) => void;
   /**

@@ -14,7 +14,7 @@ import { AccessibilityInfo, Pressable, StyleSheet, Text, View, type LayoutChange
 import { NotSentCopy } from '../../copy/terminal';
 import type { TerminalTab } from '../../terminal/sessions';
 import { clearKeysNotSent, useNotSentKeysStore } from '../../terminal/notSentKeys';
-import { GhostexPalette } from '../../theme/palette';
+import { CaptainPalette } from '../../theme/palette';
 import { useAppearance } from '../../theme/useAppearance';
 import { useReduceTransparency } from '../common/reduceTransparency';
 import { PAD_LEFT_MARGIN, PAD_MARGIN, PAD_TOGGLE } from './commandPadLayout';
@@ -88,7 +88,7 @@ export default function NotSentSign({ tab, computer, bottom, side, onHeight }: N
         />
       )}
       <View style={styles.content} role="status" accessible accessibilityLabel={label}>
-        <WarningTriangleIcon size={18} color={GhostexPalette.DANGER} />
+        <WarningTriangleIcon size={18} color={CaptainPalette.DANGER} />
         <View style={styles.words}>
           <Text style={[styles.title, { color: appearance.foreground }]}>{title}</Text>
           <Text style={[styles.body, { color: appearance.muted }]}>{body}</Text>

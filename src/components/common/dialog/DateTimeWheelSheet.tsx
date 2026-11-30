@@ -23,7 +23,7 @@ import {
 import * as Haptics from 'expo-haptics';
 
 import { useAppearance, type Appearance } from '../../../theme/useAppearance';
-import { GhostexRadii } from '../../../theme/palette';
+import { CaptainRadii } from '../../../theme/palette';
 import DialogSheet from './DialogSheet';
 import { DialogButton, DialogButtons, DialogMessage, DialogTitle } from './DialogParts';
 
@@ -348,7 +348,7 @@ const createStyles = (appearance: Appearance) =>
     pill: {
       height: 34,
       paddingHorizontal: 13,
-      borderRadius: GhostexRadii.pill,
+      borderRadius: CaptainRadii.pill,
       backgroundColor: appearance.neutralFill,
       alignItems: 'center',
       justifyContent: 'center',
@@ -364,7 +364,7 @@ const createStyles = (appearance: Appearance) =>
       right: 0,
       top: ROW * Math.floor(VISIBLE_ROWS / 2),
       height: ROW,
-      borderRadius: GhostexRadii.control,
+      borderRadius: CaptainRadii.control,
       backgroundColor: appearance.neutralFill,
     },
     wheel: { minWidth: 0 },

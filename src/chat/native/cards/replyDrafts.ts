@@ -29,7 +29,7 @@ import { sessionChatRpc } from '../../rust/transport';
 /** The chat a draft belongs to. */
 export type ReplyDraftScope = { machine: MachineConnectionTarget; projectId: string; sessionId: string };
 
-const STORAGE_KEY = 'ghostex.workReplyDrafts.v1';
+const STORAGE_KEY = 'captain.workReplyDrafts.v1';
 /** One save per pause in typing, not per keystroke (desktop `SAVE_AFTER`). */
 const SAVE_AFTER_MS = 400;
 const CALL_TIMEOUT_MS = 8_000;

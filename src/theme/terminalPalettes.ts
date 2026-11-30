@@ -1,7 +1,7 @@
 /**
  * The terminal palettes the phone offers (Settings › Interface › Terminal palette in dark mode / light mode) and their
- * colours: Ghostex's own twenty palettes in `./ghostexPalettes.json` (the `Ghostex …` names, such as the defaults
- * Ghostex Nord and Ghostex Everforest Light; their sources and licences are their entries in the third-party notices)
+ * colours: Captain's own twenty palettes in `./captainPalettes.json` (the `Captain …` names, such as the defaults
+ * Captain Nord and Captain Everforest Light; their sources and licences are their entries in the third-party notices)
  * plus the Ghostty themes in `./ghosttyThemes.json`
  * (written by scripts/generate-ghostty-themes.ts from the desktop's embedded Ghostty themes, including the desktop's
  * defaults GitHub Dark and GitHub Light Default). Settings lists the names; the terminal reads the colours of the saved
@@ -15,7 +15,7 @@
  * both pickers, sorted by value byte for byte, and labels two of them differently from their values; both are kept.
  */
 
-import ghostexPalettes from './ghostexPalettes.json';
+import captainPalettes from './captainPalettes.json';
 import ghosttyThemes from './ghosttyThemes.json';
 import type { ImportedTerminalPalette } from './importGhostty';
 import { isLightBackground } from './sidebarAppearance';
@@ -35,14 +35,14 @@ export type TerminalPalette = {
  * The desktop's default palettes (`packages/settings-catalog/src/data/defaults.rs` since 5ce4a5f7d).
  * A name the phone does not carry takes the colours of its mode's default (`terminalColours.ts`).
  */
-export const DEFAULT_TERMINAL_PALETTE = { dark: 'Ghostex Nord', light: 'Ghostex Everforest Light' } as const;
+export const DEFAULT_TERMINAL_PALETTE = { dark: 'Captain Nord', light: 'Captain Everforest Light' } as const;
 
 /** Earlier default palettes, kept only to recognise untouched pre-5ce4a5f7d phone settings on upgrade. */
 export const LEGACY_DEFAULT_TERMINAL_PALETTE = { dark: 'GitHub Dark', light: 'GitHub Light Default' } as const;
 
 const PALETTES: ReadonlyMap<string, TerminalPalette> = new Map<string, TerminalPalette>([
   ...Object.entries(ghosttyThemes as Record<string, TerminalPalette>),
-  ...Object.entries(ghostexPalettes as Record<string, TerminalPalette>),
+  ...Object.entries(captainPalettes as Record<string, TerminalPalette>),
 ]);
 
 /** Byte order, as the Mac sorts its list (every name is ASCII, so UTF-16 order is the same). */
@@ -79,7 +79,7 @@ export function terminalPalette(name: string, imported?: readonly ImportedTermin
 
 /** The Mac's labels that differ from their values (`GHOSTTY_THEME_SETTING_OPTIONS`). */
 const LABELS: Record<string, string> = {
-  'Ghostex Catppuccin Frappe': 'Ghostex Catppuccin Frappé',
+  'Captain Catppuccin Frappe': 'Captain Catppuccin Frappé',
   'GitHub Light Default': 'GitHub Light',
 };
 

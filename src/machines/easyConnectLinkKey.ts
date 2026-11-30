@@ -4,7 +4,7 @@
  * the app's root, apart from the connection code, which only reads the result.
  */
 
-import { GhostexNative } from '../../modules/ghostex-native/src';
+import { CaptainNative } from '../../modules/captain-native/src';
 import { logAppEvent } from '../app/appLog';
 import { chatMachineLink, onChatLinkHandshake } from '../chat/rust/machine-link';
 import type { MachineConnectionTarget } from './credentials';
@@ -33,7 +33,7 @@ async function registerLinkKey(
   // with before must not mark the key as accepted here (machines/pairingEpoch.ts).
   const epoch = pairingEpoch(machine.id);
   try {
-    const publicKey = await GhostexNative.tailcatMachineClientKey!(machine.id);
+    const publicKey = await CaptainNative.tailcatMachineClientKey!(machine.id);
     if ((await loadRegistered())[machine.id] === publicKey) return;
     const answer = await chatMachineLink(machine).rpc(REGISTER_ENDPOINT, { clientKey: publicKey }, REGISTER_TIMEOUT_MS);
     if (answer.error !== null && answer.error !== undefined) {
@@ -45,7 +45,7 @@ async function registerLinkKey(
       return;
     }
     await saveRegistered((current) => ({ ...current, [machine.id]: publicKey }));
-    await GhostexNative.useTailcatMachineClientKey!(machine.id, true);
+    await CaptainNative.useTailcatMachineClientKey!(machine.id, true);
     // The computer restarts its Easy Connect helper for the new allow-list, which ends an Easy
     // Connect tunnel: dial again straight away, without dropping an active Tailscale/SSH link.
     if (machine.transport === 'tailcat' || useMachineRoutes.getState().active[machine.id] === 'easyConnect') {
@@ -72,7 +72,7 @@ export function installEasyConnectLinkKeys(redial: (machineId: string) => void):
   if (!nativeHasMachineKeys()) return;
   // The handshake runs when a chat or Voice first needs the computer; one that is only listed would never
   // register. A connected Easy Connect computer without its own key yet is asked here instead.
-  GhostexNative.addListener('onConnectionState', (event) => {
+  CaptainNative.addListener('onConnectionState', (event) => {
     if (event.state !== 'connected') return;
     const machine = enabledMachines(useMachinesStore.getState()).find((entry) => entry.id === event.machineId);
     if (machine === undefined || machine.transport !== 'tailcat') return;

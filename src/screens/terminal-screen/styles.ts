@@ -4,7 +4,7 @@
 
 import { StyleSheet } from 'react-native';
 
-import { GhostexPalette, SidebarPalette } from '../../theme/palette';
+import { CaptainPalette, SidebarPalette } from '../../theme/palette';
 import { HEADER_HEIGHT, HEADER_PADDING } from './session-lookups';
 
 export const styles = StyleSheet.create({
@@ -40,7 +40,7 @@ export const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   chatStartupErrorText: {
-    color: GhostexPalette.STATUS_ERROR,
+    color: CaptainPalette.STATUS_ERROR,
     fontSize: 13,
   },
   terminal: {

@@ -1,9 +1,9 @@
 // The push-to-talk call's Live Activity on iOS: Talk / Send on the lock screen and in the Dynamic
-// Island while a voice agent call is push-to-talk (modules/ghostex-native/ios/GhostexVoiceActivity.swift).
+// Island while a voice agent call is push-to-talk (modules/captain-native/ios/CaptainVoiceActivity.swift).
 //
-// At prebuild this adds a WidgetKit extension target, GhostexVoiceActivity, embedded in the app:
+// At prebuild this adds a WidgetKit extension target, CaptainVoiceActivity, embedded in the app:
 // its sources are plugins/voice-live-activity/ plus the native module's
-// GhostexVoiceActivityAttributes.swift (ActivityKit matches an activity to its widget by that type,
+// CaptainVoiceActivityAttributes.swift (ActivityKit matches an activity to its widget by that type,
 // so both sides compile the same file). The Talk / Send intent is compiled into the app target too,
 // so iOS runs it inside the app, where the call engine is. The app's Info.plist gets
 // NSSupportsLiveActivities. The extension's version and build number are the app's (App Store
@@ -18,23 +18,23 @@ const { IOSConfig, withDangerousMod, withInfoPlist, withXcodeProject } = require
 const fs = require('fs');
 const path = require('path');
 
-const TARGET = 'GhostexVoiceActivity';
+const TARGET = 'CaptainVoiceActivity';
 const WIDGET_SOURCES = [
-  'GhostexVoiceActivityWidget.swift',
-  'GhostexVoiceActivityAttributes.swift',
-  'GhostexVoiceTalkIntent.swift',
+  'CaptainVoiceActivityWidget.swift',
+  'CaptainVoiceActivityAttributes.swift',
+  'CaptainVoiceTalkIntent.swift',
 ];
 /** The app target's copy of the intent; its own name keeps it apart from the extension's copy. */
-const APP_INTENT_FILE = 'GhostexVoiceTalkIntentApp.swift';
+const APP_INTENT_FILE = 'CaptainVoiceTalkIntentApp.swift';
 
 const TEMPLATE_DIR = path.join(__dirname, 'voice-live-activity');
 const ATTRIBUTES_SOURCE = path.join(
   __dirname,
   '..',
   'modules',
-  'ghostex-native',
+  'captain-native',
   'ios',
-  'GhostexVoiceActivityAttributes.swift',
+  'CaptainVoiceActivityAttributes.swift',
 );
 
 function widgetInfoPlist(version, buildNumber) {
@@ -44,7 +44,7 @@ function widgetInfoPlist(version, buildNumber) {
 <plist version="1.0">
 <dict>
   <key>CFBundleDevelopmentRegion</key><string>$(DEVELOPMENT_LANGUAGE)</string>
-  <key>CFBundleDisplayName</key><string>Ghostex</string>
+  <key>CFBundleDisplayName</key><string>Captain</string>
   <key>CFBundleExecutable</key><string>$(EXECUTABLE_NAME)</string>
   <key>CFBundleIdentifier</key><string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
   <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
@@ -77,14 +77,14 @@ function withWidgetFiles(config) {
       fs.mkdirSync(widgetDir, { recursive: true });
       for (const file of WIDGET_SOURCES) {
         const source =
-          file === 'GhostexVoiceActivityAttributes.swift' ? ATTRIBUTES_SOURCE : path.join(TEMPLATE_DIR, file);
+          file === 'CaptainVoiceActivityAttributes.swift' ? ATTRIBUTES_SOURCE : path.join(TEMPLATE_DIR, file);
         fs.copyFileSync(source, path.join(widgetDir, file));
       }
       const version = cfg.version ?? '1.0.0';
       const buildNumber = cfg.ios?.buildNumber ?? '1';
       fs.writeFileSync(path.join(widgetDir, 'Info.plist'), widgetInfoPlist(version, buildNumber));
       const appDir = path.join(iosRoot, cfg.modRequest.projectName);
-      fs.copyFileSync(path.join(TEMPLATE_DIR, 'GhostexVoiceTalkIntent.swift'), path.join(appDir, APP_INTENT_FILE));
+      fs.copyFileSync(path.join(TEMPLATE_DIR, 'CaptainVoiceTalkIntent.swift'), path.join(appDir, APP_INTENT_FILE));
       return cfg;
     },
   ]);
@@ -94,7 +94,7 @@ function withWidgetTarget(config) {
   return withXcodeProject(config, (cfg) => {
     addWidgetTarget(cfg.modResults, {
       appName: cfg.modRequest.projectName,
-      bundleIdentifier: cfg.ios?.bundleIdentifier ?? 'com.maddada.ghostex.ios',
+      bundleIdentifier: cfg.ios?.bundleIdentifier ?? 'com.nvsinha.captain.ios',
       appleTeamId: cfg.ios?.appleTeamId,
     });
     return cfg;
@@ -152,7 +152,7 @@ function addWidgetTarget(project, { appName, bundleIdentifier, appleTeamId }) {
     });
   }
 
-  // The app's own copy of the Talk / Send intent (see GhostexVoiceTalkIntent.swift).
+  // The app's own copy of the Talk / Send intent (see CaptainVoiceTalkIntent.swift).
   IOSConfig.XcodeUtils.addBuildSourceFileToGroup({
     filepath: `${appName}/${APP_INTENT_FILE}`,
     groupName: appName,

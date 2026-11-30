@@ -1,14 +1,14 @@
 /**
  * Shared styles for the Web preview port picker and preview screens, built from
- * the same design tokens as the rest of the app (GhostexPalette surfaces,
- * GhostexRadii, 1dp strokes).
+ * the same design tokens as the rest of the app (CaptainPalette surfaces,
+ * CaptainRadii, 1dp strokes).
  */
 
 import { useMemo } from 'react';
 import { useAppearance, type Appearance } from '../../theme/useAppearance';
 import { Platform, StyleSheet } from 'react-native';
 
-import { GhostexRadii, GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainRadii, CaptainStrokeWidth } from '../../theme/palette';
 
 export const MONOSPACE = Platform.select({ ios: 'Menlo', default: 'monospace' });
 
@@ -69,8 +69,8 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
   portInput: {
     flex: 1,
     backgroundColor: appearance.input,
-    borderRadius: GhostexRadii.input,
-    borderWidth: GhostexStrokeWidth,
+    borderRadius: CaptainRadii.input,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     color: appearance.foreground,
     paddingHorizontal: 12,
@@ -82,7 +82,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     height: 48,
     minWidth: 92,
     paddingHorizontal: 18,
-    borderRadius: GhostexRadii.card,
+    borderRadius: CaptainRadii.card,
     backgroundColor: appearance.primaryFill,
     alignItems: 'center',
     justifyContent: 'center',
@@ -103,7 +103,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
   pillButton: {
     paddingHorizontal: 14,
     minHeight: 32,
-    borderRadius: GhostexRadii.pill,
+    borderRadius: CaptainRadii.pill,
     backgroundColor: appearance.neutralFill,
     alignItems: 'center',
     justifyContent: 'center',
@@ -118,8 +118,8 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
   },
   listSection: {
     overflow: 'hidden',
-    borderRadius: GhostexRadii.card,
-    borderWidth: GhostexStrokeWidth,
+    borderRadius: CaptainRadii.card,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     backgroundColor: appearance.card,
   },
@@ -129,8 +129,8 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     paddingHorizontal: 12,
     color: appearance.foreground,
     backgroundColor: appearance.input,
-    borderRadius: GhostexRadii.input,
-    borderWidth: GhostexStrokeWidth,
+    borderRadius: CaptainRadii.input,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     fontSize: 14,
   },
@@ -157,7 +157,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     minHeight: 52,
   },
   portRowDivided: {
-    borderTopWidth: GhostexStrokeWidth,
+    borderTopWidth: CaptainStrokeWidth,
     borderTopColor: appearance.border,
   },
   portRowPressed: {
@@ -166,7 +166,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
   portRowIcon: {
     width: 28,
     height: 28,
-    borderRadius: GhostexRadii.pill,
+    borderRadius: CaptainRadii.pill,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: appearance.cardActive,
@@ -203,8 +203,8 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     paddingVertical: 10,
   },
   errorBanner: {
-    borderRadius: GhostexRadii.card,
-    borderWidth: GhostexStrokeWidth,
+    borderRadius: CaptainRadii.card,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.danger,
     backgroundColor: 'rgba(232,92,92,0.08)',
     padding: 12,
@@ -229,7 +229,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
   // Preview -----------------------------------------------------------------
   toolbar: {
     backgroundColor: appearance.background,
-    borderBottomWidth: GhostexStrokeWidth,
+    borderBottomWidth: CaptainStrokeWidth,
     borderBottomColor: appearance.border,
     paddingHorizontal: TOOLBAR_PADDING,
     paddingBottom: 8,
@@ -255,7 +255,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     height: TOOLBAR_BUTTON_SIZE,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: GhostexRadii.card,
+    borderRadius: CaptainRadii.card,
   },
   toolbarButtonPressed: {
     backgroundColor: appearance.cardActive,
@@ -264,8 +264,8 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     opacity: 0.3,
   },
   addressBar: {
-    borderRadius: GhostexRadii.input,
-    borderWidth: GhostexStrokeWidth,
+    borderRadius: CaptainRadii.input,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     backgroundColor: appearance.input,
     paddingHorizontal: 10,
@@ -285,7 +285,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
   /** A browser pane's toolbar: one row under the pane's title bar, the address error below it. */
   paneToolbar: {
     backgroundColor: appearance.background,
-    borderBottomWidth: GhostexStrokeWidth,
+    borderBottomWidth: CaptainStrokeWidth,
     borderBottomColor: appearance.border,
     paddingHorizontal: 4,
     paddingVertical: 2,

@@ -1,7 +1,7 @@
 /**
  * The Advanced collapsible of the machine form. Tailscale (mobile-04): SSH
  * port, SSH key (generate / copy public key), Tailscale SSH switch, host key
- * with Reset. Easy Connect (mobile-08): pairing address (copy), Ghostex port,
+ * with Reset. Easy Connect (mobile-08): pairing address (copy), Captain port,
  * this phone's key (copy public key), SSH port. Test connection deliberately
  * lives outside this component so it is tappable whether or not it is open.
  */
@@ -347,7 +347,7 @@ function EasyConnectRows(props: AdvancedSectionProps) {
             ) : undefined
           }
         />
-        <Row label={copy.ghostexPort} detail={copy.ghostexPortDetail}>
+        <Row label={copy.captainPort} detail={copy.captainPortDetail}>
           <FormField
             label=""
             value={props.gxserverPort}

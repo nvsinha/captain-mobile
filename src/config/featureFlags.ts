@@ -7,7 +7,7 @@
  * ANDROID_SELF_UPDATE_ENABLED — the Android in-app updater that checks GitHub
  * Releases and installs the newer APK through the system package installer.
  * Turn it off before a Play Store submission: run every build step with
- * `GHOSTEX_ANDROID_SELF_UPDATE=0`. app.config.js then omits the
+ * `CAPTAIN_ANDROID_SELF_UPDATE=0`. app.config.js then omits the
  * REQUEST_INSTALL_PACKAGES permission from the generated manifest and this flag
  * becomes false, which removes the APK download and the installer prompt: the
  * build reports itself as the Google Play app, and a newer app opens Google Play.

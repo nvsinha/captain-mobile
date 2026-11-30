@@ -4,12 +4,12 @@
  *
  * The phone only streams the microphone in and plays the agent out; gxserver owns the provider,
  * the API keys, the tools and the idle hang-up. The audio, the socket and its reattach ladder run in
- * Kotlin (`GhostexVoice.kt`) and Swift (`GhostexVoice.swift`) so the conversation keeps going with
+ * Kotlin (`CaptainVoice.kt`) and Swift (`CaptainVoice.swift`) so the conversation keeps going with
  * the screen locked. This file keeps the state the voice screen draws (state, captions, tool rows, errors) and answers the native
  * side's `linkNeeded` by rebuilding the SSH forward to the computer.
  *
  * CDXC:VoiceMode 2026-10-20 DECISION: User: "the one in the chat box just pastes whatever i say into the chat box, while the one above is more general and for discussing". The phone's top bar has a global Voice button that starts and ends a conversation with the manager voice agent; it keeps going while you move between screens and with the phone locked ("Voice mode on" notification with Hang up). The composer's Dictate microphone is the other entry point (`src/chat/native/composer/useDictation.ts`).
- * CDXC:VoiceMode 2026-10-20 DECISION: The API keys live on the computer; the phone never stores one. When the computer has none, the phone says so and points to Ghostex Settings › Extensions › Voice agent on that computer.
+ * CDXC:VoiceMode 2026-10-20 DECISION: The API keys live on the computer; the phone never stores one. When the computer has none, the phone says so and points to Captain Settings › Extensions › Voice agent on that computer.
  * CDXC:VoiceMode 2026-10-21 SEE-ALSO: the call mode (`voiceAgentCallMode`, regular or push-to-talk) is the user's DECISION in server/src/voice_agent/conversation.rs (`talk_start`); the phone shows it in the gear sheet and Settings › Voice agent and holds Talk with `setVoiceTalking`.
  * CDXC:VoiceMode 2026-10-24 SEE-ALSO: what a hold does (push-to-talk, hold to unmute in a muted Regular call, Mute wins, a tap's hint, a dropped link) is the user's DECISION in server/src/voice_agent/talk.rs; the phone's hold button and its slide-off cancel are `src/voice/VoiceHoldButton.tsx`.
  * CDXC:VoiceMode 2026-10-20 DECISION: User: "on the voice mode screen, the user should be able to click on Eve to change the voice, and click buttons to change the voice agent's speed, with options 1, 1.2, 1.4, 1.6, 1.8, and 2", and the phone's voice screen gets the same picker and speed control, reading and saving the computer's settings (`voiceAgentXaiVoice` / `voiceAgentOpenaiVoice`, `voiceAgentSpeed`) through gxserver's `setVoiceAgentSettings`. The speed is played on the phone (`AudioTrack` playback rate, pitch kept) like the desktop's time stretch. Later the same day: "Move the voice speed control from the bottom bar into the top-right picker. Add a smaller button to its right that opens a speed menu when clicked, so users can pick a different speed without the bottom bar." (phone confirmed): the speed is a small button right of the voice chip that opens a speed sheet, superseding the row of speed buttons above Mute and Hang up.
@@ -18,7 +18,7 @@
 import { Platform } from 'react-native';
 import { create } from 'zustand';
 
-import { GhostexNative, type VoiceEvent } from '../../modules/ghostex-native/src';
+import { CaptainNative, type VoiceEvent } from '../../modules/captain-native/src';
 import { logAppEvent } from '../app/appLog';
 import { chatMachineLink } from '../chat/rust/machine-link';
 import { isRecord } from '../docs/entries';
@@ -234,10 +234,10 @@ export function flashVoiceHint(text: string): void {
 }
 
 /**
- * Voice mode needs the phone's native voice engine (GhostexVoice.kt on Android, GhostexVoice.swift
+ * Voice mode needs the phone's native voice engine (CaptainVoice.kt on Android, CaptainVoice.swift
  * with CallKit on iOS).
  *
- * CDXC:VoiceMode 2026-11-04 DECISION: Issue #412 ("Ship the Ghostex iPhone app with voice mode: the same voice agent call the Android app has today"), started by the user ("Yes, start it now"): the iPhone gets the voice agent call, Dictate and Read aloud with the same screens; the call is a CallKit call (GhostexVoiceCall.swift says why).
+ * CDXC:VoiceMode 2026-11-04 DECISION: Issue #412 ("Ship the Captain iPhone app with voice mode: the same voice agent call the Android app has today"), started by the user ("Yes, start it now"): the iPhone gets the voice agent call, Dictate and Read aloud with the same screens; the call is a CallKit call (CaptainVoiceCall.swift says why).
  */
 export const VOICE_SUPPORTED = Platform.OS === 'android' || Platform.OS === 'ios';
 
@@ -258,14 +258,14 @@ export function voiceName(voice: string): string {
  * One sentence per error code (the contract's section 3), in the phone's words, naming the computer
  * whose key is missing or refused and the Settings page that holds it.
  *
- * CDXC:VoiceMode 2026-11-09 WHY: The phone said "Add your xAI API key in Ghostex Settings › Extensions › Voice agent on your computer" after the key moved to Settings › Voice Agent, and never said which computer, so a person with the key on one computer and the phone on another could not tell what was missing where.
+ * CDXC:VoiceMode 2026-11-09 WHY: The phone said "Add your xAI API key in Captain Settings › Extensions › Voice agent on your computer" after the key moved to Settings › Voice Agent, and never said which computer, so a person with the key on one computer and the phone on another could not tell what was missing where.
  */
 export function problemMessage(code: string, serverMessage: string, provider: string | null, computer = ''): string {
   const providerName = provider === 'openai' ? 'OpenAI' : 'xAI';
   const on = computer.length > 0 ? computer : 'your computer';
   switch (code) {
     case 'noKey':
-      return `Ghostex on ${on} has no ${providerName} API key for the voice agent. Add it in Settings › Voice Agent on ${on}.`;
+      return `Captain on ${on} has no ${providerName} API key for the voice agent. Add it in Settings › Voice Agent on ${on}.`;
     case 'unreadableKey':
       return `The ${providerName} API key saved on ${on} can't be read anymore. Paste it again in Settings › Voice Agent on ${on}.`;
     case 'badKey':
@@ -275,7 +275,7 @@ export function problemMessage(code: string, serverMessage: string, provider: st
     case 'notFound':
       return 'That conversation already ended. Start a new one.';
     case 'turnedOff':
-      return `The voice agent is turned off on ${on}. Turn it on in Ghostex Settings › Extensions there.`;
+      return `The voice agent is turned off on ${on}. Turn it on in Captain Settings › Extensions there.`;
     default:
       return serverMessage || 'The voice agent ran into a problem.';
   }
@@ -296,7 +296,7 @@ function endedMessage(reason: string, serverMessage: string): string {
     case 'replaced':
       return 'The conversation moved to another device.';
     case 'serverShutdown':
-      return 'Ghostex on the computer restarted, so the conversation ended.';
+      return 'Captain on the computer restarted, so the conversation ended.';
     case 'turnedOff':
       return 'The voice agent was turned off on your computer, so the conversation ended.';
     default:
@@ -403,7 +403,7 @@ function onFrame(json: string): void {
       if (readyFromOlderServer(askedForFocus, frame)) {
         // An older gxserver ignored the focus and opened an all-sessions call: hang it up.
         askedForFocus = false;
-        void GhostexNative.voiceEnd('conversation').catch(() => undefined);
+        void CaptainNative.voiceEnd('conversation').catch(() => undefined);
         const message = outdatedFocusMessage(useVoiceStore.getState().machineName);
         finish(message, { code: 'outdated', message });
         return;
@@ -607,7 +607,7 @@ async function relink(): Promise<void> {
   try {
     const link = await chatMachineLink(target).gxserverLink({ repair: true });
     if (link !== null && nativeSessionId !== null) {
-      await GhostexNative.voiceUpdateLink('conversation', link.localPort, link.authToken);
+      await CaptainNative.voiceUpdateLink('conversation', link.localPort, link.authToken);
     }
     voiceLog(link !== null ? 'a new link to the computer is ready' : 'no new link to the computer yet');
   } catch (error) {
@@ -632,7 +632,7 @@ function clearMicRetries(): void {
 /**
  * The native engine gave up on the microphone. Said once until the person tries again (Unmute, Talk),
  * and the phone brings it back on its own: an unmute that changes nothing makes the native engine build
- * a fresh microphone when it is down and does nothing when it runs (`recover` in GhostexVoiceAudio.swift),
+ * a fresh microphone when it is down and does nothing when it runs (`recover` in CaptainVoiceAudio.swift),
  * so asking a few times over the next minute heals a microphone that a route or CallKit change stopped.
  *
  * CDXC:VoiceMode 2026-11-09 WHY: The user's iPhone showed "The microphone stopped" over and over in a call and the agent stopped hearing; GitHub #500's fix said it once per failure but left the microphone down until the person pressed Unmute or Talk. Older iPhone builds (before 11.2.1) report every failed rebuild, so the notice is held to one per try here too.
@@ -654,7 +654,7 @@ function microphoneStopped(message: string): void {
       const state = useVoiceStore.getState();
       if (nativeSessionId !== session || session === null || state.phase !== 'live' || state.muted) return;
       voiceLog(`asking the microphone to start again (try ${index + 1} of ${MIC_RETRY_MS.length}, ${delay / 1000} s after it stopped)`);
-      void GhostexNative.voiceSetMuted(false).catch(() => undefined);
+      void CaptainNative.voiceSetMuted(false).catch(() => undefined);
     }, delay),
   );
 }
@@ -666,7 +666,7 @@ let switchingToClips = false;
 let switchOnReady = false;
 
 export const CLIP_TALK_NOTICE =
-  "The phone's call microphone keeps stopping, so Ghostex records what you say instead. Hold Talk, speak, and let go to send; replies are read aloud.";
+  "The phone's call microphone keeps stopping, so Captain records what you say instead. Hold Talk, speak, and let go to send; replies are read aloud.";
 
 /**
  * The call's microphone stopped: the phone lets go of its native call (the computer keeps the
@@ -675,7 +675,7 @@ export const CLIP_TALK_NOTICE =
 async function switchToClipTalk(machine: MachineConnectionTarget): Promise<void> {
   switchingToClips = true;
   try {
-    const status = await GhostexNative.voiceStatus().catch(() => null);
+    const status = await CaptainNative.voiceStatus().catch(() => null);
     const conversationId = status?.conversationId;
     if (nativeSessionId === null || useVoiceStore.getState().phase === 'ended') return;
     if (!conversationId) {
@@ -686,7 +686,7 @@ async function switchToClipTalk(machine: MachineConnectionTarget): Promise<void>
     clearMicRetries();
     voiceLog('the call microphone keeps stopping; switching to recorded turns');
     nativeSessionId = null;
-    await GhostexNative.voiceCancel('conversation').catch(() => undefined);
+    await CaptainNative.voiceCancel('conversation').catch(() => undefined);
     set({ clipTalk: true, talking: false });
     notice(CLIP_TALK_NOTICE);
     startClipTalk(machine, conversationId, useVoiceStore.getState().muted, {
@@ -749,9 +749,9 @@ function onStatus(event: Extract<VoiceEvent, { kind: 'status' }>): void {
       return;
     case 'failed':
       logAppEvent(`Voice agent: couldn't open the call on ${useVoiceStore.getState().machineName}${event.message ? ` (${event.message})` : ''}`);
-      finish(`Couldn't reach Ghostex on ${useVoiceStore.getState().machineName}.`, {
+      finish(`Couldn't reach Captain on ${useVoiceStore.getState().machineName}.`, {
         code: 'unreachable',
-        message: `Couldn't reach Ghostex on ${useVoiceStore.getState().machineName}. Check that it is running and try again.`,
+        message: `Couldn't reach Captain on ${useVoiceStore.getState().machineName}. Check that it is running and try again.`,
       });
       return;
     case 'lost':
@@ -772,7 +772,7 @@ function onStatus(event: Extract<VoiceEvent, { kind: 'status' }>): void {
 export function initVoice(): void {
   if (installed || !VOICE_SUPPORTED) return;
   installed = true;
-  GhostexNative.addListener('onVoiceEvent', (event) => {
+  CaptainNative.addListener('onVoiceEvent', (event) => {
     // The native audio side's own lines, for any call or recording (it may not know the session).
     if (event.kind === 'log') {
       logAppEvent(`Voice audio${event.mode === 'dictation' ? ' (Dictate)' : ''}: ${event.message}`);
@@ -782,7 +782,7 @@ export function initVoice(): void {
     if (event.kind === 'frame') onFrame(event.json);
     else if (event.kind === 'status') onStatus(event);
   });
-  void GhostexNative.voiceStatus()
+  void CaptainNative.voiceStatus()
     .then((status) => {
       if (status === null || nativeSessionId !== null) return;
       nativeSessionId = status.id;
@@ -842,10 +842,10 @@ async function readComputerVoice(machine: MachineConnectionTarget, machineName: 
     const link = chatMachineLink(machine);
     const forward = await link.gxserverLink();
     if (forward === null) {
-      return { ok: false, code: 'unreachable', message: `Couldn't reach Ghostex on ${machineName}. Check that it is running and try again.` };
+      return { ok: false, code: 'unreachable', message: `Couldn't reach Captain on ${machineName}. Check that it is running and try again.` };
     }
     if (!forward.capabilities.includes('voiceAgent')) {
-      return { ok: false, code: 'unsupported', message: `Ghostex on ${machineName} has no voice agent yet. Update Ghostex on that computer.` };
+      return { ok: false, code: 'unsupported', message: `Captain on ${machineName} has no voice agent yet. Update Captain on that computer.` };
     }
     const answer = await link.rpc('readVoiceAgent', {}, READ_TIMEOUT_MS);
     if (answer.error !== null) return { ok: false, code: 'unreachable', message: answer.error.message };
@@ -862,7 +862,7 @@ async function readComputerVoice(machine: MachineConnectionTarget, machineName: 
     return {
       ok: false,
       code: 'unreachable',
-      message: `Couldn't reach Ghostex on ${machineName}. ${error instanceof Error ? error.message : ''}`.trim(),
+      message: `Couldn't reach Captain on ${machineName}. ${error instanceof Error ? error.message : ''}`.trim(),
     };
   }
 }
@@ -969,7 +969,7 @@ export async function startVoice(
     askedForFocus = about !== undefined;
     // CDXC:VoiceMode 2026-11-25 WHY: the call sends the phone's language as Dictate does; the computer speaks it while its language setting is "Same as the calling device" (an older computer ignores it and keeps English). The native code adds it to the conversation query only from the build that has this change.
     const language = deviceLanguage();
-    nativeSessionId = await GhostexNative.voiceStart({
+    nativeSessionId = await CaptainNative.voiceStart({
       mode: 'conversation',
       localPort: forward.localPort,
       authToken: forward.authToken,
@@ -980,11 +980,11 @@ export async function startVoice(
     followWaitingMusic(nativeSessionId);
     voiceLog(`the phone opened its call (${provider}, speed ${speed}×${clipTurns ? ', recorded turns offered' : ''})`);
     if (movedNote !== null) notice(movedNote);
-    if (speed !== 1) await GhostexNative.voiceSetSpeed(speed);
+    if (speed !== 1) await CaptainNative.voiceSetSpeed(speed);
   } catch (error) {
     fail(
       'unreachable',
-      `Couldn't reach Ghostex on ${machineName}. ${error instanceof Error ? error.message : ''}`.trim(),
+      `Couldn't reach Captain on ${machineName}. ${error instanceof Error ? error.message : ''}`.trim(),
     );
   }
 }
@@ -1003,7 +1003,7 @@ export function focusVoiceOn(about: VoiceFocusTarget | null): void {
     return;
   }
   if (nativeSessionId === null || !voiceActive(useVoiceStore.getState().phase)) return;
-  void GhostexNative.voiceSetFocus(session).catch(() => undefined);
+  void CaptainNative.voiceSetFocus(session).catch(() => undefined);
   if (session !== null) set({ pendingFocus: session });
 }
 
@@ -1019,7 +1019,7 @@ export function hangUpVoice(): void {
     }, 3_500);
     return;
   }
-  if (nativeSessionId !== null) void GhostexNative.voiceEnd('conversation').catch(() => undefined);
+  if (nativeSessionId !== null) void CaptainNative.voiceEnd('conversation').catch(() => undefined);
   if (phase === 'starting' && nativeSessionId === null) finish('You hung up.');
 }
 
@@ -1030,7 +1030,7 @@ export function setVoiceMuted(muted: boolean): void {
     clipSend({ type: 'mute', muted });
     return;
   }
-  void GhostexNative.voiceSetMuted(muted).catch(() => undefined);
+  void CaptainNative.voiceSetMuted(muted).catch(() => undefined);
 }
 
 /**
@@ -1038,7 +1038,7 @@ export function setVoiceMuted(muted: boolean): void {
  * User: "Add an input area at the bottom for the voice agent on the phone and on PC, so I can be muted and still type to the voice agent." A typed message is the user's turn in the running call: gxserver's `text` input (server/src/voice_agent/conversation.rs, `Input::Text`) shows it as the user's caption, cuts a reply being spoken and answers it like a spoken turn. Mute is left as it is.
  *
  * Recorded-turn calls (`clipTalk.ts`) send the `text` frame on their own socket, which every gxserver
- * with voice already takes. A native call's socket (`GhostexVoice.kt` / `.swift`) forwards only its
+ * with voice already takes. A native call's socket (`CaptainVoice.kt` / `.swift`) forwards only its
  * fixed frames, so its typed turn goes through gxserver's `voiceAgentText` route
  * `{conversationId, text}` instead, which hands it to the same call.
  *
@@ -1063,7 +1063,7 @@ export async function sendVoiceText(text: string): Promise<string | null> {
  */
 async function sendNativeCallText(text: string): Promise<string | null> {
   const machine = target;
-  const status = await GhostexNative.voiceStatus().catch(() => null);
+  const status = await CaptainNative.voiceStatus().catch(() => null);
   const conversationId = status?.conversationId;
   if (machine === null || !conversationId) return 'The call is still connecting. Try again in a moment.';
   try {
@@ -1072,7 +1072,7 @@ async function sendNativeCallText(text: string): Promise<string | null> {
     // The call ended (`notFound` naming the conversation), or the text was refused (`badRequest`).
     const olderComputer = answer.error.code === 'notFound' && !/conversation/i.test(answer.error.message);
     if (!olderComputer) return answer.error.message;
-    return `Typing to the voice agent needs a newer Ghostex on ${useVoiceStore.getState().machineName || 'your computer'} (${answer.error.message.replace(/\.$/, '')}).`;
+    return `Typing to the voice agent needs a newer Captain on ${useVoiceStore.getState().machineName || 'your computer'} (${answer.error.message.replace(/\.$/, '')}).`;
   } catch {
     return "Couldn't reach your computer. Try again in a moment.";
   }
@@ -1084,7 +1084,7 @@ export function interruptVoice(): void {
     clipSend({ type: 'interrupt' });
     return;
   }
-  void GhostexNative.voiceInterrupt().catch(() => undefined);
+  void CaptainNative.voiceInterrupt().catch(() => undefined);
 }
 
 /** Saves the computer's voice settings through gxserver (which saves them through the desktop app). */
@@ -1376,7 +1376,7 @@ export function voiceReadOutLevelDetail(kind: VoiceReadOutKind, level: string): 
 
 /** Settings › Voice's note under the Read-out rows. */
 export const VOICE_READ_OUT_NOTE =
-  "Omit for Diffs or Commands: Ghostex doesn't send an approval's change or command to OpenAI or xAI. Where the approval can be answered by voice, you can do it without hearing it; some approvals can only be answered in the terminal. A session's own chat messages can still contain them and still reach the provider: when you have them read, and when a call about that session starts with its latest messages. The other Omit settings only change what the agent says aloud.";
+  "Omit for Diffs or Commands: Captain doesn't send an approval's change or command to OpenAI or xAI. Where the approval can be answered by voice, you can do it without hearing it; some approvals can only be answered in the terminal. A session's own chat messages can still contain them and still reach the provider: when you have them read, and when a call about that session starts with its latest messages. The other Omit settings only change what the agent says aloud.";
 
 /** A locale's primary language subtag, lowercase: "de" from "de-DE"; undefined when it has none. */
 export function primaryLanguage(locale: string): string | undefined {
@@ -1393,7 +1393,7 @@ export function primaryLanguage(locale: string): string | undefined {
  */
 export function deviceLanguage(): string | undefined {
   try {
-    const preferred = GhostexNative.preferredLanguage?.();
+    const preferred = CaptainNative.preferredLanguage?.();
     if (typeof preferred === 'string' && preferred.length > 0) return preferred;
   } catch {
     // An unreadable system language: the app's locale below.
@@ -1512,7 +1512,7 @@ export function setVoiceTalking(talking: boolean): void {
     });
     return;
   }
-  void GhostexNative.voiceSetTalking(talking).catch(() => undefined);
+  void CaptainNative.voiceSetTalking(talking).catch(() => undefined);
 }
 
 /** The finger slid off the hold button and let go there: the hold ends with nothing sent. */
@@ -1523,14 +1523,14 @@ export function cancelVoiceTalking(): void {
     void clipTalkEnd(true);
     return;
   }
-  void GhostexNative.voiceCancelTalking().catch(() => undefined);
+  void CaptainNative.voiceCancelTalking().catch(() => undefined);
 }
 
 /** The speed buttons: faster at once (on the phone), and saved as the computer's `voiceAgentSpeed`. */
 export function setVoiceSpeed(speed: number): void {
   if (speed === useVoiceStore.getState().speed) return;
   set({ speed });
-  if (!clipTalkActive()) void GhostexNative.voiceSetSpeed(speed).catch(() => undefined);
+  if (!clipTalkActive()) void CaptainNative.voiceSetSpeed(speed).catch(() => undefined);
   void saveVoiceSettings({ speed }, 'speed');
 }
 
@@ -1549,7 +1549,7 @@ export function pickVoice(voice: string): void {
     });
   } else void saveVoiceSettings({ provider: state.provider ?? undefined, voice }, 'voice');
   if (clipTalkActive()) clipSend({ type: 'voice', voice });
-  else if (voiceActive(state.phase)) void GhostexNative.voiceSetVoice(voice).catch(() => undefined);
+  else if (voiceActive(state.phase)) void CaptainNative.voiceSetVoice(voice).catch(() => undefined);
 }
 
 /** Continue: gxserver hands the summary to the agent, which recaps it, and answers `memory`. */
@@ -1560,7 +1560,7 @@ export function continueVoiceMemory(): void {
     clipSend({ type: 'continueMemory' });
     return;
   }
-  void GhostexNative.voiceSendControl('continueMemory').catch(() => undefined);
+  void CaptainNative.voiceSendControl('continueMemory').catch(() => undefined);
 }
 
 /** Start fresh: puts the card away; this call's own summary replaces the old one when it ends. */
@@ -1576,7 +1576,7 @@ export function forgetVoiceMemory(): void {
     clipSend({ type: 'forgetMemory' });
     return;
   }
-  void GhostexNative.voiceSendControl('forgetMemory').catch(() => undefined);
+  void CaptainNative.voiceSendControl('forgetMemory').catch(() => undefined);
 }
 
 /** Back to idle once the ended conversation is dismissed. */

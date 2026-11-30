@@ -31,7 +31,7 @@ import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { useAnimatedStyle, withTiming } from 'react-native-reanimated';
 
 import type { TerminalTab, TerminalTabState } from '../../terminal/sessions';
-import { colorWithOpacity, GhostexPalette } from '../../theme/palette';
+import { colorWithOpacity, CaptainPalette } from '../../theme/palette';
 import { terminalChrome, type TerminalChrome } from '../../theme/terminalColours';
 import { HorizontalFade } from '../../chat/native/transcript/verticalFade';
 import { CloseIcon } from './icons';
@@ -66,9 +66,9 @@ function statusDotColor(state: TerminalTabState): string | null {
     case 'detached':
       return null;
     case 'opening':
-      return GhostexPalette.STATUS_WORKING;
+      return CaptainPalette.STATUS_WORKING;
     case 'failed':
-      return GhostexPalette.DANGER;
+      return CaptainPalette.DANGER;
     case 'closed':
       return '#8E8E93';
   }
@@ -205,7 +205,7 @@ export default function TerminalTabsBar({
   selectedSessionKey,
   onSelect,
   onClose,
-  headerColor = GhostexPalette.TERMINAL_BACKGROUND,
+  headerColor = CaptainPalette.TERMINAL_BACKGROUND,
   drag = null,
   dragBar,
 }: TerminalTabsBarProps) {

@@ -15,7 +15,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { GhostexNative } from '../../modules/ghostex-native/src';
+import { CaptainNative } from '../../modules/captain-native/src';
 import { formatAppLog, useAppLogStore } from '../app/appLog';
 import { Accordion, type AccordionItem } from '../components/common/Collapsible';
 import { useScrollToBarEdges } from '../components/common/verticalBar/VerticalBarArea';
@@ -94,7 +94,7 @@ export default function CantReachScreen({ navigation, route }: Props) {
 
   const copyDiagnostics = (): void => {
     const header = [
-      `Ghostex diagnostics · ${machineDisplayLabel(machine)}`,
+      `Captain diagnostics · ${machineDisplayLabel(machine)}`,
       `Transport: ${machineTransportLabel(machine)}`,
       `Reason: ${lastError ?? '(none recorded)'} [${reasonCode}]`,
       `Last reached: ${machine.lastConnectedAt ?? 'never'}`,
@@ -112,7 +112,7 @@ export default function CantReachScreen({ navigation, route }: Props) {
   const resetHostKey = (): void => {
     if (hostKeyReset === 'resetting') return;
     setHostKeyReset('resetting');
-    void GhostexNative.resetHostKey(machine.host, machine.port).then(
+    void CaptainNative.resetHostKey(machine.host, machine.port).then(
       () => setHostKeyReset('done'),
       () => setHostKeyReset('idle'),
     );

@@ -17,7 +17,7 @@ import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-nati
 import { ConnectionsCopy, FailureCopy } from '../../copy';
 import { recentDropCount, latestRoundTrip } from '../../machines/connectionHealthModel';
 import { useAppearance, type Appearance } from '../../theme/useAppearance';
-import { GhostexRadii, GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainRadii, CaptainStrokeWidth } from '../../theme/palette';
 import { useFoldSheetMaxHeight } from '../common/foldAvoidance';
 import { useVerticalBarSpace } from '../common/verticalBar/VerticalBarArea';
 import { SetupButton } from '../onboarding/SetupPrimitives';
@@ -212,7 +212,7 @@ const createStyles = (appearance: Appearance) =>
       backgroundColor: appearance.background,
       borderTopLeftRadius: 16,
       borderTopRightRadius: 16,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
       paddingTop: 8,
       paddingBottom: 24,
@@ -245,8 +245,8 @@ const createStyles = (appearance: Appearance) =>
       paddingBottom: 4,
     },
     card: {
-      borderRadius: GhostexRadii.card,
-      borderWidth: GhostexStrokeWidth,
+      borderRadius: CaptainRadii.card,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
       backgroundColor: appearance.card,
       paddingHorizontal: 12,
@@ -297,7 +297,7 @@ const createStyles = (appearance: Appearance) =>
     fallback: {
       marginLeft: 30,
       marginTop: 8,
-      borderTopWidth: GhostexStrokeWidth,
+      borderTopWidth: CaptainStrokeWidth,
       borderTopColor: appearance.border,
     },
     fallbackRow: {

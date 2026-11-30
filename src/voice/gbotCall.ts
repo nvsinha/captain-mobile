@@ -13,7 +13,7 @@ import { useMemo } from 'react';
 
 import { chatMachineLink } from '../chat/rust/machine-link';
 import { gbotsOnIn } from '../contract/gbots';
-import type { GhostexGbotsBot, GhostexMobileSummary } from '../contract/mobileSummary';
+import type { CaptainGbotsBot, CaptainMobileSummary } from '../contract/mobileSummary';
 import { useInventoryStore } from '../inventory/store';
 import type { MachineConnectionTarget } from '../machines/credentials';
 import { callVoiceAbout } from './callAbout';
@@ -23,7 +23,7 @@ import { voiceAgentOnIn } from './featureSwitch';
 /** The GBot a call is with, as the menus know it. */
 export type GbotCallee = { botId: string; name: string };
 
-type SummaryFeatures = Pick<GhostexMobileSummary, 'builtInFeatures' | 'builtInFeaturesOff'>;
+type SummaryFeatures = Pick<CaptainMobileSummary, 'builtInFeatures' | 'builtInFeaturesOff'>;
 
 /** Whether a computer offers calls with its GBots: the phone can call, and GBots and the Voice agent are both on. */
 export function gbotCallsOnIn(summary: SummaryFeatures | null | undefined): boolean {
@@ -31,7 +31,7 @@ export function gbotCallsOnIn(summary: SummaryFeatures | null | undefined): bool
 }
 
 /** Whether the GBot's chats run on its own computer (a call reaches only those). */
-export function gbotChatsHere(bot: Pick<GhostexGbotsBot, 'computer'>): boolean {
+export function gbotChatsHere(bot: Pick<CaptainGbotsBot, 'computer'>): boolean {
   return bot.computer === undefined || bot.computer.kind === 'this';
 }
 
@@ -42,7 +42,7 @@ export function gbotChatsHere(bot: Pick<GhostexGbotsBot, 'computer'>): boolean {
 export function gbotRowCall(
   machine: MachineConnectionTarget,
   summary: SummaryFeatures | null | undefined,
-  bot: GhostexGbotsBot,
+  bot: CaptainGbotsBot,
 ): { kind: 'hidden' } | { kind: 'elsewhere'; why: string } | { kind: 'ready' } {
   if (!gbotCallsOnIn(summary)) return { kind: 'hidden' };
   if (chatMachineLink(machine).capabilities()?.includes('voiceAgent') !== true) return { kind: 'hidden' };

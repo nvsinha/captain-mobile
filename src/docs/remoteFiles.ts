@@ -6,7 +6,7 @@
  * image viewer does.
  */
 
-import { shellQuote } from '../commands/ghostexCli';
+import { shellQuote } from '../commands/captainCli';
 import { ensureConnected } from '../inventory/client';
 import type { MachineConnectionTarget } from '../machines/credentials';
 import { execRemoteScript } from '../remote/commands';
@@ -16,7 +16,7 @@ export type RemoteFileRead =
   { status: 'ok'; base64: string; bytes: number } | { status: 'missing' } | { status: 'tooLarge' };
 
 /** Printed before the answers, so a login shell's banner never reads as one. */
-const ANSWER_MARKER = '__GHOSTEX_DOCS_READ__';
+const ANSWER_MARKER = '__CAPTAIN_DOCS_READ__';
 const READ_EXEC_TIMEOUT_MS = 60_000;
 
 /*

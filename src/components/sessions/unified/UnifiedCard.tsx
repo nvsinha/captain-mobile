@@ -23,8 +23,8 @@ import type { UnifiedRow, UnifiedShelf, UnifiedStatus } from '../../../contract/
 import {
   agentIconTint,
   resolveAgentArtId,
-  type GhostexProjectIcon,
-  type GhostexSession,
+  type CaptainProjectIcon,
+  type CaptainSession,
 } from '../../../contract/mobileSummary';
 import { gitHostTerms, resolveGitHostProvider } from '../../../contract/gitProvider';
 import { SessionCopy } from '../../../copy';
@@ -81,7 +81,7 @@ export const SLIM_HAT_ANCHOR = ds(34 / 2 + 1);
  * A coordinator's hat at the start of its card or slim row, and the chevron beside it that folds its threads
  * (CDXC:Sidebar 2026-11-11 in packages/gx-core/src/unified_sidebar/tree.rs). Nothing for any other session.
  */
-function CardHat({ row, onToggleCrew }: { row: UnifiedRow<GhostexSession>; onToggleCrew: (key: string) => void }) {
+function CardHat({ row, onToggleCrew }: { row: UnifiedRow<CaptainSession>; onToggleCrew: (key: string) => void }) {
   const session = row.session.source!;
   const crew = row.crew;
   if (session.isCoordinator !== true) return null;
@@ -146,7 +146,7 @@ function SpinningGlyph({ children }: { children: ReactNode }) {
 }
 
 /** A card's status: its icon, word and working timer, or its age when it has no status (also the wall's tile badge). */
-export function StatusSlot({ row, nowMs }: { row: UnifiedRow<GhostexSession>; nowMs: number }) {
+export function StatusSlot({ row, nowMs }: { row: UnifiedRow<CaptainSession>; nowMs: number }) {
   const ink = useSidebarInk();
   const styles = unifiedStyles(ink);
   const { status } = row;
@@ -183,7 +183,7 @@ export function StatusSlot({ row, nowMs }: { row: UnifiedRow<GhostexSession>; no
 }
 
 /** The repository's icon, or its first letter on a tile when it has none (cards.rs `repo_tile`). */
-export function RepoTile({ icon, label, dim = false }: { icon: GhostexProjectIcon | null; label: string; dim?: boolean }) {
+export function RepoTile({ icon, label, dim = false }: { icon: CaptainProjectIcon | null; label: string; dim?: boolean }) {
   const styles = unifiedStyles(useSidebarInk());
   if (!useSettingsStore((state) => state.settings.sessionsShowProjectIcons)) return null;
   const tile =
@@ -191,7 +191,7 @@ export function RepoTile({ icon, label, dim = false }: { icon: GhostexProjectIco
   return <View style={dim ? styles.dim : null}>{tile}</View>;
 }
 
-export function AgentIcon({ session }: { session: GhostexSession }) {
+export function AgentIcon({ session }: { session: CaptainSession }) {
   const ink = useSidebarInk();
   const showAgentIcon = useSettingsStore((state) => state.settings.sessionsShowAgentIcons);
   if (session.isDraft === true) return <PencilGlyph size={ds(15)} color={ink.text} />;
@@ -266,8 +266,8 @@ function CardActions({
 const SWIPE_ACTION_WIDTH = 88;
 
 export type UnifiedCardProps = {
-  row: UnifiedRow<GhostexSession>;
-  repoIcon: GhostexProjectIcon | null;
+  row: UnifiedRow<CaptainSession>;
+  repoIcon: CaptainProjectIcon | null;
   active: boolean;
   nowMs: number;
   sidebarBackground: string;
@@ -455,9 +455,9 @@ export function UnifiedCard({
 }
 
 export type UnifiedSlimRowProps = {
-  row: UnifiedRow<GhostexSession>;
+  row: UnifiedRow<CaptainSession>;
   shelf: UnifiedShelf;
-  repoIcon: GhostexProjectIcon | null;
+  repoIcon: CaptainProjectIcon | null;
   active: boolean;
   nowMs: number;
   sidebarBackground: string;
@@ -594,7 +594,7 @@ export function UnifiedGroupHeader({
   urgent = null,
 }: {
   label: string;
-  icon: GhostexProjectIcon | null;
+  icon: CaptainProjectIcon | null;
   count: number;
   open: boolean;
   onToggle: () => void;

@@ -12,8 +12,8 @@
 
 import { AppState, type AppStateStatus } from 'react-native';
 
-import { GhostexNative } from '../../modules/ghostex-native/src';
-import type { TerminalGrid } from '../../modules/ghostex-native/src';
+import { CaptainNative } from '../../modules/captain-native/src';
+import type { TerminalGrid } from '../../modules/captain-native/src';
 import { ATTACH_VIEWPORT_REFRESH_DELAY_MS, useTerminalStore } from './sessions';
 import { chatMachineLink } from '../chat/rust/machine-link';
 import { useMachinesStore } from '../machines/store';
@@ -24,7 +24,7 @@ export const ZMX_HIDDEN_COLUMNS = 200;
 type DisplayState = 'visible' | 'chat' | 'parked';
 type Announced = { state: DisplayState; cols: number; rows: number };
 
-/** Session key whose GhostexTerminalView is mounted on the focused Terminal screen. */
+/** Session key whose CaptainTerminalView is mounted on the focused Terminal screen. */
 let mountedTerminalSessionKey: string | null = null;
 let mountedChatSessionKey: string | null = null;
 /** With two panes: the session key of the terminal in the pane beside the selected one; it is as visible. */
@@ -113,7 +113,7 @@ async function announceVisible(sessionKey: string, grid: TerminalGrid): Promise<
   const last = announced.get(sessionKey);
   if (last?.state === 'visible' && last.cols === grid.cols && last.rows === grid.rows) return;
   const opened = generation.get(sessionKey);
-  await GhostexNative.sendRawInput(sessionKey, visibleSequence(grid, pauses(sessionKey)));
+  await CaptainNative.sendRawInput(sessionKey, visibleSequence(grid, pauses(sessionKey)));
   if (generation.get(sessionKey) !== opened) return;
   announced.set(sessionKey, { state: 'visible', cols: grid.cols, rows: grid.rows });
 }
@@ -127,25 +127,25 @@ async function transition(sessionKey: string): Promise<void> {
   const pin = pinned.get(sessionKey);
   if (desired !== 'visible') {
     if (last?.state === desired && pin !== undefined) return;
-    const current = await GhostexNative.getTerminalGrid(sessionKey);
+    const current = await CaptainNative.getTerminalGrid(sessionKey);
     if (stale() || current === null) return;
     // Chat widens to 200 but never narrows, matching the daemon grid (CDXC:Zmx 2026-10-23 WHY in apps/desktop/src/app/terminal_sync/gpui_engine_terminal_visibility.rs).
     const cols = desired === 'chat' ? Math.max(current.cols, ZMX_HIDDEN_COLUMNS) : ZMX_HIDDEN_COLUMNS;
     const grid: TerminalGrid = { cols, rows: current.rows };
-    await GhostexNative.setTerminalGrid(sessionKey, grid.cols, grid.rows);
+    await CaptainNative.setTerminalGrid(sessionKey, grid.cols, grid.rows);
     if (stale()) return;
     pinned.set(sessionKey, grid);
     if (last?.state === desired && last.cols === grid.cols && last.rows === grid.rows) return;
-    await GhostexNative.sendRawInput(sessionKey, parkedSequence(desired, grid, pauses(sessionKey)));
+    await CaptainNative.sendRawInput(sessionKey, parkedSequence(desired, grid, pauses(sessionKey)));
     if (stale()) return;
     announced.set(sessionKey, { state: desired, cols: grid.cols, rows: grid.rows });
     return;
   }
   if (last?.state === 'visible' && pin === undefined) return;
-  await GhostexNative.setTerminalGrid(sessionKey, 0, 0);
+  await CaptainNative.setTerminalGrid(sessionKey, 0, 0);
   if (stale()) return;
   pinned.delete(sessionKey);
-  const grid = await GhostexNative.getTerminalGrid(sessionKey);
+  const grid = await CaptainNative.getTerminalGrid(sessionKey);
   if (stale() || grid === null) return;
   // Still on the pinned grid means the view has no layout yet; its first
   // layout pass reports the real grid through onTerminalGridChange.
@@ -189,7 +189,7 @@ export function sessionOnScreen(machineId: string, sessionId: string): boolean {
   return [mountedTerminalSessionKey, mountedPaneSessionKey, mountedChatSessionKey].some((sessionKey) => {
     if (sessionKey === null) return false;
     const tab = useTerminalStore.getState().tabs.find((entry) => entry.sessionKey === sessionKey);
-    return tab !== undefined && tab.machineId === machineId && tab.ghostexSessionId === sessionId;
+    return tab !== undefined && tab.machineId === machineId && tab.captainSessionId === sessionId;
   });
 }
 
@@ -228,7 +228,7 @@ export function initZmxDisplayPolicy(): void {
     appState = next;
     if (changed) reconcile();
   });
-  GhostexNative.addListener('onTerminalGridChange', (event) => {
+  CaptainNative.addListener('onTerminalGridChange', (event) => {
     enqueue(event.sessionKey, async () => {
       if (desiredState(event.sessionKey) !== 'visible') return;
       await announceVisible(event.sessionKey, { cols: event.cols, rows: event.rows });

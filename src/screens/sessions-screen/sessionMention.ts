@@ -5,7 +5,7 @@
 
 /** gx-core `MORE_DETAILS_LINE`, Copy Details' last line. */
 export const MORE_DETAILS_LINE =
-  'More details: run `ghostex agents` to see how to message other agents and check their status';
+  'More details: run `captain agents` to see how to message other agents and check their status';
 
 /**
  * gx-protocol `session_mention`, what Copy Reference copies: `[<session title>](<Global Ref>)`, the title
@@ -18,8 +18,8 @@ export function sessionMentionText(title: string, globalRef: string): string {
 
 /**
  * gx-protocol `session_page_url`, what Copy Link copies: the https page that opens this session in
- * Ghostex from anywhere a link can be pasted.
+ * Captain from anywhere a link can be pasted.
  */
 export function sessionLinkText(globalRef: string): string {
-  return `https://ghostex.dev/open/session#${globalRef}`;
+  return `https://captain.invalid/open/session#${globalRef}`;
 }

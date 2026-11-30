@@ -27,7 +27,7 @@ async function call<T>(machine: MachineConnectionTarget, method: string, params:
   } catch (error) {
     return {
       ok: false,
-      message: error instanceof Error ? error.message : "Couldn't reach Ghostex on your computer.",
+      message: error instanceof Error ? error.message : "Couldn't reach Captain on your computer.",
       outdated: false,
     };
   }

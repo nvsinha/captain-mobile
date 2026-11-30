@@ -16,39 +16,39 @@
  */
 
 import type {
-  GhostexMobileSummary,
-  GhostexProject,
-  GhostexProjectCollection,
-  GhostexSession,
-  GhostexSidebarSpace,
-  GhostexSummaryCapabilities,
+  CaptainMobileSummary,
+  CaptainProject,
+  CaptainProjectCollection,
+  CaptainSession,
+  CaptainSidebarSpace,
+  CaptainSummaryCapabilities,
 } from './mobileSummary';
 import { folderInRepository, mergeRepoIdentities, projectRepoKey, repoIdentity } from './unified/repo';
 
-export type MergeComputer = { machineId: string; summary: GhostexMobileSummary };
+export type MergeComputer = { machineId: string; summary: CaptainMobileSummary };
 
 /** Where a drawn session really lives. */
-export type SessionOrigin = { machineId: string; session: GhostexSession; capabilities: GhostexSummaryCapabilities };
+export type SessionOrigin = { machineId: string; session: CaptainSession; capabilities: CaptainSummaryCapabilities };
 
 /** One copy of an entry: its computer and that computer's project id. */
 export type ProjectCopyOrigin = { machineId: string; projectId: string };
 
 export type MergedComputers = {
-  summary: GhostexMobileSummary;
+  summary: CaptainMobileSummary;
   /** Every session of the merged summary (a renamed copy for another computer's) to where it lives. */
-  origins: Map<GhostexSession, SessionOrigin>;
+  origins: Map<CaptainSession, SessionOrigin>;
   /** Each entry's copies, the selected computer's first, by the entry's project id in the merged summary. */
   copies: Map<string, ProjectCopyOrigin[]>;
   /** How many computers the list was made of. */
   computerCount: number;
 };
 
-function displayName(project: GhostexProject): string {
+function displayName(project: CaptainProject): string {
   return (project.name ?? '').trim() || (project.path ?? '').split(/[\\/]/).filter(Boolean).pop() || project.projectId;
 }
 
 /** Whether a project can join another computer's entry: not a worktree and not a GBot's folder. */
-function mergeable(project: GhostexProject): boolean {
+function mergeable(project: CaptainProject): boolean {
   return project.worktreeParentProjectId.length === 0 && project.gbotsProject !== true && project.gbotsBot === undefined && project.autopilotSupervisorProject !== true;
 }
 
@@ -56,9 +56,9 @@ function mergeable(project: GhostexProject): boolean {
 function unionSpaces(
   computers: readonly MergeComputer[],
   rename: (machineIndex: number, projectId: string) => string,
-): GhostexMobileSummary['sidebarSpaces'] {
+): CaptainMobileSummary['sidebarSpaces'] {
   const first = computers[0]!.summary.sidebarSpaces;
-  const spaces: Record<string, GhostexSidebarSpace> = {};
+  const spaces: Record<string, CaptainSidebarSpace> = {};
   const order = [...first.order];
   for (const id of first.order) {
     const space = first.spaces[id];
@@ -87,8 +87,8 @@ function unionSpaces(
 function unionCollections(
   computers: readonly MergeComputer[],
   rename: (machineIndex: number, projectId: string) => string,
-): GhostexProjectCollection[] {
-  const collections: GhostexProjectCollection[] = [];
+): CaptainProjectCollection[] {
+  const collections: CaptainProjectCollection[] = [];
   computers.forEach(({ summary }, index) => {
     for (const collection of summary.projectCollections) {
       const members = collection.projectIds.map((projectId) => rename(index, projectId));
@@ -107,7 +107,7 @@ function unionCollections(
  * Links each coordinator's threads on another computer of the list to it, so the Project list nests them under it.
  *
  * CDXC:Coordinators 2026-11-16 FIX:
- * User, of a thread their Mac's coordinator started with `ghostex coordinator start-thread --computer m7-arch`: "this
+ * User, of a thread their Mac's coordinator started with `captain coordinator start-thread --computer m7-arch`: "this
  * thread should be under u no? since u started it on the arch machine. pls fix this for the future." The thread's
  * own computer does not know it is a thread (the link lives with the coordinator, migration 0051), so its session
  * carries no coordinator fields and the one list drew it as a plain row of its own computer's project (there Main
@@ -118,7 +118,7 @@ function unionCollections(
  * whatever project it runs in. `origins` keeps its own computer and session, so the row still names that computer
  * and opens there. A thread already linked on its own computer keeps that link.
  */
-function linkRemoteThreads(sessions: GhostexSession[], origins: Map<GhostexSession, SessionOrigin>): void {
+function linkRemoteThreads(sessions: CaptainSession[], origins: Map<CaptainSession, SessionOrigin>): void {
   const indexOfRef = new Map<string, number>();
   sessions.forEach((session, index) => {
     if (session.globalRef.length > 0) indexOfRef.set(session.globalRef, index);
@@ -131,7 +131,7 @@ function linkRemoteThreads(sessions: GhostexSession[], origins: Map<GhostexSessi
       if (linked === coordinator || linked.coordinatorSessionId.length > 0) continue;
       const origin = origins.get(linked);
       if (origin === undefined || origin.machineId === origins.get(coordinator)?.machineId) continue;
-      const nested: GhostexSession = {
+      const nested: CaptainSession = {
         ...linked,
         coordinatorProjectId: coordinator.projectId,
         coordinatorSessionId: coordinator.sessionId,
@@ -150,20 +150,20 @@ function linkRemoteThreads(sessions: GhostexSession[], origins: Map<GhostexSessi
  */
 export function mergeComputers(computers: readonly MergeComputer[]): MergedComputers {
   const primary = computers[0]!;
-  const origins = new Map<GhostexSession, SessionOrigin>();
+  const origins = new Map<CaptainSession, SessionOrigin>();
   const copies = new Map<string, ProjectCopyOrigin[]>();
   // Each computer's own project ids, renamed to the entry they joined (absent: kept as they are).
   const renamed: Map<string, string>[] = computers.map(() => new Map());
   const rename = (machineIndex: number, projectId: string): string => renamed[machineIndex]?.get(projectId) ?? projectId;
 
-  const identityOf = (project: GhostexProject) =>
+  const identityOf = (project: CaptainProject) =>
     repoIdentity(project.gitRemoteOriginUrl, project.path ?? '', null, displayName(project));
   const canonical = mergeRepoIdentities(
     computers.flatMap(({ summary }) => summary.projects.filter(mergeable).map(identityOf)),
   );
   // CDXC:RemoteMachines 2026-11-16 SEE-ALSO: the DECISION at gx-core merged.rs `key_of`. A project with no git origin
   // is only itself: its key names its computer and project id, so it never joins a same-named folder or repository.
-  const keyOf = (project: GhostexProject, machineId: string): string => {
+  const keyOf = (project: CaptainProject, machineId: string): string => {
     if (project.isHome === true) return 'home:';
     const identity = identityOf(project);
     if (identity.key.startsWith('dir:')) return `${identity.key}@${machineId}#${project.projectId}`;
@@ -173,7 +173,7 @@ export function mergeComputers(computers: readonly MergeComputer[]): MergedCompu
 
   // The entries, by key: the first copy's project id, and which computers already gave it a copy.
   const entries = new Map<string, { projectId: string; machines: Set<number> }>();
-  const projects: GhostexProject[] = [];
+  const projects: CaptainProject[] = [];
   const projectOrder: string[] = [];
   const takenIds = new Set<string>();
   computers.forEach(({ machineId, summary }, machineIndex) => {
@@ -210,7 +210,7 @@ export function mergeComputers(computers: readonly MergeComputer[]): MergedCompu
     projects[index] = { ...project, worktreeParentProjectId: rename(machineIndex, project.worktreeParentProjectId) };
   }
 
-  const sessions: GhostexSession[] = [];
+  const sessions: CaptainSession[] = [];
   computers.forEach(({ machineId, summary }, machineIndex) => {
     for (const session of summary.sessions) {
       const copy =
@@ -232,7 +232,7 @@ export function mergeComputers(computers: readonly MergeComputer[]): MergedCompu
 
   // Each project's own session groups, for the projects drawn as their own entry (a merged copy's are not: its
   // sessions are listed with the entry's own, as on the desktop).
-  const groupProjects: NonNullable<NonNullable<GhostexMobileSummary['workspaceGroups']>['projects']> = {
+  const groupProjects: NonNullable<NonNullable<CaptainMobileSummary['workspaceGroups']>['projects']> = {
     ...(primary.summary.workspaceGroups?.projects ?? {}),
   };
   computers.slice(1).forEach(({ summary }, offset) => {

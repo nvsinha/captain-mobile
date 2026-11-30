@@ -2,12 +2,12 @@
  * CDXC:ServerLinks 2026-11-19 DECISION:
  * User (Q4194, 5A on the server link work, GitHub #674): the phone gets the computer's Paired
  * computers like the desktop's Settings > Remote: each server link the computer keeps with another
- * computer (two headless servers linked with `ghostex computers add`), where it stands, a row-wide
+ * computer (two headless servers linked with `captain computers add`), where it stands, a row-wide
  * Agent access switch and Remove, which ends the link on both computers. It asks that computer's
  * own gxserver (`serverLinks` over the chat link, with this phone's own token). A gxserver without
  * server links answers the call as unknown, and the section doesn't show, so nothing changes for a
  * computer that hasn't updated.
- * SEE-ALSO: Ghostex server/src/remote_access/server_link_dialer.rs (`answer_local`),
+ * SEE-ALSO: Captain server/src/remote_access/server_link_dialer.rs (`answer_local`),
  * apps/desktop/src/app/window/settings_modal/tabs/remote/server_links.rs (the desktop's list).
  */
 

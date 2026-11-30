@@ -42,8 +42,8 @@ export function useTerminalTabActions({
       // Desktop parity: tapping a session's tab acknowledges its attention
       // status (even when the tab is already selected).
       const tab = useTerminalStore.getState().tabs.find((entry) => entry.sessionKey === sessionKey);
-      if (tab?.ghostexSessionId !== undefined) {
-        acknowledgeSessionAttention(tab.machineId, tab.ghostexSessionId);
+      if (tab?.captainSessionId !== undefined) {
+        acknowledgeSessionAttention(tab.machineId, tab.captainSessionId);
       }
       selectTab(sessionKey);
     },

@@ -3,7 +3,7 @@
  * Part of the mobile summary contract (`./index.ts`).
  */
 
-import type { GhostexSession } from './session';
+import type { CaptainSession } from './session';
 
 // ---------------------------------------------------------------------------
 // Status normalization + displayStatus (spec §7).
@@ -111,9 +111,9 @@ export function deriveIsLive(
  * first non-empty non-"running" activity/status; else "idle".
  */
 export function displayStatus(
-  session: Pick<GhostexSession, 'activity' | 'status' | 'isSleeping' | 'isLive'> & Partial<Pick<GhostexSession, 'nonCliMode'>>,
+  session: Pick<CaptainSession, 'activity' | 'status' | 'isSleeping' | 'isLive'> & Partial<Pick<CaptainSession, 'nonCliMode'>>,
 ): string {
-  // CDXC:SessionSleep 2026-11-27 DECISION: User: "I really want users to not worry about "sleeping"". A Native chat whose idle agent Ghostex stopped reads as idle everywhere (counts, notification rows, mentions); `isSleeping` keeps the truth for the code that needs it.
+  // CDXC:SessionSleep 2026-11-27 DECISION: User: "I really want users to not worry about "sleeping"". A Native chat whose idle agent Captain stopped reads as idle everywhere (counts, notification rows, mentions); `isSleeping` keeps the truth for the code that needs it.
   if (session.nonCliMode === true && session.isSleeping && !session.isLive) return 'idle';
   if (session.isSleeping && !session.isLive) return 'sleep';
   const activityState = normalizeStatusToken(session.activity);

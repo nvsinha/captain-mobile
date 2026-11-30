@@ -5,7 +5,7 @@
 import { StyleSheet } from 'react-native';
 
 import { SIDEBAR_BACKGROUND } from '../../components/sessions/rows';
-import { GhostexPalette, GhostexRadii } from '../../theme/palette';
+import { CaptainPalette, CaptainRadii } from '../../theme/palette';
 
 /** The header row's height: its title and buttons are 48 pt tall. */
 export const SESSIONS_HEADER_HEIGHT = 48;
@@ -36,7 +36,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   title: {
-    color: GhostexPalette.FOREGROUND,
+    color: CaptainPalette.FOREGROUND,
     fontSize: 18,
     fontWeight: 'bold',
   },
@@ -45,7 +45,7 @@ export const styles = StyleSheet.create({
     width: 44,
     height: 48,
     marginRight: -6,
-    borderRadius: GhostexRadii.card,
+    borderRadius: CaptainRadii.card,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -80,7 +80,7 @@ export const styles = StyleSheet.create({
     minHeight: 16,
   },
   statusLine: {
-    color: GhostexPalette.MUTED,
+    color: CaptainPalette.MUTED,
     fontSize: 12,
   },
   /*
@@ -106,7 +106,7 @@ export const styles = StyleSheet.create({
     paddingBottom: 24,
   },
   longPressHint: {
-    color: GhostexPalette.MUTED,
+    color: CaptainPalette.MUTED,
     fontSize: 10,
     lineHeight: 14,
     textAlign: 'center',

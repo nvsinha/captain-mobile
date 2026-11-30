@@ -362,7 +362,7 @@ export function dedupeMachineRecords(
 /**
  * The saved Easy Connect machine (other than `ignoreId`) whose address names the same computer as
  * `address`: its paired address, or any address in the list the computer gave it (`addressesOf`),
- * since a computer's address on Ghostex's relay has a server key of its own.
+ * since a computer's address on Captain's relay has a server key of its own.
  */
 export function machineForSameComputer(
   machines: readonly MachineRecord[],

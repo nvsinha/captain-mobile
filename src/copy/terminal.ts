@@ -79,7 +79,7 @@ export const NotSentCopy = {
   },
   /** While the terminal opens again on its computer. */
   reconnecting: (computer: string, counts: NotSentKeyCounts) =>
-    `Ghostex is reconnecting to ${computer}. ${instruction(computer, counts, " once it's back")}`,
+    `Captain is reconnecting to ${computer}. ${instruction(computer, counts, " once it's back")}`,
   /** Once the terminal is attached again; the card stays until the next key or its close button. */
   back: (computer: string, counts: NotSentKeyCounts) => `${computer} is back. ${instruction(computer, counts, '')}`,
   /**
@@ -121,8 +121,8 @@ export const UploadFailedCopy = {
       ? `${computer} took too long to make room for the file. Try again in a moment.`
       : `Sending the file to ${computer} took too long. Try again in a moment.`,
   noProgress: (computer: string) =>
-    `Sending the file to ${computer} made no progress for 60 seconds, so Ghostex stopped. Try again.`,
+    `Sending the file to ${computer} made no progress for 60 seconds, so Captain stopped. Try again.`,
   /** Any other failure; `words` only when the app wrote them itself ("the file is no longer on this phone"). */
   other: (words: string | null) =>
-    words === null ? "Ghostex couldn't upload it." : `Ghostex couldn't upload it: ${words.replace(/[.\s]+$/u, '')}.`,
+    words === null ? "Captain couldn't upload it." : `Captain couldn't upload it: ${words.replace(/[.\s]+$/u, '')}.`,
 } as const;

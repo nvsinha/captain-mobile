@@ -36,10 +36,10 @@ export function takeUpdateAction(action: UpdateAction): void {
 /** What the button says to a screen reader, and the Settings row's one line. */
 export function updateActionLabel(action: UpdateAction): string {
   if (action.kind === 'restart') return 'Restart to update';
-  if (action.downloadPercent !== null) return `Downloading Ghostex ${action.version}, ${action.downloadPercent}%`;
+  if (action.downloadPercent !== null) return `Downloading Captain ${action.version}, ${action.downloadPercent}%`;
   return action.source === 'github'
-    ? `Install Ghostex ${action.version}`
-    : `Ghostex ${action.version} is on ${InstallSourceCopy[action.source === 'testflight' ? 'appStore' : action.source]}`;
+    ? `Install Captain ${action.version}`
+    : `Captain ${action.version} is on ${InstallSourceCopy[action.source === 'testflight' ? 'appStore' : action.source]}`;
 }
 
 export function useUpdateNotice(): string | null {

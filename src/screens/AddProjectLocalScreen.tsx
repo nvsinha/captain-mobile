@@ -1,6 +1,6 @@
 /**
  * Add Project local branch: optional Places bar -> path input -> "Add project"
- * button -> folder browser (with Git/language/"In Ghostex" badges on newer
+ * button -> folder browser (with Git/language/"In Captain" badges on newer
  * computers and inline New folder). Nothing is added optimistically; the
  * machine's inventory is refreshed after gxserver confirms the project.
  */
@@ -43,7 +43,7 @@ import { AddProjectCopy } from '../copy';
 import { useInventoryStore } from '../inventory/store';
 import { useMachinesStore } from '../machines/store';
 import type { RootStackParamList } from '../navigation/types';
-import { GhostexRadii, GhostexStrokeWidth } from '../theme/palette';
+import { CaptainRadii, CaptainStrokeWidth } from '../theme/palette';
 import { useAppearance, type Appearance } from '../theme/useAppearance';
 import { showAlert } from '../components/common/dialog/alert';
 
@@ -294,8 +294,8 @@ export default function AddProjectLocalScreen({ navigation, route }: Props): Rea
 const createStyles = (appearance: Appearance) =>
   StyleSheet.create({
     newFolderBox: {
-      borderRadius: GhostexRadii.card,
-      borderWidth: GhostexStrokeWidth,
+      borderRadius: CaptainRadii.card,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
       backgroundColor: appearance.card,
       padding: 10,

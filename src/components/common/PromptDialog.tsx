@@ -10,7 +10,7 @@ import { useAppearance, type Appearance } from '../../theme/useAppearance';
 
 import { Pressable, StyleSheet, Switch, Text, TextInput } from 'react-native';
 
-import { colorWithOpacity, GhostexRadii, GhostexStrokeWidth } from '../../theme/palette';
+import { colorWithOpacity, CaptainRadii, CaptainStrokeWidth } from '../../theme/palette';
 import { HostedDialogSheet } from './dialog/AlertHost';
 import { DialogButton, DialogButtons, DialogTitle } from './dialog/DialogParts';
 import KeyboardAwareScrollView from './keyboard/KeyboardAwareScrollView';
@@ -116,7 +116,7 @@ export const createPromptDialogStyles = (appearance: Appearance) => StyleSheet.c
     maxHeight: '100%',
     backgroundColor: appearance.background,
     borderRadius: 12,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     overflow: 'hidden',
   },
@@ -140,8 +140,8 @@ export const createPromptDialogStyles = (appearance: Appearance) => StyleSheet.c
   input: {
     marginTop: 12,
     backgroundColor: appearance.input,
-    borderRadius: GhostexRadii.input,
-    borderWidth: GhostexStrokeWidth,
+    borderRadius: CaptainRadii.input,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     color: appearance.foreground,
     paddingHorizontal: 12,
@@ -183,7 +183,7 @@ export const createPromptDialogStyles = (appearance: Appearance) => StyleSheet.c
   cancelButton: {
     height: 40,
     paddingHorizontal: 16,
-    borderRadius: GhostexRadii.card,
+    borderRadius: CaptainRadii.card,
     backgroundColor: appearance.neutralFill,
     alignItems: 'center',
     justifyContent: 'center',
@@ -199,7 +199,7 @@ export const createPromptDialogStyles = (appearance: Appearance) => StyleSheet.c
   confirmButton: {
     height: 40,
     paddingHorizontal: 16,
-    borderRadius: GhostexRadii.card,
+    borderRadius: CaptainRadii.card,
     backgroundColor: appearance.primaryFill,
     alignItems: 'center',
     justifyContent: 'center',

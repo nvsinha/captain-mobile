@@ -20,7 +20,7 @@ import {
 } from 'react';
 import { Animated, StyleSheet, View, type ScrollViewInstance, type ViewInstance } from 'react-native';
 
-import { colorWithOpacity, GhostexRadii } from '../../../theme/palette';
+import { colorWithOpacity, CaptainRadii } from '../../../theme/palette';
 import { useAppearance } from '../../../theme/useAppearance';
 
 export type SettingsSearchAnchorKind = 'row' | 'header';
@@ -301,7 +301,7 @@ const styles = StyleSheet.create({
     right: 0,
     top: 0,
     bottom: 0,
-    borderRadius: GhostexRadii.row,
+    borderRadius: CaptainRadii.row,
     borderWidth: 1.5,
   },
   /** Around a section header's words, not the space above it (`sectionHeader`'s 14 pt top margin). */
@@ -311,7 +311,7 @@ const styles = StyleSheet.create({
     right: 0,
     top: 9,
     bottom: -3,
-    borderRadius: GhostexRadii.row,
+    borderRadius: CaptainRadii.row,
     borderWidth: 1.5,
   },
 });

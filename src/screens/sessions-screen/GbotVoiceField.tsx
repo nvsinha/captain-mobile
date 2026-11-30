@@ -1,7 +1,7 @@
 /**
  * GBot Settings' Voice (Profile): the voice the GBot answers in when you call it (voice/gbotCall.ts), one of the
  * Voice agent's voices for the provider calls use now, or the Voice agent's own. A pick is saved on the computer at
- * once (`ghostex gbots voice`), like the Department and Computer tabs, not with Save.
+ * once (`captain gbots voice`), like the Department and Computer tabs, not with Save.
  */
 
 import { useState, type ReactElement } from 'react';

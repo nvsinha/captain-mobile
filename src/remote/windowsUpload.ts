@@ -12,7 +12,7 @@
  * (`stdinBase64Bytes`: the `[Console]::In` read hangs when the bytes come late); each piece is bounded by that
  * command's own deadline and checked against the length the computer reports. Android uses it too, so both phones
  * send the same way to Windows.
- * SEE-ALSO: modules/ghostex-native/ios/SSH/SSHUpload.swift (the native upload macOS and Linux keep).
+ * SEE-ALSO: modules/captain-native/ios/SSH/SSHUpload.swift (the native upload macOS and Linux keep).
  */
 
 import { powershellCommand, powershellPrelude, powershellQuote, stdinBase64Bytes, windowsProcess } from './powershell';
@@ -23,7 +23,7 @@ export type WindowsUploadTarget = { kind: 'powershell' } | { kind: 'wsl'; distri
 /** Raw bytes per PowerShell call: 4 MiB, about 5.6 MB of base64 on its stdin. */
 export const WINDOWS_UPLOAD_PIECE_BYTES = 4 * 1024 * 1024;
 
-const UPLOADED_MARKER = '__GHOSTEX_UPLOADED__';
+const UPLOADED_MARKER = '__CAPTAIN_UPLOADED__';
 
 /** A Windows path PowerShell and .NET take as is: the phone hands paths around with forward slashes. */
 export function windowsPath(path: string): string {
@@ -59,7 +59,7 @@ export function windowsUploadPieceCommand(target: WindowsUploadTarget, path: str
   ].join('\n');
   return powershellCommand(
     powershellPrelude +
-      "$part=Join-Path $env:TEMP ('ghostex-upload-' + [guid]::NewGuid().ToString('N') + '.part'); " +
+      "$part=Join-Path $env:TEMP ('captain-upload-' + [guid]::NewGuid().ToString('N') + '.part'); " +
       `[IO.File]::WriteAllBytes($part, ${stdinBase64Bytes}); ` +
       '$env:GX_UPLOAD_PART=$part; ' +
       "$env:WSLENV=if ($env:WSLENV) { $env:WSLENV + ':GX_UPLOAD_PART/p' } else { 'GX_UPLOAD_PART/p' }; " +

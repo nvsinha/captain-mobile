@@ -47,10 +47,10 @@ export type ExecOutput = {
   stdout: string;
   stderr: string;
   timedOut: boolean;
-  /** The one JSON object a `ghostex box` verb printed, if any. */
+  /** The one JSON object a `captain box` verb printed, if any. */
   json: Record<string, unknown> | null;
   failureTail: string;
-  /** What a box whose `ghostex` has no `box` command said, in words (gx-cloud `missing_box_command`); absent from an older core. */
+  /** What a box whose `captain` has no `box` command said, in words (gx-cloud `missing_box_command`); absent from an older core. */
   missingBoxCommand?: string | null;
 };
 
@@ -137,7 +137,7 @@ function randomHex(bytes: number): string {
 }
 
 function idempotency(boxId: string, action: string): string {
-  return `ghostex-${boxId}-${action}-${randomHex(8)}`;
+  return `captain-${boxId}-${action}-${randomHex(8)}`;
 }
 
 function sleep(ms: number): Promise<void> {
@@ -160,7 +160,7 @@ export class ProviderOps {
     return gxCloud<T>('parse', { provider: this.provider, op, response });
   }
 
-  /** Every Ghostex box at the provider. */
+  /** Every Captain box at the provider. */
   async list(): Promise<ProviderMachine[]> {
     const all: ProviderMachine[] = [];
     let cursor: string | null = null;

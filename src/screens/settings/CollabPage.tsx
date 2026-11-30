@@ -1,5 +1,5 @@
 /**
- * Settings › Collab (Ghostex Collab), for one computer. Collab is an extension since 11.0.1
+ * Settings › Collab (Captain Collab), for one computer. Collab is an extension since 11.0.1
  * (#495): until it is installed on that computer the page offers only Install (the computer
  * downloads the Collab component once the owner approves); once installed, your name, what a new
  * share starts with, the chats shared now with Stop sharing, the guest messages log, and
@@ -116,7 +116,7 @@ function installStatus(component: Component | undefined, computer: string): stri
       return `Couldn't install Collab. ${component.error ?? ''}`;
     default:
       if (component.installed) return 'Collab is installed and starting…';
-      if (component.canInstall === false) return `Ghostex on ${computer} has no Collab component to install.`;
+      if (component.canInstall === false) return `Captain on ${computer} has no Collab component to install.`;
       return `Collab isn't installed on ${computer}. Installing it downloads the Collab component and asks for your approval.`;
   }
 }
@@ -192,7 +192,7 @@ export default function CollabPage() {
   if (machine === null)
     return (
       <SettingsScreenLayout>
-        <Caption>Connect a computer first: Ghostex Collab shares chats from your computer.</Caption>
+        <Caption>Connect a computer first: Captain Collab shares chats from your computer.</Caption>
       </SettingsScreenLayout>
     );
 
@@ -227,7 +227,7 @@ export default function CollabPage() {
       {view?.guestPage?.message ? <Caption>{view.guestPage.message}</Caption> : null}
       {view === null ? (
         error === null ? (
-          <Caption>Reading Ghostex Collab…</Caption>
+          <Caption>Reading Captain Collab…</Caption>
         ) : (
           <LinkRow title="Try again" onPress={() => void send({ op: 'read' })} />
         )

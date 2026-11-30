@@ -10,8 +10,8 @@
 
 import { Platform } from 'react-native';
 
-import { GhostexNative } from '../../modules/ghostex-native/src';
-import type { NotificationSessionRow } from '../../modules/ghostex-native/src/GhostexNative.types';
+import { CaptainNative } from '../../modules/captain-native/src';
+import type { NotificationSessionRow } from '../../modules/captain-native/src/CaptainNative.types';
 import { useInventoryStore } from '../inventory/store';
 import { useMachinesStore } from '../machines/store';
 import { currentAttentionInbox } from '../notifications/attentionInbox';
@@ -37,7 +37,7 @@ function sync(): void {
   const hasMachines = useMachinesStore.getState().machines.length > 0;
   if (hasMachines !== serviceEnabled) {
     serviceEnabled = hasMachines;
-    void GhostexNative.setPersistentNotificationEnabled(hasMachines).catch(() => {});
+    void CaptainNative.setPersistentNotificationEnabled(hasMachines).catch(() => {});
     if (!hasMachines) {
       lastRowsJson = '';
       return;
@@ -48,7 +48,7 @@ function sync(): void {
   const json = JSON.stringify(rows);
   if (json === lastRowsJson) return;
   lastRowsJson = json;
-  void GhostexNative.updatePersistentNotification(rows).catch(() => {});
+  void CaptainNative.updatePersistentNotification(rows).catch(() => {});
 }
 
 /** Install once at app startup (no-op on iOS). */

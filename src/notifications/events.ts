@@ -19,7 +19,7 @@ import {
   resolveAgentIconId,
   sessionAgentName,
   type AgentIconId,
-  type GhostexMobileSummary,
+  type CaptainMobileSummary,
 } from '../contract/mobileSummary';
 import { attentionAlerts } from './attentionAlerts';
 import { isSessionlessRow, type FeedRow } from './feedContract';
@@ -97,7 +97,7 @@ export type AttentionEvent = {
 
 /** The session as the computer's session list has it, or undefined when it does not list it. */
 export function sessionFacts(
-  summary: GhostexMobileSummary | null | undefined,
+  summary: CaptainMobileSummary | null | undefined,
   sessionId: string,
 ): SessionFacts | undefined {
   const session = summary?.sessions.find((entry) => entry.sessionId === sessionId);

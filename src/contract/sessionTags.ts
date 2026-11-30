@@ -8,7 +8,7 @@
 
 import { COMMAND_ICONS, TAG_ICONS, type TablerIconComponent } from '../assets/tablerIcons.generated';
 import { TagGlyph } from '../components/sessions/icons';
-import type { GhostexCustomSessionTags } from './mobileSummary';
+import type { CaptainCustomSessionTags } from './mobileSummary';
 
 export type SessionTagOption = { label: string; value: string; color: string };
 
@@ -96,7 +96,7 @@ export type ResolvedSessionTag = {
  */
 export function resolveSessionTag(
   session: { isFavorite?: boolean; sessionTag?: string },
-  catalog: GhostexCustomSessionTags | undefined,
+  catalog: CaptainCustomSessionTags | undefined,
 ): ResolvedSessionTag | undefined {
   const tagId = effectiveSessionTag(session);
   if (tagId === undefined) return undefined;

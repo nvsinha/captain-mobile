@@ -1,6 +1,6 @@
 /**
  * The notices for what the repo ships as files rather than as packages: the prebuilt native code under
- * `modules/ghostex-native/ios/Vendor`, the bundled fonts and generated source files carrying third-party data.
+ * `modules/captain-native/ios/Vendor`, the bundled fonts and generated source files carrying third-party data.
  * Their licence copies live in `third-party/` (see `pinned.ts`); every shipped file is fingerprinted, so a changed
  * or new file stops the run until its components and licence copies are updated.
  */
@@ -30,9 +30,9 @@ import {
   type PinnedId,
 } from './pinned';
 
-const VENDOR = 'modules/ghostex-native/ios/Vendor';
+const VENDOR = 'modules/captain-native/ios/Vendor';
 /** Where the app's font files sit: the shared assets, and the iOS module's copy (a symlink to the same file). */
-const FONT_DIRS = ['assets/fonts', 'modules/ghostex-native/ios/Fonts'];
+const FONT_DIRS = ['assets/fonts', 'modules/captain-native/ios/Fonts'];
 export const FONT_FILE = /\.(ttf|otf|ttc|woff2?)$/i;
 const PINNED_TABLES = 'scripts/notices/pinned.ts';
 export const GHOSTTY_THEMES_FILE = 'src/theme/ghosttyThemes.json';

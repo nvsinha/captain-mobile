@@ -5,8 +5,8 @@
  * other kinds link the row you tap.
  *
  * The suggestions are gxserver's (server/src/work_mode/candidates.rs), the same ones the desktop's
- * picker shows, read through `ghostex link-session --candidates <kind> --query <text>`; the pick
- * is saved by the caller through `ghostex link-session`.
+ * picker shows, read through `captain link-session --candidates <kind> --query <text>`; the pick
+ * is saved by the caller through `captain link-session`.
  *
  * CDXC:WorkMode 2026-10-09 DECISION:
  * User: Link to → Pull request…, Linear issue…, Linear project…, GitHub issue… opens a picker whose suggestions come from the session's repo first, then everything else as you type; Linear issues are a list, the other kinds one each. The phone has the same picker as a simple searchable list.
@@ -23,16 +23,16 @@ import { useAppearance, type Appearance } from '../../theme/useAppearance';
 import { ActivityIndicator, FlatList, Modal, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import type { WorkLinkKind } from '../../commands/ghostexCli';
+import type { WorkLinkKind } from '../../commands/captainCli';
 import { CountBadge } from '../../components/common/CountBadge';
 import { FoldListFrame } from '../../components/common/foldGap';
 import { useLaptopFold } from '../../components/common/verticalBar/laptopFold';
 import { useScrollToBarEdges, useVerticalBarSpace } from '../../components/common/verticalBar/VerticalBarArea';
 import { gitHostTerms, type GitHostProvider } from '../../contract/gitProvider';
-import { GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainStrokeWidth } from '../../theme/palette';
 
 export type WorkLinkCandidate = {
-  /** What `ghostex link-session` takes for the kind: a PR or issue number, a Linear ID or a project name. */
+  /** What `captain link-session` takes for the kind: a PR or issue number, a Linear ID or a project name. */
   value: string;
   label: string;
   title: string;
@@ -54,7 +54,7 @@ function text(value: unknown): string {
   return typeof value === 'string' ? value.trim() : '';
 }
 
-/** `ghostex link-session --candidates … --json`, as the picker reads it. */
+/** `captain link-session --candidates … --json`, as the picker reads it. */
 export function parseWorkLinkCandidates(json: unknown): WorkLinkCandidates {
   const root = typeof json === 'object' && json !== null ? (json as Record<string, unknown>) : {};
   const candidates: WorkLinkCandidate[] = [];
@@ -312,7 +312,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     marginHorizontal: 16,
     marginBottom: 8,
     borderRadius: 8,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     backgroundColor: 'rgba(255,255,255,0.06)',
     color: appearance.foreground,
@@ -377,7 +377,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     width: 20,
     height: 20,
     borderRadius: 5,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     alignItems: 'center',
     justifyContent: 'center',

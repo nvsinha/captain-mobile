@@ -4,7 +4,7 @@
  * demo machine resets them. Nothing here performs I/O.
  */
 
-import type { ExecResult } from '../../modules/ghostex-native/src';
+import type { ExecResult } from '../../modules/captain-native/src';
 
 import { cliArguments } from '../remote/powershell';
 
@@ -25,7 +25,7 @@ type DemoSession = {
   workingStartedAt: string;
   attention: boolean;
   pendingQuestion: boolean;
-  /** Put to sleep (`ghostex sleep`) and not woken since: listed asleep, as a computer lists it. */
+  /** Put to sleep (`captain sleep`) and not woken since: listed asleep, as a computer lists it. */
   sleeping?: boolean;
   messages: DemoTurn[];
   terminal: string[];
@@ -273,7 +273,7 @@ function addSession(projectId: string, agentId: string, title: string): DemoSess
 }
 
 /**
- * A `ghostex` command as the CLI builders write it, split into its words (`cliArguments`, which decodes shellQuote's
+ * A `captain` command as the CLI builders write it, split into its words (`cliArguments`, which decodes shellQuote's
  * `'"'"'` for an apostrophe): the verb, then its arguments. Null for anything else (a script), which then matches no
  * verb, so a title or other value can never be read as a verb or cut short.
  */
@@ -371,7 +371,7 @@ export function demoSummaryWire(): Record<string, unknown> {
 }
 
 /**
- * Answer one ghostex command locally. Unknown commands succeed with an empty
+ * Answer one captain command locally. Unknown commands succeed with an empty
  * object so a menu the demo does not model cannot open a network path.
  */
 export function execDemoCommand(command: string): ExecResult {

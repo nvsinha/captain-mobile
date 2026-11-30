@@ -34,7 +34,7 @@ import {
   type MachineRecord,
 } from '../../machines/store';
 import { useSettingsStore } from '../../settings/store';
-import { GhostexRadii, GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainRadii, CaptainStrokeWidth } from '../../theme/palette';
 import { useAppearance } from '../../theme/useAppearance';
 import { SettingsSection } from './SectionBoundary';
 import {
@@ -77,7 +77,7 @@ function statusReasonLabel(reason: string | null): string | null {
     case 'settings_disabled':
       return 'Off in settings (weekly active count only)';
     case 'env_disabled':
-      return 'Stopped completely by DO_NOT_TRACK or GHOSTEX_TELEMETRY_DISABLED';
+      return 'Stopped completely by DO_NOT_TRACK or CAPTAIN_TELEMETRY_DISABLED';
     case 'client_launch_disabled':
       return 'Stopped completely by --no-analytics';
     case 'remote_helper':
@@ -112,7 +112,7 @@ export default function PrivacyAnalyticsPage() {
 
   const loadRemoteSetting = useCallback(() => {
     if (machine === null) {
-      setRemoteState({ kind: 'offline', message: 'Pair a computer to sync this setting with Ghostex on desktop.' });
+      setRemoteState({ kind: 'offline', message: 'Pair a computer to sync this setting with Captain on desktop.' });
       return () => undefined;
     }
     let live = true;
@@ -246,7 +246,7 @@ export default function PrivacyAnalyticsPage() {
             <Text style={settingsStyles.linkTitle}>Zero personal data, MIT open-source</Text>
           </View>
           <Text style={[styles.disclosureBody, { color: appearance.muted }]}>
-            Ghostex collects no personal data at all, is completely free and MIT open-source, and syncs this switch with
+            Captain collects no personal data at all, is completely free and MIT open-source, and syncs this switch with
             your connected computer's analyticsEnabled setting. When switched off, this phone also stops sending mobile
             screen, hello, and onboarding pings immediately.
           </Text>
@@ -279,7 +279,7 @@ export default function PrivacyAnalyticsPage() {
             ))}
           </View>
           <Text style={[styles.neverSentNote, { color: appearance.muted }]}>
-            Every event uses a random per-install UUIDv4 and a closed allowlist in Ghostex's open-source server code.
+            Every event uses a random per-install UUIDv4 and a closed allowlist in Captain's open-source server code.
           </Text>
         </View>
       </SettingsSection>
@@ -300,7 +300,7 @@ export default function PrivacyAnalyticsPage() {
                   ? 'Hide payload preview'
                   : computerLabel !== null
                     ? `Inspect the live JSON payload from ${computerLabel}.`
-                    : 'See a summary of the anonymous fields Ghostex sends.'}
+                    : 'See a summary of the anonymous fields Captain sends.'}
               </Text>
             </View>
             <Text style={settingsStyles.chevron}>{previewOpen ? '⌄' : '›'}</Text>
@@ -381,7 +381,7 @@ export default function PrivacyAnalyticsPage() {
                 <Text style={settingsStyles.linkTitle}>Plain-English summary</Text>
                 <Text style={[styles.disclosureBody, { color: appearance.muted }]}>{previewState.message}</Text>
                 <Text style={[styles.disclosureBody, { color: appearance.muted }]}>
-                  When analytics is on, your computer sends a random per-install UUIDv4, OS and architecture, Ghostex
+                  When analytics is on, your computer sends a random per-install UUIDv4, OS and architecture, Captain
                   version, and anonymous feature and screen counts (never prompts, code, file paths, emails, login
                   files, custom CLI/tool names, or raw IPs). When turned off, it sends at most 1 anonymous weekly active
                   count (random install ID + analytics_enabled: false, zero other properties) only when used that week,
@@ -517,8 +517,8 @@ const styles = StyleSheet.create({
     gap: 6,
     paddingHorizontal: 10,
     paddingVertical: 5,
-    borderRadius: GhostexRadii.pill,
-    borderWidth: GhostexStrokeWidth,
+    borderRadius: CaptainRadii.pill,
+    borderWidth: CaptainStrokeWidth,
   },
   pillDot: {
     width: 5,
@@ -553,8 +553,8 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   jsonContainer: {
-    borderRadius: GhostexRadii.row,
-    borderWidth: GhostexStrokeWidth,
+    borderRadius: CaptainRadii.row,
+    borderWidth: CaptainStrokeWidth,
     padding: 10,
     maxHeight: 280,
   },
@@ -574,6 +574,6 @@ const styles = StyleSheet.create({
     gap: 6,
     minHeight: 36,
     paddingHorizontal: 12,
-    borderRadius: GhostexRadii.row,
+    borderRadius: CaptainRadii.row,
   },
 });

@@ -4,11 +4,11 @@
  * identified by its scope and its commandId everywhere, the last-run mark included.
  */
 
-import type { GhostexQuickAction, QuickActionScope } from '../contract/mobileSummary';
+import type { CaptainQuickAction, QuickActionScope } from '../contract/mobileSummary';
 import { ActionCopy } from '../copy';
 
 /** One action of the list together with the list it comes from. */
-export type QuickActionEntry = { scope: QuickActionScope; action: GhostexQuickAction };
+export type QuickActionEntry = { scope: QuickActionScope; action: CaptainQuickAction };
 
 /** An action's identity, as the last-run mark stores it. */
 export type QuickActionRef = { scope: QuickActionScope; commandId: string };
@@ -19,7 +19,7 @@ export type QuickActionListRow =
   | { kind: 'action'; key: string; entry: QuickActionEntry; selected: boolean };
 
 /** The name an action row shows; the computer always sends one, the fallback names its type. */
-export function quickActionDisplayName(action: GhostexQuickAction): string {
+export function quickActionDisplayName(action: CaptainQuickAction): string {
   if (action.name !== undefined && action.name.length > 0) {
     return action.name;
   }
@@ -28,8 +28,8 @@ export function quickActionDisplayName(action: GhostexQuickAction): string {
 
 /** The Actions… list in list order: the project's actions, then the Global Actions passed in from the summary. */
 export function quickActionEntries(
-  projectActions: readonly GhostexQuickAction[],
-  globalActions: readonly GhostexQuickAction[],
+  projectActions: readonly CaptainQuickAction[],
+  globalActions: readonly CaptainQuickAction[],
 ): QuickActionEntry[] {
   return [
     ...projectActions.map((action) => ({ scope: 'project' as const, action })),

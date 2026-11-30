@@ -16,7 +16,7 @@ import BottomSheet from '../components/common/BottomSheet';
 import { ChevronLeftGlyph } from '../components/sessions/icons';
 import { agentIconTint, resolveAgentIconId } from '../contract/mobileSummary';
 import { AutomationsCopy } from '../copy';
-import { GhostexRadii, GhostexStrokeWidth, colorWithOpacity } from '../theme/palette';
+import { CaptainRadii, CaptainStrokeWidth, colorWithOpacity } from '../theme/palette';
 import { useAppearance, type Appearance } from '../theme/useAppearance';
 import {
   automationProjectId,
@@ -545,7 +545,7 @@ const createStyles = (appearance: Appearance) =>
       gap: 6,
       paddingHorizontal: 14,
       height: 36,
-      borderRadius: GhostexRadii.control,
+      borderRadius: CaptainRadii.control,
       backgroundColor: appearance.primaryFill,
     },
     primaryPressed: {
@@ -562,7 +562,7 @@ const createStyles = (appearance: Appearance) =>
       gap: 6,
       paddingHorizontal: 14,
       height: 36,
-      borderRadius: GhostexRadii.control,
+      borderRadius: CaptainRadii.control,
       backgroundColor: appearance.neutralFill,
     },
     neutralPressed: {
@@ -599,9 +599,9 @@ const createStyles = (appearance: Appearance) =>
     },
     card: {
       padding: 12,
-      borderRadius: GhostexRadii.section,
+      borderRadius: CaptainRadii.section,
       backgroundColor: appearance.card,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
     },
     promptBody: {
@@ -610,9 +610,9 @@ const createStyles = (appearance: Appearance) =>
       lineHeight: 20,
     },
     groupCard: {
-      borderRadius: GhostexRadii.section,
+      borderRadius: CaptainRadii.section,
       backgroundColor: appearance.card,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
       overflow: 'hidden',
     },

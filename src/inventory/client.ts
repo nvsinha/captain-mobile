@@ -3,15 +3,15 @@ import { WSL_PROBE_FAILED_CODE, execRemoteCommand } from '../remote/commands';
 import { ensureConnected } from '../remote/connection';
 export { ensureConnected } from '../remote/connection';
 /**
- * Inventory client: runs `ghostex sessions --json --mobile-summary` over the
+ * Inventory client: runs `captain sessions --json --mobile-summary` over the
  * native SSH transport and maps failures to the human copy from
  * docs/specs/sessions-drawer.md §5 (matchers mirrored from the Android
- * reference implementation GhostexSessionInventoryClient).
+ * reference implementation CaptainSessionInventoryClient).
  */
 
-import { sessionsListCommand } from '../commands/ghostexCli';
+import { sessionsListCommand } from '../commands/captainCli';
 import { parseAgentNotInstalled } from '../agents/missingAgent';
-import { parseMobileSummary, scanJsonObjects, type GhostexMobileSummary } from '../contract/mobileSummary';
+import { parseMobileSummary, scanJsonObjects, type CaptainMobileSummary } from '../contract/mobileSummary';
 import { logAppEvent } from '../app/appLog';
 import { FailureCopy } from '../copy';
 import { readablePowerShellError } from '../remote/powershell';
@@ -21,7 +21,7 @@ import { pushedList, pushedListFresh } from './summaryStream';
 export const INVENTORY_EXEC_TIMEOUT_MS = 20000;
 
 export type InventoryFetchResult = {
-  summary: GhostexMobileSummary;
+  summary: CaptainMobileSummary;
   /** Raw JSON text of the matched summary object; used for change-skip. */
   fingerprint: string;
 };
@@ -56,9 +56,9 @@ export async function fetchInventory(
 }
 
 /** Each computer's last pushed list parsed, so an unchanged list is not parsed again on every poll tick. */
-const pushedParses = new Map<string, { text: string; summary: GhostexMobileSummary }>();
+const pushedParses = new Map<string, { text: string; summary: CaptainMobileSummary }>();
 
-function parsePushedList(machineId: string, text: string): GhostexMobileSummary | null {
+function parsePushedList(machineId: string, text: string): CaptainMobileSummary | null {
   const cached = pushedParses.get(machineId);
   if (cached?.text === text) return cached.summary;
   const summary = parseMobileSummary(text);
@@ -113,11 +113,11 @@ function extractCliError(output: string): string | null {
 }
 
 /**
- * True when the failure text means "this machine's Ghostex predates the feature
+ * True when the failure text means "this machine's Captain predates the feature
  * being used". A CLI that does not know a verb answers `Unknown command: <verb>`
  * followed by its entire usage dump, and a daemon that does not know an endpoint
  * answers `No gxserver endpoint for <METHOD> <path>`. Neither text belongs in a
- * phone banner: the actionable part is "update Ghostex on the machine".
+ * phone banner: the actionable part is "update Captain on the machine".
  */
 export function isOutdatedMachineFailure(text: string | null | undefined): boolean {
   const lower = (text ?? '').toLowerCase();
@@ -128,7 +128,7 @@ export function isOutdatedMachineFailure(text: string | null | undefined): boole
  * Expo wraps every native throw in its own exception chain before it reaches JS:
  * `FunctionCallException: Calling the 'connect' function has failed (at
  * ExpoModulesCore/ConcurrentFunctionDefinition.swift:88)\n→ Caused by:
- * GhostexException: <the real message>`. Both platforms build that chain with the
+ * CaptainException: <the real message>`. Both platforms build that chain with the
  * exact same fixed separator (`Exception.swift` on iOS, `CodedException.kt` on
  * Android), so the innermost cause is recoverable by splitting on it. Everything
  * above the last separator is bridge plumbing that no user can act on, and it eats
@@ -157,9 +157,9 @@ export type FailureReasonCode =
   | 'sshRefused'
   | 'authFailed'
   | 'hostKeyChanged'
-  | 'ghostexMissing'
-  /** SSH worked and the CLI ran, but the computer's Ghostex service did not answer it. */
-  | 'ghostexNotAnswering'
+  | 'captainMissing'
+  /** SSH worked and the CLI ran, but the computer's Captain service did not answer it. */
+  | 'captainNotAnswering'
   /** The connection works but the computer refused a new channel, or the phone's own slots were full (`E_BUSY`). */
   | 'channelsBusy'
   | 'unknown';
@@ -173,7 +173,7 @@ export type FailureSummary = {
 };
 
 /**
- * Contract error codes (GhostexErrors.kt / GhostexErrors.swift) a rejected
+ * Contract error codes (CaptainErrors.kt / CaptainErrors.swift) a rejected
  * native call carries as `error.code`; the primary reason signal.
  */
 const NATIVE_CODE_REASONS: Readonly<Record<string, FailureReasonCode>> = {
@@ -271,18 +271,18 @@ function classifyFailure(error: unknown, hasPassword: boolean): Pick<FailureSumm
       reasonCode: 'authFailed',
     };
   }
-  // The CLI's own words when the computer's Ghostex service is not running or still starting
-  // (`connection_error_for_target` in server/src/ghostex_cli/rpc.rs). Checked before the SSH
-  // matchers: the computer was reached, only Ghostex on it was not.
+  // The CLI's own words when the computer's Captain service is not running or still starting
+  // (`connection_error_for_target` in server/src/captain_cli/rpc.rs). Checked before the SSH
+  // matchers: the computer was reached, only Captain on it was not.
   if (lowerText.includes('could not connect to local gxserver')) {
     // The sessions list swaps in its own line for this code (store.ts).
-    return { message: FailureCopy.ghostexNotRunning, reasonCode: 'ghostexNotAnswering' };
+    return { message: FailureCopy.captainNotRunning, reasonCode: 'captainNotAnswering' };
   }
   // CDXC:Notices 2026-11-29 DECISION: User (via Arch PM, gxserver PR #854): a busy database on the
   // computer shows only the plain sentence, raw output only behind Details. Computers with #854 send
-  // "Ghostex was busy and couldn't finish that." followed by the raw cause in brackets; older ones
+  // "Captain was busy and couldn't finish that." followed by the raw cause in brackets; older ones
   // send the raw "database is locked". Both read as busy, not as the computer refusing.
-  if (text.includes("Ghostex was busy and couldn't finish that") || DATABASE_BUSY_TEXT.test(text)) {
+  if (text.includes("Captain was busy and couldn't finish that") || DATABASE_BUSY_TEXT.test(text)) {
     return { message: FailureCopy.computerBusy, reasonCode: reason('unknown') };
   }
   if (nativeCode === 'sshRefused' || text.includes('Connection refused')) {
@@ -291,25 +291,25 @@ function classifyFailure(error: unknown, hasPassword: boolean): Pick<FailureSumm
   // CLI-side failures come as plain text (no native code) and can embed a usage
   // dump, so they are recognised before any substring match on the transport words.
   if (
-    lowerText.includes('ghostex: command not found') ||
-    lowerText.includes('command not found: ghostex') ||
-    lowerText.includes('ghostex not found') ||
-    lowerText.includes('ghostex cli not found')
+    lowerText.includes('captain: command not found') ||
+    lowerText.includes('command not found: captain') ||
+    lowerText.includes('captain not found') ||
+    lowerText.includes('captain cli not found')
   ) {
-    return { message: FailureCopy.noCli, reasonCode: 'ghostexMissing' };
+    return { message: FailureCopy.noCli, reasonCode: 'captainMissing' };
   }
   if (lowerText.includes('unknown command: android-check')) {
-    return { message: FailureCopy.oldCli, reasonCode: 'ghostexMissing' };
+    return { message: FailureCopy.oldCli, reasonCode: 'captainMissing' };
   }
   if (isOutdatedMachineFailure(text)) {
-    return { message: FailureCopy.outdatedForFeature, reasonCode: 'ghostexMissing' };
+    return { message: FailureCopy.outdatedForFeature, reasonCode: 'captainMissing' };
   }
   if (nativeCode === 'timeout' || TIMED_OUT_TEXT.test(text)) {
     return { message: FailureCopy.timedOut, reasonCode: 'timeout' };
   }
   // CDXC:RemoteMachines 2026-11-09 WHY: Discord (Jakey, iPhone over Tailscale): "Unrecognised computer
-  // failure: Socket error: Exec read failed: -43" showed as "Ghostex on the computer couldn't do that", which
-  // blamed Ghostex for a connection that had dropped. It reads as a dropped connection and counts as one, so
+  // failure: Socket error: Exec read failed: -43" showed as "Captain on the computer couldn't do that", which
+  // blamed Captain for a connection that had dropped. It reads as a dropped connection and counts as one, so
   // the automatic reconnect replaces it (autoReconnect.ts `CONNECTION_FAILURES`).
   // A channel that failed because its connection ended under it ("E_CHANNEL_FAILED: Disconnected", issue #632).
   if (SOCKET_DROPPED_TEXT.test(text) || (code === 'E_CHANNEL_FAILED' && /\bdisconnected\b/iu.test(text))) {

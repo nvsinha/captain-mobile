@@ -1,6 +1,6 @@
 /**
  * The app's share sheet for Share…: the app's own native module shows the iOS share sheet with the
- * copy's file address (`GhostexNative.shareFile`) and answers once the share is over, however it ended (a cancelled
+ * copy's file address (`CaptainNative.shareFile`) and answers once the share is over, however it ended (a cancelled
  * sheet answers quietly; a share that failed, could not open or was interrupted answers with an error code, told to
  * the person by category); each share's copy sits in a
  * folder of its own in the app's cache, the temporary storage iOS may also clear. No new dependency. React Native's
@@ -12,7 +12,7 @@
 import { Directory, File, Paths } from 'expo-file-system';
 import { Platform } from 'react-native';
 
-import { GhostexNative } from '../../modules/ghostex-native/src';
+import { CaptainNative } from '../../modules/captain-native/src';
 import { DocsCopy } from '../copy';
 import type { ShareSheet } from './share';
 
@@ -56,9 +56,9 @@ export const appShareSheet: ShareSheet = {
     }
   },
   async open(uri) {
-    // Settles once the share is over (GhostexShareSheetEnd), shared or cancelled, never while the sheet is on screen.
+    // Settles once the share is over (CaptainShareSheetEnd), shared or cancelled, never while the sheet is on screen.
     try {
-      await GhostexNative.shareFile(uri);
+      await CaptainNative.shareFile(uri);
     } catch (failure) {
       throw new Error(shareSheetFailure(failure));
     }

@@ -1,6 +1,6 @@
 /**
  * "2 held notes went in with this message" under a message you sent, which opens onto each note:
- * who sent it and its words. They are the messages other sessions sent with `ghostex agents send
+ * who sent it and its words. They are the messages other sessions sent with `captain agents send
  * --with-next`, which Claude Code got inside this message (gx-chat-core `heldNotes`, CDXC:SessionChat
  * 2026-11-20 in packages/gx-chat-core/src/session/appended_notes.rs). The desktop draws the same line
  * (`transcript.rs` `held_notes_line`).

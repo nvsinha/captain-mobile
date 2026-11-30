@@ -107,20 +107,20 @@ export function readyFocus(frame: Record<string, unknown>): ReadyFocus {
 
 /**
  * A call that asked for a focus and got a `ready` without the `focus` key is talking to an older
- * gxserver: the phone hangs up and says to update Ghostex on that computer.
+ * gxserver: the phone hangs up and says to update Captain on that computer.
  */
 export function readyFromOlderServer(askedForFocus: boolean, frame: Record<string, unknown>): boolean {
   return askedForFocus && readyFocus(frame).kind === 'missing';
 }
 
-/** The line for a computer whose Ghostex has no focused calls (the same words on every client). */
+/** The line for a computer whose Captain has no focused calls (the same words on every client). */
 export function outdatedFocusMessage(computer: string): string {
-  return `Update Ghostex on ${computer} to have a voice call about one session.`;
+  return `Update Captain on ${computer} to have a voice call about one session.`;
 }
 
-/** The line for a computer whose Ghostex can't call a GBot. */
+/** The line for a computer whose Captain can't call a GBot. */
 export function outdatedGbotCallMessage(computer: string): string {
-  return `Update Ghostex on ${computer} to call a GBot.`;
+  return `Update Captain on ${computer} to call a GBot.`;
 }
 
 /** The two sessions are the same one. */

@@ -13,7 +13,7 @@
  * User: the phone gets the desktop's new shape: "Handoff to an agent" and "Handoff to MD", the default destination one quiet row with Change… opening the computer and project choices, the button reading "Handoff to <agent>" here and "Handoff to <project>" (plus "on <computer>") elsewhere, Include closed with everything off, and the same memory. Desktop's "Clone it there…" is left out: Add Project is several screens on the phone and has no way back to this sheet, so the sheet says what the computer lacks and the user adds the project first.
  *
  * CDXC:TranscriptExport 2026-11-03 DECISION:
- * User (Q1150 to Q1159): Include also holds History, as on desktop: a "Whole conversation" switch and, while it is off, a full-width slider row (label and value on one line, the slider under it) over the last 1 to 100 turns, starting on 20 and remembered. Under it the computer's count: "10 of 120 turns · about 9k tokens (the whole is 87k)". The count is `ghostex count-transcript-turns`; a computer from before History has no such verb and its export would ignore `--last-turns`, so History stays hidden there and the export asks for no cut.
+ * User (Q1150 to Q1159): Include also holds History, as on desktop: a "Whole conversation" switch and, while it is off, a full-width slider row (label and value on one line, the slider under it) over the last 1 to 100 turns, starting on 20 and remembered. Under it the computer's count: "10 of 120 turns · about 9k tokens (the whole is 87k)". The count is `captain count-transcript-turns`; a computer from before History has no such verb and its export would ignore `--last-turns`, so History stays hidden there and the export asks for no cut.
  */
 
 import * as Clipboard from 'expo-clipboard';
@@ -32,7 +32,7 @@ import {
 import { AGENT_ICONS } from '../../../assets/agentIcons.generated';
 import { reportMissingAgentError } from '../../../agents/missingAgent';
 import { SwitchRow } from '../../../components/common/SwitchRow';
-import type { GhostexAgentLauncher } from '../../../contract/mobileSummary';
+import type { CaptainAgentLauncher } from '../../../contract/mobileSummary';
 import { resolveAgentArtId } from '../../../contract/mobileSummary';
 import {
   HANDOFF_HISTORY_STOPS,
@@ -78,7 +78,7 @@ import { themedStyles, useTranscriptTheme } from '../transcript/theme';
 import { Sheet } from './Sheet';
 
 const TITLE = 'Handoff / Export';
-const DESCRIPTION = 'Ghostex writes this conversation to a Markdown file. Pick what to do with it and what to include.';
+const DESCRIPTION = 'Captain writes this conversation to a Markdown file. Pick what to do with it and what to include.';
 const HANDOFF_CARD_TITLE = 'Handoff to an agent';
 const HANDOFF_CARD_DESCRIPTION = 'Start a new conversation with the handover attached.';
 const DESTINATION = 'Destination';
@@ -96,7 +96,7 @@ const EXPORT_CARD_TITLE = 'Handoff to MD';
 const EXPORT_CARD_DESCRIPTION = 'Save the conversation as a file and copy its path.';
 const CONTINUE_WITH = 'Continue with';
 const SELECT_AGENT_PLACEHOLDER = 'Select agent';
-const EXPORT_HINT = 'The file is saved in the Ghostex exports folder.';
+const EXPORT_HINT = 'The file is saved in the Captain exports folder.';
 const INCLUDE = 'Include';
 const INCLUDE_NOTHING = 'Messages only';
 const INCLUDE_ROWS: readonly { key: keyof HandoffInclude; label: string; description: string }[] = [
@@ -273,7 +273,7 @@ export function HandoffSheet({
   // The agents of the computer the session starts on: another computer has its own.
   const offeredAgents = elsewhere && computer !== null && !computer.isSource ? machineAgents(computer.machineId) : agents;
   const ownAgentId = sessionRecord(machine.id, sessionId)?.agent.trim() ?? '';
-  const agent: GhostexAgentLauncher | null =
+  const agent: CaptainAgentLauncher | null =
     offeredAgents.find((candidate) => candidate.agentId === selected) ??
     offeredAgents.find((candidate) => candidate.agentId === ownAgentId) ??
     offeredAgents[0] ??
@@ -812,11 +812,11 @@ function OptionRow({
   );
 }
 
-function agentName(agent: GhostexAgentLauncher): string {
+function agentName(agent: CaptainAgentLauncher): string {
   return agent.name !== undefined && agent.name.length > 0 ? agent.name : agent.agentId;
 }
 
-function AgentMark({ agent }: { agent: GhostexAgentLauncher }) {
+function AgentMark({ agent }: { agent: CaptainAgentLauncher }) {
   const P = useTranscriptTheme();
   const Icon = AGENT_ICONS[resolveAgentArtId(agent.icon, agentName(agent))];
   return Icon !== undefined ? <Icon size={16} color={P.foreground} /> : null;

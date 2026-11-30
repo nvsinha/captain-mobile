@@ -21,7 +21,7 @@
  * the phone cannot do are left out.
  *
  * CDXC:SessionChat 2026-11-18 DECISION:
- * User, of the pill reading "Ghostex · This computer | main": "no need to mention the name of the
+ * User, of the pill reading "Captain · This computer | main": "no need to mention the name of the
  * machine here. instead just show the icon of the machine that i set instead of the pc icon shown
  * there on the left". The pill no longer names the computer (its sheet still does); its icon is the
  * computer's own, as the computer tabs draw it (`machines/computerIcons.ts`), and today's plain icon

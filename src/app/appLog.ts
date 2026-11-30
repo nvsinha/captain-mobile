@@ -174,7 +174,7 @@ export function logEntryScrubbedText(entry: AppLogEntry): string {
   return logEntryText(entry, storedText.get(entry) ?? entry.message);
 }
 
-/** " (Ghostex 11.6.0 (110600), update …)" after an `App: started` line, else nothing. */
+/** " (Captain 11.6.0 (110600), update …)" after an `App: started` line, else nothing. */
 export function logEntryBuild(entry: AppLogEntry): string {
   return entry.build === undefined ? '' : ` (${entry.build})`;
 }

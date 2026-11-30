@@ -337,7 +337,7 @@ function Star() {
  * wraps and is never clipped.
  *
  * CDXC:Coordinators 2026-11-11 WHY:
- * User, of a docked ask on Ghostex 11.4.0 for Android whose first answer ("Release 11.4.1 once the
+ * User, of a docked ask on Captain 11.4.0 for Android whose first answer ("Release 11.4.1 once the
  * running fixes land") lost its second line to the 28-point button: "Bug with the q choices in work
  * items text cut off ... if we make choices show as dropdown like in desktop would be fixed".
  */
@@ -1057,7 +1057,7 @@ export function workMenuRows(
   // "when i hover on this i dont see the button i can click to put it in terminal pls fix". The
   // desktop shows Paste in terminal beside the chip on hover (`dock_command_chip`); the phone has no
   // hover, so it sits here beside Copy command, the transcript's own Paste in terminal: typed into a
-  // terminal on the computer with Enter left to the user, never run (`ghostex run-in-terminal
+  // terminal on the computer with Enter left to the user, never run (`captain run-in-terminal
   // --paste`). One line only, as Paste takes; a `! ` before it is for the agent.
   const pasted = command.startsWith('!') && command.slice(1).trim().length > 0 ? command.slice(1).trim() : command;
   if (pasted.length > 0 && !/[\u0000-\u001f\u007f]/.test(pasted)) {

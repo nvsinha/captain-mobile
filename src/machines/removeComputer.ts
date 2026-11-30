@@ -4,7 +4,7 @@
  * waits; an unreachable computer is removed anyway), the connection closes, then the record and its saved keys are deleted.
  */
 
-import { GhostexNative } from '../../modules/ghostex-native/src';
+import { CaptainNative } from '../../modules/captain-native/src';
 import { markManualDisconnect } from '../app/autoReconnect';
 import { useInventoryStore } from '../inventory/store';
 import { clearLiveActivityBeforeRemoval } from '../notifications/liveActivityPushStore';
@@ -26,7 +26,7 @@ export async function removeComputerFromPhone(machineId: string): Promise<void> 
     await clearLiveActivityBeforeRemoval(machineId);
     try {
       markManualDisconnect(machineId);
-      await GhostexNative.disconnect(machineId);
+      await CaptainNative.disconnect(machineId);
     } catch {
       // Not connected is fine.
     }

@@ -1,13 +1,13 @@
 /**
  * Mobile analytics hello (`client.connected`).
  *
- * Every Ghostex analytics event is sent by the gxserver on the user's machine,
+ * Every Captain analytics event is sent by the gxserver on the user's machine,
  * never by this app; see ANALYTICS.md in the main repo. This module reports
  * one `client.connected` per machine per hour carrying only `client: "mobile"`,
  * `client_os: "android" | "ios"`, `client_os_version`, and `client_app_version`.
  *
  * Delivery uses the warm HTTP forward (`POST /api/recordClientEvent`) when
- * available and falls back to `ghostex client-hello` over SSH on older or
+ * available and falls back to `captain client-hello` over SSH on older or
  * forwarding-disabled servers. Transient failures back off briefly instead of
  * silencing the whole hour, so the real OS ping recovers quickly after a
  * connect burst or channel refusal.
@@ -16,7 +16,7 @@
 import { Platform } from 'react-native';
 
 import { isCloudBoxMachineId } from '../cloudBoxes/types';
-import { clientHelloCommand, type ClientHelloPlatform } from '../commands/ghostexCli';
+import { clientHelloCommand, type ClientHelloPlatform } from '../commands/captainCli';
 import { isDemoMachine } from '../demo/identity';
 import type { MachineConnectionTarget } from '../machines/credentials';
 import { runningAppVersion } from '../updates/overTheAir';

@@ -41,8 +41,8 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { GhostexNative, type BarLayout } from '../../../../modules/ghostex-native/src';
-import type { FoldDivision, WindowRect } from '../../../../modules/ghostex-native/src/GhostexNative.types';
+import { CaptainNative, type BarLayout } from '../../../../modules/captain-native/src';
+import type { FoldDivision, WindowRect } from '../../../../modules/captain-native/src/CaptainNative.types';
 import { logAppEvent } from '../../../app/appLog';
 
 import { useAppearance, type Appearance } from '../../../theme/useAppearance';
@@ -351,7 +351,7 @@ export function railMenuItems(entries: readonly RailEntry[], close: () => void):
  * reports.
  */
 export function canObserveBarLayout(): boolean {
-  return Platform.OS === 'ios' && !Platform.isPad && typeof GhostexNative.observeBarLayout === 'function';
+  return Platform.OS === 'ios' && !Platform.isPad && typeof CaptainNative.observeBarLayout === 'function';
 }
 
 /**
@@ -417,11 +417,11 @@ export default function VerticalBarArea({ children }: { children: ReactNode }) {
     };
     // A change reported before the first answer arrives is newer than that answer.
     let reported = false;
-    const subscription = GhostexNative.addListener('onBarLayoutChange', (next) => {
+    const subscription = CaptainNative.addListener('onBarLayoutChange', (next) => {
       reported = true;
       report(next);
     });
-    const observing = GhostexNative.observeBarLayout(RAIL_BUTTON_SIZE, TOP_BAR_EXTENT);
+    const observing = CaptainNative.observeBarLayout(RAIL_BUTTON_SIZE, TOP_BAR_EXTENT);
     const logFailure = (step: string) => (error: unknown) =>
       logAppEvent(`System bar layout ${step} failed: ${error instanceof Error ? error.message : String(error)}`);
     observing
@@ -439,7 +439,7 @@ export default function VerticalBarArea({ children }: { children: ReactNode }) {
       subscription.remove();
       // Also when unmounted before the observation started: it is stopped once it has its id, and a
       // newer observation (a remount) keeps running.
-      observing.then(({ id }) => GhostexNative.stopObservingBarLayout(id)).catch(logFailure('stop'));
+      observing.then(({ id }) => CaptainNative.stopObservingBarLayout(id)).catch(logFailure('stop'));
     };
   }, [recordLayout]);
 

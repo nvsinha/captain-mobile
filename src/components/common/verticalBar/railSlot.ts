@@ -7,7 +7,7 @@
 
 import { createContext, useContext, useId, useLayoutEffect, type ReactElement } from 'react';
 
-import type { WindowRect } from '../../../../modules/ghostex-native/src/GhostexNative.types';
+import type { WindowRect } from '../../../../modules/captain-native/src/CaptainNative.types';
 import type { RailMoreMenu } from './layout';
 
 /**

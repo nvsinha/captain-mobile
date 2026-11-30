@@ -25,7 +25,7 @@ const tailscale = CantReachCopy.tailscale;
 
 export const EASY_CONNECT_CHECKLIST: readonly ChecklistStep[] = [
   { id: 'awake', title: easyConnect.awake.title, detail: easyConnect.awake.detail },
-  { id: 'ghostexOpen', title: easyConnect.ghostexOpen.title, detail: easyConnect.ghostexOpen.detail },
+  { id: 'captainOpen', title: easyConnect.captainOpen.title, detail: easyConnect.captainOpen.detail },
   { id: 'easyConnectOn', title: easyConnect.easyConnectOn.title, detail: easyConnect.easyConnectOn.detail },
   {
     id: 'unpaired',

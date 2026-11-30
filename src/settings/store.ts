@@ -15,7 +15,7 @@ import type { AttentionAlertsFor } from '../notifications/attentionAlerts';
 import { Platform } from 'react-native';
 import { create } from 'zustand';
 
-import type { CursorStyle } from '../../modules/ghostex-native/src/GhostexNative.types';
+import type { CursorStyle } from '../../modules/captain-native/src/CaptainNative.types';
 import {
   DEFAULT_NOTIFICATION_SETTINGS,
   sanitizeNotificationSettings,
@@ -85,7 +85,7 @@ export type SessionsListLayout = 'unified' | 'project';
 /** How the Sessions list draws its sessions where it offers the choice (the unfolded iPhone Duo): rows or tiles. */
 export type SessionListView = 'list' | 'tiles';
 
-export type GhostexSettings = ThemeColourSettings & {
+export type CaptainSettings = ThemeColourSettings & {
   // Terminal behavior (legacy Android row order).
   autoScroll: boolean;
   /** The Befehlspad's toggle in terminals (the key bar's switch before the pad replaced the bar; same meaning). */
@@ -126,7 +126,7 @@ export type GhostexSettings = ThemeColourSettings & {
    */
   hideProjectNames: boolean;
   /**
-   * While the phone is locked, one computer keeps the Live Activity current through Ghostex's push relay
+   * While the phone is locked, one computer keeps the Live Activity current through Captain's push relay
    * (`notifications/liveActivityPush.ts`). Off, the Live Activity updates only while the app runs, as before.
    * iOS only.
    *
@@ -176,7 +176,7 @@ export type GhostexSettings = ThemeColourSettings & {
   showHeaderArtworkBackdrop: boolean;
   /**
    * Marker, always true once saved by a build whose default theme is Polar Night / Everforest Light
-   * (Ghostex 5ce4a5f7d). Lets an upgrade recognise a saved `settings.v1` where the user never changed
+   * (Captain 5ce4a5f7d). Lets an upgrade recognise a saved `settings.v1` where the user never changed
    * any theme setting from the earlier Graphite/System defaults without touching customised themes.
    */
   polarDefaultThemeApplied: boolean;
@@ -370,7 +370,7 @@ export function defaultFontSize(): number {
   return Platform.OS === 'ios' ? 10 : 13;
 }
 
-export function defaultSettings(): GhostexSettings {
+export function defaultSettings(): CaptainSettings {
   return {
     autoScroll: true,
     extraKeysToolbarVisible: true,
@@ -402,7 +402,7 @@ export function defaultSettings(): GhostexSettings {
     sidebarBackgroundTint: DEFAULT_THEME_TINT,
     // The desktop's built-in default theme (packages/settings-catalog/src/data/defaults.rs at 5ce4a5f7d):
     // Dark mode with Polar Night colours & artwork, Everforest Light colours & Gruvbox Material Light artwork
-    // in light mode, Ghostex Nord / Ghostex Everforest Light terminal palettes and Follow theme terminal background.
+    // in light mode, Captain Nord / Captain Everforest Light terminal palettes and Follow theme terminal background.
     sidebarTheme: 'dark-2',
     darkThemePreset: 'custom',
     lightThemePreset: 'custom',
@@ -602,8 +602,8 @@ function themeSettingsFromRecord(
   record: Record<string, unknown>,
   legacyTint: string,
   legacyContrast: number,
-  defaults: GhostexSettings,
-): Pick<GhostexSettings, ColourModelKey> {
+  defaults: CaptainSettings,
+): Pick<CaptainSettings, ColourModelKey> {
   if (isUntouchedPrePolarTheme(record, legacyTint, legacyContrast)) {
     return {
       sidebarTheme: defaults.sidebarTheme,
@@ -681,7 +681,7 @@ function themeSettingsFromRecord(
       };
     }
   }
-  const colours: Pick<GhostexSettings, ColourModelKey> = {
+  const colours: Pick<CaptainSettings, ColourModelKey> = {
     sidebarTheme: oneOf('sidebarTheme', SIDEBAR_THEME_OPTIONS) ?? 'dark-2',
     darkThemePreset: resolvedDarkPreset,
     lightThemePreset: resolvedLightPreset,
@@ -715,11 +715,11 @@ function themeSettingsFromRecord(
   return record.themePresetsRemoved === true ? colours : { ...colours, ...removedThemePresetReset(colours, defaults) };
 }
 
-function sanitizeSettings(value: unknown): GhostexSettings {
+function sanitizeSettings(value: unknown): CaptainSettings {
   const defaults = defaultSettings();
   if (typeof value !== 'object' || value === null) return defaults;
   const record = value as Record<string, unknown>;
-  const bool = (key: keyof GhostexSettings, fallback: boolean): boolean =>
+  const bool = (key: keyof CaptainSettings, fallback: boolean): boolean =>
     typeof record[key] === 'boolean' ? (record[key] as boolean) : fallback;
   const fontSize =
     typeof record.fontSize === 'number' && Number.isFinite(record.fontSize)
@@ -876,16 +876,16 @@ function sanitizeSettings(value: unknown): GhostexSettings {
 
 type SettingsState = {
   hydrated: boolean;
-  settings: GhostexSettings;
+  settings: CaptainSettings;
   /**
    * Keeping crash reports on the phone. Not part of `settings` (settings.v1): the phone's native crash reporter holds it,
    * since it writes before JavaScript runs. `null` where the installed app cannot turn it off (see `keepingCrashReports`).
    */
   crashReportsKept: boolean | null;
   hydrate: () => Promise<void>;
-  setSetting: <K extends keyof GhostexSettings>(key: K, value: GhostexSettings[K]) => void;
+  setSetting: <K extends keyof CaptainSettings>(key: K, value: CaptainSettings[K]) => void;
   /** Several settings in one change: one publish and one save (a theme look, a Colourfulness position). */
-  patchSettings: (patch: Partial<GhostexSettings>) => void;
+  patchSettings: (patch: Partial<CaptainSettings>) => void;
   /** Turns keeping crash reports on or off; off deletes the stored reports. Throws when that did not fully happen. */
   setCrashReportsKept: (keep: boolean) => Promise<void>;
 };
@@ -919,7 +919,7 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
         await AsyncStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(settings));
       } catch {
         // The change holds for this run only; the log says so instead of losing it silently.
-        logAppEvent('Settings: a change was not saved; it holds until Ghostex closes');
+        logAppEvent('Settings: a change was not saved; it holds until Captain closes');
       }
     })();
   },

@@ -39,7 +39,7 @@ import { machineDisplayLabel, machineName, useMachinesStore } from '../machines/
 import type { RootStackParamList } from '../navigation/types';
 import type { PaneBarInset } from '../panes/geometry';
 import { machineTargetFor } from '../screens/terminal-screen/session-lookups';
-import { GhostexRadii } from '../theme/palette';
+import { CaptainRadii } from '../theme/palette';
 
 import { readAccountUsage, readAccountUsageNow, setSignInIgnored } from './client';
 import {
@@ -401,13 +401,13 @@ const createStyles = (appearance: Appearance) =>
     dim: { opacity: 0.45 },
     alert: {
       padding: 12,
-      borderRadius: GhostexRadii.card,
+      borderRadius: CaptainRadii.card,
       borderWidth: StyleSheet.hairlineWidth,
       borderColor: appearance.border,
     },
     pending: { alignItems: 'center', paddingVertical: 16 },
     paragraph: { color: appearance.muted, fontSize: 13, lineHeight: 18 },
-    account: { gap: 10, padding: 12, borderRadius: GhostexRadii.section, backgroundColor: appearance.card },
+    account: { gap: 10, padding: 12, borderRadius: CaptainRadii.section, backgroundColor: appearance.card },
     nameLine: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 20 },
     icon: { width: 16, height: 16 },
     name: { color: appearance.foreground, fontSize: 14, fontWeight: '600', flexShrink: 1 },
@@ -418,14 +418,14 @@ const createStyles = (appearance: Appearance) =>
       gap: 10,
       paddingVertical: 8,
       paddingHorizontal: 10,
-      borderRadius: GhostexRadii.control,
+      borderRadius: CaptainRadii.control,
       borderWidth: StyleSheet.hairlineWidth,
     },
     signInText: { flex: 1, minWidth: 0, fontSize: 13, fontWeight: '600' },
     signInButton: {
       paddingHorizontal: 12,
       paddingVertical: 6,
-      borderRadius: GhostexRadii.control,
+      borderRadius: CaptainRadii.control,
       backgroundColor: appearance.neutralFill,
     },
     signInLabel: { color: appearance.foreground, fontSize: 13, fontWeight: '600' },
@@ -439,7 +439,7 @@ const createStyles = (appearance: Appearance) =>
       alignSelf: 'flex-start',
       paddingHorizontal: 12,
       paddingVertical: 8,
-      borderRadius: GhostexRadii.control,
+      borderRadius: CaptainRadii.control,
       backgroundColor: appearance.neutralFill,
     },
     manageLabel: { color: appearance.foreground, fontSize: 13, fontWeight: '600' },

@@ -11,7 +11,7 @@ import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { lazy, Suspense, useEffect, type ReactNode } from 'react';
 
 import { reportMobilePaneView } from '../analytics/clientView';
-import type { GhostexSession } from '../contract/mobileSummary';
+import type { CaptainSession } from '../contract/mobileSummary';
 import type { RootStackParamList } from '../navigation/types';
 import type { OpenSessionTarget } from '../notifications/AttentionList';
 import { ChangesView } from '../screens/ChangesScreen';
@@ -46,16 +46,16 @@ export type PaneContentViewProps = {
   /** The session on screen has a project with a folder: the chooser offers Files and Git Changes. */
   projectOffered: boolean;
   /** A session picked in the chooser or the agents pane, on `machineId`. */
-  onPickSession: (session: GhostexSession) => void;
+  onPickSession: (session: CaptainSession) => void;
   onPickType: (type: Exclude<SettablePaneType, 'session'>) => void;
   /** The chooser's Close row: as its pane's close button. */
   onCloseChooser: () => void;
   /** The chooser's new terminal in the project of the session beside it (`beside`), opened in the chooser's pane. */
-  onNewTerminal: (beside: GhostexSession) => void;
+  onNewTerminal: (beside: CaptainSession) => void;
   /** A row opened in the attention list pane. */
   onOpenAttention: (target: OpenSessionTarget) => void;
   /**
-   * Opens a file from a files pane in the full-screen viewer (a Ghostex page in the Web preview), and the chooser's
+   * Opens a file from a files pane in the full-screen viewer (a Captain page in the Web preview), and the chooser's
    * Add Project flow.
    */
   navigation: Pick<NativeStackNavigationProp<RootStackParamList>, 'push' | 'navigate'>;

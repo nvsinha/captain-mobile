@@ -11,7 +11,7 @@
 
 import { AppState } from 'react-native';
 
-import { GhostexNative } from '../../modules/ghostex-native/src';
+import { CaptainNative } from '../../modules/captain-native/src';
 import { logAppEvent } from '../app/appLog';
 import { formatDuration, whereTheAppIs } from '../app/foregroundClock';
 import type { MachineConnectionTarget } from '../machines/credentials';
@@ -118,7 +118,7 @@ export function startChannelSnapshots(machineIds: () => string[], snapshot: (mac
   snapshotTimer = setInterval(() => {
     if (AppState.currentState !== 'active') return;
     for (const machineId of machineIds()) {
-      void GhostexNative.isConnected(machineId)
+      void CaptainNative.isConnected(machineId)
         .then((connected) => {
           if (connected) logAppEvent(snapshot(machineId));
         })

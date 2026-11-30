@@ -16,7 +16,7 @@ export type DocsEntry = {
 };
 
 /** The first path segment gxserver reserves for the mounted Docs directory. */
-export const DOCS_MOUNT_SEGMENT = '.ghostex-docs-root';
+export const DOCS_MOUNT_SEGMENT = '.captain-docs-root';
 
 /** A JSON object, as an answer's fields are read. */
 export function isRecord(value: unknown): value is Record<string, unknown> {

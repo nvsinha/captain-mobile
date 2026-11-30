@@ -56,7 +56,7 @@ function structuredErrorCode(codeField: string, errorField: string, messageField
   if (codeField.length > 0) return codeField;
   if (errorField === AGENT_NOT_INSTALLED_CODE) return AGENT_NOT_INSTALLED_CODE;
   // gxserver HTTP/RPC JSON envelopes put the error code in `error` alongside human `message`,
-  // while `ghostex ... --json` CLI failures omit `message` and place the refusal sentence in `error`.
+  // while `captain ... --json` CLI failures omit `message` and place the refusal sentence in `error`.
   if (errorField.length > 0 && messageField.length > 0) return errorField;
   return null;
 }
@@ -101,7 +101,7 @@ function parseFromText(text: string): MissingAgentError | null {
 
 /**
  * Recognizes a missing-agent refusal from a structured chat RPC error (`code: 'agentNotInstalled'`),
- * a thrown `GhostexCliFailure` (`raw` JSON from `ghostex create-agent --json` and sibling verbs),
+ * a thrown `CaptainCliFailure` (`raw` JSON from `captain create-agent --json` and sibling verbs),
  * or plain refusal text. Returns null for unrelated or legacy-computer errors so existing error
  * handling stays untouched.
  */

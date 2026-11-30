@@ -27,13 +27,13 @@ import {
   hasQuestion,
   NO_SUMMARY_CAPABILITIES,
   resolveAgentIconId,
-  type GhostexSession,
-  type GhostexSummaryCapabilities,
+  type CaptainSession,
+  type CaptainSummaryCapabilities,
 } from '../contract/mobileSummary';
 import { PanesCopy, SessionCopy } from '../copy';
 import { useInventoryStore } from '../inventory/store';
 import { machineNameById } from '../machines/store';
-import { GhostexRadii } from '../theme/palette';
+import { CaptainRadii } from '../theme/palette';
 import type { PaneBarInset } from './geometry';
 import { AVAILABLE_PANE_TYPES } from './paneTypes';
 import type { SettablePaneType } from './usePaneHost';
@@ -48,12 +48,12 @@ export type SessionChooserProps = {
   projectOffered: boolean;
   /** How far its rows stay off the body's edges to keep off a book fold (`PaneFrame.controlInset`). */
   controlInset: PaneBarInset;
-  onPick: (session: GhostexSession) => void;
+  onPick: (session: CaptainSession) => void;
   onPickType: (type: Exclude<SettablePaneType, 'session'>) => void;
   /** The Close row: as the pane's close button. */
   onClose: () => void;
   /** A new terminal in the project of the session beside the chooser (`beside`), opened in this pane. */
-  onNewTerminal: (beside: GhostexSession) => void;
+  onNewTerminal: (beside: CaptainSession) => void;
   onAddProject: () => void;
 };
 
@@ -61,8 +61,8 @@ export type SessionChooserProps = {
 export type PaneSessionStatus = keyof typeof PanesCopy.status;
 
 export function paneSessionStatus(
-  session: GhostexSession,
-  capabilities: GhostexSummaryCapabilities,
+  session: CaptainSession,
+  capabilities: CaptainSummaryCapabilities,
 ): PaneSessionStatus {
   const activity = rowActivityIndicator(session);
   if (activity === 'approval') return 'approval';
@@ -94,11 +94,11 @@ export const PaneSessionRow = memo(function PaneSessionRow({
   styles,
   onPick,
 }: {
-  session: GhostexSession;
-  capabilities: GhostexSummaryCapabilities;
+  session: CaptainSession;
+  capabilities: CaptainSummaryCapabilities;
   withProject: boolean;
   styles: PaneRowStyles;
-  onPick: (session: GhostexSession) => void;
+  onPick: (session: CaptainSession) => void;
 }) {
   const iconId = resolveAgentIconId(session.agentIcon, session.agentName);
   const Icon = AGENT_ICONS[iconId] ?? AGENT_ICONS.terminal;
@@ -203,7 +203,7 @@ export default function SessionChooser({
     (definition): definition is typeof definition & { type: Exclude<SettablePaneType, 'session'> } =>
       definition.type !== 'session' && (projectOffered || !definition.needsProject),
   );
-  const renderSession = useCallback<ListRenderItem<GhostexSession>>(
+  const renderSession = useCallback<ListRenderItem<CaptainSession>>(
     ({ item }) => (
       <PaneSessionRow session={item} capabilities={capabilities} withProject styles={rowStyles} onPick={onPick} />
     ),
@@ -276,7 +276,7 @@ export default function SessionChooser({
   );
 }
 
-function sessionKey(session: GhostexSession): string {
+function sessionKey(session: CaptainSession): string {
   return session.sessionId;
 }
 
@@ -342,7 +342,7 @@ const createRowStyles = (appearance: Appearance) =>
     typeIcon: {
       width: 36,
       height: 36,
-      borderRadius: GhostexRadii.card,
+      borderRadius: CaptainRadii.card,
       backgroundColor: appearance.neutralFill,
       alignItems: 'center',
       justifyContent: 'center',

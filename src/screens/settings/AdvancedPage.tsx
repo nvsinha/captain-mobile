@@ -2,7 +2,7 @@ import { pluralWord } from '../../plural';
 import { Fragment } from 'react';
 import { Platform } from 'react-native';
 
-import type { CursorStyle } from '../../../modules/ghostex-native/src/GhostexNative.types';
+import type { CursorStyle } from '../../../modules/captain-native/src/CaptainNative.types';
 import { AdvancedSettingsCopy } from '../../copy/advancedSettings';
 import {
   KEEP_ALIVE_INTERVAL_MAX_SEC,

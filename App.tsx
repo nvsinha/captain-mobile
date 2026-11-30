@@ -1,5 +1,5 @@
 /**
- * ghostex-mobile entry: dark navigation shell over the shared TS core.
+ * captain-mobile entry: dark navigation shell over the shared TS core.
  * Welcome shows while no machine is saved; once one exists Sessions is home.
  * The setup routes (ConnectChoose, ScanCode, TailscaleForm, SshDetailsForm, MachineForm, MachineSection) are registered in both states so the stack survives the
  * moment the first machine is saved mid-flow.

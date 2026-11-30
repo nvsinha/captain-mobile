@@ -8,7 +8,7 @@
 
 import { useEffect, useMemo } from 'react';
 
-import { resolveAgentIconId, type GhostexMobileSummary } from '../contract/mobileSummary';
+import { resolveAgentIconId, type CaptainMobileSummary } from '../contract/mobileSummary';
 import { SessionCopy } from '../copy';
 import { contextSessionFor, type ContextSession } from '../files/sessionContext';
 import { useInventoryStore } from '../inventory/store';
@@ -36,7 +36,7 @@ const UNKNOWN: PaneProjectState = { kind: 'unknown' };
 const remembered = new Map<string, PaneProject>();
 
 /** The project of the session `origin` (`machineId:sessionId`) in its computer's session list, or null. */
-export function paneProjectFor(origin: string, summary: GhostexMobileSummary): PaneProject | null {
+export function paneProjectFor(origin: string, summary: CaptainMobileSummary): PaneProject | null {
   const machineId = origin.slice(0, origin.indexOf(':'));
   const sessionId = origin.slice(origin.indexOf(':') + 1);
   const record = summary.sessions.find((entry) => entry.sessionId === sessionId);
@@ -52,7 +52,7 @@ export function paneProjectFor(origin: string, summary: GhostexMobileSummary): P
     projectName: project.name ?? '',
     projectPath,
     session: contextSessionFor(
-      { kind: 'attach', sessionKey: origin, ghostexSessionId: sessionId },
+      { kind: 'attach', sessionKey: origin, captainSessionId: sessionId },
       agentId,
       title,
       sessionHasChatView(record),
@@ -60,7 +60,7 @@ export function paneProjectFor(origin: string, summary: GhostexMobileSummary): P
   };
 }
 
-function useSummary(sessionKey: string | null): GhostexMobileSummary | null {
+function useSummary(sessionKey: string | null): CaptainMobileSummary | null {
   const machineId = sessionKey === null ? null : sessionKey.slice(0, sessionKey.indexOf(':'));
   return useInventoryStore((state) =>
     machineId === null ? null : (state.inventoriesByMachineId[machineId]?.summary ?? null),

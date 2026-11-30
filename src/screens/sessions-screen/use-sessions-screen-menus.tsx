@@ -1,7 +1,7 @@
 /**
  * SessionsScreen context menus: the session and project menus (built as
  * gx-core-shaped data in ./sidebar-menus.ts, drawn by ./sidebar-menu-view.tsx,
- * and run here through the `ghostex` CLI), the collection/group/section menus,
+ * and run here through the `captain` CLI), the collection/group/section menus,
  * the agent + actions split-button menus, and the recovery sheet items. The
  * three useCallback hooks inside (runCollectionsUpdate, resolvePrimaryAgent,
  * launchAgent) run in their original relative order.
@@ -15,14 +15,14 @@ import { useCallback, useRef, useState } from 'react';
 import { Platform } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { GhostexNative } from '../../../modules/ghostex-native/src';
+import { CaptainNative } from '../../../modules/captain-native/src';
 
 import { reportMissingAgentError } from '../../agents/missingAgent';
 import { openTailscaleOrDownload } from '../../app/tailscale';
 import type { ActionSheetItem } from '../../components/common/ActionSheet';
 import { AGENT_ICONS } from '../../assets/agentIcons.generated';
 import { isSessionChatSupportedAgent } from '../../chat/session-chat-helpers';
-import { runGhostexCli } from '../../components/sessions/cli';
+import { runCaptainCli } from '../../components/sessions/cli';
 import { loadCoordinatorPlaybook as loadPlaybook } from './CoordinatorPlaybookSheet';
 import { type ContextMenuItem } from '../../components/sessions/ContextMenu';
 import type { WorkChipActions } from '../../components/sessions/WorkChips';
@@ -77,7 +77,7 @@ import {
   workLinkCandidatesCommand,
   type WorkLinkKind,
   updateProjectCollectionsCommand,
-} from '../../commands/ghostexCli';
+} from '../../commands/captainCli';
 import {
   COLLECTION_COLOR_OPTIONS,
   collectionIdForProject,
@@ -104,8 +104,8 @@ import {
   EMPTY_CUSTOM_SESSION_TAGS,
   resolveAgentArtId,
   resolveAgentIconId,
-  type GhostexAgentLauncher,
-  type GhostexSession,
+  type CaptainAgentLauncher,
+  type CaptainSession,
 } from '../../contract/mobileSummary';
 import { AutomationsCopy, ConnectionsCopy, DocsCopy, FeedbackCopy, LinksCopy, ProgressCopy, StripCopy, WebPreviewCopy } from '../../copy';
 import type { OptimisticInventoryChange } from '../../inventory/optimistic';
@@ -200,8 +200,8 @@ import {
 type SessionsNavigation = NativeStackScreenProps<RootStackParamList, 'Sessions'>['navigation'];
 
 /**
- * The session id in `ghostex coordinator create`'s "Created coordinator <ref>, but its agent did not start" refusal
- * (server/src/ghostex_cli/coordinator/command.rs): the coordinator exists, so the phone opens it rather than making
+ * The session id in `captain coordinator create`'s "Created coordinator <ref>, but its agent did not start" refusal
+ * (server/src/captain_cli/coordinator/command.rs): the coordinator exists, so the phone opens it rather than making
  * another. Null for any other refusal.
  */
 export function createdButNotStartedSessionId(reason: string): string | null {
@@ -219,7 +219,7 @@ export type SessionsScreenMenusDeps = {
   lastActionByProject: Record<string, QuickActionRef>;
   navigation: SessionsNavigation;
   /** Opens a session on its terminal, whatever a tap on its row opens (a Claude cloud session's page). */
-  openSessionTerminal: (target: MachineRecord, session: GhostexSession) => Promise<void>;
+  openSessionTerminal: (target: MachineRecord, session: CaptainSession) => Promise<void>;
   /** The phone's remembered agent picks (last anywhere, per project, per Space). */
   agentChoices: AgentChoices;
   /** The computer's "Remember the agent you pick" and where a project's pick is remembered. */
@@ -262,7 +262,7 @@ export type SessionsScreenMenusDeps = {
       optimisticChange?: OptimisticInventoryChange;
     },
   ) => Promise<void>;
-  sessionsForProject: (target: MachineRecord, header: ProjectHeaderItem) => GhostexSession[];
+  sessionsForProject: (target: MachineRecord, header: ProjectHeaderItem) => CaptainSession[];
   setOverlay: (overlay: Overlay) => void;
   /**
    * Closes the long-press session menu, then runs `work` once the menu has gone (iOS; at once on Android), for a row
@@ -272,9 +272,9 @@ export type SessionsScreenMenusDeps = {
   closeSessionMenuThen: (work: () => void) => void;
   setTransientStatus: (message: string | null, options?: { title?: string }) => void;
   /** The Unified list's Snooze (a wake time) and Unsnooze (`null`), through gxserver. */
-  snoozeSession?: (target: MachineRecord, session: GhostexSession, wakeAt: Date | null) => Promise<void>;
+  snoozeSession?: (target: MachineRecord, session: CaptainSession, wakeAt: Date | null) => Promise<void>;
   /** What a row's work chips do; Clean Up Worktree and Keep Worktree run its `answerCleanup`, as the row's sheet does. */
-  workChipActions: (target: MachineRecord | null, session: GhostexSession) => WorkChipActions | undefined;
+  workChipActions: (target: MachineRecord | null, session: CaptainSession) => WorkChipActions | undefined;
 };
 
 export function useSessionsScreenMenus({
@@ -341,12 +341,12 @@ export function useSessionsScreenMenus({
     return header === null ? null : { machine: ctx.machine, header };
   };
 
-  const isBrowserSession = (session: GhostexSession): boolean =>
+  const isBrowserSession = (session: CaptainSession): boolean =>
     session.kind === 'browser' || session.surface === 'browser';
 
-  const isRunningSession = (session: GhostexSession): boolean => session.status === 'running';
+  const isRunningSession = (session: CaptainSession): boolean => session.status === 'running';
 
-  const isSleepingSession = (session: GhostexSession): boolean => {
+  const isSleepingSession = (session: CaptainSession): boolean => {
     const status = displayStatus(session);
     return session.isSleeping || status === 'sleep' || status === 'sleeping';
   };
@@ -361,7 +361,7 @@ export function useSessionsScreenMenus({
     [runSessionCommand],
   );
 
-  const collectionMemberSessions = (ctx: CollectionContext): GhostexSession[] => {
+  const collectionMemberSessions = (ctx: CollectionContext): CaptainSession[] => {
     const summary = summaryFor(ctx.machine.id);
     if (summary === null) return [];
     const collection = summary.projectCollections.find((entry) => entry.collectionId === ctx.header.collectionId);
@@ -369,7 +369,7 @@ export function useSessionsScreenMenus({
     return summary.sessions.filter((session) => collection.projectIds.includes(session.projectId));
   };
 
-  const groupMemberSessions = (ctx: GroupContext): GhostexSession[] => {
+  const groupMemberSessions = (ctx: GroupContext): CaptainSession[] => {
     const summary = summaryFor(ctx.machine.id);
     if (summary === null) return [];
     const groups = summary.workspaceGroups?.projects?.[ctx.item.projectId]?.groups ?? [];
@@ -384,15 +384,15 @@ export function useSessionsScreenMenus({
 
   // Session and project menus (desktop sidebar parity) ------------------------
 
-  const sessionById = (machineId: string, sessionId: string): GhostexSession | null =>
+  const sessionById = (machineId: string, sessionId: string): CaptainSession | null =>
     summaryFor(machineId)?.sessions.find((entry) => entry.sessionId === sessionId) ?? null;
 
   /** A session a menu command names, which must still be on the machine. */
   /** Every session the phone lists for a computer, for the Close dialogs' thread counts. */
-  const machineSessions = (machine: MachineRecord): GhostexSession[] =>
+  const machineSessions = (machine: MachineRecord): CaptainSession[] =>
     useInventoryStore.getState().inventoriesByMachineId[machine.id]?.summary?.sessions ?? [];
 
-  const menuSession = (machine: MachineRecord, sessionId: string): GhostexSession => {
+  const menuSession = (machine: MachineRecord, sessionId: string): CaptainSession => {
     const session = sessionById(machine.id, sessionId);
     if (session === null) throw new Error('That session is no longer on the computer.');
     return session;
@@ -403,13 +403,13 @@ export function useSessionsScreenMenus({
    * on (gx-core `rows_below`). A named session group is a group of its own, as on the desktop, and
    * rows inside a collapsed section are not drawn, so they are not below anything.
    */
-  const sessionsBelow = (ctx: SessionContext): GhostexSession[] => {
+  const sessionsBelow = (ctx: SessionContext): CaptainSession[] => {
     for (let blockIndex = 0; blockIndex < entries.length; blockIndex++) {
       const block = entries[blockIndex];
       if (block.machineId !== ctx.machine.id) continue;
       if (block.kind === 'row') {
         if (block.item.key !== ctx.item.key) continue;
-        const below: GhostexSession[] = [];
+        const below: CaptainSession[] = [];
         for (const next of entries.slice(blockIndex + 1)) {
           if (next.kind !== 'row') break;
           if (next.item.type === 'SESSION') below.push(next.item.session);
@@ -421,7 +421,7 @@ export function useSessionsScreenMenus({
       for (const card of cards) {
         const pressedIndex = card.children.findIndex((child) => child.key === ctx.item.key);
         if (pressedIndex < 0) continue;
-        const below: GhostexSession[] = [];
+        const below: CaptainSession[] = [];
         let segment: string | null = null;
         let pressedSegment: string | null = null;
         card.children.forEach((child, index) => {
@@ -448,7 +448,7 @@ export function useSessionsScreenMenus({
     if (ctx.unified === true) return ctx.pinnedPeers ?? [];
     const summary = summaryFor(ctx.machine.id);
     if (!ctx.item.session.isPinned || summary?.pinnedSessionOrder === 'recent' || !writesPinnedOrder(summary)) return [];
-    const peer = (session: GhostexSession): PinnedPeer => ({
+    const peer = (session: CaptainSession): PinnedPeer => ({
       machineId: ctx.machine.id,
       sessionId: session.sessionId,
       sidebarOrder: session.sidebarOrder,
@@ -483,7 +483,7 @@ export function useSessionsScreenMenus({
       const cards = block.kind === 'project' ? [block.card] : block.projects;
       for (const card of cards) {
         if (!card.children.some((child) => child.key === ctx.item.key)) continue;
-        const segments: { session: GhostexSession; segment: string | null; pressed: boolean }[] = [];
+        const segments: { session: CaptainSession; segment: string | null; pressed: boolean }[] = [];
         let segment: string | null = null;
         for (const child of card.children) {
           if (child.type === 'GROUP_HEADER') segment = child.groupId;
@@ -533,7 +533,7 @@ export function useSessionsScreenMenus({
     setProgress('Exporting transcript…');
     try {
       const { include, history } = await loadHandoffPrefs();
-      const result = await runGhostexCli(
+      const result = await runCaptainCli(
         machine,
         exportSessionTranscriptCommand(session.sessionId, session.projectId, include, handoffLastTurns(history)),
       );
@@ -565,42 +565,42 @@ export function useSessionsScreenMenus({
     setProgress,
     notify: (message) => setTransientStatus(message),
   };
-  const makeCoordinator = (machine: MachineRecord, session: GhostexSession) =>
+  const makeCoordinator = (machine: MachineRecord, session: CaptainSession) =>
     makeCoordinatorWith(machine, session, menuFeedback);
-  const makeMainCoordinator = (machine: MachineRecord, session: GhostexSession) =>
+  const makeMainCoordinator = (machine: MachineRecord, session: CaptainSession) =>
     makeMainCoordinatorWith(machine, session, menuFeedback);
-  const sleepInactiveCoordinatorThreads = (machine: MachineRecord, session: GhostexSession) =>
+  const sleepInactiveCoordinatorThreads = (machine: MachineRecord, session: CaptainSession) =>
     sleepInactiveCoordinatorThreadsWith(machine, session, menuFeedback);
-  const resolveCoordinatorThread = (machine: MachineRecord, session: GhostexSession, resolved: boolean) =>
+  const resolveCoordinatorThread = (machine: MachineRecord, session: CaptainSession, resolved: boolean) =>
     resolveCoordinatorThreadWith(machine, session, resolved, menuFeedback);
-  const unlinkLead = (machine: MachineRecord, session: GhostexSession, allOfLead: boolean) =>
+  const unlinkLead = (machine: MachineRecord, session: CaptainSession, allOfLead: boolean) =>
     unlinkLeadWith(machine, session, allOfLead, menuFeedback);
 
-  /** What the Goal & Instructions and Memory editors start from (`ghostex coordinator status`). */
+  /** What the Goal & Instructions and Memory editors start from (`captain coordinator status`). */
   const loadCoordinatorDetails = async (ctx: SessionContext): Promise<CoordinatorDetails> => {
-    const { json } = await runGhostexCli(ctx.machine, coordinatorStatusCommand(ctx.item.session.globalRef));
+    const { json } = await runCaptainCli(ctx.machine, coordinatorStatusCommand(ctx.item.session.globalRef));
     return parseCoordinatorDetails(json);
   };
 
-  /** The playbook the coordinator reads (`ghostex coordinator guide`), for its View playbook sheet. */
+  /** The playbook the coordinator reads (`captain coordinator guide`), for its View playbook sheet. */
   const loadCoordinatorPlaybook = (ctx: SessionContext): Promise<string> =>
     loadPlaybook(ctx.machine, ctx.item.session.projectId);
 
-  /** Saves an editor's copy in one `ghostex coordinator edit`; a failure stays in the open sheet. */
+  /** Saves an editor's copy in one `captain coordinator edit`; a failure stays in the open sheet. */
   const saveCoordinatorDetails = async (ctx: SessionContext, edit: CoordinatorDetailsEdit): Promise<void> => {
-    await runGhostexCli(ctx.machine, coordinatorEditCommand(ctx.item.session.globalRef, edit));
+    await runCaptainCli(ctx.machine, coordinatorEditCommand(ctx.item.session.globalRef, edit));
     setOverlay(NONE);
     setTransientStatus(COORDINATOR_UPDATED_NOTICE);
   };
 
-  /** The Link to picker's suggestions for `query` (`ghostex link-session --candidates`). */
+  /** The Link to picker's suggestions for `query` (`captain link-session --candidates`). */
   const loadWorkLinkCandidates = async (
     ctx: SessionContext,
     kind: WorkLinkKind,
     query: string,
   ): Promise<WorkLinkCandidates> => {
     const { session } = ctx.item;
-    const result = await runGhostexCli(
+    const result = await runCaptainCli(
       ctx.machine,
       workLinkCandidatesCommand(session.sessionId, session.projectId, kind, query),
       { timeoutMs: 45_000 },
@@ -762,7 +762,7 @@ export function useSessionsScreenMenus({
         setOverlay({
           kind: 'confirmAction',
           title: 'Remove worktree?',
-          body: `This removes the ${header.title} project from Ghostex on the computer. Its folder is not deleted.`,
+          body: `This removes the ${header.title} project from Captain on the computer. Its folder is not deleted.`,
           confirmLabel: 'Remove',
           run: () => void runSessionCommand(machine, removeProjectCommand(header.projectId)),
         });
@@ -1177,7 +1177,7 @@ export function useSessionsScreenMenus({
     }
     const summary = summaryFor(ctx.machine.id);
     const order = projectOrderOf(ctx);
-    // Ghostex AI's project options start no work in the home folder (Q5299, gx-core sidebar_menu/header.rs).
+    // Captain AI's project options start no work in the home folder (Q5299, gx-core sidebar_menu/header.rs).
     const home = header.isHome === true;
     const own: ProjectOwnAction[] = ['projectDetails', 'moveProjectUp', 'moveProjectDown', 'refreshSessions'];
     if (!home) own.unshift('newTerminal');
@@ -1769,10 +1769,10 @@ export function useSessionsScreenMenus({
         onPress: () =>
           setOverlay({
             kind: 'confirmAction',
-            title: 'Quit Ghostex?',
-            body: 'This fully closes Ghostex and all active mobile terminal connections.',
+            title: 'Quit Captain?',
+            body: 'This fully closes Captain and all active mobile terminal connections.',
             confirmLabel: 'Quit',
-            run: () => void GhostexNative.quitApp(),
+            run: () => void CaptainNative.quitApp(),
           }),
       });
     }
@@ -1783,7 +1783,7 @@ export function useSessionsScreenMenus({
 
   /** The agent a project's button starts: its remembered pick while offered, else the last pick, else the first agent. */
   const resolvePrimaryAgent = useCallback(
-    (header: ProjectHeaderItem): GhostexAgentLauncher | null => {
+    (header: ProjectHeaderItem): CaptainAgentLauncher | null => {
       const { scope, place } = agentChoiceContext(header.machineId, header.projectId);
       return resolveAgentChoice(header.agents, agentChoices, scope, place);
     },
@@ -1791,7 +1791,7 @@ export function useSessionsScreenMenus({
   );
 
   const launchAgent = useCallback(
-    (target: MachineRecord, header: ProjectHeaderItem, agent: GhostexAgentLauncher): void => {
+    (target: MachineRecord, header: ProjectHeaderItem, agent: CaptainAgentLauncher): void => {
       if (header.projectId.length === 0) {
         setTransientStatus(ProgressCopy.noStableProjectId);
         return;
@@ -1906,7 +1906,7 @@ export function useSessionsScreenMenus({
     }
     if (resolved === null) {
       // No open session (or its computer is disconnected): a chat in No project on the current or first connected
-      // computer (CDXC:Projects 2026-11-27, Q5260 C: chats without a project live there, not in Ghostex AI).
+      // computer (CDXC:Projects 2026-11-27, Q5260 C: chats without a project live there, not in Captain AI).
       const preferredOrder = [
         ...machines.filter((entry) => entry.id === currentMachineId),
         ...machines.filter((entry) => entry.id !== currentMachineId),
@@ -1983,7 +1983,7 @@ export function useSessionsScreenMenus({
 
   /** One agent's row (brand icon, name, chat marker), as the agent menu and the coordinator's agent step draw it. */
   const agentRow = (
-    agent: GhostexAgentLauncher,
+    agent: CaptainAgentLauncher,
     selected: boolean,
     onPress: () => void,
     info?: string,
@@ -2011,7 +2011,7 @@ export function useSessionsScreenMenus({
 
   /**
    * The New Coordinator form's warnings for the agent step, by agent id, once the computer's
-   * `ghostex coordinator options` has been read for that opening (`token`).
+   * `captain coordinator options` has been read for that opening (`token`).
    */
   const [coordinatorWarnings, setCoordinatorWarnings] = useState<{
     token: number;
@@ -2020,14 +2020,14 @@ export function useSessionsScreenMenus({
   const coordinatorStepToken = useRef(0);
 
   /**
-   * The New Coordinator form's Next: reads the computer's `ghostex coordinator options` for the agent step's
+   * The New Coordinator form's Next: reads the computer's `captain coordinator options` for the agent step's
    * warnings while the form shows that step in its own window.
    */
   const openCoordinatorAgentStep = (ctx: ProjectContext): number => {
     coordinatorStepToken.current += 1;
     const token = coordinatorStepToken.current;
     setCoordinatorWarnings(null);
-    void runGhostexCli(ctx.machine, coordinatorOptionsCommand()).then(
+    void runCaptainCli(ctx.machine, coordinatorOptionsCommand()).then(
       (result) => {
         if (coordinatorStepToken.current === token)
           setCoordinatorWarnings({ token, warnings: coordinatorAgentWarnings(result.json) });
@@ -2038,14 +2038,14 @@ export function useSessionsScreenMenus({
   };
 
   /**
-   * The coordinator's agent step: every agent of the project but Claude (cloud) (a coordinator runs the `ghostex` CLI
+   * The coordinator's agent step: every agent of the project but Claude (cloud) (a coordinator runs the `captain` CLI
    * on the computer), each weak-model agent with its warning behind the (i), and a note saying what the (i) means.
    * A pick hands the agent to the form (`onPick`), which creates the coordinator without leaving its window.
    */
   const coordinatorAgentMenuItems = (
     ctx: ProjectContext,
     token: number,
-    onPick: (agent: GhostexAgentLauncher) => void,
+    onPick: (agent: CaptainAgentLauncher) => void,
     busy: boolean,
   ): ContextMenuItem[] => {
     const warnings = coordinatorWarnings?.token === token ? coordinatorWarnings.warnings : {};
@@ -2117,13 +2117,13 @@ export function useSessionsScreenMenus({
   };
 
   /**
-   * The coordinator's agent step's pick: `ghostex coordinator create` on that agent, in the folder the form's Folder
+   * The coordinator's agent step's pick: `captain coordinator create` on that agent, in the folder the form's Folder
    * row picked (a project cloned twice on this computer), else the project's own; gxserver gives it its start model
    * and effort and types its first message into the agent's box, where it waits for Start (CDXC:Coordinators
    * 2026-11-18 in server/src/session_chat_first_message.rs). The form stays open while the computer answers and closes once it is
    * created (`keepOverlay`); the coordinator opens in chat, where its reports read best (as on the desktop). A refusal
    * comes back to the form as a sentence; when the computer made the coordinator but its agent did not start
-   * (`ghostex coordinator create` says so), that one is opened instead of making another.
+   * (`captain coordinator create` says so), that one is opened instead of making another.
    *
    * CDXC:Coordinators 2026-11-15 WHY:
    * The agent step used to be a separate menu window opened as the form's window closed, and the create waited for that menu's iOS dismissal callback. iOS cannot present a window while another is still closing, so the callback could fail to come and a pick then created nothing (no progress, no notice, nothing sent to the computer). The step is drawn inside the form's own window now and the create runs straight from the pick, so no step waits on a window hand-off.
@@ -2131,7 +2131,7 @@ export function useSessionsScreenMenus({
   const createCoordinatorOn = async (
     ctx: ProjectContext,
     pick: NewCoordinatorPick,
-    agent: GhostexAgentLauncher,
+    agent: CaptainAgentLauncher,
     stillOpen: () => boolean,
   ): Promise<string | null> => {
     const projectId = pick.projectId ?? ctx.header.projectId;

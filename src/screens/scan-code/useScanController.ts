@@ -173,8 +173,8 @@ export function useScanController(
         if (last === null || last.payload !== read.payload || now - last.at > REPEAT_REJECT_MS) {
           lastRejected.current = { payload: read.payload, at: now };
           haptic(Haptics.NotificationFeedbackType.Warning);
-          // A Ghostex code this build cannot read comes from a newer computer: say to update,
-          // not that it is foreign (a 10.32 phone said "not a Ghostex code" to 10.33's link).
+          // A Captain code this build cannot read comes from a newer computer: say to update,
+          // not that it is foreign (a 10.32 phone said "not a Captain code" to 10.33's link).
           showToast({ tone: 'error', ...(read.outdated ? ScanCopy.outdated : ScanCopy.rejected) });
         }
         return;

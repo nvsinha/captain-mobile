@@ -15,9 +15,9 @@ import {
 } from '../settings/agentHotkeys';
 import {
   destructiveButtonFills,
-  GhostexPalette,
-  GhostexRadii,
-  GhostexStrokeWidth,
+  CaptainPalette,
+  CaptainRadii,
+  CaptainStrokeWidth,
   mixHexColors,
 } from '../theme/palette';
 import { readableSecondaryText } from '../theme/sidebarAppearance';
@@ -349,9 +349,9 @@ function createStyles(appearance: Appearance) {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
-      borderRadius: GhostexRadii.row,
+      borderRadius: CaptainRadii.row,
       backgroundColor: appearance.card,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
     },
     dropdownLabel: {
@@ -367,9 +367,9 @@ function createStyles(appearance: Appearance) {
       minHeight: 54,
       flexDirection: 'row',
       alignItems: 'center',
-      borderRadius: GhostexRadii.row,
+      borderRadius: CaptainRadii.row,
       backgroundColor: appearance.card,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
       overflow: 'hidden',
     },
@@ -396,7 +396,7 @@ function createStyles(appearance: Appearance) {
     smallButton: {
       width: 30,
       height: 32,
-      borderRadius: GhostexRadii.pill,
+      borderRadius: CaptainRadii.pill,
       alignItems: 'center',
       justifyContent: 'center',
       backgroundColor: appearance.neutralFill,
@@ -423,9 +423,9 @@ function createStyles(appearance: Appearance) {
       minHeight: 52,
       paddingHorizontal: 12,
       justifyContent: 'center',
-      borderRadius: GhostexRadii.row,
+      borderRadius: CaptainRadii.row,
       backgroundColor: appearance.card,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
     },
     emptyText: {
@@ -435,9 +435,9 @@ function createStyles(appearance: Appearance) {
     input: {
       minHeight: 44,
       paddingHorizontal: 12,
-      borderRadius: GhostexRadii.row,
+      borderRadius: CaptainRadii.row,
       backgroundColor: appearance.input,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
       color: appearance.foreground,
       fontSize: 14,
@@ -458,7 +458,7 @@ function createStyles(appearance: Appearance) {
       flex: 1,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: GhostexRadii.row,
+      borderRadius: CaptainRadii.row,
       backgroundColor: appearance.primaryFill,
     },
     primaryButtonLabel: {
@@ -471,7 +471,7 @@ function createStyles(appearance: Appearance) {
       paddingHorizontal: 15,
       alignItems: 'center',
       justifyContent: 'center',
-      borderRadius: GhostexRadii.row,
+      borderRadius: CaptainRadii.row,
       backgroundColor: appearance.neutralFill,
     },
     secondaryButtonPressed: {
@@ -486,7 +486,7 @@ function createStyles(appearance: Appearance) {
       alignItems: 'center',
       justifyContent: 'center',
       marginTop: 8,
-      borderRadius: GhostexRadii.row,
+      borderRadius: CaptainRadii.row,
       backgroundColor: destructiveButtonFills(RESET_COLOR, appearance.light).rest,
     },
     resetButtonPressed: {
@@ -512,9 +512,9 @@ function createStyles(appearance: Appearance) {
       maxWidth: 420,
       padding: 14,
       gap: 6,
-      borderRadius: GhostexRadii.card,
+      borderRadius: CaptainRadii.card,
       backgroundColor: appearance.card,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
     },
     pickerTitle: {
@@ -530,7 +530,7 @@ function createStyles(appearance: Appearance) {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
-      borderRadius: GhostexRadii.row,
+      borderRadius: CaptainRadii.row,
       backgroundColor: appearance.background,
     },
     pickerRowLabel: {

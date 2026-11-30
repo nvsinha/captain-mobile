@@ -1,7 +1,7 @@
 /**
  * What the Sessions screen does for Main Hub's GBots (contract/gbots.ts): the bot's long-press menu (New Chat, Call
  * (voice/gbotCall.ts), GBot Settings, Department, Remove GBot), the heading's (New GBot, Import Team, Export Team), a department's (Department Settings, Remove
- * Department), the remove confirms, GBot Settings and the New GBot form, each run as a `ghostex gbots` command on the
+ * Department), the remove confirms, GBot Settings and the New GBot form, each run as a `captain gbots` command on the
  * bot's computer. Kept out of SessionsScreen.tsx, which only wires it in.
  *
  * CDXC:GBots 2026-11-09 SEE-ALSO: the DECISION in contract/gbots.ts (the menus' rows); Pause Routines joins the bot's
@@ -15,7 +15,7 @@ import { useCallback, useState, type ReactElement } from 'react';
 import ConfirmDialog from '../../components/common/ConfirmDialog';
 import { reportMissingAgentError } from '../../agents/missingAgent';
 import ContextMenu, { type ContextMenuItem, type MenuAnchor } from '../../components/sessions/ContextMenu';
-import { runGhostexCli } from '../../components/sessions/cli';
+import { runCaptainCli } from '../../components/sessions/cli';
 import {
   CrewGlyph,
   DownloadGlyph,
@@ -33,10 +33,10 @@ import {
   gbotsPresetsCommand,
   gbotsRemoveCommand,
   gbotsTeamPreviewCommand,
-} from '../../commands/ghostexCli';
+} from '../../commands/captainCli';
 import { parseGbotPresets, parseTeamPreview, type GbotPreset } from '../../contract/gbotTeam';
 import { gbotsOnIn, parseGbotNewChat, type GbotRowModel, type GbotsDepartmentModel } from '../../contract/gbots';
-import type { GhostexMobileSummary } from '../../contract/mobileSummary';
+import type { CaptainMobileSummary } from '../../contract/mobileSummary';
 import { useInventoryStore } from '../../inventory/store';
 import type { MachineRecord } from '../../machines/store';
 import { useAppearance } from '../../theme/useAppearance';
@@ -86,7 +86,7 @@ export function useGbots(deps: GbotsScreenDeps) {
       setMenu(null);
       setProgress(`Opening a chat with ${bot.name}…`);
       try {
-        const result = await runGhostexCli(target, gbotsNewChatCommand(bot.botId));
+        const result = await runCaptainCli(target, gbotsNewChatCommand(bot.botId));
         setProgress(null);
         const chat = parseGbotNewChat(result.json);
         if (chat !== null) await attachCreated(target, chat.sessionId);
@@ -104,7 +104,7 @@ export function useGbots(deps: GbotsScreenDeps) {
     async (target: MachineRecord, bot: GbotRef): Promise<void> => {
       setProgress(`Removing ${bot.name}…`);
       try {
-        await runGhostexCli(target, gbotsRemoveCommand(bot.botId));
+        await runCaptainCli(target, gbotsRemoveCommand(bot.botId));
         setProgress(null);
         setTransientStatus(`Its chats are closed and its folder is in the Trash.`, { title: `${bot.name} removed` });
         void refreshMachine(target);
@@ -120,7 +120,7 @@ export function useGbots(deps: GbotsScreenDeps) {
     async (target: MachineRecord, department: GbotsDepartmentModel): Promise<void> => {
       setProgress(`Removing ${department.name}…`);
       try {
-        await runGhostexCli(target, gbotsDepartmentRemoveCommand(department.departmentId));
+        await runCaptainCli(target, gbotsDepartmentRemoveCommand(department.departmentId));
         setProgress(null);
         setTransientStatus('Its GBots stay, in no department.', { title: `${department.name} removed` });
         void refreshMachine(target);
@@ -224,7 +224,7 @@ export function useGbots(deps: GbotsScreenDeps) {
   /** New GBot's Start from: the presets of the computer it is added on. */
   const loadPresets = useCallback(async (): Promise<GbotPreset[]> => {
     if (adding === null) return [];
-    const result = await runGhostexCli(adding, gbotsPresetsCommand());
+    const result = await runCaptainCli(adding, gbotsPresetsCommand());
     return parseGbotPresets(result.json);
   }, [adding]);
 
@@ -245,7 +245,7 @@ export function useGbots(deps: GbotsScreenDeps) {
           // The picker supplied a cache copy, never the document provider's original file.
           file.delete();
         }
-        const result = await runGhostexCli(target, gbotsTeamPreviewCommand(fileBase64));
+        const result = await runCaptainCli(target, gbotsTeamPreviewCommand(fileBase64));
         setProgress(null);
         const preview = parseTeamPreview(result.json);
         if (preview === null) throw new Error('The computer did not answer with a preview.');
@@ -264,7 +264,7 @@ export function useGbots(deps: GbotsScreenDeps) {
       setMenu(null);
       setProgress('Reading your GBots…');
       try {
-        const result = await runGhostexCli(target, gbotsListCommand());
+        const result = await runCaptainCli(target, gbotsListCommand());
         setProgress(null);
         const rows = (key: string, id: string): { id: string; name: string }[] =>
           (Array.isArray(result.json?.[key]) ? (result.json[key] as Record<string, unknown>[]) : []).map((row) => ({
@@ -353,7 +353,7 @@ export function useGbots(deps: GbotsScreenDeps) {
 
   /** Main Hub's menu offers New GBot while GBots are on, so the first GBot can be added before the heading exists. */
   const homeMenuItems = useCallback(
-    (target: MachineRecord, summary: GhostexMobileSummary | null | undefined, close: () => void): ContextMenuItem[] =>
+    (target: MachineRecord, summary: CaptainMobileSummary | null | undefined, close: () => void): ContextMenuItem[] =>
       gbotsOnIn(summary) ? [newGbotItem(target, close)] : [],
     [newGbotItem],
   );
@@ -434,7 +434,7 @@ export function useGbots(deps: GbotsScreenDeps) {
           loadPresets={loadPresets}
           onCreate={async (fields) => {
             const target = adding;
-            await runGhostexCli(target, gbotsCreateCommand(fields), { timeoutMs: CREATE_TIMEOUT_MS });
+            await runCaptainCli(target, gbotsCreateCommand(fields), { timeoutMs: CREATE_TIMEOUT_MS });
             setAdding(null);
             setTransientStatus('Long-press it under GBots to open a chat or change its settings.', {
               title: `${fields.name} added`,

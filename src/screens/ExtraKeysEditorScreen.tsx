@@ -26,9 +26,9 @@ import {
 } from '../settings/extraKeys';
 import {
   destructiveButtonFills,
-  GhostexPalette,
-  GhostexRadii,
-  GhostexStrokeWidth,
+  CaptainPalette,
+  CaptainRadii,
+  CaptainStrokeWidth,
   mixHexColors,
 } from '../theme/palette';
 import { readableSecondaryText } from '../theme/sidebarAppearance';
@@ -491,9 +491,9 @@ function createStyles(appearance: Appearance) {
       flexWrap: 'wrap',
       gap: 6,
       padding: 10,
-      borderRadius: GhostexRadii.row,
+      borderRadius: CaptainRadii.row,
       backgroundColor: appearance.card,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
     },
     chip: {
@@ -534,7 +534,7 @@ function createStyles(appearance: Appearance) {
     actionButton: {
       flex: 1,
       height: 36,
-      borderRadius: GhostexRadii.row,
+      borderRadius: CaptainRadii.row,
       alignItems: 'center',
       justifyContent: 'center',
       backgroundColor: appearance.neutralFill,
@@ -565,7 +565,7 @@ function createStyles(appearance: Appearance) {
     },
     primaryButton: {
       height: 44,
-      borderRadius: GhostexRadii.row,
+      borderRadius: CaptainRadii.row,
       alignItems: 'center',
       justifyContent: 'center',
       backgroundColor: appearance.primaryFill,
@@ -580,7 +580,7 @@ function createStyles(appearance: Appearance) {
     },
     secondaryButton: {
       height: 44,
-      borderRadius: GhostexRadii.row,
+      borderRadius: CaptainRadii.row,
       alignItems: 'center',
       justifyContent: 'center',
       backgroundColor: appearance.neutralFill,
@@ -611,7 +611,7 @@ function createStyles(appearance: Appearance) {
       padding: 16,
       gap: 8,
       backgroundColor: appearance.card,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
     },
     modalScroll: {

@@ -21,7 +21,7 @@ import { useAppearance, type Appearance } from '../../theme/useAppearance';
 
 import { Modal, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { GhostexRadii, GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainRadii, CaptainStrokeWidth } from '../../theme/palette';
 import { useFoldCardPlacement } from '../common/foldAvoidance';
 import KeyboardAvoidingContainer from '../common/keyboard/KeyboardAvoidingContainer';
 import KeyboardAwareScrollView from '../common/keyboard/KeyboardAwareScrollView';
@@ -153,7 +153,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     overflow: 'hidden',
     backgroundColor: appearance.background,
     borderRadius: 12,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
   },
   cardContent: {
@@ -172,8 +172,8 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
   input: {
     marginTop: 12,
     backgroundColor: appearance.input,
-    borderRadius: GhostexRadii.input,
-    borderWidth: GhostexStrokeWidth,
+    borderRadius: CaptainRadii.input,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     color: appearance.foreground,
     paddingHorizontal: 12,
@@ -196,7 +196,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
   cancelButton: {
     height: 40,
     paddingHorizontal: 16,
-    borderRadius: GhostexRadii.card,
+    borderRadius: CaptainRadii.card,
     backgroundColor: appearance.neutralFill,
     alignItems: 'center',
     justifyContent: 'center',
@@ -212,7 +212,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
   confirmButton: {
     height: 40,
     paddingHorizontal: 16,
-    borderRadius: GhostexRadii.card,
+    borderRadius: CaptainRadii.card,
     backgroundColor: appearance.primaryFill,
     alignItems: 'center',
     justifyContent: 'center',

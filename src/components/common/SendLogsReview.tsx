@@ -14,7 +14,7 @@ import { githubUsername } from '../../feedback/feedbackDraft';
 import { feedbackRequest, sendFeedback } from '../../feedback/feedbackRelay';
 import { logReport } from '../../feedback/logReport';
 import { useAppearance, type Appearance } from '../../theme/useAppearance';
-import { GhostexRadii, GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainRadii, CaptainStrokeWidth } from '../../theme/palette';
 import { SetupButton } from '../onboarding/SetupPrimitives';
 import KeyboardAwareScrollView from './keyboard/KeyboardAwareScrollView';
 
@@ -166,8 +166,8 @@ const createStyles = (appearance: Appearance) =>
     lede: { color: appearance.muted, fontSize: 13, lineHeight: 18, marginTop: 4 },
     publicNote: {
       marginTop: 10,
-      borderRadius: GhostexRadii.row,
-      borderWidth: GhostexStrokeWidth,
+      borderRadius: CaptainRadii.row,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
       backgroundColor: appearance.card,
       paddingHorizontal: 10,
@@ -182,8 +182,8 @@ const createStyles = (appearance: Appearance) =>
     input: {
       marginTop: 10,
       minHeight: 40,
-      borderRadius: GhostexRadii.row,
-      borderWidth: GhostexStrokeWidth,
+      borderRadius: CaptainRadii.row,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
       backgroundColor: appearance.input,
       color: appearance.foreground,
@@ -196,8 +196,8 @@ const createStyles = (appearance: Appearance) =>
     toggleText: { color: appearance.foreground, fontSize: 13 },
     exact: {
       marginTop: 8,
-      borderRadius: GhostexRadii.row,
-      borderWidth: GhostexStrokeWidth,
+      borderRadius: CaptainRadii.row,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
       padding: 10,
       gap: 6,

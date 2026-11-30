@@ -374,7 +374,7 @@ export function XGlyph({ size, color }: GlyphProps) {
   );
 }
 
-/** Axe (Tabler IconAxe) for terminating a Ghostex session. */
+/** Axe (Tabler IconAxe) for terminating a Captain session. */
 export function AxeGlyph({ size, color }: GlyphProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
@@ -814,7 +814,7 @@ export function CloudGlyph({ size, color }: GlyphProps) {
   );
 }
 
-/** Arrow into a tray: a computer's Ghostex Update button (desktop titlebar/download.svg). */
+/** Arrow into a tray: a computer's Captain Update button (desktop titlebar/download.svg). */
 export function DownloadGlyph({ size, color }: GlyphProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
@@ -1090,10 +1090,10 @@ export function ShareGlyph({ size, color }: GlyphProps) {
 }
 
 /**
- * The app icon's seven petals, filled, one path each: the desktop's titlebar/ghostex.svg and the
- * Android status bar icon (modules/ghostex-native/android/src/main/res/drawable/ic_ghostex_service.xml).
+ * The app icon's seven petals, filled, one path each: the desktop's titlebar/captain.svg and the
+ * Android status bar icon (modules/captain-native/android/src/main/res/drawable/ic_captain_service.xml).
  */
-const GHOSTEX_FLOWER_PATH = [
+const CAPTAIN_FLOWER_PATH = [
   'M12.37,2.03L11.63,2.03L11.21,2.16L10.60,2.51L10.15,2.93L9.80,3.41L9.51,3.99L9.35,4.47L9.18,5.28L9.22,6.63L9.35,7.27L9.60,8.07L10.44,9.75L11.37,11.16L11.69,11.55L11.82,11.29L12.37,9.49L12.98,8.11L13.79,6.79L14.82,5.66L14.78,5.05L14.59,4.25L14.40,3.76L14.08,3.22L13.40,2.51L12.79,2.16z',
   'M3.84,5.95L3.59,6.37L3.43,6.92L3.39,7.62L3.46,8.04L3.72,8.81L3.94,9.23L4.36,9.81L4.94,10.39L5.87,11.03L6.61,11.39L7.45,11.68L9.18,12.00L10.73,12.13L11.15,12.10L10.18,10.68L9.35,9.17L8.77,7.62L8.61,6.88L8.54,6.08L8.44,5.95L7.99,5.66L7.19,5.28L6.16,5.05L5.61,5.05L4.97,5.18L4.33,5.50z',
   'M20.25,6.08L19.80,5.60L19.58,5.44L18.93,5.15L18.39,5.05L17.55,5.08L17.00,5.21L16.23,5.53L15.56,5.95L15.04,6.37L14.53,6.92L13.79,8.01L13.05,9.68L12.47,11.61L12.63,11.61L13.43,11.26L14.62,10.84L16.07,10.49L17.49,10.33L18.51,10.36L18.77,10.42L19.09,10.36L19.87,9.52L20.19,9.01L20.48,8.30L20.61,7.62L20.61,7.14L20.54,6.76z',
@@ -1104,18 +1104,18 @@ const GHOSTEX_FLOWER_PATH = [
 ].join('');
 
 /**
- * The Ghostex flower in one colour: Main Hub's and Chief of Staff's icon (the desktop's
- * `FLOWER_ICON`, titlebar/ghostex.svg).
+ * The Captain flower in one colour: Main Hub's and Chief of Staff's icon (the desktop's
+ * `FLOWER_ICON`, titlebar/captain.svg).
  *
- * CDXC:Chief 2026-11-21 DECISION: User: "please this flower doesn't look like ghostex' icon. pls
- * fix make it match exactly ghostex icon silhouette (more rounded)". The app icon's silhouette,
+ * CDXC:Chief 2026-11-21 DECISION: User: "please this flower doesn't look like captain' icon. pls
+ * fix make it match exactly captain icon silhouette (more rounded)". The app icon's silhouette,
  * filled, with thin cuts between its petals, replacing the outlined lemon-shaped petals; the same
  * paths as the desktop's so the two change together.
  */
 export function FlowerGlyph({ size, color }: GlyphProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24">
-      <Path d={GHOSTEX_FLOWER_PATH} fill={color} />
+      <Path d={CAPTAIN_FLOWER_PATH} fill={color} />
     </Svg>
   );
 }

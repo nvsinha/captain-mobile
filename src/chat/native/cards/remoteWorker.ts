@@ -3,9 +3,9 @@
  * computer's name the row shows, and the notice a tap gives instead of opening it.
  *
  * CDXC:RemoteMachines 2026-11-04 DECISION:
- * User (A on the phone question): a worker a coordinator started on another computer (`ghostex
+ * User (A on the phone question): a worker a coordinator started on another computer (`captain
  * coordinator start-thread --computer`) is listed in the Workers sheet with that computer's name,
- * and a tap says it runs on that computer and to open it in Ghostex there. The phone talks only to
+ * and a tap says it runs on that computer and to open it in Captain there. The phone talks only to
  * the coordinator's computer, so it cannot open the other one's session. The row's `serverId` and
  * `computer` come from gxserver (server/src/coordinators/panel.rs) through the core
  * (packages/gx-chat-core/src/extras/coordinator_threads.rs); the desktop opens such a row on that
@@ -24,7 +24,7 @@ export function remoteWorkerComputer(row: unknown): string | null {
 export function remoteWorkerNotice(computer: string): { title: string; message: string } {
   return {
     title: `Runs on ${computer}`,
-    message: `This worker runs on ${computer}. Open it in Ghostex on that computer.`,
+    message: `This worker runs on ${computer}. Open it in Captain on that computer.`,
   };
 }
 

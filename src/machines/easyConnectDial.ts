@@ -39,7 +39,7 @@ const RELAY_CHECK_TTL_MS = 60_000;
 /** Waits after a connect before asking for the list, so the connect's own work goes first. */
 const REFRESH_DELAY_MS = 3_000;
 const REFRESH_TIMEOUT_MS = 10_000;
-/** A computer that could not answer (an older Ghostex, no chat link) is asked again after this. */
+/** A computer that could not answer (an older Captain, no chat link) is asked again after this. */
 const REFRESH_RETRY_MS = 60 * 60 * 1000;
 
 const failedAt = new Map<string, number>();
@@ -154,7 +154,7 @@ export async function saveEasyConnectAddresses(
  * After a connect, asks the computer for its addresses (`/api/easyConnectAddresses`, with the
  * phone's device token over the chat link) when the saved list is missing or older than the
  * refresh interval, or at once when this connect followed an address the phone gave up on: the
- * request then carries why (`failedDial`), for the computer's log. Fire and forget: a computer that cannot answer (an older Ghostex) is asked
+ * request then carries why (`failedDial`), for the computer's log. Fire and forget: a computer that cannot answer (an older Captain) is asked
  * again an hour later, and the phone keeps dialing what it has.
  */
 export function refreshEasyConnectAddressesSoon(

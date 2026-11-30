@@ -3,20 +3,20 @@
  * key of its own instead of its one shared key.
  *
  * Once the app build can (`tailcatMachineClientKey` in the native module) and the computer can
- * (`easyConnectClientKeys` in `ghostex server endpoint`), the phone registers its key for that
+ * (`easyConnectClientKeys` in `captain server endpoint`), the phone registers its key for that
  * computer over its own paired link (`/api/registerEasyConnectClientKey`) and from then on dials it
  * with that key. Anything older keeps the shared key: an 11.2.1 app build lacks the native calls,
  * so this JavaScript, which reaches it over the air, does nothing there.
  *
  * CDXC:RemotePairing 2026-11-10 WHY: a relay delivers a key's traffic only to that key's newest
- * connection. Since 10.49.0 every computer meets its phones on Ghostex's relay, so a phone with two
+ * connection. Since 10.49.0 every computer meets its phones on Captain's relay, so a phone with two
  * Easy Connect computers starved the older tunnel for 15 to 30 s each time the other connected
- * (measured 2026-11-09 with two tailcat servers on relay-eu.ghostex.dev: separate keys never stalled).
+ * (measured 2026-11-09 with two tailcat servers on relay-eu.captain.invalid: separate keys never stalled).
  * SEE-ALSO: server/src/remote_access/paired_devices.rs (`register_device_link_key`),
  * apps/mobile/tailcat-bridge/bridge.go (`UseMachineClientKeyFile`), src/remote/connection.ts.
  */
 
-import { GhostexNative } from '../../modules/ghostex-native/src';
+import { CaptainNative } from '../../modules/captain-native/src';
 
 export const EASY_CONNECT_LINK_KEYS_STORAGE_KEY = 'easyConnect.linkKeys.v1';
 
@@ -65,8 +65,8 @@ export async function forgetRegisteredLinkKeys(machineIds: readonly string[]): P
 /** Whether this app build can dial a computer with a key of its own. */
 export function nativeHasMachineKeys(): boolean {
   return (
-    typeof GhostexNative.tailcatMachineClientKey === 'function' &&
-    typeof GhostexNative.useTailcatMachineClientKey === 'function'
+    typeof CaptainNative.tailcatMachineClientKey === 'function' &&
+    typeof CaptainNative.useTailcatMachineClientKey === 'function'
   );
 }
 
@@ -74,7 +74,7 @@ export function nativeHasMachineKeys(): boolean {
 export async function applyEasyConnectLinkKey(machineId: string): Promise<void> {
   if (!nativeHasMachineKeys()) return;
   const accepted = (await loadRegistered())[machineId] !== undefined;
-  await GhostexNative.useTailcatMachineClientKey?.(machineId, accepted).catch(() => undefined);
+  await CaptainNative.useTailcatMachineClientKey?.(machineId, accepted).catch(() => undefined);
 }
 
 /** The computer was paired again: its rows may be new, so the key is registered again on the next connect. */
@@ -84,5 +84,5 @@ export async function forgetEasyConnectLinkKey(machineId: string): Promise<void>
     delete current[machineId];
     return current;
   });
-  await GhostexNative.useTailcatMachineClientKey?.(machineId, false).catch(() => undefined);
+  await CaptainNative.useTailcatMachineClientKey?.(machineId, false).catch(() => undefined);
 }

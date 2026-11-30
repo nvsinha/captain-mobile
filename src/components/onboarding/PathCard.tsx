@@ -6,7 +6,7 @@
 import { useMemo, type ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { GhostexRadii, GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainRadii, CaptainStrokeWidth } from '../../theme/palette';
 import { useAppearance, type Appearance } from '../../theme/useAppearance';
 import { SetupButton } from './SetupPrimitives';
 
@@ -47,9 +47,9 @@ const createStyles = (appearance: Appearance) =>
       alignItems: 'center',
       gap: 12,
       backgroundColor: appearance.card,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
-      borderRadius: GhostexRadii.section,
+      borderRadius: CaptainRadii.section,
       paddingHorizontal: 14,
       paddingVertical: 12,
     },
@@ -58,7 +58,7 @@ const createStyles = (appearance: Appearance) =>
       height: 34,
       borderRadius: 9,
       backgroundColor: appearance.cardActive,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
       alignItems: 'center',
       justifyContent: 'center',

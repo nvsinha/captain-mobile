@@ -10,7 +10,7 @@
 
 import * as SecureStore from 'expo-secure-store';
 
-import type { SshConfig } from '../../modules/ghostex-native/src';
+import type { SshConfig } from '../../modules/captain-native/src';
 import { useSettingsStore } from '../settings/store';
 
 type CredentialKind =

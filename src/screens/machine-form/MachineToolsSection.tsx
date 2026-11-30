@@ -1,6 +1,6 @@
 /**
  * Edit machine's Agent CLIs and Skills and tools: what that computer has installed, read and
- * installed through its own Ghostex (src/machines/machineTools.ts), the desktop's Settings > Agents
+ * installed through its own Captain (src/machines/machineTools.ts), the desktop's Settings > Agents
  * and Integrations with that machine picked.
  */
 
@@ -350,13 +350,13 @@ export default function MachineToolsSection({
       (tool) => tool.supported === true && tool.id !== 'powershell' && !DESKTOP_CONTROL_TOOL_IDS.includes(tool.id),
     )
     .map((tool) => toolRow(tool, computer));
-  const cli = integrations?.data?.ghostexCli;
+  const cli = integrations?.data?.captainCli;
   const cliRow: ToolRowView | null =
     cli === undefined
       ? null
       : {
-          key: 'cli:ghostex',
-          title: copy.ghostexCli,
+          key: 'cli:captain',
+          title: copy.captainCli,
           detail:
             cli.installed === true && cli.path
               ? copy.cliFound(cli.path)
@@ -408,7 +408,7 @@ export default function MachineToolsSection({
           ) : (
             <>
               {desktopRows.length === 0 && managed?.data != null ? (
-                // A Ghostex from before Desktop control could be installed from another device.
+                // A Captain from before Desktop control could be installed from another device.
                 <>
                   <Text style={formStyles.fieldHint}>{copy.desktopControl}</Text>
                   <Notice text={tooOldMessage(computer)} busy={false} />

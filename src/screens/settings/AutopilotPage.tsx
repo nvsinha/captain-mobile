@@ -50,24 +50,24 @@ type Config = {
   answerQuestions: boolean;
   answerAfterMinutes: number;
   answerApprovals: boolean;
-  /** Absent on a computer whose Ghostex predates the switch: then the row is hidden and the old wording kept. */
+  /** Absent on a computer whose Captain predates the switch: then the row is hidden and the old wording kept. */
   readOnlyLeavePlan?: boolean;
   /**
    * "Use a limit reset when an account hits its limit" (server/src/autopilot/config.rs `use_limit_resets`, off by
-   * default); absent on a computer whose Ghostex predates it, which hides the row. The phone is the user's own device,
+   * default); absent on a computer whose Captain predates it, which hides the row. The phone is the user's own device,
    * so the computer lets it turn the switch on.
    */
   useLimitResets?: boolean;
   /**
    * Removals Claude's own safety check flags as dangerous (server/src/autopilot/config.rs `flagged_removals`):
-   * left for the user, or approved only after Autopilot's supervisor checks them. Absent on a computer whose Ghostex
+   * left for the user, or approved only after Autopilot's supervisor checks them. Absent on a computer whose Captain
    * predates it, which hides the row. Only the user turns the supervisor option on; the phone is the user's device.
    */
   flaggedRemovals?: 'leaveForMe' | 'askSupervisor';
   /** The old two choices, still saved alongside `supervisorPick` (`custom` for any other pick). */
   supervisor: 'opusMedium' | 'solHigh' | 'custom';
   sweepSeconds: number;
-  /** Supervisor check-up period in minutes, 0 is Off; absent from a computer whose Ghostex predates it. */
+  /** Supervisor check-up period in minutes, 0 is Off; absent from a computer whose Captain predates it. */
   checkupMinutes?: number;
 };
 
@@ -92,7 +92,7 @@ type View_ = {
   watching: { covered: number };
   /** The supervisor (`supervisor_view`, server/src/server/autopilot_judge.rs); its session once one exists. */
   supervisor?: { projectId?: string; sessionId?: string } | null;
-  /** The two supervisor rows' picks; absent on a computer whose Ghostex predates any-model picks (#765). */
+  /** The two supervisor rows' picks; absent on a computer whose Captain predates any-model picks (#765). */
   supervisorLabels?: SupervisorLabels;
 };
 
@@ -216,7 +216,7 @@ async function call(
       return {
         view: null,
         error: unknown
-          ? `Update Ghostex on ${machineName(machine)} to use Autopilot from your phone.`
+          ? `Update Captain on ${machineName(machine)} to use Autopilot from your phone.`
           : answer.error.message,
       };
     }
@@ -735,7 +735,7 @@ function AutopilotBody({
                       />
                     ))}
                     <Caption>
-                      Ghostex looks for sessions that seem stuck in ways its rules don't settle, and wakes the
+                      Captain looks for sessions that seem stuck in ways its rules don't settle, and wakes the
                       supervisor only when it finds one.
                     </Caption>
                   </>
@@ -758,7 +758,7 @@ function AutopilotBody({
         <SettingsSection name="settings:autopilot:supervisor">
           <LinkRow
             title="Open supervisor"
-            description="Its chat, under Autopilot in Ghostex AI."
+            description="Its chat, under Autopilot in Captain AI."
             onPress={() => openDeepLink(sessionDeepLink({ machineId: machine.id, sessionId: supervisorSession }))}
           />
         </SettingsSection>

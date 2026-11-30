@@ -24,10 +24,10 @@
  */
 
 import type {
-  GhostexAgentLauncher,
-  GhostexMobileSummary,
-  GhostexSession,
-  GhostexSummaryCapabilities,
+  CaptainAgentLauncher,
+  CaptainMobileSummary,
+  CaptainSession,
+  CaptainSummaryCapabilities,
 } from '../contract/mobileSummary';
 import {
   agentIconTint,
@@ -81,7 +81,7 @@ export type LiveActivityContentState = {
 /** One computer's summary as the inventory store holds it. */
 export type ActivitySource = {
   machineId: string;
-  summary: GhostexMobileSummary;
+  summary: CaptainMobileSummary;
   /** When the summary was read (epoch ms). */
   loadedAt: number;
 };
@@ -145,7 +145,7 @@ function isoTime(time: number): string {
  * A session's agent name as the Sessions list shows it ("Claude"), from the summary's launchers (`agents`); '' for a
  * plain terminal, which is not an agent and never a row.
  */
-function agentNameOf(session: GhostexSession, agents: readonly GhostexAgentLauncher[] = []): string {
+function agentNameOf(session: CaptainSession, agents: readonly CaptainAgentLauncher[] = []): string {
   return truncateName(sessionAgentName(session, agents));
 }
 
@@ -171,10 +171,10 @@ export function computersNeedingUpdate(sources: readonly ActivitySource[]): stri
 
 export function candidateFor(
   machineId: string,
-  session: GhostexSession,
-  capabilities: GhostexSummaryCapabilities,
+  session: CaptainSession,
+  capabilities: CaptainSummaryCapabilities,
   now: number,
-  agents: readonly GhostexAgentLauncher[] = [],
+  agents: readonly CaptainAgentLauncher[] = [],
 ): Candidate | null {
   const agentName = agentNameOf(session, agents);
   // A row names its agent (never empty); a session without one is a plain terminal, not an agent.
@@ -194,7 +194,7 @@ export function candidateFor(
     agentTint: Number.parseInt(agentIconTint(agentIcon).slice(1), 16),
     project: truncateName(session.projectName),
   };
-  // The Sessions list's title of the row (`displayTitle`), without its "Ghostex Session" stand-in for an empty one.
+  // The Sessions list's title of the row (`displayTitle`), without its "Captain Session" stand-in for an empty one.
   const sessionName = truncateName(session.displayTitle);
   const routable = TARGET_ID.test(machineId) && TARGET_ID.test(session.sessionId);
 
@@ -266,7 +266,7 @@ export function leadingName(shown: Shown, showSessionNames: boolean): string {
  *
  * CDXC:Notifications 2026-11-11 FIX: User: "why does it always say Not current? pls fix both". The data time was
  * the oldest read of every enabled computer, and a computer that does not answer (asleep, off, out of reach) keeps
- * its last read time, so one such computer made the Live Activity "Not current" for good, also with Ghostex open and
+ * its last read time, so one such computer made the Live Activity "Not current" for good, also with Captain open and
  * every other computer read 5 s ago. A computer with nothing to show adds no row, so its age says nothing about
  * what is on screen; one that shows an agent still makes the content as old as its read, which is the truth.
  */

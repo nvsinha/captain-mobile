@@ -38,7 +38,7 @@ import {
   type ViewInstance,
 } from 'react-native';
 
-import type { WindowRect } from '../../modules/ghostex-native/src/GhostexNative.types';
+import type { WindowRect } from '../../modules/captain-native/src/CaptainNative.types';
 import { measureInWindow } from '../components/common/measureInWindow';
 import ContextMenu from '../components/sessions/ContextMenu';
 import { ChatBubbleIcon, ChevronDownIcon, CloseIcon, GripIcon } from '../components/terminal/icons';
@@ -46,7 +46,7 @@ import { PanesCopy, SessionCopy, UsageCopy } from '../copy';
 import { useInventoryStore } from '../inventory/store';
 import { machineDisplayLabel, useMachinesStore } from '../machines/store';
 import { useTerminalStore } from '../terminal/sessions';
-import { GhostexRadii } from '../theme/palette';
+import { CaptainRadii } from '../theme/palette';
 import { remoteDisplayAddress } from '../webPreview/urls';
 import { clampDividerRatio, MAX_DIVIDER_RATIO, MIN_DIVIDER_RATIO } from './divider';
 import {
@@ -157,10 +157,10 @@ function usePaneTitle(content: PaneContent): string {
     sessionKey === null ? null : (state.tabs.find((entry) => entry.sessionKey === sessionKey) ?? null),
   );
   const displayTitle = useInventoryStore((state) =>
-    tab === null || tab.ghostexSessionId === undefined
+    tab === null || tab.captainSessionId === undefined
       ? ''
       : (state.inventoriesByMachineId[tab.machineId]?.summary?.sessions.find(
-          (session) => session.sessionId === tab.ghostexSessionId,
+          (session) => session.sessionId === tab.captainSessionId,
         )?.displayTitle ?? ''),
   );
   const project = usePaneProject(content.kind === 'files' || content.kind === 'git' ? content.origin : '');
@@ -645,7 +645,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
   card: {
     position: 'absolute',
     overflow: 'hidden',
-    borderRadius: GhostexRadii.section,
+    borderRadius: CaptainRadii.section,
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: appearance.border,
     backgroundColor: appearance.background,
@@ -725,7 +725,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     alignItems: 'center',
     gap: 12,
     paddingLeft: 13,
-    borderRadius: GhostexRadii.section,
+    borderRadius: CaptainRadii.section,
     backgroundColor: appearance.cardActive,
     shadowColor: '#000000',
     shadowOpacity: 0.6,

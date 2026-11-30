@@ -15,7 +15,7 @@ import { navigationRef } from '../../app/deepLinks';
 import { CrashReportCopy } from '../../copy';
 import { crashTimeLabel } from '../../feedback/crashReports';
 import { useMachinesStore } from '../../machines/store';
-import { GhostexRadii, GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainRadii, CaptainStrokeWidth } from '../../theme/palette';
 import { SetupButton } from '../onboarding/SetupPrimitives';
 
 export default function CrashReportPrompt() {
@@ -59,9 +59,9 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
   },
   card: {
     padding: 12,
-    borderRadius: GhostexRadii.card,
+    borderRadius: CaptainRadii.card,
     backgroundColor: appearance.cardActive,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
   },
   title: {

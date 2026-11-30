@@ -11,9 +11,9 @@ import { useAppearance, type Appearance } from '../../theme/useAppearance';
 import { Modal, Pressable, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 
 import { AGENT_ICONS } from '../../assets/agentIcons.generated';
-import type { DelayedSendTrigger } from '../../commands/ghostexCli';
+import type { DelayedSendTrigger } from '../../commands/captainCli';
 import { agentIconTint, resolveAgentArtId } from '../../contract/mobileSummary';
-import { GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainStrokeWidth } from '../../theme/palette';
 import DateTimeWheelSheet from '../common/dialog/DateTimeWheelSheet';
 import { useFoldCardPlacement } from '../common/foldAvoidance';
 import KeyboardAvoidingContainer from '../common/keyboard/KeyboardAvoidingContainer';
@@ -337,8 +337,8 @@ export default function DelayedSendDialog({
                         ) : (
                           <Text style={styles.triggerDescription}>
                             {trigger === 'agentStops'
-                              ? 'Ghostex will send Enter automatically after this agent finishes working and remains idle for 10 seconds.'
-                              : 'Ghostex will send Enter automatically after every agent in this project finishes working and remains idle for 10 seconds.'}
+                              ? 'Captain will send Enter automatically after this agent finishes working and remains idle for 10 seconds.'
+                              : 'Captain will send Enter automatically after every agent in this project finishes working and remains idle for 10 seconds.'}
                           </Text>
                         )}
                       </View>
@@ -422,7 +422,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
   card: {
     backgroundColor: appearance.background,
     borderRadius: 12,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     maxHeight: '100%',
     overflow: 'hidden',
@@ -461,7 +461,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     backgroundColor: appearance.card,
     borderColor: appearance.border,
     borderRadius: 8,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     overflow: 'hidden',
   },
   automationHeader: {
@@ -487,7 +487,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
   },
   automationContent: {
     borderColor: appearance.border,
-    borderTopWidth: GhostexStrokeWidth,
+    borderTopWidth: CaptainStrokeWidth,
     gap: 8,
     padding: 14,
   },
@@ -499,7 +499,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     backgroundColor: appearance.input,
     borderColor: appearance.border,
     borderRadius: 8,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     flexDirection: 'row',
     gap: 10,
     paddingHorizontal: 12,
@@ -521,7 +521,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     alignItems: 'center',
     borderColor: appearance.muted,
     borderRadius: 7,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     height: 14,
     justifyContent: 'center',
     width: 14,
@@ -558,7 +558,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
   },
   input: {
     borderRadius: 8,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     backgroundColor: 'rgba(255,255,255,0.06)',
     color: appearance.foreground,

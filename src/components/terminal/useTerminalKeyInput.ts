@@ -8,7 +8,7 @@ import { useEffect, useMemo, useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
 import * as Haptics from 'expo-haptics';
 
-import { GhostexNative } from '../../../modules/ghostex-native/src';
+import { CaptainNative } from '../../../modules/captain-native/src';
 import { useSettingsStore } from '../../settings/store';
 import { reportTerminalEscape } from '../../terminal/attention';
 import { TerminalKeyInput, type ModifierState } from './terminalKeyInput';
@@ -43,7 +43,7 @@ export function useTerminalKeyInput(sessionKey: string | null): TerminalKeyInput
     () =>
       new TerminalKeyInput({
         sessionKey: sessionKey ?? '',
-        native: GhostexNative,
+        native: CaptainNative,
         haptics,
         hapticsEnabled,
         onEscape: sessionKey === null ? undefined : () => reportTerminalEscape(sessionKey),
@@ -53,7 +53,7 @@ export function useTerminalKeyInput(sessionKey: string | null): TerminalKeyInput
   useEffect(() => {
     if (sessionKey === null) return;
     input.clearModifiers();
-    const subscription = GhostexNative.addListener('onKeyModifiersConsumed', (event) => {
+    const subscription = CaptainNative.addListener('onKeyModifiersConsumed', (event) => {
       if (event.sessionKey === sessionKey) input.modifiersConsumed();
     });
     return () => {

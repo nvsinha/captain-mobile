@@ -4,7 +4,7 @@
  * Two ways in, both first class. The address field is what the user already knows
  * ("my app runs on 3000") and never depends on the computer answering, while
  * the list below it is discovery for everything else, read from
- * `ghostex ports --json`. A failed listing therefore reports itself and leaves
+ * `captain ports --json`. A failed listing therefore reports itself and leaves
  * the field working, rather than blocking the screen.
  *
  * The same start (`WebPreviewPortsView`) opens a browser pane on the iPhone Duo (`src/panes/BrowserPane.tsx`), where

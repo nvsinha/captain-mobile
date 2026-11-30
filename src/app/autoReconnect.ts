@@ -13,7 +13,7 @@
 
 import { AppState } from 'react-native';
 
-import { GhostexNative } from '../../modules/ghostex-native/src';
+import { CaptainNative } from '../../modules/captain-native/src';
 import type { FailureReasonCode } from '../inventory/client';
 import { useInventoryStore } from '../inventory/store';
 import { chatLinkKeptInBackground, onChatLinkCutOff } from '../chat/rust/machine-link';
@@ -222,7 +222,7 @@ export function redialAfterServerStop(machineId: string): void {
         if (current === undefined || !canRecover(machineId)) return;
         void (async () => {
           try {
-            if (attempt === 0) await GhostexNative.stopTailcatForward(machineId).catch(() => undefined);
+            if (attempt === 0) await CaptainNative.stopTailcatForward(machineId).catch(() => undefined);
             await ensureConnected(current, { reset: true, reason: 'its gxserver said it is stopping' });
             attemptsByMachineId.delete(machineId);
             await recoverMachine(machineId);
@@ -273,9 +273,9 @@ export function initAutoReconnect(): void {
     // iPhone builds with the SSH send queue and Android builds with the probe lane (`sshChannelStats`); elsewhere
     // nothing is read.
     stuckCloses: async (machineId) => {
-      const read = GhostexNative.sshChannelStats;
+      const read = CaptainNative.sshChannelStats;
       if (typeof read !== 'function') return null;
-      return read.call(GhostexNative, machineId);
+      return read.call(CaptainNative, machineId);
     },
   });
   installStallWatch({
@@ -310,7 +310,7 @@ export function initAutoReconnect(): void {
         .filter((machineId) => !isDemoMachineId(machineId)),
     () => AppState.currentState === 'active',
   );
-  GhostexNative.addListener('onConnectionState', (event) => {
+  CaptainNative.addListener('onConnectionState', (event) => {
     const ended =
       event.state === 'disconnected' || event.state === 'failed'
         ? `, ${noteConnectionEnded(event.machineId)}${tailscaleOffNote(machineTarget(event.machineId))}. ${channelSnapshotAtEnd(event.machineId)}`

@@ -193,7 +193,7 @@ export function NoticeCard({
     );
   }
   // CDXC:AgentProviders 2026-11-14 DECISION in server/src/carry_on_compaction.rs (GitHub #608, Q3238): a card
-  // Ghostex makes itself can carry checkboxes (Compact first; one per thread on the stopped-threads card, Q68) with an
+  // Captain makes itself can carry checkboxes (Compact first; one per thread on the stopped-threads card, Q68) with an
   // (i) that shows why on a tap; a tap on a row sends its `answer`, and gxserver redraws the card (desktop notice.rs
   // `notice_checkbox`). The chat core gives them as `checkboxes` (gx-chat-core questions/notice_checkboxes.rs).
   const checkboxes = collapsed ? [] : arr(notice.checkboxes).flatMap((row) => {

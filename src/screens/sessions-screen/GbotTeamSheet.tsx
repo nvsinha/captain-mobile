@@ -2,7 +2,7 @@
  * Import Team and Export Team on the phone, from the GBots heading's long press (use-gbots.tsx), drawn like the
  * desktop's GBots Team window (apps/desktop/src/app/window/gbot_team_modal/).
  *
- * Import: the file the user picked is previewed first (`ghostex gbots team import --dry-run`): the GBots it adds,
+ * Import: the file the user picked is previewed first (`captain gbots team import --dry-run`): the GBots it adds,
  * their departments, their routines (they arrive paused), what the file left out and anything that keeps it from
  * importing. Import adds it (gxserver asks for the user's approval first and the command waits), then Undo removes the
  * whole import. A preset file is kept for New GBot instead.
@@ -17,14 +17,14 @@ import { File, Paths } from 'expo-file-system';
 import { useState, type ReactElement } from 'react';
 import { ActivityIndicator, Platform, Share, Switch, Text, View } from 'react-native';
 
-import { runGhostexCli } from '../../components/sessions/cli';
+import { runCaptainCli } from '../../components/sessions/cli';
 import { GbotIcon } from '../../components/sessions/gbotIcons';
 import {
   gbotsPresetImportCommand,
   gbotsTeamExportCommand,
   gbotsTeamImportCommand,
   gbotsUndoCommand,
-} from '../../commands/ghostexCli';
+} from '../../commands/captainCli';
 import {
   parseTeamExported,
   parseTeamImported,
@@ -145,7 +145,7 @@ export default function GbotTeamSheet({ target, start, onChanged, onClose }: Gbo
     const ready = scope === 'team' || pick.length > 0;
     const exportNow = (): void =>
       run(async () => {
-        const result = await runGhostexCli(
+        const result = await runCaptainCli(
           target,
           gbotsTeamExportCommand({
             department: scope === 'department' ? pick : undefined,
@@ -173,7 +173,7 @@ export default function GbotTeamSheet({ target, start, onChanged, onClose }: Gbo
         }
       >
         <Text style={styles.title}>Export Team</Text>
-        <Text style={styles.body}>Write your GBots to one JSON file you can import on another Ghostex.</Text>
+        <Text style={styles.body}>Write your GBots to one JSON file you can import on another Captain.</Text>
         <View style={styles.field}>
           <GbotChoiceChips
             label="What to export"
@@ -204,7 +204,7 @@ export default function GbotTeamSheet({ target, start, onChanged, onClose }: Gbo
           </Text>
         ) : null}
         {scope === 'bot' ? (
-          <Text style={styles.hint}>One GBot is written as a preset: New GBot can start from it on any Ghostex.</Text>
+          <Text style={styles.hint}>One GBot is written as a preset: New GBot can start from it on any Captain.</Text>
         ) : null}
         <View style={[styles.field, { flexDirection: 'row', alignItems: 'center', gap: 12 }]}>
           <View style={{ flex: 1 }}>
@@ -224,7 +224,7 @@ export default function GbotTeamSheet({ target, start, onChanged, onClose }: Gbo
   if (imported !== null) {
     const undo = (): void =>
       run(async () => {
-        await runGhostexCli(target, gbotsUndoCommand(imported.changeId));
+        await runCaptainCli(target, gbotsUndoCommand(imported.changeId));
         onChanged();
         setDone(`The import of ${imported.name} is undone: its GBots, routines and departments are removed.`);
       });
@@ -243,7 +243,7 @@ export default function GbotTeamSheet({ target, start, onChanged, onClose }: Gbo
         }
       >
         <Text style={styles.title}>{`Imported ${imported.name}`}</Text>
-        <Text style={styles.body}>{`${imported.bots.length} GBots added under Ghostex AI.`}</Text>
+        <Text style={styles.body}>{`${imported.bots.length} GBots added under Captain AI.`}</Text>
         <BotRows bots={imported.bots} />
         {imported.routines > 0 ? (
           <Text style={styles.hint}>
@@ -260,11 +260,11 @@ export default function GbotTeamSheet({ target, start, onChanged, onClose }: Gbo
   const primary = (): void =>
     run(async () => {
       if (preset) {
-        await runGhostexCli(target, gbotsPresetImportCommand(fileBase64), { timeoutMs: APPROVAL_TIMEOUT_MS });
+        await runCaptainCli(target, gbotsPresetImportCommand(fileBase64), { timeoutMs: APPROVAL_TIMEOUT_MS });
         setDone(`Kept the preset ${preview.name}. New GBot offers it under Start from.`);
         return;
       }
-      const result = await runGhostexCli(target, gbotsTeamImportCommand(fileBase64), {
+      const result = await runCaptainCli(target, gbotsTeamImportCommand(fileBase64), {
         timeoutMs: APPROVAL_TIMEOUT_MS,
       });
       setImported(parseTeamImported(result.json));

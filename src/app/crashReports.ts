@@ -5,14 +5,14 @@
  * error handler so a fatal JavaScript error is written to the phone synchronously (native
  * `recordJsCrash`) before the previous handler ends the app, and keeps the native side told which
  * screen is open and what the in-app log said last, for crashes JavaScript never sees.
- * SEE-ALSO: src/feedback/crashReports.ts (CDXC:Feedback 2026-10-21 DECISION), modules/ghostex-native GhostexCrashReports.
+ * SEE-ALSO: src/feedback/crashReports.ts (CDXC:Feedback 2026-10-21 DECISION), modules/captain-native CaptainCrashReports.
  */
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
 import { create } from 'zustand';
 
-import GhostexCrashReports from '../../modules/ghostex-native/src/GhostexCrashReports';
+import CaptainCrashReports from '../../modules/captain-native/src/CaptainCrashReports';
 import {
   deleteAllCrashReports,
   deleteCrashReport,
@@ -37,7 +37,7 @@ function logTail(): string {
 
 function pushContextNow(): void {
   contextTimer = null;
-  GhostexCrashReports?.setContext(route, logTail());
+  CaptainCrashReports?.setContext(route, logTail());
 }
 
 function pushContextSoon(): void {
@@ -60,7 +60,7 @@ function errorParts(error: unknown): { message: string; stack: string } {
 
 /** Install once, before the first render. */
 export function installCrashReporting(): void {
-  const native = GhostexCrashReports;
+  const native = CaptainCrashReports;
   if (installed || native === null) return;
   installed = true;
   const previous = ErrorUtils.getGlobalHandler();

@@ -11,7 +11,7 @@
 
 import { AppState, Platform } from 'react-native';
 
-import { GhostexNative } from '../../modules/ghostex-native/src';
+import { CaptainNative } from '../../modules/captain-native/src';
 import { resolveSshConfig } from '../machines/credentials';
 import {
   hasEasyConnectRoute,
@@ -34,12 +34,12 @@ const lastTryAt = new Map<string, number>();
 async function tailscaleReaches(machine: MachineRecord): Promise<boolean> {
   const probeId = tailscaleProbeId(machine.id);
   try {
-    await GhostexNative.connect(probeId, withTailscaleHeadStart(await resolveSshConfig(machine)));
+    await CaptainNative.connect(probeId, withTailscaleHeadStart(await resolveSshConfig(machine)));
     return true;
   } catch {
     return false;
   } finally {
-    await GhostexNative.disconnect(probeId).catch(() => undefined);
+    await CaptainNative.disconnect(probeId).catch(() => undefined);
   }
 }
 
@@ -51,8 +51,8 @@ const COMMANDS_FINISH_STEP_MS = 250;
  * Whether the commands running on `machineId`'s connection finished within `COMMANDS_FINISH_WAIT_MS`.
  *
  * CDXC:RemoteMachines 2026-11-16 WHY: issue #632: moving back to Tailscale replaced the Easy Connect connection
- * while a `ghostex sessions` read ran on it; the read failed ("E_CHANNEL_FAILED: Disconnected") and the phone said
- * "Ghostex on the computer couldn't do that", for a disconnect the phone made itself. The move back is never urgent
+ * while a `captain sessions` read ran on it; the read failed ("E_CHANNEL_FAILED: Disconnected") and the phone said
+ * "Captain on the computer couldn't do that", for a disconnect the phone made itself. The move back is never urgent
  * (Easy Connect works meanwhile), so it waits for what runs, and with commands still running it tries again at the
  * next check (`MOVE_BACK_INTERVAL_MS`). A read cut off anyway is read again quietly (inventory/store.ts).
  */
@@ -119,7 +119,7 @@ export function initRouteMoveBack(): void {
   AppState.addEventListener('change', (next) => {
     if (next === 'active') void check(true);
   });
-  if (networkChangesHeard(Platform.OS, GhostexNative)) {
-    GhostexNative.addListener('onNetworkChanged', () => void check(true));
+  if (networkChangesHeard(Platform.OS, CaptainNative)) {
+    CaptainNative.addListener('onNetworkChanged', () => void check(true));
   }
 }

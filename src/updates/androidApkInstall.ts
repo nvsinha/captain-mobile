@@ -22,7 +22,7 @@ const FLAG_GRANT_READ_URI_PERMISSION = 0x00000001;
 
 export type ApkDownloadProgress = { bytesWritten: number; totalBytes: number };
 
-/** Where the downloaded update lives: `<cache>/ghostex-android.apk`. */
+/** Where the downloaded update lives: `<cache>/captain-android.apk`. */
 export function updateApkFile(): File {
   return new File(Paths.cache, APK_ASSET_NAME);
 }

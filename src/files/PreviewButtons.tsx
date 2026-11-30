@@ -10,7 +10,7 @@ import type { RailEntry } from '../components/common/verticalBar/VerticalBarArea
 import { CopyGlyph, MessagePlusGlyph, ShareGlyph } from '../components/sessions/icons';
 import { RefreshIcon } from '../components/terminal/icons';
 import { DocsCopy } from '../copy';
-import { GhostexPalette } from '../theme/palette';
+import { CaptainPalette } from '../theme/palette';
 import type { PreviewAction } from './rowMenu';
 
 /** What each button does; null where the preview does not offer it. */
@@ -34,7 +34,7 @@ export function previewEntries(
           {
             key: 'copy-path',
             label: copyPathLabel,
-            icon: (size: number) => <CopyGlyph size={size} color={GhostexPalette.FOREGROUND} />,
+            icon: (size: number) => <CopyGlyph size={size} color={CaptainPalette.FOREGROUND} />,
             onPress: handlers.copyPath,
           },
         ];
@@ -45,7 +45,7 @@ export function previewEntries(
               {
                 key: 'context',
                 label: DocsCopy.addToSessionContext,
-                icon: (size: number) => <MessagePlusGlyph size={size} color={GhostexPalette.FOREGROUND} />,
+                icon: (size: number) => <MessagePlusGlyph size={size} color={CaptainPalette.FOREGROUND} />,
                 onPress: handlers.addToSessionContext,
               },
             ];
@@ -56,7 +56,7 @@ export function previewEntries(
               {
                 key: 'share',
                 label: DocsCopy.shareButton,
-                icon: (size: number) => <ShareGlyph size={size} color={GhostexPalette.FOREGROUND} />,
+                icon: (size: number) => <ShareGlyph size={size} color={CaptainPalette.FOREGROUND} />,
                 onPress: handlers.share,
                 // One share at a time for the whole app: dimmed while any share runs, this screen's or another's.
                 disabled: sharing,
@@ -67,7 +67,7 @@ export function previewEntries(
           {
             key: 'reload',
             label: DocsCopy.reload,
-            icon: (size: number) => <RefreshIcon size={size} color={GhostexPalette.FOREGROUND} />,
+            icon: (size: number) => <RefreshIcon size={size} color={CaptainPalette.FOREGROUND} />,
             onPress: handlers.reload,
           },
         ];

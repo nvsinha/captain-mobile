@@ -85,7 +85,7 @@ export function DisclosureHeading({
 
 /**
  * An open disclosure's rows on the rail that says they belong to the heading above. Pressing the
- * rail closes the disclosure, as React's `.ghostex-chat-expansion-rail` button does.
+ * rail closes the disclosure, as React's `.captain-chat-expansion-rail` button does.
  */
 export function DisclosureBody({
   onCollapse,

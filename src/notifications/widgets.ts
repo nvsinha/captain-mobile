@@ -11,7 +11,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
 
-import { GhostexWidgets } from '../../modules/ghostex-widgets/src/GhostexWidgets';
+import { CaptainWidgets } from '../../modules/captain-widgets/src/CaptainWidgets';
 import { logAppEvent } from '../app/appLog';
 import { wasmCoreBridge } from '../chat/rust/wasm-core/bridge';
 import { useInventoryStore } from '../inventory/store';
@@ -63,8 +63,8 @@ function syncWidgets(): Promise<void> {
 export function initWidgets(): void {
   if (installed) return;
   installed = true;
-  if (Platform.OS !== 'ios' || GhostexWidgets === null) return;
-  const native = GhostexWidgets;
+  if (Platform.OS !== 'ios' || CaptainWidgets === null) return;
+  const native = CaptainWidgets;
   writer = createWidgetWriter({
     host: {
       write: (json) => native.writeSnapshot(json),

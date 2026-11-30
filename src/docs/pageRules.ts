@@ -266,7 +266,7 @@ export function docNavigationFor(rawUrl: string, pagePath: string, tapped: boole
   if (mirrored !== null) {
     const target = normalizeRemotePath(mirrored.remotePath);
     // The page itself, including a jump to one of its own anchors.
-    if (target === pagePath || target === `${pagePath}.ghostex-view.html`) return { kind: 'stay' };
+    if (target === pagePath || target === `${pagePath}.captain-view.html`) return { kind: 'stay' };
     return { kind: 'file', path: target, fragment: mirrored.fragment, ask };
   }
   // An absolute path the page wrote (`/Users/…`, `file:///…`, `C:/…`) resolved against the

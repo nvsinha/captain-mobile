@@ -26,7 +26,7 @@ import { Glyph } from '../../chat/native/cards/icons';
 import { useTranscriptTheme } from '../../chat/native/transcript/theme';
 import { useTwoColumns } from '../../components/common/verticalBar/VerticalBarArea';
 import type { RootStackParamList } from '../../navigation/types';
-import { useSettingsStore, type GhostexSettings } from '../../settings/store';
+import { useSettingsStore, type CaptainSettings } from '../../settings/store';
 import { isAppearanceSyncActive } from '../../settingsSync/appearanceSync';
 import { patchThemeSettings } from '../../settingsSync/settingsSync';
 import { useSyncedEntriesStore } from '../../settingsSync/syncedEntries';
@@ -39,7 +39,7 @@ import {
   type ThemeArtwork,
 } from '../../theme/artworks';
 import { GhosttyImportError, importGhosttyTheme } from '../../theme/importGhostty';
-import { colorWithOpacity, GhostexRadii, GhostexStrokeWidth } from '../../theme/palette';
+import { colorWithOpacity, CaptainRadii, CaptainStrokeWidth } from '../../theme/palette';
 import { ScreenArtBackdrop } from '../../theme/ScreenArtBackdrop';
 import {
   areaColourfulnessPatch,
@@ -132,7 +132,7 @@ const EXTRA_ROLES: readonly ThemeRoleDefinition[] = THEME_ROLES.filter(
   (role) => role.id !== 'accent' && !PRIMARY_ROLE_IDS.includes(role.id),
 );
 
-function activeThemeBadge(settings: GhostexSettings, light: boolean): string {
+function activeThemeBadge(settings: CaptainSettings, light: boolean): string {
   const matchedLook = ALL_THEME_LOOKS.find((look) => themeLookMatches(settings, look));
   if (matchedLook !== undefined) return matchedLook.badge;
   const preset = light ? settings.lightThemePreset : settings.darkThemePreset;
@@ -183,7 +183,7 @@ function LiveMiniChatPreview() {
       <View style={styles.previewBody}>
         <View style={[styles.previewBubble, { backgroundColor: chatTheme.userBubble }]}>
           <Text style={[styles.previewBubbleText, { color: chatTheme.foreground }]}>
-            Show my open PRs on Ghostex
+            Show my open PRs on Captain
           </Text>
         </View>
 
@@ -979,7 +979,7 @@ function TerminalPaletteRows() {
 export function promptResetThemeToDefault(onDidReset?: () => void): void {
   showAlert(
     'Reset theme to default?',
-    'This restores Ghostex default colours, artwork settings, and fine-tune overrides on this phone.',
+    'This restores Captain default colours, artwork settings, and fine-tune overrides on this phone.',
     [
       { text: 'Cancel', style: 'cancel' },
       {
@@ -1159,7 +1159,7 @@ const styles = StyleSheet.create({
   },
   previewCard: {
     borderRadius: 12,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     overflow: 'hidden',
   },
   previewHeader: {
@@ -1171,7 +1171,7 @@ const styles = StyleSheet.create({
     gap: 8,
     paddingHorizontal: 12,
     paddingVertical: 9,
-    borderBottomWidth: GhostexStrokeWidth,
+    borderBottomWidth: CaptainStrokeWidth,
   },
   previewTitle: {
     fontSize: 12,
@@ -1213,7 +1213,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: 8,
     borderRadius: 9,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     paddingHorizontal: 10,
     paddingVertical: 6,
   },
@@ -1236,7 +1236,7 @@ const styles = StyleSheet.create({
     width: 34,
     height: 34,
     borderRadius: 8,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -1346,13 +1346,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
     paddingTop: 9,
-    borderTopWidth: GhostexStrokeWidth,
+    borderTopWidth: CaptainStrokeWidth,
   },
   roleSwatch: {
     width: 20,
     height: 20,
     borderRadius: 5,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
   },
   roleInfo: {
     flex: 1,
@@ -1371,8 +1371,8 @@ const styles = StyleSheet.create({
     width: 108,
     minHeight: 34,
     paddingHorizontal: 8,
-    borderRadius: GhostexRadii.row,
-    borderWidth: GhostexStrokeWidth,
+    borderRadius: CaptainRadii.row,
+    borderWidth: CaptainStrokeWidth,
     fontFamily: 'monospace',
     fontSize: 12,
   },
@@ -1394,10 +1394,10 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingTop: 10,
     paddingBottom: 2,
-    borderTopWidth: GhostexStrokeWidth,
+    borderTopWidth: CaptainStrokeWidth,
   },
   clearAllBtn: {
-    borderRadius: GhostexRadii.row,
+    borderRadius: CaptainRadii.row,
     minHeight: 38,
     alignItems: 'center',
     justifyContent: 'center',

@@ -6,7 +6,7 @@
  * phone's registration, because while the app is out of front only their pushes announce their events, and
  * Settings says what that means for delivery.
  *
- * The token goes to every enabled computer whose `ghostex server endpoint` lists `pushNotifications` over its warm
+ * The token goes to every enabled computer whose `captain server endpoint` lists `pushNotifications` over its warm
  * link (`POST /api/registerPushToken` on the computer's gxserver, with the link's bearer token like every other
  * request of that link), and nowhere else; a computer that does not list it gets no registration, counts as one
  * whose pushes the app does not count on (Settings says so) and is looked at again at the next occasion, while a

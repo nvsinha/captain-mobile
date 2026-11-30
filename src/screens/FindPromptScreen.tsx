@@ -23,8 +23,8 @@ import { beginOpening, type OpeningCheck } from '../app/currentOpening';
 import ActionSheet from '../components/common/ActionSheet';
 import { useScrollToBarEdges } from '../components/common/verticalBar/VerticalBarArea';
 import { CopyGlyph, GitForkGlyph, PlayGlyph, StarGlyph } from '../components/sessions/icons';
-import { quickTerminalCommand } from '../commands/ghostexCli';
-import { runGhostexCli } from '../components/sessions/cli';
+import { quickTerminalCommand } from '../commands/captainCli';
+import { runCaptainCli } from '../components/sessions/cli';
 import { FindPromptsCopy } from '../copy';
 import { formatLastActiveFull, formatPromptMetaLine } from '../find/findFormat';
 import { useFindPromptsStore } from '../find/findPromptsStore';
@@ -40,7 +40,7 @@ import type { RootStackParamList } from '../navigation/types';
 import { attachSessionKey, TerminalOpenTimedOut, useTerminalStore } from '../terminal/sessions';
 import { holdTerminal } from '../terminal/terminalHold';
 import { revealSessionWorkspace } from '../workspaces/store';
-import { GhostexRadii, GhostexStrokeWidth } from '../theme/palette';
+import { CaptainRadii, CaptainStrokeWidth } from '../theme/palette';
 import type { Appearance } from '../theme/useAppearance';
 import { useAppearanceHeader } from './settings/useAppearanceHeader';
 
@@ -104,7 +104,7 @@ export default function FindPromptScreen({ navigation, route }: Props) {
         );
         return;
       }
-      await runGhostexCli(machine, quickTerminalCommand(plan.cwd, { command: plan.commandLine, title: plan.title }));
+      await runCaptainCli(machine, quickTerminalCommand(plan.cwd, { command: plan.commandLine, title: plan.title }));
       navigation.pop(2);
     },
     [machine, navigation],
@@ -266,7 +266,7 @@ function buildStyles(appearance: Appearance) {
     alignItems: 'center',
     justifyContent: 'center',
     gap: 6,
-    borderRadius: GhostexRadii.control,
+    borderRadius: CaptainRadii.control,
   } as const;
   return StyleSheet.create({
     page: {
@@ -303,9 +303,9 @@ function buildStyles(appearance: Appearance) {
     promptCard: {
       marginTop: 8,
       padding: 12,
-      borderRadius: GhostexRadii.card,
+      borderRadius: CaptainRadii.card,
       backgroundColor: appearance.card,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
     },
     prompt: {
@@ -332,7 +332,7 @@ function buildStyles(appearance: Appearance) {
       paddingHorizontal: 12,
       paddingTop: 10,
       paddingBottom: 10,
-      borderTopWidth: GhostexStrokeWidth,
+      borderTopWidth: CaptainStrokeWidth,
       borderTopColor: appearance.border,
     },
     primary: {

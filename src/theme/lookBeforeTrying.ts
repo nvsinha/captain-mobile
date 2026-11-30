@@ -16,17 +16,17 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect } from 'react';
 import { create } from 'zustand';
 
-import type { GhostexSettings } from '../settings/store';
+import type { CaptainSettings } from '../settings/store';
 import { patchThemeSettings } from '../settingsSync/settingsSync';
 import { ALL_THEME_LOOKS, resetThemeToDefaultPatch } from './themeLooks';
 
-const STORAGE_KEY = 'ghostex.themeBeforeTrying.v1';
+const STORAGE_KEY = 'captain.themeBeforeTrying.v1';
 
-type Kept = Partial<Record<keyof GhostexSettings, unknown>>;
+type Kept = Partial<Record<keyof CaptainSettings, unknown>>;
 
 /** Every setting a built-in or community theme can set on the phone. */
-const THEME_KEYS: readonly (keyof GhostexSettings)[] = Array.from(
-  new Set<keyof GhostexSettings>([
+const THEME_KEYS: readonly (keyof CaptainSettings)[] = Array.from(
+  new Set<keyof CaptainSettings>([
     'sidebarTheme',
     'darkThemePreset',
     'lightThemePreset',
@@ -47,8 +47,8 @@ const THEME_KEYS: readonly (keyof GhostexSettings)[] = Array.from(
     'workspaceBackgroundColor',
     'terminalGhosttyTheme',
     'terminalGhosttyLightTheme',
-    ...ALL_THEME_LOOKS.flatMap((look) => Object.keys(look.patch) as (keyof GhostexSettings)[]),
-    ...(Object.keys(resetThemeToDefaultPatch()) as (keyof GhostexSettings)[]),
+    ...ALL_THEME_LOOKS.flatMap((look) => Object.keys(look.patch) as (keyof CaptainSettings)[]),
+    ...(Object.keys(resetThemeToDefaultPatch()) as (keyof CaptainSettings)[]),
   ]),
 );
 
@@ -57,8 +57,8 @@ function same(a: unknown, b: unknown): boolean {
 }
 
 /** Whether `kept` is the look on screen. */
-function isCurrent(kept: Kept, settings: GhostexSettings): boolean {
-  return Object.entries(kept).every(([key, value]) => same(value, settings[key as keyof GhostexSettings]));
+function isCurrent(kept: Kept, settings: CaptainSettings): boolean {
+  return Object.entries(kept).every(([key, value]) => same(value, settings[key as keyof CaptainSettings]));
 }
 
 type LookBeforeTryingState = {
@@ -92,7 +92,7 @@ function store(kept: Kept | null): void {
 }
 
 /** The kept look while it is not the look on screen (the Your theme card shows only then). */
-export function useLookBeforeTrying(settings: GhostexSettings): Kept | null {
+export function useLookBeforeTrying(settings: CaptainSettings): Kept | null {
   const hydrated = useStore((state) => state.hydrated);
   const kept = useStore((state) => state.kept);
   useEffect(() => {
@@ -102,7 +102,7 @@ export function useLookBeforeTrying(settings: GhostexSettings): Kept | null {
 }
 
 /** Before a card applies a theme: keeps the look on screen, unless the look from before trying is kept. */
-export function keepLookBeforeTrying(settings: GhostexSettings): void {
+export function keepLookBeforeTrying(settings: CaptainSettings): void {
   const { kept } = useStore.getState();
   if (kept !== null && !isCurrent(kept, settings)) return;
   const next: Kept = {};
@@ -116,7 +116,7 @@ export function keepLookBeforeTrying(settings: GhostexSettings): void {
 export function backToLookBeforeTrying(): void {
   const { kept } = useStore.getState();
   if (kept === null) return;
-  patchThemeSettings(kept as Partial<GhostexSettings>);
+  patchThemeSettings(kept as Partial<CaptainSettings>);
   store(null);
 }
 

@@ -6,7 +6,7 @@
  * Claude so it didn't get renamed there please fix". A tab copied its title once, when it opened (`attachSession`,
  * `openChatTab`), and only replaced a raw-session-id placeholder after that, so a session renamed later (by its
  * agent, by the user on another device, or here) kept its old name in the tab strip while the Sessions list showed
- * the new one. Each Ghostex session tab now takes the title its computer's session list gives that session (the
+ * the new one. Each Captain session tab now takes the title its computer's session list gives that session (the
  * rendered summary, so a rename made here shows before gxserver confirms it), whenever the list or the tabs change.
  * The terminal's own title (OSC) names only shell tabs (`initTerminalEvents`).
  */
@@ -16,9 +16,9 @@ import { useTerminalStore, type TerminalTab } from './sessions';
 
 /** The title the session list gives `tab`'s session, or null when the list does not have it (yet). */
 function listedTitle(tab: TerminalTab): string | null {
-  if (tab.kind !== 'attach' || tab.ghostexSessionId === undefined) return null;
+  if (tab.kind !== 'attach' || tab.captainSessionId === undefined) return null;
   const summary = useInventoryStore.getState().inventoriesByMachineId[tab.machineId]?.summary;
-  const session = summary?.sessions.find((entry) => entry.sessionId === tab.ghostexSessionId);
+  const session = summary?.sessions.find((entry) => entry.sessionId === tab.captainSessionId);
   const title = session?.displayTitle.trim() ?? '';
   return title.length > 0 ? title : null;
 }

@@ -1,6 +1,6 @@
 import { Platform } from 'react-native';
 
-import { GhostexNative, type SshConfig } from '../../modules/ghostex-native/src';
+import { CaptainNative, type SshConfig } from '../../modules/captain-native/src';
 import { getTailcatToken, resolveSshConfig, type MachineConnectionTarget } from '../machines/credentials';
 import { machineNameById } from '../machines/store';
 import { forgetRemoteEnvironment } from './commands';
@@ -63,8 +63,8 @@ export function cancelConnectionAttempt(machineId: string): void {
 /** Ends a computer's connection and its Easy Connect tunnel; never throws. */
 async function dropConnection(machineId: string): Promise<void> {
   endConnectionBudget(machineId);
-  await GhostexNative.disconnect(machineId).catch(() => undefined);
-  await GhostexNative.stopTailcatForward(machineId).catch(() => undefined);
+  await CaptainNative.disconnect(machineId).catch(() => undefined);
+  await CaptainNative.stopTailcatForward(machineId).catch(() => undefined);
 }
 
 /** On iOS: each computer's native connect or disconnect in flight, with its attempt's drop of a result not kept. */
@@ -140,8 +140,8 @@ onPairingChanged((machineId) => {
 
 setDuplicateDisconnectHandler((staleMachineId) => {
   cancelConnectionAttempt(staleMachineId);
-  void GhostexNative.disconnect(staleMachineId).catch(() => undefined);
-  void GhostexNative.stopTailcatForward(staleMachineId).catch(() => undefined);
+  void CaptainNative.disconnect(staleMachineId).catch(() => undefined);
+  void CaptainNative.stopTailcatForward(staleMachineId).catch(() => undefined);
 });
 
 /** When the phone last ended a computer's connection itself to dial it again (a Retry, a check, a move back). */
@@ -210,15 +210,15 @@ export function ensureConnected(
     // A connection that comes up after the attempt was replaced is dropped before the next attempt's change.
     connect: (config) =>
       changeConnection(machine.id, assertCurrent, async () => {
-        await GhostexNative.connect(machine.id, config);
+        await CaptainNative.connect(machine.id, config);
         await assertKept();
       }),
-    disconnect: () => changeConnection(machine.id, assertCurrent, () => GhostexNative.disconnect(machine.id)),
+    disconnect: () => changeConnection(machine.id, assertCurrent, () => CaptainNative.disconnect(machine.id)),
   };
   const promise = (async () => {
     let replaceExisting = options.reset === true;
     let replacedBecause = options.reason ?? 'reset';
-    if (!replaceExisting && (await GhostexNative.isConnected(machine.id))) {
+    if (!replaceExisting && (await CaptainNative.isConnected(machine.id))) {
       assertCurrent();
       if (!options.verify) return;
       const startedAt = Date.now();
@@ -252,7 +252,7 @@ export function ensureConnected(
          * phone waited about 9 s before it even began to reconnect (#490). A probe that failed at
          * once (the SSH socket closed) leaves the tunnel for the bridge to reuse.
          */
-        await GhostexNative.stopTailcatForward(machine.id).catch(() => undefined);
+        await CaptainNative.stopTailcatForward(machine.id).catch(() => undefined);
         assertCurrent();
       }
       /**
@@ -273,7 +273,7 @@ export function ensureConnected(
     if (waiting !== null) throw waiting;
     const dialStartedAt = Date.now();
     if (replaceExisting) {
-      if (await GhostexNative.isConnected(machine.id).catch(() => false)) {
+      if (await CaptainNative.isConnected(machine.id).catch(() => false)) {
         // Before `endConnectionBudget` below refuses what waits on the old connection.
         logAppEvent(
           `Connection: ${machine.id} replaced by the phone (${replacedBecause}; app ${whereTheAppIs()}). ${channelSnapshot(machine.id)}`,
@@ -372,7 +372,7 @@ async function connectEitherRoute(
     await refuseWhileTailscaleOff(machine);
     steps.assertCurrent();
     await steps.connect(config);
-    await GhostexNative.stopTailcatForward(machine.id).catch(() => undefined);
+    await CaptainNative.stopTailcatForward(machine.id).catch(() => undefined);
     setActiveRoute(machine.id, 'tailscale');
     return;
   }
@@ -388,7 +388,7 @@ async function connectEitherRoute(
         // A short head start only when Easy Connect is next; as the last try it keeps its full time.
         await steps.connect(index === 0 ? withTailscaleHeadStart(config) : config);
         // The Easy Connect tunnel of an earlier connect is not needed on Tailscale.
-        await GhostexNative.stopTailcatForward(machine.id).catch(() => undefined);
+        await CaptainNative.stopTailcatForward(machine.id).catch(() => undefined);
       } else {
         const routeConfig = await easyConnectConfig(machine, config);
         if (routeConfig === null) throw new Error(`No Easy Connect key is saved for ${machineNameById(machine.id)}.`);
@@ -460,8 +460,8 @@ async function connectEasyConnect(
     // This record reached the computer behind this address: an older record of the same computer stops now.
     noteConnectedThrough(machine.id, pairedAddress, candidate.address, (staleMachineId) => {
       cancelConnectionAttempt(staleMachineId);
-      void GhostexNative.disconnect(staleMachineId).catch(() => undefined);
-      void GhostexNative.stopTailcatForward(staleMachineId).catch(() => undefined);
+      void CaptainNative.disconnect(staleMachineId).catch(() => undefined);
+      void CaptainNative.stopTailcatForward(staleMachineId).catch(() => undefined);
     });
     return pairedAddress;
   }
@@ -550,10 +550,10 @@ async function echoProbe(machineId: string, timeoutMs: number): Promise<ProbeOut
     const probe = await withProbeChannel(machineId, () =>
       // Android builds with the native lane run the check outside the command slots (src/remote/probeLane.ts).
       nativeProbeLane()
-        ? GhostexNative.exec(machineId, 'echo __GHOSTEX_CONNECTED__', timeoutMs, 'probe')
-        : GhostexNative.exec(machineId, 'echo __GHOSTEX_CONNECTED__', timeoutMs),
+        ? CaptainNative.exec(machineId, 'echo __CAPTAIN_CONNECTED__', timeoutMs, 'probe')
+        : CaptainNative.exec(machineId, 'echo __CAPTAIN_CONNECTED__', timeoutMs),
     );
-    const answered = probe.exitCode === 0 && probe.stdout.includes('__GHOSTEX_CONNECTED__');
+    const answered = probe.exitCode === 0 && probe.stdout.includes('__CAPTAIN_CONNECTED__');
     if (answered) noteLinkProgress(machineId);
     return answered ? 'answered' : 'failed';
   } catch (error) {
@@ -564,7 +564,7 @@ async function echoProbe(machineId: string, timeoutMs: number): Promise<ProbeOut
       // Native isConnected names the computer, not the connection: a replacement that came up while the echo waited
       // answers true, so the generation is compared before and after asking.
       if (connectionGeneration(machineId) !== generation) return 'failed';
-      if (!(await GhostexNative.isConnected(machineId).catch(() => false))) return 'failed';
+      if (!(await CaptainNative.isConnected(machineId).catch(() => false))) return 'failed';
       if (connectionGeneration(machineId) !== generation) return 'failed';
       // The echo's lane is outside the command budget, which reported refusals for it before; the escape path
       // (src/remote/channelPressure.ts) still needs to hear a fast one.
@@ -594,7 +594,7 @@ async function askKnownGxserver(machineId: string): Promise<'answered' | 'no ans
     }, PROBE_TIMEOUT_MS);
   });
   const asked = (async (): Promise<'answered'> => {
-    const { localPort } = await GhostexNative.startPortForward(machineId, port, GXSERVER_FORWARD_HOST);
+    const { localPort } = await CaptainNative.startPortForward(machineId, port, GXSERVER_FORWARD_HOST);
     const response = await fetch(`http://127.0.0.1:${localPort}/api/health`, { signal: controller.signal });
     await response.text();
     return 'answered';
@@ -621,7 +621,7 @@ export async function checkStalledConnection(machineId: string): Promise<StallCh
   // The same deadline covers asking native whether the socket closed: on the iPhone that call waits for the
   // connection's actor, which a terminal's start can hold for 20 s (CDXC:RemoteMachines 2026-11-14 at PROBE_GRACE_MS).
   const connected = await withinDeadline(
-    GhostexNative.isConnected(machineId).catch(() => null),
+    CaptainNative.isConnected(machineId).catch(() => null),
     deadline - Date.now(),
   );
   if (connected === 'late') {

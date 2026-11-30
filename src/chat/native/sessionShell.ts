@@ -8,7 +8,7 @@
 
 import { Directory, File, Paths } from 'expo-file-system';
 
-import { createdSessionId, runGhostexCli } from '../../components/sessions/cli';
+import { createdSessionId, runCaptainCli } from '../../components/sessions/cli';
 import { sanitizeAttachmentFilename } from '../../components/terminal/uploads';
 import {
   countSessionTranscriptTurnsCommand,
@@ -17,14 +17,14 @@ import {
   runInTerminalCommand,
   shellQuote,
   wakeSessionCommand,
-} from '../../commands/ghostexCli';
+} from '../../commands/captainCli';
 import {
   computerStagesLineBreaks,
   handoffDraft,
   singleLineHandoffDraft,
   type HandoffInclude,
 } from '../../contract/handoff/handoff';
-import { resolveAgentIconId, type GhostexAgentLauncher, type GhostexSession } from '../../contract/mobileSummary';
+import { resolveAgentIconId, type CaptainAgentLauncher, type CaptainSession } from '../../contract/mobileSummary';
 import { SessionCopy } from '../../copy';
 import { decodeBase64Utf8, readRemoteFiles } from '../../docs/remoteFiles';
 import { ensureConnected } from '../../inventory/client';
@@ -44,7 +44,7 @@ const BRANCH_READ_TIMEOUT_MS = 15_000;
 const TRANSCRIPT_CARRY_MAX_BYTES = 32 * 1024 * 1024;
 
 /** This machine's row for a session, or null before the inventory has it. */
-export function sessionRecord(machineId: string, sessionId: string): GhostexSession | null {
+export function sessionRecord(machineId: string, sessionId: string): CaptainSession | null {
   return (
     useInventoryStore
       .getState()
@@ -53,7 +53,7 @@ export function sessionRecord(machineId: string, sessionId: string): GhostexSess
 }
 
 /** The machine's configured agents, in the inventory's order. */
-export function machineAgents(machineId: string): GhostexAgentLauncher[] {
+export function machineAgents(machineId: string): CaptainAgentLauncher[] {
   return useInventoryStore.getState().inventoriesByMachineId[machineId]?.summary?.agents ?? [];
 }
 
@@ -87,7 +87,7 @@ export async function openForkBranch(machine: MachineConnectionTarget, params: u
   const projectId = text('projectId');
   const sessionId = text('sessionId');
   if (projectId.length === 0 || sessionId.length === 0) throw new Error('The branch has no session.');
-  if (text('lifecycleState') === 'stopped') await runGhostexCli(machine, wakeSessionCommand(sessionId, projectId));
+  if (text('lifecycleState') === 'stopped') await runCaptainCli(machine, wakeSessionCommand(sessionId, projectId));
   await openSessionTab(machine, sessionId, projectId);
 }
 
@@ -96,7 +96,7 @@ export async function openForkBranch(machine: MachineConnectionTarget, params: u
  * panel terminal on the computer (the desktop's choice too), or a new plain terminal in the chat
  * session's own folder when there is none, and Enter pressed (`paste`: only typed); then that
  * terminal opens as a tab.
- * SEE-ALSO: server/src/ghostex_cli/run_in_terminal.rs, and the desktop's
+ * SEE-ALSO: server/src/captain_cli/run_in_terminal.rs, and the desktop's
  * apps/desktop/src/app/session_chat/run_in_terminal.rs.
  */
 export async function runCommandInTerminal(
@@ -110,7 +110,7 @@ export async function runCommandInTerminal(
   if ((await chatMachineLink(machine).route()) === 'socket') {
     created = await runInTerminalOverLink(machine, projectId, sessionId, command, paste);
   } else {
-    const result = await runGhostexCli(machine, runInTerminalCommand(projectId, sessionId, command, paste));
+    const result = await runCaptainCli(machine, runInTerminalCommand(projectId, sessionId, command, paste));
     created = typeof result.json?.sessionId === 'string' ? result.json.sessionId.trim() : '';
   }
   if (created.length === 0) throw new Error('gxserver did not return the terminal.');
@@ -120,13 +120,13 @@ export async function runCommandInTerminal(
 /*
 CDXC:SessionChat 2026-11-08 DECISION:
 User (GitHub #495 follow-up): "fix 'Run in terminal' from the phone so it uses the phone's own
-credential instead of the token file, for every paired phone". `ghostex run-in-terminal` runs on
+credential instead of the token file, for every paired phone". `captain run-in-terminal` runs on
 the computer with its token file, which the security core treats like an agent, so typing into the
 Commands panel terminal (and Paste) waited for the owner's approval even from a paired phone. When
 the phone has its chat link to the computer it takes the CLI's same steps itself over that link,
 with its own device token (a paired phone types without asking; one still on the token file gets
 the pairing card where it waits, `machines/sshPairing.ts`). A computer the link can't reach keeps
-the CLI. Keep the steps in step with server/src/ghostex_cli/run_in_terminal.rs.
+the CLI. Keep the steps in step with server/src/captain_cli/run_in_terminal.rs.
 */
 const RUN_IN_TERMINAL_TIMEOUT_MS = 20_000;
 
@@ -153,7 +153,7 @@ function terminalTitle(command: string): string {
   return title.length > 0 ? title : 'Terminal';
 }
 
-/** `ghostex run-in-terminal`'s steps over the link; answers the terminal's session id. */
+/** `captain run-in-terminal`'s steps over the link; answers the terminal's session id. */
 async function runInTerminalOverLink(
   machine: MachineConnectionTarget,
   projectId: string,
@@ -260,7 +260,7 @@ export async function exportTranscript(
   include: HandoffInclude,
   lastTurns: number | null = null,
 ): Promise<string> {
-  const result = await runGhostexCli(machine, exportSessionTranscriptCommand(sessionId, projectId, include, lastTurns));
+  const result = await runCaptainCli(machine, exportSessionTranscriptCommand(sessionId, projectId, include, lastTurns));
   const path = typeof result.json?.path === 'string' ? result.json.path.trim() : '';
   if (path.length === 0) throw new Error('gxserver did not return the exported file.');
   return path;
@@ -271,7 +271,7 @@ export type TranscriptTurnCount = { turns: number; bytes: number; lastTurnsBytes
 
 /**
  * Counts the conversation under `include` without writing a file, or null when the computer can't:
- * a Ghostex from before History has no `count-transcript-turns`, and its export would ignore
+ * a Captain from before History has no `count-transcript-turns`, and its export would ignore
  * `--last-turns`, so the sheet hides History there.
  */
 export async function countTranscriptTurns(
@@ -281,7 +281,7 @@ export async function countTranscriptTurns(
   include: HandoffInclude,
 ): Promise<TranscriptTurnCount | null> {
   try {
-    const result = await runGhostexCli(machine, countSessionTranscriptTurnsCommand(sessionId, projectId, include));
+    const result = await runCaptainCli(machine, countSessionTranscriptTurnsCommand(sessionId, projectId, include));
     const json = result.json ?? {};
     const sizes = Array.isArray(json.lastTurnsBytes) ? json.lastTurnsBytes : null;
     if (typeof json.turns !== 'number' || typeof json.bytes !== 'number' || sizes === null) return null;
@@ -313,7 +313,7 @@ export async function stagedHandoffDraft(
   input: { path: string; sessionTitle: string; projectTitle: string },
 ): Promise<string> {
   const draft = handoffDraft(input.path, input.sessionTitle, input.projectTitle);
-  const version = await runGhostexCli(machine, 'ghostex server status --json').then(
+  const version = await runCaptainCli(machine, 'captain server status --json').then(
     (status) => {
       const health = status.json?.health as { version?: unknown } | undefined;
       return typeof health?.version === 'string' ? health.version : null;
@@ -348,7 +348,7 @@ export async function projectBranch(machine: MachineConnectionTarget, path: stri
  * path. Both ends are this app's own routes: `readRemoteFiles` and the chat's attachment upload.
  *
  * CDXC:TranscriptExport 2026-10-31 WHY:
- * The computers never talk to each other (export_handoff_remote.rs). The desktop gets the text with the export (`includeMarkdown`), but the phone exports through `ghostex export-transcript`, which has no such flag on computers already out there, and has no HTTP path to gxserver.
+ * The computers never talk to each other (export_handoff_remote.rs). The desktop gets the text with the export (`includeMarkdown`), but the phone exports through `captain export-transcript`, which has no such flag on computers already out there, and has no HTTP path to gxserver.
  *
  * CDXC:TranscriptExport 2026-11-06 WHY:
  * The files the transcript links to travel too: gxserver copies them into `<transcript>-files/` next to it (server/src/session_transcript_export/carry_files.rs), so the phone finds those links in the text, carries each file the same way and points the links at the copies before it saves the transcript. A file that can't be carried keeps its link rather than failing the handoff.
@@ -450,7 +450,7 @@ export function takeSessionChatSearch(machineId: string, projectId: string, sess
 }
 
 /** Whether a new session of `agent` opens in Chat: the phone's Default Agent View, for an agent that has a chat. */
-export function opensInChatFor(agent: Pick<GhostexAgentLauncher, 'agentId' | 'icon' | 'name'>): boolean {
+export function opensInChatFor(agent: Pick<CaptainAgentLauncher, 'agentId' | 'icon' | 'name'>): boolean {
   const agentName = agent.name !== undefined && agent.name.length > 0 ? agent.name : agent.agentId;
   return (
     useSettingsStore.getState().settings.preferredAgentInterface === 'chat' &&
@@ -477,7 +477,7 @@ export async function createAgentWithFirstInputDraft(
   machine: MachineConnectionTarget,
   input: {
     projectId: string;
-    agent: Pick<GhostexAgentLauncher, 'agentId' | 'icon' | 'name'>;
+    agent: Pick<CaptainAgentLauncher, 'agentId' | 'icon' | 'name'>;
     draft: string;
     model?: { model: string; effort: string } | null;
   },
@@ -489,7 +489,7 @@ export async function createAgentWithFirstInputDraft(
     command += ` --model ${shellQuote(model.model.trim())}`;
     if (model.effort.trim().length > 0) command += ` --effort ${shellQuote(model.effort.trim())}`;
   }
-  const created = await runGhostexCli(machine, command);
+  const created = await runCaptainCli(machine, command);
   const sessionId = createdSessionId(created);
   if (sessionId === null) throw new Error('Could not create the new agent session.');
   if (opensInChat) {
@@ -511,7 +511,7 @@ export async function startHandoffConversation(
   machine: MachineConnectionTarget,
   input: {
     projectId: string;
-    agent: GhostexAgentLauncher;
+    agent: CaptainAgentLauncher;
     path: string;
     sessionTitle: string;
     target: { provider: string; model: string; effort: string } | null;

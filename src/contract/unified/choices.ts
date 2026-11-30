@@ -179,7 +179,7 @@ export function unifiedProjectChoices(
 /**
  * The rows whose name (or `owner/repo`), or one of whose machines' names, holds every typed word.
  * A word only a machine's name holds picks that machine on the row (a connected one first), so
- * "ghostex win" is Ghostex on Windows (gx-core `filter_project_choices`, Q1224).
+ * "captain win" is Captain on Windows (gx-core `filter_project_choices`, Q1224).
  */
 export function filterProjectChoices(choices: readonly UnifiedProjectChoice[], query: string): UnifiedProjectChoice[] {
   const words = query.toLowerCase().split(/\s+/u).filter((word) => word.length > 0);

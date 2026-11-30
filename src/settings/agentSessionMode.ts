@@ -136,20 +136,20 @@ export async function readAgentSessionModes(
   if (route === 'legacy') {
     return {
       kind: 'unsupported',
-      message: `Update Ghostex on ${computer} to change Session mode from the phone.`,
+      message: `Update Captain on ${computer} to change Session mode from the phone.`,
     };
   }
   if (route !== 'socket') {
     return {
       kind: 'failed',
-      message: `Couldn't reach Ghostex on ${computer}; try again in a moment.`,
+      message: `Couldn't reach Captain on ${computer}; try again in a moment.`,
     };
   }
   const caps = link.capabilities();
   if (caps === null || !caps.includes('nativeModeSwitch')) {
     return {
       kind: 'unsupported',
-      message: `Update Ghostex on ${computer} to change Session mode from the phone.`,
+      message: `Update Captain on ${computer} to change Session mode from the phone.`,
     };
   }
   const answer = await link.rpc('readSharedSettings', {}, CALL_TIMEOUT_MS);

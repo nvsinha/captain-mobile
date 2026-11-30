@@ -16,12 +16,12 @@
  * error switch or the permission changes, a computer is added, shown again or paired anew (`tokenChanged`: iOS
  * issued a new token). A computer that took exactly what is wanted now (token, switches, pairing id) is not asked
  * again; one that did not take a request is asked again at the next occasion, never in a loop, so a switch change
- * that does not reach a computer takes effect there at the next registration it takes. A computer whose Ghostex does
+ * that does not reach a computer takes effect there at the next registration it takes. A computer whose Captain does
  * not know the route has no push, and one the phone reaches only on the exec route cannot be asked: neither is asked
  * again (also not for a switch change) until the app starts again or the token changes. Push is offered only by a
- * computer whose `ghostex server endpoint` lists `pushNotifications`: one that does not gets no registration
+ * computer whose `captain server endpoint` lists `pushNotifications`: one that does not gets no registration
  * (`noPush`), counts as one whose pushes the app does not count on, and is looked at again at the next occasion, so
- * it is registered once its Ghostex offers push; a removal (master switch off, removing the computer) still goes to
+ * it is registered once its Captain offers push; a removal (master switch off, removing the computer) still goes to
  * it, because an earlier registration may still be there. What the computer's link already knows (`offersPush`) is
  * read before the caches that skip a computer (one without push or on the exec route, one holding what is wanted),
  * so one whose endpoint stops listing the flag during the launch (a reconnect settles a new one) leaves at the next
@@ -48,7 +48,7 @@
  * no registration until the app starts again.
  *
  * The app learns what each computer confirmed (`accepted`): it took the token (true), or it holds none (false: it
- * removed the token, or its Ghostex has no push route); a computer that does not offer push is counted as false as
+ * removed the token, or its Captain has no push route); a computer that does not offer push is counted as false as
  * well, since the app counts on the pushes of a computer that offers push only. Anything else confirms nothing,
  * because a computer keeps the token it holds until it takes a new registration or a removal: a refused request,
  * an answer the phone cannot read,
@@ -84,11 +84,11 @@ export type PushTokenParams =
   | { action: 'unregister'; machineId: string };
 
 /**
- * How a computer answered: it took the request; its Ghostex does not know the route (`unsupported`); the phone
+ * How a computer answered: it took the request; its Captain does not know the route (`unsupported`); the phone
  * reaches it only on the exec route, without its gxserver's API (`legacy`); it could not be reached; it did not
  * take the request (`refused`: it refused it, or its answer could not be read); or the request was not sent,
  * because the master switch or the token changed while it was prepared (`superseded`), or because it is a
- * registration and the computer's `ghostex server endpoint` does not list `pushNotifications` (`noPush`).
+ * registration and the computer's `captain server endpoint` does not list `pushNotifications` (`noPush`).
  */
 export type PushTokenSendOutcome =
   | 'done'
@@ -334,7 +334,7 @@ export class PushTokenRegistration {
         );
       } else if (outcome === 'unsupported' || outcome === 'legacy') {
         this.unsupported.add(machine.id);
-        // Only a Ghostex that answered it knows no push route surely holds no token.
+        // Only a Captain that answered it knows no push route surely holds no token.
         if (outcome === 'unsupported') this.deps.accepted(machine.id, false);
         this.deps.log(`${machine.label}: this computer has no push yet; not asked again until the app starts again`);
       } else {

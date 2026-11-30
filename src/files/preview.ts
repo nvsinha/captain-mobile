@@ -217,7 +217,7 @@ export function formatFileSize(bytes: number): string {
  * results), so a file over the limit is known before it is opened; throws when the file is gone. gxserver answers
  * the file's metadata under `file`, and `{ missing, path }` there for a file that is not there
  * (server/src/project_docs/actions.rs `response`, file_ops.rs `project_file_metadata`); an answer without it comes
- * from a Ghostex that predates the request.
+ * from a Captain that predates the request.
  */
 export async function statProjectFile(rpc: DocsRpc, projectId: string, path: string): Promise<number | null> {
   const { file } = await projectScopeAction(rpc, projectId, 'stat', { path });

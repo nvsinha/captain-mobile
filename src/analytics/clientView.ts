@@ -4,7 +4,7 @@
  * Like the hello, this never talks to an analytics service: it posts
  * `{"event": "surface.opened", "properties": {"surface": "<mobile_*>", "client": "mobile"}}`
  * to one computer's `gxserver` (`POST /api/recordClientEvent` over the warm forward, falling
- * back to `ghostex client-view` over SSH when forwarding is unavailable). The computer's own
+ * back to `captain client-view` over SSH when forwarding is unavailable). The computer's own
  * usage-analytics setting decides whether anything is recorded.
  *
  * The computer is the one the screen belongs to (its `machineId` parameter), else the last

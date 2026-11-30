@@ -40,9 +40,9 @@ export async function projectScopeAction(
   return result;
 }
 
-/** What a failure says, or the update hint where an older Ghostex on the computer lacks the request. */
+/** What a failure says, or the update hint where an older Captain on the computer lacks the request. */
 export function failureMessage(failure: unknown): string {
   const message = failure instanceof Error ? failure.message : String(failure);
-  const oldGhostex = /unsupportedClient|Unknown command: session-chat-rpc|Update Ghostex/iu.test(message);
-  return oldGhostex ? DocsCopy.oldCli : message;
+  const oldCaptain = /unsupportedClient|Unknown command: session-chat-rpc|Update Captain/iu.test(message);
+  return oldCaptain ? DocsCopy.oldCli : message;
 }

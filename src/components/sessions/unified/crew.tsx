@@ -7,7 +7,7 @@
 
 import { StyleSheet, View } from 'react-native';
 
-import type { GhostexSession } from '../../../contract/mobileSummary';
+import type { CaptainSession } from '../../../contract/mobileSummary';
 import type { UnifiedRow } from '../../../contract/unified/build';
 import { CoordinatorBadgeView, FoldedStatusIndicator } from '../CoordinatorBadgeView';
 import { QuotaCountdownBadge } from '../QuotaCountdownBadge';
@@ -15,7 +15,7 @@ import { ds } from '../rows';
 import { quotaCountdownBadge } from '../sessionStatus';
 
 /** The crew count of a row with threads under it: grey while none works or waits, with how many threads it has. `null` for a row with none. */
-export function UnifiedCrewCount({ row }: { row: UnifiedRow<GhostexSession> }) {
+export function UnifiedCrewCount({ row }: { row: UnifiedRow<CaptainSession> }) {
   const crew = row.crew;
   if (crew === null) return null;
   const badge = crew.badge.tone === 'idle' ? { count: crew.total, tone: 'idle' as const } : crew.badge;
@@ -27,7 +27,7 @@ export function UnifiedCrewCount({ row }: { row: UnifiedRow<GhostexSession> }) {
  * dot. Folded or not: CDXC:Coordinators 2026-11-15 DECISION (issue #618, Q3275), coloured status dots on each
  * coordinator, so an unfolded one (and one with sub-coordinators under it) still says its team works or needs you.
  */
-export function showsFoldedStatus(row: UnifiedRow<GhostexSession>): boolean {
+export function showsFoldedStatus(row: UnifiedRow<CaptainSession>): boolean {
   const crew = row.crew;
   if (crew === null) return false;
   const status = crew.open ? crew.teamStatus : crew.foldedStatus;
@@ -40,7 +40,7 @@ export function UnifiedFoldedStatus({
   ringColor,
   nowMs,
 }: {
-  row: UnifiedRow<GhostexSession>;
+  row: UnifiedRow<CaptainSession>;
   ringColor: string;
   nowMs?: number;
 }) {

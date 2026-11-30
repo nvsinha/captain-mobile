@@ -16,10 +16,10 @@ import { OTA_ENABLED } from './overTheAir';
 
 export type InstallSource = 'github' | 'play' | 'testflight' | 'appStore' | 'iphone' | 'development';
 
-/** The App Store's id of com.maddada.ghostex.ios (apps.apple.com/app/id6771707394). */
-const APP_STORE_ID = '6771707394';
-const APP_STORE_LOOKUP_URL = 'https://itunes.apple.com/lookup?bundleId=com.maddada.ghostex.ios';
-const PLAY_PACKAGE = 'io.ghostex';
+/** The App Store's id of com.nvsinha.captain.ios. Set it once the app exists in App Store Connect. */
+const APP_STORE_ID = 'REPLACE_WITH_CAPTAIN_APP_STORE_ID';
+const APP_STORE_LOOKUP_URL = 'https://itunes.apple.com/lookup?bundleId=com.nvsinha.captain.ios';
+const PLAY_PACKAGE = 'io.captain';
 
 export const InstallSourceCopy: Record<InstallSource, string> = {
   github: 'GitHub',

@@ -5,7 +5,7 @@
  * CDXC:Feedback 2026-11-12 DECISION:
  * User (Q2743): Logs has Copy and Send to developer, which "sends to github issues please", through a review step that
  * says what is in the logs, what is replaced and what is never sent, with a note box and the exact text, before
- * anything leaves the phone. The relay files the issue in the public Ghostex repository, so the review says so.
+ * anything leaves the phone. The relay files the issue in the public Captain repository, so the review says so.
  */
 
 import { formatLogDateTime, logEntryBuild, logEntryScrubbedText, type AppLogEntry } from '../app/appLog';
@@ -14,7 +14,7 @@ import { draftTitle, FEEDBACK_BODY_MAX_UNITS, reporterLine } from './feedbackDra
 import { labelComputers } from './logExport';
 
 /** Where the relay files the issue (anyone can read it). */
-export const FEEDBACK_ISSUES_REPOSITORY = 'github.com/maddada/Ghostex';
+export const FEEDBACK_ISSUES_REPOSITORY = 'github.com/nvsinha/Captain';
 
 const DEFAULT_TITLE = 'Phone connection logs';
 const LOG_FENCE = '```';

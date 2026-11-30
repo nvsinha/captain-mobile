@@ -1,5 +1,5 @@
 /**
- * Where a GBot's chats run, as `ghostex gbots computer --json` answers it (server/src/gbots/computer/ops.rs): this
+ * Where a GBot's chats run, as `captain gbots computer --json` answers it (server/src/gbots/computer/ops.rs): this
  * computer, a connected computer (with the folder its chats work in there) or a Cloud Box, whether it may use that
  * computer's screen, and how many of its chats run elsewhere.
  */

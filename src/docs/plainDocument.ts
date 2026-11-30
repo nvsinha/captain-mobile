@@ -5,7 +5,7 @@
  * like the Markdown page, so the picture loads by its own relative name.
  */
 
-import { GhostexPalette } from '../theme/palette';
+import { CaptainPalette } from '../theme/palette';
 import { isLightBackground, readableSecondaryText, type SidebarAppearance } from '../theme/sidebarAppearance';
 import { FILE_VIEWER_CODE_SIZE } from './textSizes';
 
@@ -16,14 +16,14 @@ function escapeHtml(text: string): string {
 /** The document viewer's CSS roles, resolved from the same appearance as its native chrome. */
 export function documentAppearanceStyles(appearance: SidebarAppearance): string {
   const light = isLightBackground(appearance.background);
-  const accent = readableSecondaryText(GhostexPalette.ACCENT, appearance.foreground, [appearance.background, appearance.card]);
-  const danger = readableSecondaryText(GhostexPalette.DANGER, appearance.foreground, [appearance.background]);
+  const accent = readableSecondaryText(CaptainPalette.ACCENT, appearance.foreground, [appearance.background, appearance.card]);
+  const danger = readableSecondaryText(CaptainPalette.DANGER, appearance.foreground, [appearance.background]);
   return `:root { color-scheme: ${light ? 'light' : 'dark'}; --gx-page: ${appearance.background}; --gx-card: ${appearance.card}; --gx-active: ${appearance.cardActive}; --gx-text: ${appearance.foreground}; --gx-muted: ${appearance.muted}; --gx-border: ${appearance.border}; --gx-accent: ${accent}; --gx-danger: ${danger}; }`;
 }
 
 /** Repaints only the generated viewer pages, never an authored HTML file. */
 export function documentAppearanceScript(appearance: SidebarAppearance): string {
-  return `(function(){var style=document.getElementById('ghostex-document-theme');if(style)style.textContent=${JSON.stringify(documentAppearanceStyles(appearance))};})();true;`;
+  return `(function(){var style=document.getElementById('captain-document-theme');if(style)style.textContent=${JSON.stringify(documentAppearanceStyles(appearance))};})();true;`;
 }
 
 function shell(title: string, styles: string, body: string, appearance: SidebarAppearance): string {
@@ -34,7 +34,7 @@ function shell(title: string, styles: string, body: string, appearance: SidebarA
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=8, viewport-fit=cover">
 <meta name="color-scheme" content="${isLightBackground(appearance.background) ? 'light' : 'dark'}">
 <title>${escapeHtml(title)}</title>
-<style id="ghostex-document-theme">${documentAppearanceStyles(appearance)}</style>
+<style id="captain-document-theme">${documentAppearanceStyles(appearance)}</style>
 <style>${BASE_STYLES}${styles}</style>
 </head>
 <body>

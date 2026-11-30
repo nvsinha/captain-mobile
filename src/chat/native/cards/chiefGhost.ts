@@ -1,5 +1,5 @@
 /**
-  * Ask Ghostex AI's ghost, layer by layer, as the desktop draws it (`apps/desktop/assets/modals/chief-ghost/`): the
+  * Ask Captain AI's ghost, layer by layer, as the desktop draws it (`apps/desktop/assets/modals/chief-ghost/`): the
   * arm frames behind the body, then the eye frames, so the card can wave and blink it. Generated from those files;
   * change them, then copy their markup here.
   */

@@ -17,7 +17,7 @@ import {
 } from '../../contract/unified/choices';
 import { unifiedMachineInput } from '../../contract/unified/fromSummary';
 import { mergedRepoIdentities, repoIdentity } from '../../contract/unified/repo';
-import type { GhostexMobileSummary } from '../../contract/mobileSummary';
+import type { CaptainMobileSummary } from '../../contract/mobileSummary';
 import { useInventoryStore } from '../../inventory/store';
 import { enabledMachines, machineDisplayLabel, useMachinesStore } from '../../machines/store';
 import { filterSummaryForSpace } from '../../spaces/spaceFilter';
@@ -195,7 +195,7 @@ export function newSessionComputersNow(): NewSessionComputer[] {
  * session sheet, a Unified group or the filter can be in a project of another Space.
  */
 export function agentSpaceOfProject(
-  summary: GhostexMobileSummary,
+  summary: CaptainMobileSummary,
   machineId: string,
   projectId: string,
   drawerSpaceId: string,
@@ -221,10 +221,10 @@ export function agentSpaceOfProject(
  * workspace, since the one shown can have no Spaces while the project's has some.
  */
 export function summaryOfProjectWorkspace(
-  summary: GhostexMobileSummary,
+  summary: CaptainMobileSummary,
   projectId: string,
   shownWorkspaceId: string | undefined,
-): GhostexMobileSummary {
+): CaptainMobileSummary {
   if (summary.workspaces === null) return summary;
   const shown = filterSummaryForWorkspace(summary, resolveWorkspaceId(summary.workspaces, shownWorkspaceId));
   if (shown.projects.some((project) => project.projectId === projectId)) return shown;

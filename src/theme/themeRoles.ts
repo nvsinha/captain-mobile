@@ -49,7 +49,7 @@ export const THEME_ROLES: readonly ThemeRoleDefinition[] = [
   { id: 'text', title: 'Text', about: 'Main text: messages, titles and session names.' },
   { id: 'mutedText', title: 'Grey text', about: 'Secondary text: times, hints, labels and descriptions.' },
   { id: 'accent', title: 'Accent', about: 'Links, switches and sliders that are on, and other theme marks.' },
-  { id: 'link', title: 'Links', about: 'Links in chat. Empty follows Accent, or Ghostex blue when unset.' },
+  { id: 'link', title: 'Links', about: 'Links in chat. Empty follows Accent, or Captain blue when unset.' },
   { id: 'surface', title: 'Cards', about: 'The fill of cards and panels.' },
   { id: 'control', title: 'Controls', about: 'The fill of inputs, buttons and other controls.' },
   { id: 'menu', title: 'Menus', about: 'The fill of menus and popovers.' },
@@ -315,7 +315,7 @@ export const DEFAULT_LIGHT_THEME_ROLES: ThemeRoleMap = {
   selection: '#eaedc8',
 };
 
-/** Fresh copy of Ghostex's built-in default `themeRoles` for dark (Polar Night) and light (Everforest Light). */
+/** Fresh copy of Captain's built-in default `themeRoles` for dark (Polar Night) and light (Everforest Light). */
 export function defaultThemeRoles(): ThemeRolesByAppearance {
   return {
     dark: { ...DEFAULT_DARK_THEME_ROLES },

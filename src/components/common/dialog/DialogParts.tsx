@@ -13,7 +13,7 @@ import { useMemo, type ReactNode } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { useAppearance, type Appearance } from '../../../theme/useAppearance';
-import { colorOver, colorWithOpacity, GhostexPalette, GhostexRadii, SidebarPalette } from '../../../theme/palette';
+import { colorOver, colorWithOpacity, CaptainPalette, CaptainRadii, SidebarPalette } from '../../../theme/palette';
 import { readableSecondaryText } from '../../../theme/sidebarAppearance';
 import { dialogSolidFill } from './DialogSheet';
 
@@ -145,8 +145,8 @@ function dialogDangerLabel(appearance: Appearance): string {
   const panel = dialogSolidFill(appearance);
   // On a dark sheet the default red falls just short and mixing it toward the text turns it pink: the desktop's
   // brighter danger-row red (`MENU_DANGER`) reads as red and passes as it is.
-  const hue = appearance.dangerHue ?? GhostexPalette.DANGER;
-  const designed = !appearance.light && hue === GhostexPalette.DANGER ? SidebarPalette.MENU_DANGER : hue;
+  const hue = appearance.dangerHue ?? CaptainPalette.DANGER;
+  const designed = !appearance.light && hue === CaptainPalette.DANGER ? SidebarPalette.MENU_DANGER : hue;
   return readableSecondaryText(designed, appearance.foreground, [
     colorOver(appearance.dangerFill, panel),
     colorOver(appearance.dangerFillPressed, panel),
@@ -164,14 +164,14 @@ const createDialogStyles = (appearance: Appearance) =>
       fontFamily: Platform.select({ ios: 'Menlo', default: 'monospace' }),
       fontSize: 13,
       backgroundColor: appearance.input,
-      borderRadius: GhostexRadii.input,
+      borderRadius: CaptainRadii.input,
       padding: 10,
       overflow: 'hidden',
     },
     buttons: { gap: 8, marginTop: 20 },
     button: {
       minHeight: 46,
-      borderRadius: GhostexRadii.control,
+      borderRadius: CaptainRadii.control,
       paddingHorizontal: 14,
       paddingVertical: 8,
       alignItems: 'center',
@@ -190,7 +190,7 @@ const createDialogStyles = (appearance: Appearance) =>
     rows: { gap: 6 },
     row: {
       minHeight: 48,
-      borderRadius: GhostexRadii.control,
+      borderRadius: CaptainRadii.control,
       paddingHorizontal: 14,
       paddingVertical: 9,
       flexDirection: 'row',

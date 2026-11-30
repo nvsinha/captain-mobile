@@ -1,5 +1,5 @@
 /**
- * Ghostex pages put aside on the phone: the page sheet's Hide (`PageSheet.tsx`) closes the sheet the
+ * Captain pages put aside on the phone: the page sheet's Hide (`PageSheet.tsx`) closes the sheet the
  * way Close does (the page keeps its draft answers on the computer and its scroll position, as
  * reopening it from its card already does) and leaves the page here, as a pill in the pills bar of
  * the chat whose card opened it (`PillsStrip.tsx`). A tap on the pill opens the page again and takes

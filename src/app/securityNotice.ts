@@ -1,5 +1,5 @@
 /**
- * The one-time 11.0.1 security notice on the phone: Ghostex got more secure, and this phone must
+ * The one-time 11.0.1 security notice on the phone: Captain got more secure, and this phone must
  * pair again with the computers it reaches through Easy Connect. When one still has its pairing
  * from before the update, the app opens straight into the scanner with a "Pair this phone again"
  * header naming it (ScanCodeScreen's `securityNotice`), re-pairing that saved computer in place.
@@ -7,8 +7,8 @@
  * over a month before the update is left out. Remind me later brings it back tomorrow, at most
  * twice more.
  *
- * CDXC:Security 2026-11-08 DECISION: User (GitHub #495): "on first start of 11.0.1, a one-time notice explaining Ghostex got more secure and asking to re-pair machines/phones that use Easy Connect, shown ONLY to users with active Easy Connect machines/devices." Then design B (Q1726): "on the phone it opens straight into the scanner"; Q1728: pairings unused for over a month are left out; Q1729: Remind me later is tomorrow, at most twice more.
- * SEE-ALSO: server/src/security_upgrade.rs and apps/desktop/src/app/window/security_upgrade_modal.rs in the Ghostex repo (the computer's notice).
+ * CDXC:Security 2026-11-08 DECISION: User (GitHub #495): "on first start of 11.0.1, a one-time notice explaining Captain got more secure and asking to re-pair machines/phones that use Easy Connect, shown ONLY to users with active Easy Connect machines/devices." Then design B (Q1726): "on the phone it opens straight into the scanner"; Q1728: pairings unused for over a month are left out; Q1729: Remind me later is tomorrow, at most twice more.
+ * SEE-ALSO: server/src/security_upgrade.rs and apps/desktop/src/app/window/security_upgrade_modal.rs in the Captain repo (the computer's notice).
  */
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -68,7 +68,7 @@ export function securityNoticeText(names: readonly string[]): { title: string; m
   const [first, ...rest] = names;
   return {
     title: 'Pair this phone again',
-    message: `Ghostex now gives each phone its own key, so a copied code can't let anyone in. On ${first}, open the Ghostex menu and click Connect a Phone, then scan it here.`,
+    message: `Captain now gives each phone its own key, so a copied code can't let anyone in. On ${first}, open the Captain menu and click Connect a Phone, then scan it here.`,
     others: rest.length > 0 ? `Then pair again with ${rest.join(', ')} the same way.` : null,
   };
 }

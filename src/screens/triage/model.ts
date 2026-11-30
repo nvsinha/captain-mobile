@@ -31,9 +31,9 @@ import { TriageCopy } from '../../copy';
 import type { HeaderPlacement } from '../../components/common/verticalBar/layout';
 import {
   hasQuestion,
-  type GhostexMobileSummary,
-  type GhostexSession,
-  type GhostexSummaryCapabilities,
+  type CaptainMobileSummary,
+  type CaptainSession,
+  type CaptainSummaryCapabilities,
 } from '../../contract/mobileSummary';
 import type { UnifiedView } from '../../contract/unified/build';
 
@@ -78,7 +78,7 @@ export type TriageEntry =
  * Waits for the user: an approval, a question, or an attention that is not a finished turn. An attention
  * without a kind (a computer that does not send it) cannot be told from a finished turn and keeps counting.
  */
-export function waitsForUser(session: GhostexSession, capabilities: GhostexSummaryCapabilities): boolean {
+export function waitsForUser(session: CaptainSession, capabilities: CaptainSummaryCapabilities): boolean {
   return (
     session.awaitingApproval ||
     hasQuestion(session.pendingQuestionCount, capabilities.awaitingAnswer && session.awaitingAnswer) ||
@@ -100,13 +100,13 @@ export function foldedOuterDisplay(
 }
 
 /** A waiting session with the computer it is on, read by that computer's capabilities. */
-export type TriageWait<M> = { machine: M; session: GhostexSession; capabilities: GhostexSummaryCapabilities };
+export type TriageWait<M> = { machine: M; session: CaptainSession; capabilities: CaptainSummaryCapabilities };
 
 /**
  * The waiting ones of `candidates`, the one waiting longest first; a wait without a known start after them. The
  * attention list's Needs you section orders by it as well.
  */
-export function longestWaitFirst<T extends { session: GhostexSession; capabilities: GhostexSummaryCapabilities }>(
+export function longestWaitFirst<T extends { session: CaptainSession; capabilities: CaptainSummaryCapabilities }>(
   candidates: readonly T[],
 ): T[] {
   return candidates
@@ -120,7 +120,7 @@ export function longestWaitFirst<T extends { session: GhostexSession; capabiliti
 }
 
 /** The summary's waiting sessions (the classic list's), the one waiting longest first. */
-export function triageSessions(summary: GhostexMobileSummary): GhostexSession[] {
+export function triageSessions(summary: CaptainMobileSummary): CaptainSession[] {
   return longestWaitFirst(summary.sessions.map((session) => ({ session, capabilities: summary.capabilities }))).map(
     ({ session }) => session,
   );
@@ -131,9 +131,9 @@ export function triageSessions(summary: GhostexMobileSummary): GhostexSession[] 
  * search leave them), each by its own computer's capabilities, the one waiting longest first across computers.
  */
 export function unifiedTriageWaits<M extends { id: string }>(
-  view: UnifiedView<GhostexSession>,
+  view: UnifiedView<CaptainSession>,
   machines: readonly M[],
-  summaryOf: (machineId: string) => GhostexMobileSummary | null,
+  summaryOf: (machineId: string) => CaptainMobileSummary | null,
 ): TriageWait<M>[] {
   const candidates: TriageWait<M>[] = [];
   for (const row of [
@@ -153,8 +153,8 @@ export function unifiedTriageWaits<M extends { id: string }>(
 }
 
 export function triageEntry(
-  session: GhostexSession,
-  capabilities: GhostexSummaryCapabilities,
+  session: CaptainSession,
+  capabilities: CaptainSummaryCapabilities,
   document: TriageDocument | null,
 ): TriageEntry {
   const card = document?.questionCard;
@@ -243,7 +243,7 @@ export function triageEntry(
  * the attention's id when a wait for the user turns into a finished turn (its question answered, the turn done); a
  * finished turn alone leaves the triage, one that still holds an approval or a question stays as a new wait.
  */
-export function waitSignature(session: GhostexSession, capabilities: GhostexSummaryCapabilities): string {
+export function waitSignature(session: CaptainSession, capabilities: CaptainSummaryCapabilities): string {
   return [
     session.attentionEventId || session.attentionEnteredAt,
     session.attentionKind,

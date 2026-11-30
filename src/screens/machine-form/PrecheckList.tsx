@@ -1,6 +1,6 @@
 /**
  * "Before you start" (`.precheck-steps` in mobile-04-tailscale.html): step 1
- * self-checks Tailscale on this phone through `GhostexNative.isTailscaleConnected`
+ * self-checks Tailscale on this phone through `CaptainNative.isTailscaleConnected`
  * and ticks itself; step 2 cannot be checked from the phone, so it shows the
  * three OS buttons that open the SSH access help sheet.
  */
@@ -10,12 +10,12 @@ import { useAppearance, type Appearance } from '../../theme/useAppearance';
 
 import { StyleSheet, Text, View } from 'react-native';
 
-import { GhostexNative } from '../../../modules/ghostex-native/src';
+import { CaptainNative } from '../../../modules/captain-native/src';
 import { CheckGlyph } from '../../components/onboarding/SetupIcons';
 import { StepNumber } from '../../components/onboarding/SetupPrimitives';
 import { SshOsButtons, type SshOs } from '../../components/onboarding/SshAccessHelpSheet';
 import { TailscaleFormCopy } from '../../copy';
-import { GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainStrokeWidth } from '../../theme/palette';
 
 export type TailscalePhoneState =
   | { kind: 'checking' }
@@ -30,7 +30,7 @@ export function useTailscalePhoneState(intervalMs = 3000): TailscalePhoneState {
   useEffect(() => {
     let cancelled = false;
     const check = (): void => {
-      void GhostexNative.isTailscaleConnected().then(
+      void CaptainNative.isTailscaleConnected().then(
         (connected) => {
           if (!cancelled) setState({ kind: connected ? 'connected' : 'disconnected' });
         },
@@ -134,7 +134,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     height: 22,
     borderRadius: 11,
     backgroundColor: 'rgba(99,209,122,0.14)',
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     borderColor: 'rgba(99,209,122,0.4)',
     alignItems: 'center',
     justifyContent: 'center',

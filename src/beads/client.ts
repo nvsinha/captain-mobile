@@ -2,10 +2,10 @@
  * The phone Beads view's calls to a computer: gxserver's `beadsView` (the snapshot) and
  * `runBeadsAction` (a bead's `show`, every write, Pull and Push), the same calls and fields the
  * desktop Beads view sends, over the computer's warm link or, on an SSH-only link,
- * `ghostex session-chat-rpc`, which lets only the Beads view's own actions through.
+ * `captain session-chat-rpc`, which lets only the Beads view's own actions through.
  *
  * SEE-ALSO: apps/desktop/src/app/native_beads/view.rs (`rpc_params`, `run_action`),
- * server/src/ghostex_cli/session_chat_rpc.rs (`BEADS_VIEW_ACTIONS`)
+ * server/src/captain_cli/session_chat_rpc.rs (`BEADS_VIEW_ACTIONS`)
  */
 
 import { sessionChatRpc } from '../chat/rust/transport';
@@ -19,7 +19,7 @@ const READ_TIMEOUT_MS = 30_000;
 const WRITE_TIMEOUT_MS = 60_000;
 const SYNC_TIMEOUT_MS = 180_000;
 
-/** The computer's Ghostex predates the phone's Beads view (or its SSH bridge does). */
+/** The computer's Captain predates the phone's Beads view (or its SSH bridge does). */
 export class BeadsUnsupportedError extends Error {}
 
 /**
@@ -45,7 +45,7 @@ function scope(project: BeadsProject): Record<string, unknown> {
 }
 
 /**
- * A computer whose Ghostex has no Beads view for the phone: an older CLI's own words over SSH, or
+ * A computer whose Captain has no Beads view for the phone: an older CLI's own words over SSH, or
  * an older gxserver's `notFound` for the endpoint. A `notFound` naming something that "does not
  * exist" (a project removed or moved) is that project's error, not an old computer.
  */

@@ -176,17 +176,17 @@ function autoReadRow(document: ChatDocument): MenuRow | null {
 }
 
 /**
- * The Skills row: the Ghostex skills the agent has installed, each putting its pill in the chat box
- * (core `composer/ghostex_skills.rs`, a user decision there), then Configure / Install more.
+ * The Skills row: the Captain skills the agent has installed, each putting its pill in the chat box
+ * (core `composer/captain_skills.rs`, a user decision there), then Configure / Install more.
  */
 function skillsRow(document: ChatDocument): MenuRow {
-  const skills: MenuRow[] = (document.ghostexSkills ?? []).map((skill) => ({
+  const skills: MenuRow[] = (document.captainSkills ?? []).map((skill) => ({
     label: skill.name,
     iconPath: 'titlebar/wand.svg',
     description: skill.description ?? null,
     command: { type: 'insertSkill', name: skill.name },
   }));
-  if (skills.length === 0) skills.push({ label: 'No Ghostex skills installed', iconPath: 'titlebar/puzzle.svg', disabled: true });
+  if (skills.length === 0) skills.push({ label: 'No Captain skills installed', iconPath: 'titlebar/puzzle.svg', disabled: true });
   skills.push(
     { separator: true },
     { label: 'Configure / Install more', iconPath: 'titlebar/settings.svg', command: { type: 'openSkillsSettings' } },

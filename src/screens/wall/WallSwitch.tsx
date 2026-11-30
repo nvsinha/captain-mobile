@@ -8,7 +8,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { ListGlyph, TilesGlyph } from '../../components/sessions/icons';
 import { WallCopy } from '../../copy';
 import type { SessionListView } from '../../settings/store';
-import { GhostexRadii, neutralButtonFills } from '../../theme/palette';
+import { CaptainRadii, neutralButtonFills } from '../../theme/palette';
 import { isLightBackground, type SidebarAppearance } from '../../theme/sidebarAppearance';
 
 const OPTIONS = [
@@ -51,12 +51,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 2,
     padding: 2,
-    borderRadius: GhostexRadii.section,
+    borderRadius: CaptainRadii.section,
   },
   button: {
     width: 44,
     height: 44,
-    borderRadius: GhostexRadii.card + 2,
+    borderRadius: CaptainRadii.card + 2,
     alignItems: 'center',
     justifyContent: 'center',
   },

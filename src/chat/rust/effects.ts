@@ -7,7 +7,7 @@
  *
  * | effect | phone |
  * | --- | --- |
- * | `sendRpc` | `ghostex session-chat-rpc <method>` over SSH; `readNativeComposer` and `importNativeAttachments` answered locally |
+ * | `sendRpc` | `captain session-chat-rpc <method>` over SSH; `readNativeComposer` and `importNativeAttachments` answered locally |
  * | `subscribe` / `unsubscribe` / `reconnect` | start, stop, restart the `readSessionChat` long poll |
  * | `readStorage*` / `writeStorage*` / `flushStorage` | AsyncStorage (`storage.ts`) plus the host-owned draft operations (`host-records.ts`) |
  * | `readComposerBoot` | the boot read (`boot.ts`) |

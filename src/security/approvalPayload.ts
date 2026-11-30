@@ -1,6 +1,6 @@
 /**
  * GitHub #495: an approval request as gxserver sends it, and the exact bytes this phone's
- * approver key signs to approve it. Mirrors `approval_signing_payload` in the Ghostex repo's
+ * approver key signs to approve it. Mirrors `approval_signing_payload` in the Captain repo's
  * packages/gx-protocol/src/approval.rs; the test pins the same example as the Rust test
  * `signing_payload_is_line_based_and_stable`, so the two can't drift apart.
  */
@@ -30,7 +30,7 @@ export type ApprovalRequest = {
   decidedBy?: string;
 };
 
-export const APPROVAL_SIGNING_DOMAIN = 'ghostex-approval-v1';
+export const APPROVAL_SIGNING_DOMAIN = 'captain-approval-v1';
 
 /**
  * One field per line, `\n` line ends, no trailing newline; a field with a line break (or an

@@ -6,7 +6,7 @@
  * CDXC:VoiceMode 2026-11-26 DECISION: User: the phone's voice call screen lists the sessions of
  * the call, and tapping one makes the call about that session (the existing focus, `focusVoiceOn`).
  * The list is gxserver's, because only the computer knows which sessions the call reaches (its own
- * and its connected computers'); a computer that sends no `sessions` frame (an older Ghostex) gets no
+ * and its connected computers'); a computer that sends no `sessions` frame (an older Captain) gets no
  * list, and the screen stays as it was. Sub-threads are not rows: a coordinator's row counts them.
  */
 
@@ -118,7 +118,7 @@ export function callSessionStateWords(state: CallSessionState): string {
   }
 }
 
-/** The row's second line: "Ghostex · Working · on Omarchy · 3 threads". */
+/** The row's second line: "Captain · Working · on Omarchy · 3 threads". */
 export function callSessionDetail(session: CallSession): string {
   const parts = [session.project, callSessionStateWords(session.state)].filter((part) => part.length > 0);
   if (session.computer !== null) parts.push(`on ${session.computer}`);

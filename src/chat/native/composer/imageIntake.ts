@@ -1,7 +1,7 @@
 /**
  * Images that reach the composer without the attach button: the keyboard's (Gboard's clipboard
  * and image suggestions), the long-press Paste, and a drop on the chat view
- * (`GhostexImageIntakeView.kt`, which copies each into the app's cache). They go to the host's
+ * (`CaptainImageIntakeView.kt`, which copies each into the app's cache). They go to the host's
  * `attachFiles` like a picked photo, so they upload and become pills exactly as an attached one.
  */
 

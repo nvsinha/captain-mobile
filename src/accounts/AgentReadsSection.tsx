@@ -1,14 +1,14 @@
 /**
- * What Ghostex reads, at the top of Accounts: Allow or Don't allow for the Claude and Codex sign-ins, and the Read
- * chats from outside Ghostex switch, the same as the desktop's Settings › Accounts
+ * What Captain reads, at the top of Accounts: Allow or Don't allow for the Claude and Codex sign-ins, and the Read
+ * chats from outside Captain switch, the same as the desktop's Settings › Accounts
  * (apps/desktop/src/app/window/settings_modal/tabs/accounts/agent_reads.rs). Both are settings (`agentSignIns`,
- * `readChatsOutsideGhostex`) that sync to every computer, so the phone reads them from the computer the screen shows
+ * `readChatsOutsideCaptain`) that sync to every computer, so the phone reads them from the computer the screen shows
  * (`/api/readAgentDataAccess`) and saves them there with `updateSettingsPatch`; the computer passes them on.
  *
  * CDXC:AgentDataAccess 2026-11-29 DECISION:
  * User (Q195 "card and switch on the phone", then Q227): the phone gets the same short Allow / Don't allow row and
- * the switch, in JavaScript only, so it ships over the air. Don't allow hides the Claude and Codex accounts below (Cursor and Copilot stay), since Ghostex then
- * reads none. A computer whose Ghostex is older answers `notFound`, and one that can't be reached answers nothing:
+ * the switch, in JavaScript only, so it ships over the air. Don't allow hides the Claude and Codex accounts below (Cursor and Copilot stay), since Captain then
+ * reads none. A computer whose Captain is older answers `notFound`, and one that can't be reached answers nothing:
  * the section is left out, since there is nothing it could change there.
  * SEE-ALSO: server/src/agent_data_access.rs (the decisions and `read_endpoint_value`),
  * server/src/settings_agent_writable.rs (`OWNER_DEVICE_ONLY_API_KEYS`, which lets the phone save both).
@@ -23,15 +23,15 @@ import { SwitchRow } from '../components/common/SwitchRow';
 import { AgentReadsCopy } from '../copy';
 import { pairingDeviceName } from '../machines/pairing';
 import { machineTargetFor } from '../screens/terminal-screen/session-lookups';
-import { GhostexRadii } from '../theme/palette';
+import { CaptainRadii } from '../theme/palette';
 import { useAppearance, type Appearance } from '../theme/useAppearance';
 import { usageProviderIconColor, usageProviderIconId } from '../usage/usageMeters';
 
 const CALL_TIMEOUT_MS = 15_000;
 
-/** `true` Allow, `false` Don't allow, `null` no choice yet (Ghostex reads them, as before). */
+/** `true` Allow, `false` Don't allow, `null` no choice yet (Captain reads them, as before). */
 type Choice = boolean | null;
-type Values = { signIns: Choice; readChatsOutsideGhostex: boolean };
+type Values = { signIns: Choice; readChatsOutsideCaptain: boolean };
 
 function parseChoice(value: unknown): Choice {
   if (value === null || typeof value !== 'object') return null;
@@ -47,7 +47,7 @@ async function readValues(machineId: string): Promise<Values | null> {
   const result = (answer.result ?? {}) as Record<string, unknown>;
   return {
     signIns: parseChoice(result.signIns),
-    readChatsOutsideGhostex: result.readChatsOutsideGhostex !== false,
+    readChatsOutsideCaptain: result.readChatsOutsideCaptain !== false,
   };
 }
 
@@ -67,7 +67,7 @@ export function AgentReadsSection({
   onDeniedChange,
 }: {
   machineId: string;
-  /** Told whether Don't allow is chosen, so the screen leaves out the accounts Ghostex no longer reads. */
+  /** Told whether Don't allow is chosen, so the screen leaves out the accounts Captain no longer reads. */
   onDeniedChange?: (denied: boolean) => void;
 }) {
   const appearance = useAppearance();
@@ -162,8 +162,8 @@ export function AgentReadsSection({
         )}
       </View>
       <SwitchRow
-        value={values.readChatsOutsideGhostex}
-        onValueChange={(next) => change({ readChatsOutsideGhostex: next }, { readChatsOutsideGhostex: next })}
+        value={values.readChatsOutsideCaptain}
+        onValueChange={(next) => change({ readChatsOutsideCaptain: next }, { readChatsOutsideCaptain: next })}
         label={AgentReadsCopy.outsideChatsTitle}
         style={[styles.card, styles.switchRow]}
         pressedStyle={styles.pressed}
@@ -173,11 +173,11 @@ export function AgentReadsSection({
           <Text style={styles.paragraph}>{AgentReadsCopy.outsideChatsLine}</Text>
         </View>
         <Switch
-          value={values.readChatsOutsideGhostex}
-          onValueChange={(next) => change({ readChatsOutsideGhostex: next }, { readChatsOutsideGhostex: next })}
+          value={values.readChatsOutsideCaptain}
+          onValueChange={(next) => change({ readChatsOutsideCaptain: next }, { readChatsOutsideCaptain: next })}
           trackColor={{ false: appearance.control, true: appearance.accent }}
           thumbColor={
-            values.readChatsOutsideGhostex
+            values.readChatsOutsideCaptain
               ? appearance.light
                 ? '#ffffff'
                 : appearance.foreground
@@ -203,7 +203,7 @@ const createStyles = (appearance: Appearance) =>
   StyleSheet.create({
     section: { gap: 8 },
     heading: { color: appearance.muted, fontSize: 12, fontWeight: '600', paddingLeft: 4 },
-    card: { gap: 10, padding: 12, borderRadius: GhostexRadii.section, backgroundColor: appearance.card },
+    card: { gap: 10, padding: 12, borderRadius: CaptainRadii.section, backgroundColor: appearance.card },
     switchRow: { flexDirection: 'row', alignItems: 'center' },
     pressed: { backgroundColor: appearance.cardActive },
     titleLine: { flexDirection: 'row', alignItems: 'center', gap: 6 },
@@ -214,14 +214,14 @@ const createStyles = (appearance: Appearance) =>
     neutralButton: {
       paddingHorizontal: 12,
       paddingVertical: 8,
-      borderRadius: GhostexRadii.control,
+      borderRadius: CaptainRadii.control,
       backgroundColor: appearance.neutralFill,
     },
     neutralPressed: { backgroundColor: appearance.neutralFillPressed },
     primaryButton: {
       paddingHorizontal: 14,
       paddingVertical: 8,
-      borderRadius: GhostexRadii.control,
+      borderRadius: CaptainRadii.control,
       backgroundColor: appearance.primaryFill,
     },
     primaryPressed: { backgroundColor: appearance.primaryFillPressed },

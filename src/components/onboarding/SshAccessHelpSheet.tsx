@@ -1,7 +1,7 @@
 /**
  * "Turn on SSH access" help: the three OS buttons (Apple / Windows / Linux
  * logos, full height so they are easy to tap) and the bottom sheet with that
- * OS's steps plus the "let Ghostex do it" shortcut, mirroring `SSH_INSTRUCTIONS`
+ * OS's steps plus the "let Captain do it" shortcut, mirroring `SSH_INSTRUCTIONS`
  * and `.os-buttons` in docs/2026-09-03/mobile-setup/shared.js. Used by the
  * Tailscale form's second precheck and by the "SSH refused" row of Can't reach.
  */
@@ -12,7 +12,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 import { SshAccessCopy } from '../../copy';
-import { GhostexRadii, GhostexStrokeWidth, SetupPalette } from '../../theme/palette';
+import { CaptainRadii, CaptainStrokeWidth, SetupPalette } from '../../theme/palette';
 import BottomSheet from '../common/BottomSheet';
 import { SetupButton, StepNumber, useSetupText } from './SetupPrimitives';
 
@@ -147,8 +147,8 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     flex: 1,
     minHeight: 64,
     paddingVertical: 10,
-    borderRadius: GhostexRadii.control,
-    borderWidth: GhostexStrokeWidth,
+    borderRadius: CaptainRadii.control,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     backgroundColor: appearance.card,
     alignItems: 'center',

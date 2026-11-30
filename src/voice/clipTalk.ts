@@ -12,7 +12,7 @@
  * SEE-ALSO: server/src/voice_agent/clip.rs (the endpoint), src/voice/conversation.ts (when it starts).
  */
 
-import { GhostexNative } from '../../modules/ghostex-native/src';
+import { CaptainNative } from '../../modules/captain-native/src';
 import { logAppEvent } from '../app/appLog';
 import { chatMachineLink } from '../chat/rust/machine-link';
 import type { MachineConnectionTarget } from '../machines/credentials';
@@ -221,7 +221,7 @@ export async function clipTalkStart(): Promise<string | null> {
   stopSpeaking();
   send({ type: 'interrupt' });
   try {
-    recordingId = await GhostexNative.dictationRecordStart();
+    recordingId = await CaptainNative.dictationRecordStart();
     return null;
   } catch {
     recordingId = null;
@@ -240,7 +240,7 @@ export async function clipTalkEnd(cancel: boolean): Promise<string | null> {
   try {
     let offset = 0;
     for (;;) {
-      const chunk = await GhostexNative.dictationReadPiece(recording.path, offset, PIECE_BYTES);
+      const chunk = await CaptainNative.dictationReadPiece(recording.path, offset, PIECE_BYTES);
       const end = offset + Math.floor((chunk.length * 3) / 4) - (chunk.endsWith('==') ? 2 : chunk.endsWith('=') ? 1 : 0);
       const done = end >= recording.bytes || chunk.length === 0;
       const answer = await chatMachineLink(current.machine).rpc(
@@ -256,7 +256,7 @@ export async function clipTalkEnd(cancel: boolean): Promise<string | null> {
   } catch {
     return "Couldn't send what you said. Hold Talk and say it again.";
   } finally {
-    await GhostexNative.dictationForget(recording.path).catch(() => undefined);
+    await CaptainNative.dictationForget(recording.path).catch(() => undefined);
   }
 }
 
@@ -269,10 +269,10 @@ async function stopRecordingTurn(
 ): Promise<{ path: string; bytes: number } | null> {
   if (recordingId === null) return null;
   recordingId = null;
-  const recording = await GhostexNative.dictationRecordStop(true).catch(() => null);
+  const recording = await CaptainNative.dictationRecordStop(true).catch(() => null);
   if (recording === null) return null;
   if (cancel) {
-    await GhostexNative.dictationForget(recording.path).catch(() => undefined);
+    await CaptainNative.dictationForget(recording.path).catch(() => undefined);
     return null;
   }
   return { path: recording.path, bytes: recording.bytes };
@@ -288,13 +288,13 @@ function speak(text: string): void {
   const token = `voiceClip-${speechSeq}`;
   speaking = token;
   const { readAloudVoice, readAloudRate } = useSettingsStore.getState().settings;
-  void GhostexNative.speechInit()
-    .then(() => GhostexNative.speechSpeak(token, [words], readAloudVoice, readAloudRate))
+  void CaptainNative.speechInit()
+    .then(() => CaptainNative.speechSpeak(token, [words], readAloudVoice, readAloudRate))
     .catch(() => undefined);
 }
 
 function stopSpeaking(): void {
   const token = speaking;
   speaking = null;
-  if (token !== null) void GhostexNative.speechStop(token).catch(() => undefined);
+  if (token !== null) void CaptainNative.speechStop(token).catch(() => undefined);
 }

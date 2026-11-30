@@ -2,12 +2,12 @@
  * Reads a computer's Claude and Codex accounts with their usage: gxserver's `agentAccounts` with `operation: "list"`,
  * the read behind Settings › Accounts on the computer, which needs no chat session (the chat's Accounts panel reads
  * the same answer with `operation: "session"`). It travels as the chat's own requests do (`sessionChatRpc`): over the
- * computer's warm link (`POST /api/agentAccounts`) or, on an older link, `ghostex session-chat-rpc agentAccounts`.
+ * computer's warm link (`POST /api/agentAccounts`) or, on an older link, `captain session-chat-rpc agentAccounts`.
  * gxserver answers from its last reading while that is under two minutes old; `refresh` asks for a newer one, as the
  * Accounts panel's Refresh does.
  *
  * SEE-ALSO: server/src/accounts/endpoint.rs (`dispatch`, `state_value`), server/src/accounts/runtime.rs (`refresh`),
- * server/src/ghostex_cli/session_chat_rpc.rs (`SESSION_CHAT_RPC_METHODS`)
+ * server/src/captain_cli/session_chat_rpc.rs (`SESSION_CHAT_RPC_METHODS`)
  */
 
 import { sessionChatRpc } from '../chat/rust/transport';

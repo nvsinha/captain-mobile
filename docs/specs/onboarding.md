@@ -1,6 +1,6 @@
-# Ghostex iOS — First-Machine Onboarding Flow Spec (for React Native reimplementation)
+# Captain iOS — First-Machine Onboarding Flow Spec (for React Native reimplementation)
 
-Extracted from `/Users/madda/dev/_active/Ghostex/iOS` (VVTerm fork). User-facing copy says "Ghostex". All copy quoted verbatim.
+Extracted from `/Users/nvsinha/dev/_active/Captain/iOS` (VVTerm fork). User-facing copy says "Captain". All copy quoted verbatim.
 
 The native setup screens and shared setup primitives use the app's saved colour model (`useAppearance`), including their text, controls, sheets and navigation chrome. The colour examples below describe the original reference, not a fixed dark-only runtime palette.
 
@@ -21,7 +21,7 @@ RN v1 scope: welcome → add first machine → sessions list → terminal. (File
 Single scrollable page, sheet presentation. Layout top→bottom:
 1. Top spacer 24.
 2. App icon 108×108, rounded rect radius 26 continuous, shadow black 0.2/r8/y4.
-3. Headline **"Welcome to Ghostex"** — title, bold, centered, top pad 18.
+3. Headline **"Welcome to Captain"** — title, bold, centered, top pad 18.
 4. Subheadline **"Your secure SSH terminal"** — subheadline, secondary, centered, pads top 6 / H28 / bottom 24.
 5. Feature list, VStack leading spacing 20, H pad 24: rows = HStack(16): 46×46 rounded-12 color badge with white SF symbol (size 20 medium), then title (headline) over description (subheadline secondary), spacing 4.
 6. Pinned **Continue** button: headline white text, full width, height 50, radius 12, accent fill; container pads H24/bottom 24/top 8.
@@ -30,7 +30,7 @@ Feature catalog (icon / color / title / description), in order:
 1. `terminal.fill` / blue / **SSH Terminal** / "Connect to servers with GPU-accelerated terminal emulation."
 2. `folder.fill` / indigo / **SFTP Files** / "Browse folders, preview files, and move things around on your server."
 3. `chart.xyaxis.line` / mint / **Server Stats** / "Keep an eye on CPU, memory, disk, and network activity at a glance."
-4. `macbook.and.iphone` / blue / **Available on Mac** / "Ghostex is available on iPhone, iPad, and Mac with the same app identity."
+4. `macbook.and.iphone` / blue / **Available on Mac** / "Captain is available on iPhone, iPad, and Mac with the same app identity."
 5. `icloud.fill` / cyan / **iCloud Sync** / "Server metadata syncs with iCloud across your devices."
 6. `clock.arrow.circlepath` / teal / **Session Persistence** / "Keep sessions alive with tmux, even after disconnects."
 7. `key.fill` / green / **Secure Storage** / "Passwords and SSH keys protected by Keychain."
@@ -66,7 +66,7 @@ Sections in order:
 - Success footer: green check "Connection successful". Failure: red caption error. Any edit to connection-affecting fields resets test state. Test optional — Save doesn't require it.
 
 **Session** (header "Session", footer "Sessions stay alive across app restarts and disconnects when tmux is available."):
-- Toggle "Use tmux to preserve sessions" (default OFF). (v1: can hide; ghostex/zmx own persistence.)
+- Toggle "Use tmux to preserve sessions" (default OFF). (v1: can hide; captain/zmx own persistence.)
 
 **Security** (header "Security"): biometric unlock toggle "Require Face ID to open this server" (v1 optional).
 
@@ -78,14 +78,14 @@ Save: persist machine record + credentials in secure storage (keys namespaced pe
 
 Server row: `server.rack` icon, name, address, chevron; swipe Edit / Remove; context menu Connect/Edit. Tap → connect and push terminal screen; while connecting show connecting state with machine name.
 
-## 3. Ghostex specifics
+## 3. Captain specifics
 
-- NO ghostex-CLI install/detection wizard exists. Sessions UI just runs `"$SHELL" -lc 'ghostex sessions --json --mobile-summary'` over SSH; if the CLI is missing, the raw error surfaces in the sessions screen error state.
-- Zero-machines copy for sessions screen: "No Servers" / "Add a Ghostex server for the Mac that runs the Ghostex CLI."
-- Loading: spinner + "Loading sessions". Filter placeholder: "Filter sessions". Error alert title "Ghostex", OK.
+- NO captain-CLI install/detection wizard exists. Sessions UI just runs `"$SHELL" -lc 'captain sessions --json --mobile-summary'` over SSH; if the CLI is missing, the raw error surfaces in the sessions screen error state.
+- Zero-machines copy for sessions screen: "No Servers" / "Add a Captain server for the Mac that runs the Captain CLI."
+- Loading: spinner + "Loading sessions". Filter placeholder: "Filter sessions". Error alert title "Captain", OK.
 - Polling: refresh loop every 15s (60s when a load takes ≥10s); per-machine fan-out; fingerprint skip when unchanged; pull-to-refresh.
 - Pending creation overlay: full-screen dim black 0.35 + centered material card radius 14 with white spinner + bold white label ("Creating terminal…", "Starting <agent>…", "Running <action>…"). Creation switches to terminal tab immediately; on failure returns to sessions with error.
-- Attach commands (built server-side by CLI): `ghostex attach --session-id …`; login-shell wrapper: `"$SHELL" -lc '<single-quoted cmd>'` with `'"'"'` escaping.
+- Attach commands (built server-side by CLI): `captain attach --session-id …`; login-shell wrapper: `"$SHELL" -lc '<single-quoted cmd>'` with `'"'"'` escaping.
 
 ## 4. Local discovery (v1: nice-to-have)
 

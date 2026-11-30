@@ -9,10 +9,10 @@ const DEBUG_SIGNING_CONFIG = `        debug {
 `;
 
 const RELEASE_SIGNING_CONFIG = `${DEBUG_SIGNING_CONFIG}        release {
-            storeFile file(findProperty('ghostexReleaseStoreFile') ?: 'missing-release-keystore')
-            storePassword findProperty('ghostexReleaseStorePassword') ?: ''
-            keyAlias findProperty('ghostexReleaseKeyAlias') ?: ''
-            keyPassword findProperty('ghostexReleaseKeyPassword') ?: ''
+            storeFile file(findProperty('captainReleaseStoreFile') ?: 'missing-release-keystore')
+            storePassword findProperty('captainReleaseStorePassword') ?: ''
+            keyAlias findProperty('captainReleaseKeyAlias') ?: ''
+            keyPassword findProperty('captainReleaseKeyPassword') ?: ''
         }
 `;
 
@@ -22,7 +22,7 @@ module.exports = function withAndroidReleaseSigning(config) {
       throw new Error('withAndroidReleaseSigning requires a Groovy app/build.gradle');
     }
     let contents = cfg.modResults.contents;
-    if (!contents.includes('ghostexReleaseStoreFile')) {
+    if (!contents.includes('captainReleaseStoreFile')) {
       if (!contents.includes(DEBUG_SIGNING_CONFIG)) {
         throw new Error('withAndroidReleaseSigning did not match the Expo signingConfigs template');
       }

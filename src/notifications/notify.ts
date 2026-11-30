@@ -44,7 +44,7 @@ export type NotificationData = {
   kind: HostEventKind;
   machineId: string;
   sessionId: string;
-  /** The `ghostex://session` link the tap opens. */
+  /** The `captain://session` link the tap opens. */
   url: string;
   /** The feed row the tap marks read ('' when the event came without one). */
   notificationId: string;
@@ -133,8 +133,8 @@ export function notificationRequestFor(
     threadId: `${event.machineId}:${event.sessionId}`,
     identifier:
       event.eventId.length > 0
-        ? `ghostex-attention:${event.machineId}:${event.eventId}`
-        : `ghostex-attention:${event.machineId}:${event.sessionId}:${event.occurredAt}`,
+        ? `captain-attention:${event.machineId}:${event.eventId}`
+        : `captain-attention:${event.machineId}:${event.sessionId}:${event.occurredAt}`,
     title: !hideProjectNames && event.projectName.length > 0 ? `${agent} · ${event.projectName}` : agent,
     line: NotificationsCopy.event[event.kind],
     sound,

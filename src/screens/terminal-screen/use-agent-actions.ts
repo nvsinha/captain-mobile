@@ -9,9 +9,9 @@ import { useCallback, useRef, useState, type Dispatch, type SetStateAction } fro
 import { Platform } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { GhostexNative } from '../../../modules/ghostex-native/src';
+import { CaptainNative } from '../../../modules/captain-native/src';
 import { reportMissingAgentError } from '../../agents/missingAgent';
-import { createdSessionId, runGhostexCli } from '../../components/sessions/cli';
+import { createdSessionId, runCaptainCli } from '../../components/sessions/cli';
 import { type TerminalMenuActionId } from '../../components/terminal/TerminalMenu';
 import {
   pickAndSendAttachment,
@@ -31,7 +31,7 @@ import {
   sendSessionChatMessageCommand,
   sleepSessionCommand,
   wakeSessionCommand,
-} from '../../commands/ghostexCli';
+} from '../../commands/captainCli';
 import {
   readSessionChatSyncedDraft,
   writeSessionChatSyncedDraft,
@@ -45,7 +45,7 @@ import {
   projectTitle,
   stagedHandoffDraft,
 } from '../../chat/native/sessionShell';
-import type { GhostexSession } from '../../contract/mobileSummary';
+import type { CaptainSession } from '../../contract/mobileSummary';
 import { ProgressCopy, RenameCopy, SessionCopy } from '../../copy';
 import { NotSentCopy } from '../../copy/terminal';
 import { useInventoryStore } from '../../inventory/store';
@@ -72,7 +72,7 @@ type TerminalNavigation = NativeStackScreenProps<RootStackParamList, 'Terminal'>
 export type TerminalAgentActionsDeps = {
   activeTab: TerminalTab | null;
   activeProjectId: string;
-  activeSession: GhostexSession | null;
+  activeSession: CaptainSession | null;
   activeAgentId: string;
   chatModeActive: boolean;
   uploading: boolean;
@@ -116,7 +116,7 @@ export function useTerminalAgentActions({
   const agentTarget = useCallback((): {
     machine: MachineRecord;
     projectId: string;
-    session: GhostexSession;
+    session: CaptainSession;
     tab: TerminalTab;
   } | null => {
     if (activeTab === null || activeProjectId.length === 0 || activeSession === null) return null;
@@ -134,7 +134,7 @@ export function useTerminalAgentActions({
     async (text: string): Promise<void> => {
       const target = agentTarget();
       if (target === null) throw new Error('This session has no chat identity yet.');
-      await runGhostexCli(
+      await runCaptainCli(
         target.machine,
         sendSessionChatMessageCommand(target.session.sessionId, target.projectId, text),
       );
@@ -263,7 +263,7 @@ export function useTerminalAgentActions({
       const { machine, session } = target;
       setAgentProgress(ProgressCopy.creatingTerminal(session.projectName));
       try {
-        const result = await runGhostexCli(machine, forkSessionCommand(session.sessionId, messageId));
+        const result = await runCaptainCli(machine, forkSessionCommand(session.sessionId, messageId));
         await useInventoryStore.getState().refreshMachine(machine);
         setAgentProgress(null);
         const forkedId = createdSessionId(result);
@@ -294,18 +294,18 @@ export function useTerminalAgentActions({
     const { machine, projectId, session } = target;
     setAgentProgress('Reloading session…');
     try {
-      await runGhostexCli(machine, reloadSessionCommand(session.sessionId));
+      await runCaptainCli(machine, reloadSessionCommand(session.sessionId));
     } catch (rendererError) {
       /*
        * Full Reload is a renderer command: it only exists while a desktop
-       * Ghostex app is connected to that daemon. Headless machines (the common
+       * Captain app is connected to that daemon. Headless machines (the common
        * case for a phone) have no renderer, so compose the same effect from
        * the two daemon-owned lifecycle endpoints — exactly what the web app
        * does unconditionally for this action.
        */
       try {
-        await runGhostexCli(machine, sleepSessionCommand(session.sessionId, projectId));
-        await runGhostexCli(machine, wakeSessionCommand(session.sessionId, projectId));
+        await runCaptainCli(machine, sleepSessionCommand(session.sessionId, projectId));
+        await runCaptainCli(machine, wakeSessionCommand(session.sessionId, projectId));
       } catch {
         setAgentProgress(null);
         reportAgentFailure('Full Reload Failed', rendererError);
@@ -330,7 +330,7 @@ export function useTerminalAgentActions({
     setAgentProgress('Exporting transcript…');
     try {
       const { include, history } = await loadHandoffPrefs();
-      const result = await runGhostexCli(
+      const result = await runCaptainCli(
         machine,
         exportSessionTranscriptCommand(session.sessionId, projectId, include, handoffLastTurns(history)),
       );
@@ -409,7 +409,7 @@ export function useTerminalAgentActions({
    * The synced draft the Prompt Editor opens on, and writes back to, in chat
    * mode. `null` while the read is still in flight (the sheet is already on
    * screen by then, and seeds when it lands); `supported: false` is a machine
-   * whose Ghostex predates the draft endpoint, and there the sheet behaves
+   * whose Captain predates the draft endpoint, and there the sheet behaves
    * exactly as it did before rather than writing into a verb that does not
    * exist.
    */
@@ -458,7 +458,7 @@ export function useTerminalAgentActions({
         } else {
           // No trailing newline: the prompt lands in the TUI input for the
           // user to review and submit, matching the desktop editor's insert.
-          await GhostexNative.sendText(target.tab.sessionKey, text);
+          await CaptainNative.sendText(target.tab.sessionKey, text);
         }
         setAgentOverlay(AGENT_OVERLAY_NONE);
       } catch (error) {
@@ -514,7 +514,7 @@ export function useTerminalAgentActions({
     const store = useTerminalStore.getState();
     const tab = store.tabs.find((entry) => entry.sessionKey === store.selectedSessionKey);
     if (tab === undefined || tab.state !== 'open') return;
-    void GhostexNative.refreshTerminalViewport(tab.sessionKey).catch(() => undefined);
+    void CaptainNative.refreshTerminalViewport(tab.sessionKey).catch(() => undefined);
   }, []);
 
   const requestKillSession = useCallback((): void => {
@@ -565,7 +565,7 @@ export function useTerminalAgentActions({
     const target = agentTarget();
     if (target === null) return;
     setAgentOverlay({ kind: 'skills', rows: null, error: null });
-    runGhostexCli(target.machine, readSessionChatSkillsCommand(target.session.sessionId, target.projectId))
+    runCaptainCli(target.machine, readSessionChatSkillsCommand(target.session.sessionId, target.projectId))
       .then((result) => {
         setAgentOverlay((current) =>
           current.kind === 'skills' ? { kind: 'skills', rows: terminalSkillRows(result.json), error: null } : current,
@@ -584,7 +584,7 @@ export function useTerminalAgentActions({
       setAgentOverlay(AGENT_OVERLAY_NONE);
       const target = agentTarget();
       if (target === null) return;
-      GhostexNative.sendText(target.tab.sessionKey, `${row.invocation} `).catch((error: unknown) =>
+      CaptainNative.sendText(target.tab.sessionKey, `${row.invocation} `).catch((error: unknown) =>
         reportAgentFailure('Send Failed', error),
       );
     },
@@ -596,7 +596,7 @@ export function useTerminalAgentActions({
     setAgentOverlay(AGENT_OVERLAY_NONE);
     showAlert(
       'Install skills on your computer',
-      'Open Ghostex on your computer and go to Settings > Integrations > Agent skills to install or remove Ghostex skills.',
+      'Open Captain on your computer and go to Settings > Integrations > Agent skills to install or remove Captain skills.',
     );
   }, [setAgentOverlay]);
 

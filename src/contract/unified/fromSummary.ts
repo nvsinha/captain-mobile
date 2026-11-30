@@ -6,9 +6,9 @@
 import {
   hasQuestion,
   visibleSessions,
-  type GhostexMobileSummary,
-  type GhostexSession,
-  type GhostexSummaryCapabilities,
+  type CaptainMobileSummary,
+  type CaptainSession,
+  type CaptainSummaryCapabilities,
 } from '../mobileSummary';
 import { withoutGbots } from '../gbotsFilter';
 import { collectionIdByProjectId, orderedSpaces } from '../../spaces/spaceFilter';
@@ -30,7 +30,7 @@ import { NO_UNIFIED_FOLDS, type UnifiedFolds } from './tree';
 export type UnifiedComputer = {
   machineId: string;
   label: string;
-  summary: GhostexMobileSummary;
+  summary: CaptainMobileSummary;
   /** The Workspace the phone shows for it, or null while it has none. */
   workspaceId: string | null;
 };
@@ -41,15 +41,15 @@ function millis(value: string | undefined): number | null {
   return Number.isFinite(parsed) ? parsed : null;
 }
 
-export function isBrowserSession(session: GhostexSession): boolean {
+export function isBrowserSession(session: CaptainSession): boolean {
   return session.kind === 'browser' || session.surface === 'browser';
 }
 
 /** A session in the builder's terms, read by its computer's capabilities, keeping the phone's own record beside it. */
 export function unifiedSessionInput(
-  session: GhostexSession,
-  capabilities: GhostexSummaryCapabilities,
-): UnifiedSessionInput & { source: GhostexSession } {
+  session: CaptainSession,
+  capabilities: CaptainSummaryCapabilities,
+): UnifiedSessionInput & { source: CaptainSession } {
   return {
     sessionId: session.sessionId,
     projectId: session.projectId ?? '',
@@ -93,7 +93,7 @@ export function unifiedSessionInput(
  * One computer's builder input. `alone` is a phone holding just this computer: like the
  * desktop's own computer, its cards then carry no computer name.
  */
-export function unifiedMachineInput(computer: UnifiedComputer, alone: boolean): UnifiedMachineInput<GhostexSession> {
+export function unifiedMachineInput(computer: UnifiedComputer, alone: boolean): UnifiedMachineInput<CaptainSession> {
   // No GBot's folder or chat: the Unified list and every project picker list only the user's projects (contract/gbotsFilter.ts).
   const summary = withoutGbots(
     computer.workspaceId === null
@@ -157,7 +157,7 @@ export function unifiedListOf(
   folds: UnifiedFolds = NO_UNIFIED_FOLDS,
   /** The session the phone has open, `machineId` and `sessionId`: never tucked behind an older-threads row. */
   focused: { machineId: string; sessionId: string } | null = null,
-): UnifiedView<GhostexSession> & { filter: UnifiedFilter } {
+): UnifiedView<CaptainSession> & { filter: UnifiedFilter } {
   const inputs = computers.map((computer) => {
     const input = unifiedMachineInput(computer, computers.length === 1);
     if (focused === null || focused.machineId !== computer.machineId) return input;

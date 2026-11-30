@@ -7,8 +7,8 @@
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import { readSessionChatQueueCommand, setSessionChatDraftCommand } from '../commands/ghostexCli';
-import { runGhostexCli } from '../components/sessions/cli';
+import { readSessionChatQueueCommand, setSessionChatDraftCommand } from '../commands/captainCli';
+import { runCaptainCli } from '../components/sessions/cli';
 import {
   localPathFromUri,
   logUploadFailure,
@@ -45,7 +45,7 @@ const SESSION_CHAT_ACTION_TIMEOUT_MS = 20000;
 const ATTACHMENT_FALLBACK_NAME = 'attachment.bin';
 
 /**
- * Stages a machine-side path in the Ghostex `i` or `f` folder and SFTPs a local file into it. Connecting first is part
+ * Stages a machine-side path in the Captain `i` or `f` folder and SFTPs a local file into it. Connecting first is part
  * of the path step; a failed step throws an `UploadStepError`. The staged path joins `fileNames` once known.
  */
 async function uploadStagedChatFile(
@@ -74,7 +74,7 @@ async function uploadStagedChatFile(
  * A file already on the phone (a picker or camera result) uploaded as a chat attachment; answers the
  * machine path. gxserver's image and attachment save endpoints have no CLI verb (base64 bytes on an
  * SSH command line would blow past ARG_MAX), so the file takes the terminal attach flow's route: stage
- * a path in the machine's Ghostex data directory (`i` for images, `f` for everything else, the
+ * a path in the machine's Captain data directory (`i` for images, `f` for everything else, the
  * folders those endpoints use) and SFTP the file there. Used by the Rust chat host for the core's
  * `importNativeAttachments` request, which carries local paths. A failed attempt is logged once (`log`:
  * where it started, and whether it is tried again or was the retry) and thrown as an `UploadStepError`.
@@ -147,7 +147,7 @@ async function resolvePromptEditorClientId(): Promise<string> {
 
 export type SessionChatSyncedDraft = {
   /**
-   * False when this machine's Ghostex predates the queue/draft endpoints. The
+   * False when this machine's Captain predates the queue/draft endpoints. The
    * caller then leaves the draft alone entirely rather than writing back into
    * a verb that does not exist.
    */
@@ -169,7 +169,7 @@ export async function readSessionChatSyncedDraft(
     return { content: '', supported: false };
   }
   try {
-    const result = await runGhostexCli(machine, readSessionChatQueueCommand(sessionId, projectId), {
+    const result = await runCaptainCli(machine, readSessionChatQueueCommand(sessionId, projectId), {
       timeoutMs: SESSION_CHAT_ACTION_TIMEOUT_MS,
     });
     const draft = (result.json as { draft?: unknown } | null)?.draft;
@@ -195,7 +195,7 @@ export async function writeSessionChatSyncedDraft(
   content: string,
 ): Promise<void> {
   const clientId = await resolvePromptEditorClientId();
-  await runGhostexCli(machine, setSessionChatDraftCommand(sessionId, projectId, content, clientId), {
+  await runCaptainCli(machine, setSessionChatDraftCommand(sessionId, projectId, content, clientId), {
     timeoutMs: SESSION_CHAT_ACTION_TIMEOUT_MS,
   });
 }

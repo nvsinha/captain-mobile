@@ -35,7 +35,7 @@ import {
 import ErrorBoundary from '../../components/common/ErrorBoundary';
 import { SettingsCopy } from '../../copy';
 import type { RootStackParamList } from '../../navigation/types';
-import { GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainStrokeWidth } from '../../theme/palette';
 import { useAppearance } from '../../theme/useAppearance';
 import { useUpdateNotice } from '../../updates/updateNotice';
 import { isDemoMachine } from '../../demo/identity';
@@ -306,7 +306,7 @@ const styles = StyleSheet.create({
   },
   list: {
     width: SETTINGS_LIST_WIDTH,
-    borderRightWidth: GhostexStrokeWidth,
+    borderRightWidth: CaptainStrokeWidth,
   },
   page: {
     flex: 1,

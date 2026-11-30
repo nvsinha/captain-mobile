@@ -272,7 +272,7 @@ export const InterAgentCard = memo(function InterAgentCard({ message }: { messag
     />
   );
   // "2 held notes went in with this message" under the card, as under a bubble: a message sent with
-  // `ghostex agents send --with-next` goes in with the next one, often another agent's (the desktop's
+  // `captain agents send --with-next` goes in with the next one, often another agent's (the desktop's
   // `inter_agent_message_card`).
   const held = obj(message.heldNotes) !== null ? <HeldNotesLine message={message} end={false} /> : null;
   // A thread's "waiting for an answer" report carries its relayed approval card under it. Once the

@@ -1,7 +1,7 @@
 /**
  * The private secret request cards above the composer (`secretRequests` in the chat core's
  * document, `packages/gx-chat-core/src/extras/secret_requests.rs`): an agent asked for a
- * password, key or token with `ghostex secret request`. Port of desktop `secret_request.rs`.
+ * password, key or token with `captain secret request`. Port of desktop `secret_request.rs`.
  *
  * The typed value lives only in this card's own state, in a secure field, until Save sends it
  * once with the `answerSecretRequest` action; it is never echoed through the core's document or

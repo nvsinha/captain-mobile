@@ -16,7 +16,7 @@ import * as Haptics from 'expo-haptics';
 import Animated, { useAnimatedStyle, useSharedValue, type SharedValue } from 'react-native-reanimated';
 
 import type { TabSide } from '../../../terminal/tabSplit';
-import { colorWithOpacity, GhostexPalette } from '../../../theme/palette';
+import { colorWithOpacity, CaptainPalette } from '../../../theme/palette';
 import { terminalChrome } from '../../../theme/terminalColours';
 import { PanesIcon } from '../icons';
 import { stripFadeColor, TAB_SPACING } from '../tabStrip';
@@ -396,7 +396,7 @@ function DropZone({
   active: boolean;
   headerColor: string;
 }) {
-  const accent = GhostexPalette.ACCENT;
+  const accent = CaptainPalette.ACCENT;
   const chrome = terminalChrome(headerColor);
   return (
     <View

@@ -14,7 +14,7 @@
  * Known key and token prefixes: the shortest body, whether it may hold `-` and `_` (`npm_` and `hf_` bodies are letters
  * and digits only, so `npm_package_…` variables are not keys), and whether ordinary words can follow the prefix
  * (`sk-learn-…`), so a body made of words is not a key. A prefix only keys carry skips that test: a random body
- * sometimes looks word-shaped, and about one key in ten was missed with it. `gxs_`, `gxo_` and `gxd_` are Ghostex's own
+ * sometimes looks word-shaped, and about one key in ten was missed with it. `gxs_`, `gxo_` and `gxd_` are Captain's own
  * tokens (32 random bytes in URL-safe base64).
  */
 const PREFIXES: ReadonlyArray<readonly [prefix: string, body: number, separators: boolean, words: boolean]> = [

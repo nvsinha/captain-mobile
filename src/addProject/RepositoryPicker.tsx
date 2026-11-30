@@ -17,7 +17,7 @@ import { LockGlyph } from '../components/onboarding/SetupIcons';
 import { GitForkGlyph } from '../components/sessions/icons';
 import { AddProjectCopy } from '../copy';
 import type { MachineConnectionTarget } from '../machines/credentials';
-import { GhostexRadii, GhostexStrokeWidth } from '../theme/palette';
+import { CaptainRadii, CaptainStrokeWidth } from '../theme/palette';
 import { useAppearance, type Appearance } from '../theme/useAppearance';
 import {
   githubSignIn,
@@ -458,8 +458,8 @@ export function RepositoryRow({
 const createStyles = (appearance: Appearance) =>
   StyleSheet.create({
     card: {
-      borderRadius: GhostexRadii.card,
-      borderWidth: GhostexStrokeWidth,
+      borderRadius: CaptainRadii.card,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
       backgroundColor: appearance.card,
       paddingHorizontal: 14,
@@ -517,18 +517,18 @@ const createStyles = (appearance: Appearance) =>
       paddingVertical: 10,
       backgroundColor: appearance.card,
       borderColor: appearance.border,
-      borderLeftWidth: GhostexStrokeWidth,
-      borderRightWidth: GhostexStrokeWidth,
-      borderTopWidth: GhostexStrokeWidth,
+      borderLeftWidth: CaptainStrokeWidth,
+      borderRightWidth: CaptainStrokeWidth,
+      borderTopWidth: CaptainStrokeWidth,
     },
     rowFirst: {
-      borderTopLeftRadius: GhostexRadii.card,
-      borderTopRightRadius: GhostexRadii.card,
+      borderTopLeftRadius: CaptainRadii.card,
+      borderTopRightRadius: CaptainRadii.card,
     },
     rowLast: {
-      borderBottomWidth: GhostexStrokeWidth,
-      borderBottomLeftRadius: GhostexRadii.card,
-      borderBottomRightRadius: GhostexRadii.card,
+      borderBottomWidth: CaptainStrokeWidth,
+      borderBottomLeftRadius: CaptainRadii.card,
+      borderBottomRightRadius: CaptainRadii.card,
     },
     rowDisabled: {
       opacity: 0.45,

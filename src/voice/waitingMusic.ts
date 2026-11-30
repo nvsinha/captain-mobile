@@ -2,8 +2,8 @@
  * Waiting music in a voice agent call on this phone: a quiet loop while the agent thinks or runs a tool, so silence
  * does not sound like a dropped call. This file keeps the setting (on or off, its own volume, the piece), saved on this
  * phone, hands it to the native call, and plays Settings › Voice's preview. When the music plays is decided natively
- * from the call's own `state` frames and reply audio (`GhostexWaitingMusicGate` in GhostexVoiceAudio.swift, which
- * holds the DECISION, and `WaitingMusicGate` in GhostexVoiceAudio.kt), so it works with the phone locked.
+ * from the call's own `state` frames and reply audio (`CaptainWaitingMusicGate` in CaptainVoiceAudio.swift, which
+ * holds the DECISION, and `WaitingMusicGate` in CaptainVoiceAudio.kt), so it works with the phone locked.
  *
  * CDXC:VoiceMode 2026-11-26 DECISION: The settings belong to this phone, one set per device, and the computer and its
  * desktop app are unchanged: a phone in a car holder can be set up differently from another one. They start at 30 %
@@ -20,7 +20,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Asset } from 'expo-asset';
 import { create } from 'zustand';
 
-import { GhostexNative } from '../../modules/ghostex-native/src';
+import { CaptainNative } from '../../modules/captain-native/src';
 import { logAppEvent } from '../app/appLog';
 
 export type WaitingMusicPieceId =
@@ -105,7 +105,7 @@ export function sanitizeWaitingMusic(value: unknown): WaitingMusicSettings {
 
 /** Whether this app build plays waiting music (builds from before it have no native side for it). */
 export function waitingMusicSupported(): boolean {
-  return typeof GhostexNative.voiceSetWaitingMusic === 'function';
+  return typeof CaptainNative.voiceSetWaitingMusic === 'function';
 }
 
 type WaitingMusicState = {
@@ -171,7 +171,7 @@ let generation = 0;
 
 /**
  * The call the setting goes to: `voiceStart`'s session, while `current` says it still runs. A call starts natively
- * without music and plays only what is handed over with its own session (GhostexVoice.swift's `setWaitingMusic`).
+ * without music and plays only what is handed over with its own session (CaptainVoice.swift's `setWaitingMusic`).
  */
 let call: { session: string; current: () => boolean } | null = null;
 
@@ -189,7 +189,7 @@ async function sendWaitingMusic(settings: WaitingMusicSettings, sent: number, se
   if (!waitingMusicSupported()) return;
   const path = settings.enabled ? await pieceFile(settings.piece) : null;
   if (sent !== generation || (session !== null && runningCall() !== session)) return;
-  await GhostexNative.voiceSetWaitingMusic?.(
+  await CaptainNative.voiceSetWaitingMusic?.(
     settings.enabled && path !== null,
     settings.volumePercent / 100,
     path,
@@ -264,7 +264,7 @@ function clearPreviewTimer(): void {
 
 /** Plays a few seconds of `id` at the volume set, replacing a preview that plays. */
 export async function previewWaitingMusic(id: WaitingMusicPieceId): Promise<void> {
-  if (typeof GhostexNative.voicePreviewWaitingMusic !== 'function') return;
+  if (typeof CaptainNative.voicePreviewWaitingMusic !== 'function') return;
   // The preview that plays, or one still starting, ends now, also when this piece turns out to have no file.
   stopWaitingMusicPreview();
   const run = previewRun;
@@ -278,7 +278,7 @@ export async function previewWaitingMusic(id: WaitingMusicPieceId): Promise<void
   }
   previewHandedOver = true;
   try {
-    await GhostexNative.voicePreviewWaitingMusic(
+    await CaptainNative.voicePreviewWaitingMusic(
       path,
       useWaitingMusicStore.getState().settings.volumePercent / 100,
       WAITING_MUSIC_PREVIEW_SECONDS,
@@ -305,5 +305,5 @@ export function stopWaitingMusicPreview(): void {
   if (useWaitingMusicStore.getState().previewing !== null) useWaitingMusicStore.setState({ previewing: null });
   if (!previewHandedOver) return;
   previewHandedOver = false;
-  void GhostexNative.voiceStopWaitingMusicPreview?.().catch(() => undefined);
+  void CaptainNative.voiceStopWaitingMusicPreview?.().catch(() => undefined);
 }

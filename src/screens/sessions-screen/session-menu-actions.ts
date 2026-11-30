@@ -13,9 +13,9 @@ import {
   makeMainCoordinatorCommand,
   promoteCoordinatorCommand,
   sleepInactiveCoordinatorThreadsCommand,
-} from '../../commands/ghostexCli';
-import { runGhostexCli } from '../../components/sessions/cli';
-import type { GhostexSession } from '../../contract/mobileSummary';
+} from '../../commands/captainCli';
+import { runCaptainCli } from '../../components/sessions/cli';
+import type { CaptainSession } from '../../contract/mobileSummary';
 import type { MachineRecord } from '../../machines/store';
 import { sessionTitle } from './session-actions';
 
@@ -32,7 +32,7 @@ export const COPY_NOTICES = { details: 'Details copied', text: 'Copied', path: '
 export const COORDINATOR_UPDATED_NOTICE = 'Coordinator updated';
 
 /** Make Coordinator's question. */
-export function makeCoordinatorConfirm(session: GhostexSession): { title: string; body: string; confirmLabel: string } {
+export function makeCoordinatorConfirm(session: CaptainSession): { title: string; body: string; confirmLabel: string } {
   return {
     title: 'Make coordinator?',
     body: `${sessionTitle(session)} keeps its conversation and keeps running: nothing restarts or interrupts it. It gets the coordinator's crown now, and its coordinator playbook arrives once its current turn is over.`,
@@ -60,7 +60,7 @@ async function cliStep(
 ): Promise<void> {
   feedback.setProgress(progress);
   try {
-    const { json } = await runGhostexCli(machine, command);
+    const { json } = await runCaptainCli(machine, command);
     feedback.notify(done(json as Record<string, unknown> | null | undefined), false);
   } catch (error) {
     feedback.notify(errorText(error), true);
@@ -70,7 +70,7 @@ async function cliStep(
 }
 
 /** Make Coordinator: gxserver promotes the session in place; its running turn is never touched. */
-export function makeCoordinator(machine: MachineRecord, session: GhostexSession, feedback: SessionMenuFeedback) {
+export function makeCoordinator(machine: MachineRecord, session: CaptainSession, feedback: SessionMenuFeedback) {
   return cliStep(
     machine,
     promoteCoordinatorCommand(session.globalRef),
@@ -80,8 +80,8 @@ export function makeCoordinator(machine: MachineRecord, session: GhostexSession,
   );
 }
 
-/** Make Main Coordinator: its project's main one on that computer (`ghostex coordinator make-main`). */
-export function makeMainCoordinator(machine: MachineRecord, session: GhostexSession, feedback: SessionMenuFeedback) {
+/** Make Main Coordinator: its project's main one on that computer (`captain coordinator make-main`). */
+export function makeMainCoordinator(machine: MachineRecord, session: CaptainSession, feedback: SessionMenuFeedback) {
   return cliStep(
     machine,
     makeMainCoordinatorCommand(session.globalRef),
@@ -94,7 +94,7 @@ export function makeMainCoordinator(machine: MachineRecord, session: GhostexSess
 /** Sleep Inactive Threads: gxserver picks the orchestrator's idle threads and sleeps them. */
 export function sleepInactiveCoordinatorThreads(
   machine: MachineRecord,
-  session: GhostexSession,
+  session: CaptainSession,
   feedback: SessionMenuFeedback,
 ) {
   return cliStep(
@@ -112,7 +112,7 @@ export function sleepInactiveCoordinatorThreads(
 /** Mark Thread Done / Reopen Thread: gxserver resolves the thread, closing or waking its session. */
 export function resolveCoordinatorThread(
   machine: MachineRecord,
-  session: GhostexSession,
+  session: CaptainSession,
   resolved: boolean,
   feedback: SessionMenuFeedback,
 ) {
@@ -128,7 +128,7 @@ export function resolveCoordinatorThread(
 /** Unlink from Lead / Stop Leading (lead links): the session or the lead's sessions stop reporting to it. */
 export function unlinkLead(
   machine: MachineRecord,
-  session: GhostexSession,
+  session: CaptainSession,
   allOfLead: boolean,
   feedback: SessionMenuFeedback,
 ) {
@@ -142,7 +142,7 @@ export function unlinkLead(
 }
 
 /** Bring Back to Parent (Q5394): sends a fork's new turns back into its parent conversation. */
-export function bringBackFork(machine: MachineRecord, session: GhostexSession, feedback: SessionMenuFeedback) {
+export function bringBackFork(machine: MachineRecord, session: CaptainSession, feedback: SessionMenuFeedback) {
   return cliStep(
     machine,
     bringBackForkCommand(session.sessionId, session.projectId),

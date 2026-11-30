@@ -193,9 +193,9 @@ export function machineDisplayLabel(machine: MachineRecord): string {
 }
 
 /**
- * The computer's plain name for a sentence about it ("Remove <name>?", "Update Ghostex on <name>…"): its
+ * The computer's plain name for a sentence about it ("Remove <name>?", "Update Captain on <name>…"): its
  * chosen name, else the name it paired with, else what `machineDisplayLabel` shows without the Easy
- * Connect tag. Ghostex never calls a computer "this computer" (CDXC:RemoteMachines 2026-11-19).
+ * Connect tag. Captain never calls a computer "this computer" (CDXC:RemoteMachines 2026-11-19).
  */
 export function machineName(machine: MachineRecord): string {
   const chosen = machine.name.trim() || machine.computerName?.trim() || '';

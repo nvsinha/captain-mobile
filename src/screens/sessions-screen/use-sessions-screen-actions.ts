@@ -24,13 +24,13 @@ import {
   restoreRecentProjectCommand,
   sessionNoteSaveCommand,
   type WorkCleanupThreadsAnswer,
-} from '../../commands/ghostexCli';
+} from '../../commands/captainCli';
 import type { Notice } from '../../components/common/NoticeToast';
-import { createdSessionId, GhostexCliFailure, runGhostexCli } from '../../components/sessions/cli';
+import { createdSessionId, CaptainCliFailure, runCaptainCli } from '../../components/sessions/cli';
 import type { WorkChipActions } from '../../components/sessions/WorkChips';
 import { claudeCloudPageUrl } from '../../contract/claudeCloud';
 import { projectKeyForSession, type ProjectHeaderItem } from '../../contract/grouping';
-import { resolveAgentIconId, type GhostexSession } from '../../contract/mobileSummary';
+import { resolveAgentIconId, type CaptainSession } from '../../contract/mobileSummary';
 import { ActionCopy, NewSessionCopy, ProgressCopy, RenameCopy, SessionCopy } from '../../copy';
 import { isDemoMachine } from '../../demo/identity';
 import type { OptimisticInventoryChange } from '../../inventory/optimistic';
@@ -97,7 +97,7 @@ export function useSessionsScreenActions({
   const attach = useCallback(
     async (
       listTarget: MachineRecord,
-      listSession: GhostexSession,
+      listSession: CaptainSession,
       options?: { terminal?: boolean; chatSearchQuery?: string | null },
     ): Promise<void> => {
       setOverlay(NONE);
@@ -274,10 +274,10 @@ export function useSessionsScreenActions({
 
   /**
    * What a work-mode card's chips do: a tap opens the link on the phone, a long press copies it,
-   * and Clean up / Keep answer the merged-PR offer on the computer (`ghostex work-mode cleanup`).
+   * and Clean up / Keep answer the merged-PR offer on the computer (`captain work-mode cleanup`).
    */
   const workChipActions = useCallback(
-    (target: MachineRecord | null, session: GhostexSession): WorkChipActions | undefined => {
+    (target: MachineRecord | null, session: CaptainSession): WorkChipActions | undefined => {
       if (target === null) return undefined;
       return {
         openLink: (url) => {
@@ -300,10 +300,10 @@ export function useSessionsScreenActions({
 
   /**
    * What a coordinator's merged-worktrees banner (CleanupBanner.tsx) answers for all its threads at once, on the
-   * coordinator's computer (`ghostex issues cleanup-threads`); a failure shows as the per-row offer's does.
+   * coordinator's computer (`captain issues cleanup-threads`); a failure shows as the per-row offer's does.
    */
   const answerCleanupThreads = useCallback(
-    (target: MachineRecord, coordinator: GhostexSession, answer: WorkCleanupThreadsAnswer): void => {
+    (target: MachineRecord, coordinator: CaptainSession, answer: WorkCleanupThreadsAnswer): void => {
       if (answer === 'cleanUp') setTransientStatus(SessionCopy.cleaningUp);
       void runSessionCommand(
         target,
@@ -336,7 +336,7 @@ export function useSessionsScreenActions({
             if (action.closeWarmSession) {
               await useTerminalStore.getState().closeWarmSessionFor(target.id, action.sessionId);
             }
-            await runGhostexCli(target, action.command);
+            await runCaptainCli(target, action.command);
             if (actionMutationIds.length > 0) {
               useInventoryStore.getState().commitOptimisticMutations(target.id, actionMutationIds);
             }
@@ -396,9 +396,9 @@ export function useSessionsScreenActions({
             setTransientStatus(error instanceof Error ? error.message : String(error));
           });
       };
-      let result: Awaited<ReturnType<typeof runGhostexCli>>;
+      let result: Awaited<ReturnType<typeof runCaptainCli>>;
       try {
-        result = await runGhostexCli(target, command);
+        result = await runCaptainCli(target, command);
       } catch (error) {
         const missingAgent = parseAgentNotInstalled(error);
         if (missingAgent !== null) {
@@ -410,7 +410,7 @@ export function useSessionsScreenActions({
           return null;
         }
         const reason = error instanceof Error ? error.message : String(error);
-        const raw = error instanceof GhostexCliFailure ? error.raw : reason;
+        const raw = error instanceof CaptainCliFailure ? error.raw : reason;
         setProgress(null);
         const openSession = async (sessionId: string): Promise<void> => {
           setOverlay(NONE);
@@ -552,7 +552,7 @@ export function useSessionsScreenActions({
       setOverlay(NONE);
       setTransientStatus(ProgressCopy.restoringProject(title));
       try {
-        await runGhostexCli(target, restoreRecentProjectCommand(projectId));
+        await runCaptainCli(target, restoreRecentProjectCommand(projectId));
         await refreshMachine(target);
         setTransientStatus(ProgressCopy.restoredProject(title));
       } catch (error) {
@@ -562,7 +562,7 @@ export function useSessionsScreenActions({
     [refreshMachine, setTransientStatus],
   );
 
-  const sessionsForProject = useCallback((target: MachineRecord, header: ProjectHeaderItem): GhostexSession[] => {
+  const sessionsForProject = useCallback((target: MachineRecord, header: ProjectHeaderItem): CaptainSession[] => {
     const summary = useInventoryStore.getState().inventoriesByMachineId[target.id]?.summary;
     if (summary === null || summary === undefined) return [];
     return summary.sessions.filter((session) => projectKeyForSession(session) === header.projectKey);

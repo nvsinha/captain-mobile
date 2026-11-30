@@ -1,6 +1,6 @@
 import { Platform } from 'react-native';
 
-import { GhostexNative } from '../../modules/ghostex-native/src';
+import { CaptainNative } from '../../modules/captain-native/src';
 
 let cached: boolean | null = null;
 
@@ -15,8 +15,8 @@ let cached: boolean | null = null;
  */
 export function nativeProbeLane(): boolean {
   if (cached === null) {
-    const probeLane = GhostexNative.probeLane;
-    cached = Platform.OS === 'android' && typeof probeLane === 'function' && probeLane.call(GhostexNative) === true;
+    const probeLane = CaptainNative.probeLane;
+    cached = Platform.OS === 'android' && typeof probeLane === 'function' && probeLane.call(CaptainNative) === true;
   }
   return cached;
 }

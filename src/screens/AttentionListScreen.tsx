@@ -2,7 +2,7 @@
  * Notifications: the computer's notification list as a screen, opened from the bell on the Sessions screen, drawn as
  * the desktop's Notifications panel (`notifications/AttentionList.tsx`). Its actions (Mark all read, Clear all) are icon buttons in the list's own header row, as on the desktop, so the screen's header holds only its title, and Clear all goes back out of the screen; the
  * "…" that held Clear Done went with the Done section (CDXC:Notifications 2026-11-12 in `notifications/feedPanel.ts`).
- * A card opens its session as a notification does (`ghostex://session`, a session with a question at its question
+ * A card opens its session as a notification does (`captain://session`, a session with a question at its question
  * card).
  */
 

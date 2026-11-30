@@ -1,5 +1,5 @@
 /**
- * The connect steps the first screen and Add a computer share: three steps with an icon each (get Ghostex on the
+ * The connect steps the first screen and Add a computer share: three steps with an icon each (get Captain on the
  * computer, open Connect a Phone there, scan here), Scan the code as the one button, and the small links under it:
  * "Other ways to connect" opens a sheet with Paste a code and Use Tailscale, Use SSH details opens the SSH form
  * (no code), and the first screen adds the demo.
@@ -10,7 +10,7 @@ import { useMemo, useState, type ComponentType } from 'react';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { ConnectStartCopy } from '../../copy';
-import { GhostexRadii, GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainRadii, CaptainStrokeWidth } from '../../theme/palette';
 import { useAppearance, type Appearance } from '../../theme/useAppearance';
 import BottomSheet from '../common/BottomSheet';
 import {
@@ -186,7 +186,7 @@ const createStyles = (appearance: Appearance) =>
       height: 34,
       borderRadius: 9,
       backgroundColor: appearance.card,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
       alignItems: 'center',
       justifyContent: 'center',
@@ -229,9 +229,9 @@ const createStyles = (appearance: Appearance) =>
     sheetRows: {
       marginTop: 16,
       backgroundColor: appearance.card,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
-      borderRadius: GhostexRadii.section,
+      borderRadius: CaptainRadii.section,
       overflow: 'hidden',
     },
     sheetRow: {
@@ -240,7 +240,7 @@ const createStyles = (appearance: Appearance) =>
       gap: 12,
       paddingHorizontal: 14,
       paddingVertical: 12,
-      borderTopWidth: GhostexStrokeWidth,
+      borderTopWidth: CaptainStrokeWidth,
       borderTopColor: appearance.border,
     },
     sheetRowFirst: {

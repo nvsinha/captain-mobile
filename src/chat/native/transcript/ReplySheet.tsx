@@ -22,7 +22,7 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { Image, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 
-import GhostexImageIntakeView from '../../../../modules/ghostex-native/src/GhostexImageIntakeView';
+import CaptainImageIntakeView from '../../../../modules/captain-native/src/CaptainImageIntakeView';
 import type { MachineConnectionTarget } from '../../../machines/credentials';
 import { CoordinatorGlyph } from '../../../components/sessions/icons';
 import { sidebarInk } from '../../../components/sessions/rows';
@@ -372,7 +372,7 @@ export function ReplySheet({
           </Text>
         ) : null}
         {extras !== undefined ? (
-          <GhostexImageIntakeView
+          <CaptainImageIntakeView
             onImages={(event: { nativeEvent: unknown }) => {
               const { files, failed } = imagesFromIntake(event.nativeEvent);
               if (files.length > 0) addPictures(files);
@@ -380,7 +380,7 @@ export function ReplySheet({
             }}
           >
             {field}
-          </GhostexImageIntakeView>
+          </CaptainImageIntakeView>
         ) : (
           field
         )}

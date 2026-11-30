@@ -9,7 +9,7 @@ import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-nati
 import SetupStepsSheet from '../../components/onboarding/SetupStepsSheet';
 import { SetupButton, useSetupText } from '../../components/onboarding/SetupPrimitives';
 import { PairingCopy } from '../../copy';
-import { GhostexRadii, GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainRadii, CaptainStrokeWidth } from '../../theme/palette';
 import { useAppearance, type Appearance } from '../../theme/useAppearance';
 
 const MINUTE_TICK_MS = 15_000;
@@ -100,8 +100,8 @@ const createStyles = (appearance: Appearance) =>
       rowGap: 6,
       paddingHorizontal: 16,
       paddingVertical: 22,
-      borderRadius: GhostexRadii.section,
-      borderWidth: GhostexStrokeWidth,
+      borderRadius: CaptainRadii.section,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
       backgroundColor: appearance.card,
     },

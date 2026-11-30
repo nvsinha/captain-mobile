@@ -17,7 +17,7 @@ import { NativeComposer } from './NativeComposer';
 const SCENE: string = 'queue';
 
 const IMAGE_DRAFT =
-  'Compare these [Image #1](/Users/admin/.local/share/ghostex/i/1.png) and check [notes.md](/Users/admin/p/notes.md) please';
+  'Compare these [Image #1](/Users/admin/.local/share/captain/i/1.png) and check [notes.md](/Users/admin/p/notes.md) please';
 
 function refs(text: string) {
   const out: unknown[] = [];

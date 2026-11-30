@@ -5,7 +5,7 @@
  * CDXC:RemoteMachines 2026-11-13 WHY:
  * The Sessions list is read every 5 s over SSH, and on a computer with many projects the icons were about 80% of it
  * (322 KB of a 411 KB list), which kept the link busy enough that other commands waited behind it. A computer whose
- * Ghostex predates refs still sends the pictures and nothing is fetched.
+ * Captain predates refs still sends the pictures and nothing is fetched.
  * - Rows read pictures through this store, so a picture that arrives repaints its row even when the next summary is
  *   unchanged and the inventory store skips it (inventory/store.ts keeps a summary whose text did not change).
  * - Bounded: 200 pictures and 2 MB kept (oldest dropped first), at most 8 refs asked per read.
@@ -17,8 +17,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 
-import { projectIconsCommand } from '../commands/ghostexCli';
-import type { GhostexMobileSummary } from '../contract/mobileSummary';
+import { projectIconsCommand } from '../commands/captainCli';
+import type { CaptainMobileSummary } from '../contract/mobileSummary';
 import type { MachineConnectionTarget } from '../machines/credentials';
 import { pairingEpoch, samePairing } from '../machines/pairingEpoch';
 import { execRemoteCommand } from '../remote/commands';
@@ -86,7 +86,7 @@ function save(): void {
 }
 
 /** The refs a summary names, in list order. */
-export function summaryIconRefs(summary: GhostexMobileSummary): string[] {
+export function summaryIconRefs(summary: CaptainMobileSummary): string[] {
   const refs: string[] = [];
   for (const project of summary.projects) {
     const ref = project.icon.discoveredIconRef;
@@ -101,7 +101,7 @@ export function summaryIconRefs(summary: GhostexMobileSummary): string[] {
  */
 export function loadSummaryIcons(
   machine: MachineConnectionTarget,
-  summary: GhostexMobileSummary,
+  summary: CaptainMobileSummary,
   currentRefs: () => readonly string[],
 ): void {
   const refs = summaryIconRefs(summary);
@@ -160,7 +160,7 @@ async function fetchMissing(
 
 /**
  * The `icons` object of the answer: the CLI prints pretty JSON over several lines, after whatever the login shell
- * printed, so the last complete object holding `icons` is the answer. Null when there is none (a Ghostex that
+ * printed, so the last complete object holding `icons` is the answer. Null when there is none (a Captain that
  * cannot resolve refs prints its plain list instead).
  */
 function readIcons(stdout: string): Record<string, unknown> | null {

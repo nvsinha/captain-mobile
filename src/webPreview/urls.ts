@@ -119,7 +119,7 @@ export function isLoopbackHost(host: string): boolean {
  * The address the computer's end of a forward dials for a loopback host as a link wrote it. A link
  * naming `127.0.0.1` reaches a listener bound to that address only, which Windows OpenSSH never
  * finds when asked for `localhost` (it tries `::1` and does not fall back; CDXC:Mobile 2026-10-09 in
- * `GhostexSshConnection.kt`), so the address is kept as written; `localhost` names stay `localhost`
+ * `CaptainSshConnection.kt`), so the address is kept as written; `localhost` names stay `localhost`
  * so a server bound only to `::1` is still reached.
  */
 export function computerDialHost(host: string): string {

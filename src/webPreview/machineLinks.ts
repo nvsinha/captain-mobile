@@ -8,13 +8,13 @@
  * to it (Easy Connect, Tailscale and plain SSH all end in that session):
  *
  * - `computer`: a listener on the computer's loopback, opened in the Web preview through a forward.
- *   The computer's own gxserver (an agent's `ghostex show` page) shares the `127.0.0.1` forward the
+ *   The computer's own gxserver (an agent's `captain show` page) shares the `127.0.0.1` forward the
  *   chat link uses, so the page's answers and drafts post back to the same gxserver.
  * - `file`: a file on the computer, read over that session by the file viewer.
  * - `web`: an ordinary internet address, which the phone's browser opens as written.
  */
 
-import { GhostexNative } from '../../modules/ghostex-native/src';
+import { CaptainNative } from '../../modules/captain-native/src';
 import { GXSERVER_FORWARD_HOST, knownGxserverPort, readServerEndpoint } from '../chat/rust/serverEndpoint';
 import { remotePathFromFileUrl } from '../docs/openDoc';
 import { ensureConnected } from '../inventory/client';
@@ -63,11 +63,11 @@ export function classifyMachineLink(url: string): MachineLink {
  */
 const GXSERVER_ROUTE = /^\/(?:visual|open-file|project-view-report|ext)\//u;
 
-/** A published page (`ghostex show`): `/visual/<32 hex id>`. */
+/** A published page (`captain show`): `/visual/<32 hex id>`. */
 const VISUAL_PAGE_PATH = /^\/visual\/[0-9a-f]{32}(?=[/?#]|$)/u;
 
 /**
- * The address of a published page (`ghostex show`) on the computer, when `url` names one: the chat
+ * The address of a published page (`captain show`) on the computer, when `url` names one: the chat
  * opens it in its page sheet (`chat/native/cards/PageSheet.tsx`) rather than the Web preview.
  */
 export function visualPageAddress(url: string): ComputerAddress | null {
@@ -116,7 +116,7 @@ export async function openComputerForward(
   await ensureConnected(machine, { dialNow: true, reason: 'opening a web preview link' });
   const gxserver = await isGxserverAddress(machine, address.remotePort, address.path);
   const host = gxserver ? GXSERVER_FORWARD_HOST : computerDialHost(address.host);
-  const { localPort } = await GhostexNative.startPortForward(machine.id, address.remotePort, host);
+  const { localPort } = await CaptainNative.startPortForward(machine.id, address.remotePort, host);
   return { localPort, gxserver };
 }
 
@@ -147,14 +147,14 @@ export async function releaseComputerForward(machineId: string, remotePort: numb
   }
   holds.delete(key);
   if (knownGxserverPort(machineId) === remotePort) return;
-  await GhostexNative.stopPortForward(machineId, remotePort).catch(() => undefined);
+  await CaptainNative.stopPortForward(machineId, remotePort).catch(() => undefined);
 }
 
 /**
  * Every hold on a machine's forwards is void once its SSH connection goes, because the connection
  * closes them all; the next open starts counting again.
  */
-GhostexNative.addListener('onConnectionState', (event) => {
+CaptainNative.addListener('onConnectionState', (event) => {
   if (event.state !== 'disconnected' && event.state !== 'failed') return;
   for (const key of [...holds.keys()]) {
     if (key.startsWith(`${event.machineId}\u0000`)) holds.delete(key);
@@ -177,7 +177,7 @@ export async function gxserverComputerPort(machine: MachineConnectionTarget): Pr
 export async function gxserverPhoneOrigin(machine: MachineConnectionTarget): Promise<string> {
   await ensureConnected(machine);
   const port = await gxserverComputerPort(machine);
-  const { localPort } = await GhostexNative.startPortForward(machine.id, port, GXSERVER_FORWARD_HOST);
+  const { localPort } = await CaptainNative.startPortForward(machine.id, port, GXSERVER_FORWARD_HOST);
   return `http://127.0.0.1:${localPort}`;
 }
 

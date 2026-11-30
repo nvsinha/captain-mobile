@@ -8,7 +8,7 @@ import { installCrashReporting } from './src/app/crashReports';
 installCrashReporting();
 
 // iPhone Duo: the status items stay in one row along the top. The root view
-// controller says so from the first frame (GhostexRootViewController); this is Expo's switch for the
+// controller says so from the first frame (CaptainRootViewController); this is Expo's switch for the
 // controllers presented over it (React Native's Modal, alerts), which would otherwise flip them into a
 // column. No-op on other platforms and before iOS 27.1.
 StatusBar.setVerticalBarBehaviorIOS('disabled');

@@ -57,7 +57,7 @@ export function machineCardTitle(machine: MachineRecord): string {
 }
 
 /**
- * "Easy Connect · madda · paired Sep 3" or "Tailscale · madda@100.101.4.20 ·
+ * "Easy Connect · nvsinha · paired Sep 3" or "Tailscale · nvsinha@100.101.4.20 ·
  * no route to host". The trailing part is the sanitized failure reason when
  * the connection failed; a healthy or hidden machine has none.
  */

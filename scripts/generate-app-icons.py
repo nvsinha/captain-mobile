@@ -4,7 +4,7 @@
 # ///
 """Regenerate the phone's app icons from the desktop app icon.
 
-The desktop icon (apps/desktop/resources/AppIcon.png in the Ghostex checkout)
+The desktop icon (apps/desktop/resources/AppIcon.png in the Captain checkout)
 is a macOS squircle tile: a flat flower drawn over a blue gradient, with
 transparent corners and a drop shadow. The phone needs a full-bleed square for
 iOS and Expo, and separate background, foreground and monochrome layers for

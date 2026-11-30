@@ -8,7 +8,7 @@ import { useMemo } from 'react';
 import { useAppearance, type Appearance } from '../../theme/useAppearance';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
-import { GhostexRadii, GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainRadii, CaptainStrokeWidth } from '../../theme/palette';
 
 export type StateCardProps = {
   title: string;
@@ -33,9 +33,9 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
   card: {
     padding: 12,
     minHeight: 104,
-    borderRadius: GhostexRadii.card,
+    borderRadius: CaptainRadii.card,
     backgroundColor: appearance.cardActive,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
   },
   title: {

@@ -8,7 +8,7 @@
  * filter and Settings › Sidebar & Sessions › Session Tags read the synced list with the desktop's rules.
  */
 
-import type { GhostexCustomSessionTags } from './mobileSummary/model';
+import type { CaptainCustomSessionTags } from './mobileSummary/model';
 import { isCustomSessionTagId, SESSION_TAG_SECTIONS } from './sessionTags';
 
 export const UNTAGGED_TAG_FILTER = 'untagged';
@@ -63,7 +63,7 @@ function normalizeItem(candidate: unknown): TagListItem | null {
  * gx-core `normalize_tag_list_items`: known rows in the stored order, the defaults appended for anything missing,
  * custom tags the computer no longer knows dropped and new ones inserted before the No tag separator.
  */
-export function normalizeTagListItems(candidate: unknown, catalog: GhostexCustomSessionTags | null): TagListItem[] {
+export function normalizeTagListItems(candidate: unknown, catalog: CaptainCustomSessionTags | null): TagListItem[] {
   const seen = new Set<string>();
   const items: TagListItem[] = [];
   for (const raw of Array.isArray(candidate) ? candidate : []) {
@@ -109,7 +109,7 @@ export function storedTagListItems(items: readonly TagListItem[]): unknown[] {
  */
 export function enabledVisibleTagIds(
   candidate: unknown,
-  catalog: GhostexCustomSessionTags,
+  catalog: CaptainCustomSessionTags,
   include: readonly string[],
 ): { builtins: string[][]; custom: string[] } {
   const visible: string[] = [];
@@ -126,7 +126,7 @@ export function enabledVisibleTagIds(
 }
 
 /** gx-core `enabled_visible_tag_filters`: the filters the tag filter offers, in list order (tags and No tag). */
-export function enabledVisibleTagFilters(candidate: unknown, catalog: GhostexCustomSessionTags | null): string[] {
+export function enabledVisibleTagFilters(candidate: unknown, catalog: CaptainCustomSessionTags | null): string[] {
   return normalizeTagListItems(candidate, catalog)
     .filter((item) => item.kind !== 'separator' && item.enabled && item.visible)
     .map((item) => item.id);

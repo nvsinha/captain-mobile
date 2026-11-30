@@ -2,8 +2,8 @@
  * The Easy Connect addresses a computer gives a paired phone, and the order the phone dials them.
  *
  * CDXC:RemotePairing 2026-11-06 DECISION:
- * User (Q1490 B, approved plan "How Ghostex would point at it, without re-pairing"): a computer serves
- * a second Easy Connect address on Ghostex's own relay beside the first one on Tailscale's public
+ * User (Q1490 B, approved plan "How Captain would point at it, without re-pairing"): a computer serves
+ * a second Easy Connect address on Captain's own relay beside the first one on Tailscale's public
  * relays. After the phone connects, it fetches both (`/api/easyConnectAddresses`, or the
  * `/api/pairDevice` reply), keeps them in the keychain, and from then on dials ours first and the
  * public one second. The address the phone was paired with stays saved exactly as it was (an older
@@ -19,7 +19,7 @@ import { tailcatServerKey } from './computerIdentity';
 /** Tailcat addresses start with this (`tailcat.Addr`). */
 const ADDRESS_PREFIX = 'tc';
 
-export type EasyConnectAddressKind = 'ghostex' | 'custom' | 'public';
+export type EasyConnectAddressKind = 'captain' | 'custom' | 'public';
 
 export type EasyConnectAddress = {
   address: string;
@@ -61,7 +61,7 @@ export function readEasyConnectAddresses(value: unknown): EasyConnectAddress[] {
     const relay = typeof entry.relay === 'string' ? entry.relay.trim() : '';
     const kind = entry.kind;
     if (!address.startsWith(ADDRESS_PREFIX) || relay.length === 0 || seen.has(address)) continue;
-    if (kind !== 'ghostex' && kind !== 'custom' && kind !== 'public') continue;
+    if (kind !== 'captain' && kind !== 'custom' && kind !== 'public') continue;
     seen.add(address);
     addresses.push(entry.door === true ? { address, relay, kind, door: true } : { address, relay, kind });
   }

@@ -1,6 +1,6 @@
 /**
  * Pairing-code codec, mirrored VERBATIM from
- * `packages/shared/ghostex-remote-pairing.ts` in the Ghostex main repo
+ * `packages/shared/captain-remote-pairing.ts` in the Captain main repo
  * (§1.1 of docs/2026-09-03/mobile-setup/IMPLEMENTATION-PLAN.md). The RN app
  * never imports `packages/shared`, so keep the body below byte-identical to
  * the shared file; only the trailing mobile-only helper is local.
@@ -19,21 +19,21 @@ base64 library) because the React Native app does not import
 `apps/mobile/app/src/machines/pairingCodes.ts`. Keep the two in sync.
 */
 
-export const EASY_CONNECT_CODE_PREFIX = 'ghostex-ec1:';
-export const TAILSCALE_CODE_PREFIX = 'ghostex-ts1:';
+export const EASY_CONNECT_CODE_PREFIX = 'captain-ec1:';
+export const TAILSCALE_CODE_PREFIX = 'captain-ts1:';
 
 /*
 CDXC:RemotePairing 2026-10-24 DECISION:
-User: "even tho i have ghostex installed on my phone it says there aren't any
+User: "even tho i have captain installed on my phone it says there aren't any
 apps that can open this link when i open it (this is on android when i use
 default camera, pls fix, i want same on ios also if possible)". gxserver now
-wraps each code in this link (`https://ghostex.dev/pair#ghostex-ec1:…`), which
+wraps each code in this link (`https://captain.invalid/pair#captain-ec1:…`), which
 the phone app claims as an Android App Link and an iOS Universal Link, so the
 system camera opens the app. The code rides in the fragment, which a browser
-never sends to ghostex.dev. `readPairingCode` reads the link and the bare code
+never sends to captain.invalid. `readPairingCode` reads the link and the bare code
 alike, so a phone and a computer of either age still pair.
 */
-export const PAIRING_LINK_PREFIX = 'https://ghostex.dev/pair#';
+export const PAIRING_LINK_PREFIX = 'https://captain.invalid/pair#';
 
 /*
 CDXC:RemotePairing 2026-10-27 WHY:
@@ -45,7 +45,7 @@ address (the `tc` blob's base64url bytes), secret (its base64url bytes), port,
 SSH port, user, name (UTF-8); bytes after the name are ignored so a later field
 can be added without breaking this reader.
 */
-export const EASY_CONNECT_COMPACT_CODE_PREFIX = 'GHOSTEX-EC2:';
+export const EASY_CONNECT_COMPACT_CODE_PREFIX = 'CAPTAIN-EC2:';
 
 /** Prefix of the raw Easy Connect address blob (the Advanced "Pairing address"). */
 export const LEGACY_EASY_CONNECT_ADDRESS_PREFIX = 'tc';
@@ -93,7 +93,7 @@ export function encodeTailscaleCode(code: TailscaleCode): string {
   return TAILSCALE_CODE_PREFIX + encodeBase64UrlJson(code);
 }
 
-/** The QR payload: an encoded code wrapped in the ghostex.dev link that opens the phone app. */
+/** The QR payload: an encoded code wrapped in the captain.invalid link that opens the phone app. */
 export function pairingLink(code: string): string {
   return PAIRING_LINK_PREFIX + code;
 }
@@ -142,14 +142,14 @@ export function readPairingCode(payload: string): ReadPairingCodeResult {
 }
 
 /**
- * Whether `payload` is meant as a Ghostex pairing code (a ghostex.dev pairing
- * link or a `ghostex-` prefix) even when `readPairingCode` cannot read it, so
- * a scanner can say "update the app" instead of "not a Ghostex code" when a
+ * Whether `payload` is meant as a Captain pairing code (a captain.invalid pairing
+ * link or a `captain-` prefix) even when `readPairingCode` cannot read it, so
+ * a scanner can say "update the app" instead of "not a Captain code" when a
  * newer computer shows a format this build does not know.
  */
-export function isGhostexPairingPayload(payload: string): boolean {
+export function isCaptainPairingPayload(payload: string): boolean {
   const trimmed = payload.trim();
-  return readPairingLinkFragment(trimmed) !== undefined || /^ghostex-[a-z]+\d+:/iu.test(trimmed);
+  return readPairingLinkFragment(trimmed) !== undefined || /^captain-[a-z]+\d+:/iu.test(trimmed);
 }
 
 function hasCompactPrefix(text: string): boolean {
@@ -192,13 +192,13 @@ function readEasyConnectCompactCode(body: string): EasyConnectCode | null {
 }
 
 /**
- * The fragment of a ghostex.dev pairing link (`null` when it does not decode),
+ * The fragment of a captain.invalid pairing link (`null` when it does not decode),
  * or `undefined` when `text` is not one. Lenient about what a camera or a
  * browser may change on the way: `http`, `www.`, the host's case, a trailing
  * slash and a query.
  */
 function readPairingLinkFragment(text: string): string | null | undefined {
-  const match = /^https?:\/\/(?:www\.)?ghostex\.dev\/pair\/?(?:\?[^#]*)?#(.*)$/iu.exec(text);
+  const match = /^https?:\/\/(?:www\.)?captain\.invalid\/pair\/?(?:\?[^#]*)?#(.*)$/iu.exec(text);
   if (!match) return undefined;
   try {
     return decodeURIComponent(match[1]!);

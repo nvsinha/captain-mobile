@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { StyleSheet, Text, View, type GestureResponderEvent, type LayoutChangeEvent } from 'react-native';
 
-import { GhostexRadii, GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainRadii, CaptainStrokeWidth } from '../../theme/palette';
 import { useAppearance, type Appearance } from '../../theme/useAppearance';
 
 type SteppedSliderProps = {
@@ -111,9 +111,9 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     paddingHorizontal: 12,
     paddingTop: 10,
     paddingBottom: 8,
-    borderRadius: GhostexRadii.row,
+    borderRadius: CaptainRadii.row,
     backgroundColor: appearance.card,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
   },
   header: {
@@ -137,13 +137,13 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
   },
   track: {
     height: 4,
-    borderRadius: GhostexRadii.pill,
+    borderRadius: CaptainRadii.pill,
     backgroundColor: appearance.control,
     overflow: 'hidden',
   },
   fill: {
     height: '100%',
-    borderRadius: GhostexRadii.pill,
+    borderRadius: CaptainRadii.pill,
     backgroundColor: appearance.accent,
   },
   thumb: {

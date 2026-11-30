@@ -2,19 +2,19 @@
  * Session-attention acknowledgement (desktop parity): tapping a session row in
  * the sessions drawer or a terminal tab clears that session's attention
  * status, exactly like clicking a session in the desktop gpui sidebar. Runs
- * `ghostex acknowledge-session-attention` and optimistically clears the local
+ * `captain acknowledge-session-attention` and optimistically clears the local
  * inventory dot; the poll loop restores server truth if the CLI call fails.
  */
 
 import { chatMachineLink } from '../chat/rust/machine-link';
-import { acknowledgeAttentionCommand, acknowledgeCoordinatorThreadsCommand } from '../commands/ghostexCli';
-import { runGhostexCli } from '../components/sessions/cli';
+import { acknowledgeAttentionCommand, acknowledgeCoordinatorThreadsCommand } from '../commands/captainCli';
+import { runCaptainCli } from '../components/sessions/cli';
 import {
   displayStatus,
   hasQuestion,
   NO_SUMMARY_CAPABILITIES,
-  type GhostexSession,
-  type GhostexSummaryCapabilities,
+  type CaptainSession,
+  type CaptainSummaryCapabilities,
 } from '../contract/mobileSummary';
 import { isDemoMachine } from '../demo/identity';
 import { useInventoryStore } from '../inventory/store';
@@ -36,7 +36,7 @@ export function acknowledgeSessionAttention(machineId: string, sessionId: string
   const machine = useMachinesStore.getState().machines.find((entry) => entry.id === machineId);
   if (machine === undefined) return;
   if (hasFinishedThread(sessions, session, summary?.capabilities ?? NO_SUMMARY_CAPABILITIES)) {
-    void runGhostexCli(machine, acknowledgeCoordinatorThreadsCommand(session.globalRef))
+    void runCaptainCli(machine, acknowledgeCoordinatorThreadsCommand(session.globalRef))
       .then(() => useInventoryStore.getState().refreshMachine(machine))
       .catch(() => {
         // Best effort, like the desktop's: the threads keep their dot until the next view.
@@ -44,7 +44,7 @@ export function acknowledgeSessionAttention(machineId: string, sessionId: string
   }
   if (displayStatus(session) !== 'attention') return;
   useInventoryStore.getState().acknowledgeAttentionLocally(machineId, sessionId);
-  void runGhostexCli(machine, acknowledgeAttentionCommand(sessionId))
+  void runCaptainCli(machine, acknowledgeAttentionCommand(sessionId))
     .then(() => useInventoryStore.getState().refreshMachine(machine))
     .catch(() => {
       // Failed acknowledge: the cleared fingerprint makes the next poll
@@ -60,14 +60,14 @@ export function acknowledgeSessionAttention(machineId: string, sessionId: string
  */
 export function reportTerminalEscape(sessionKey: string): void {
   const tab = useTerminalStore.getState().tabs.find((entry) => entry.sessionKey === sessionKey);
-  if (tab === undefined || tab.kind !== 'attach' || tab.ghostexSessionId === undefined) return;
-  const sessionId = tab.ghostexSessionId;
+  if (tab === undefined || tab.kind !== 'attach' || tab.captainSessionId === undefined) return;
+  const sessionId = tab.captainSessionId;
   const machine = useMachinesStore.getState().machines.find((entry) => entry.id === tab.machineId);
   if (machine === undefined || isDemoMachine(machine)) return;
   const session = useInventoryStore
     .getState()
     .inventoriesByMachineId[machine.id]?.summary?.sessions.find((entry) => entry.sessionId === sessionId);
-  const projectId = (tab.ghostexProjectId?.trim() || session?.projectId.trim() || '');
+  const projectId = (tab.captainProjectId?.trim() || session?.projectId.trim() || '');
   if (projectId.length === 0) return;
   if (session !== undefined && displayStatus(session) === 'attention') {
     useInventoryStore.getState().acknowledgeAttentionLocally(machine.id, sessionId);
@@ -98,9 +98,9 @@ export function reportTerminalEscape(sessionKey: string): void {
  * CDXC:Coordinators 2026-10-24 SEE-ALSO: the user's decision on `acknowledge_coordinator_threads` in server/src/coordinators/seen_threads.rs ("when i see the main thread itself then that should clear the blue dot on all the sub threads below it"); the desktop's twin is gx-core `attention::has_finished_thread`.
  */
 function hasFinishedThread(
-  sessions: readonly GhostexSession[],
-  coordinator: GhostexSession,
-  capabilities: GhostexSummaryCapabilities,
+  sessions: readonly CaptainSession[],
+  coordinator: CaptainSession,
+  capabilities: CaptainSummaryCapabilities,
 ): boolean {
   if (!coordinator.isCoordinator || coordinator.globalRef.length === 0) return false;
   const key = (projectId: string, sessionId: string) => JSON.stringify([projectId, sessionId]);

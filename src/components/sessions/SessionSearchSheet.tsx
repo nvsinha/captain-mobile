@@ -34,7 +34,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AGENT_ICONS } from '../../assets/agentIcons.generated';
-import { agentIconTint, resolveAgentArtId, visibleSessions, type GhostexSession } from '../../contract/mobileSummary';
+import { agentIconTint, resolveAgentArtId, visibleSessions, type CaptainSession } from '../../contract/mobileSummary';
 import { resolveSessionTag } from '../../contract/sessionTags';
 import { SessionSearchCopy } from '../../copy';
 import { useInventoryStore } from '../../inventory/store';
@@ -49,7 +49,7 @@ import {
   type SessionSearchRow,
   type SessionSearchSource,
 } from '../../sessions/sessionSearch';
-import { GhostexStrokeWidth, SetupPalette } from '../../theme/palette';
+import { CaptainStrokeWidth, SetupPalette } from '../../theme/palette';
 import { useKeyboardTop } from '../common/keyboard/keyboardFrame';
 import KeyboardAvoidingContainer from '../common/keyboard/KeyboardAvoidingContainer';
 import { useVerticalBarSpace } from '../common/verticalBar/VerticalBarArea';
@@ -69,7 +69,7 @@ export type SessionSearchSheetProps = {
   machines: readonly MachineRecord[];
   /** When set, lists only this project's closed sessions (e.g. Main Hub's History). */
   projectHistory?: ProjectHistoryScope | null;
-  onOpen: (machine: MachineRecord, session: GhostexSession, chatSearchQuery?: string | null) => void;
+  onOpen: (machine: MachineRecord, session: CaptainSession, chatSearchQuery?: string | null) => void;
   /** Bring a closed session back and open it; rejects with the message to show when it cannot. */
   onRestore: (
     machine: MachineRecord,
@@ -515,7 +515,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     maxHeight: '100%',
     backgroundColor: appearance.input,
     borderRadius: 12,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     overflow: 'hidden',
   },
@@ -524,7 +524,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     alignItems: 'center',
     gap: 6,
     padding: 8,
-    borderBottomWidth: GhostexStrokeWidth,
+    borderBottomWidth: CaptainStrokeWidth,
     borderBottomColor: appearance.border,
   },
   headerButton: {

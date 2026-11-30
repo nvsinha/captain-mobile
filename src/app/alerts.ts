@@ -21,7 +21,7 @@
 
 import * as Haptics from 'expo-haptics';
 
-import { GhostexNative } from '../../modules/ghostex-native/src';
+import { CaptainNative } from '../../modules/captain-native/src';
 import { displayStatus } from '../contract/mobileSummary';
 import { useInventoryStore } from '../inventory/store';
 import { attentionAlerts } from '../notifications/attentionAlerts';
@@ -53,7 +53,7 @@ function handleBell(): void {
     void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => undefined);
     return;
   }
-  void GhostexNative.playAlertSound('bell').catch(() => undefined);
+  void CaptainNative.playAlertSound('bell').catch(() => undefined);
 }
 
 function scanInventoryTransitions(): void {
@@ -119,13 +119,13 @@ function scanInventoryTransitions(): void {
 
 /** Plays the native attention sound once (for the events the pass announced). */
 function playAttentionSound(): void {
-  void GhostexNative.playAlertSound('attention').catch(() => undefined);
+  void CaptainNative.playAlertSound('attention').catch(() => undefined);
 }
 
 /** Install once at app startup; subscriptions live for the app's lifetime. */
 export function initAlerts(): void {
   if (installed) return;
   installed = true;
-  GhostexNative.addListener('onTerminalBell', handleBell);
+  CaptainNative.addListener('onTerminalBell', handleBell);
   useInventoryStore.subscribe(scanInventoryTransitions);
 }

@@ -1,19 +1,19 @@
 /**
  * The Rust chat core's gxserver transport on the phone. A computer with the warm chat link
  * (`machine-link.ts`: one socket plus direct HTTP calls over the SSH port forward) uses it; an older
- * Ghostex gets one SSH exec per request and a `readSessionChat` long poll that stands in for the
+ * Captain gets one SSH exec per request and a `readSessionChat` long poll that stands in for the
  * desktop's chat socket. `sessionChatRpc` and `SessionChatStream` pick the route per computer.
  *
  * CDXC:Mobile 2026-09-24 WHY:
  * The core asks for gxserver calls by method and params (`sendRpc`) and folds gxserver chat frames.
  * Without the warm link (CDXC:Mobile 2026-10-08 in `machine-link.ts`), the phone reaches the
  * computer only through SSH exec and has no streaming channel, so:
- * every `sendRpc` is one `ghostex session-chat-rpc <method> --params-base64 <json>` exec (the verb
+ * every `sendRpc` is one `captain session-chat-rpc <method> --params-base64 <json>` exec (the verb
  * prints the daemon's own `{ok, result}` or refusal), and the live stream is a `readSessionChat`
  * long poll (`waitMs` and `fingerprint`), each changed answer handed to the core as a
  * `sessionChatSnapshot` frame. One verb for every method keeps this file a dumb pipe: a method the
  * core adds needs no phone change, only its name in the verb's allowlist.
- * SEE-ALSO: server/src/ghostex_cli/session_chat_rpc.rs
+ * SEE-ALSO: server/src/captain_cli/session_chat_rpc.rs
  *
  * Positions: a read's `(epoch, seq)` is the follower's current position when one exists and
  * `(0, 0)` when none does, so it jumps back to zero whenever the last desktop viewer of the session
@@ -36,7 +36,7 @@ const PROTOCOL_VERSION = 1;
 /** How long the daemon holds a long poll before answering unchanged (the WebView's value). */
 const LONG_POLL_WAIT_MS = 20_000;
 /**
- * Backoff after a failed poll, before the next attempt: the 2 s every client waits while Ghostex is
+ * Backoff after a failed poll, before the next attempt: the 2 s every client waits while Captain is
  * not answering (CDXC:SessionChat 2026-10-08 in `packages/gx-chat-core/src/session/constants.rs`).
  */
 const POLL_ERROR_RETRY_MS = 2_000;
@@ -88,7 +88,7 @@ const METHOD_PATTERN = /^[A-Za-z][A-Za-z0-9]*$/;
 /** The `session-chat-rpc` command line for one request. Base64 so no shell re-quotes the JSON. */
 export function sessionChatRpcCommand(method: string, params: unknown): string {
   if (!METHOD_PATTERN.test(method)) throw new Error(`Invalid chat request method: ${method}`);
-  return `ghostex session-chat-rpc ${method} --params-base64 ${btoa(utf8Binary(JSON.stringify(params ?? {})))}`;
+  return `captain session-chat-rpc ${method} --params-base64 ${btoa(utf8Binary(JSON.stringify(params ?? {})))}`;
 }
 
 /** The last line of stdout that parses as a JSON object: the verb prints exactly one. */
@@ -183,7 +183,7 @@ async function cloudBoxChatRpc(
   };
 }
 
-/** One request as `ghostex session-chat-rpc` over SSH: the route for an older Ghostex. */
+/** One request as `captain session-chat-rpc` over SSH: the route for an older Captain. */
 async function sessionChatRpcOverSsh(
   machine: MachineConnectionTarget,
   method: string,
@@ -203,22 +203,22 @@ async function sessionChatRpcOverSsh(
           message:
             typeof outcome.message === 'string'
               ? outcome.message
-              : "Ghostex on the computer couldn't do that. Try again.",
+              : "Captain on the computer couldn't do that. Try again.",
           endpoint: typeof outcome.endpoint === 'string' ? outcome.endpoint : endpoint,
         },
       };
     }
     const detail = `${exec.stderr}`.trim() || `${exec.stdout}`.trim();
-    // An older Ghostex has no `session-chat-rpc` verb, or not this method, and prints its usage instead.
+    // An older Captain has no `session-chat-rpc` verb, or not this method, and prints its usage instead.
     const unknownVerb = /Unknown command: session-chat-rpc/u.test(detail);
     const unknownMethod = /Unknown session chat method/u.test(detail);
     return {
       error: {
         code: unknownVerb || unknownMethod ? 'unsupportedClient' : null,
         message: unknownVerb
-          ? `Update Ghostex on ${machineNameById(machine.id)} to use the new chat engine.`
+          ? `Update Captain on ${machineNameById(machine.id)} to use the new chat engine.`
           : unknownMethod
-            ? `Update Ghostex on ${machineNameById(machine.id)} to use this from the phone.`
+            ? `Update Captain on ${machineNameById(machine.id)} to use this from the phone.`
             : detail.split('\n').slice(-1)[0] || 'The computer did not answer the chat request.',
         endpoint,
       },
@@ -438,10 +438,10 @@ export class SessionChatLongPoll {
 /**
  * The chat's live stream, whichever way its computer is reached: a follower on the computer's warm
  * socket (`machine-link.ts`, real gxserver frames, as on desktop), or the `readSessionChat` long
- * poll above for an older Ghostex. One per open chat, driven like the poll: `start` answers the
+ * poll above for an older Captain. One per open chat, driven like the poll: `start` answers the
  * core's `subscribe`, `stop` its `unsubscribe`, `restart` its `reconnect`.
  *
- * A chat opened while its computer's route is `unavailable` (Ghostex not answering the handshake)
+ * A chat opened while its computer's route is `unavailable` (Captain not answering the handshake)
  * runs the poll, which keeps retrying through the routed `sessionChatRpc`; once a handshake
  * succeeds the stream moves to the socket. A computer found to be old moves its socket followers to
  * the poll.

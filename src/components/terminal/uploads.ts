@@ -9,7 +9,7 @@ import { windowsAttachmentPath } from '../../remote/files';
 /**
  * File attach & send flow (terminal-screen.md §5):
  * document picker (Files) or image picker (photo library) → remote temp path
- * via `GhostexNative.exec` (exact script from the spec, sanitized filename) →
+ * via `CaptainNative.exec` (exact script from the spec, sanitized filename) →
  * SFTP upload → insert `[<title>](<remotePath>)` into the terminal, where
  * title = "Image #N" / "File #N" with module-scoped per-kind counters. Both
  * pickers share the same post-pick pipeline; only the source differs.
@@ -44,7 +44,7 @@ export function remoteAttachmentPathScript(sanitizedFilename: string): string {
   return [
     'set -e',
     'tmp_base="${TMPDIR:-/tmp}"',
-    'attachment_dir="${tmp_base%/}/ghostex-ios-attachments"',
+    'attachment_dir="${tmp_base%/}/captain-ios-attachments"',
     'mkdir -p "$attachment_dir"',
     'tmp_path="$(mktemp "$attachment_dir/upload-XXXXXX")"',
     `target_path="\${tmp_path}-${sanitizedFilename}"`,
@@ -56,12 +56,12 @@ export function remoteAttachmentPathScript(sanitizedFilename: string): string {
 /*
  * Session Chat upload destinations. The desktop and web hosts reach gxserver
  * over HTTP, so their chat attachments are written by saveSessionChatImage /
- * saveSessionChatAttachment into the resolved Ghostex data directory's `i`
+ * saveSessionChatAttachment into the resolved Captain data directory's `i`
  * and `f` folders on the machine that runs the session. The phone has no HTTP
  * path to gxserver and SFTPs the bytes itself, so it stages
  * the same two directories with the same naming instead of dropping chat
  * attachments in the terminal flow's temp directory — the reference the agent
- * receives has to name a stable Ghostex path, not a file the OS may reap.
+ * receives has to name a stable Captain path, not a file the OS may reap.
  */
 
 /** Image extensions gxserver's session_chat_image_extension recognizes. */
@@ -114,21 +114,21 @@ export function sanitizeSessionChatAttachmentName(suggestedName: string): string
 }
 
 /**
- * Script that creates the resolved Ghostex data subdirectory on the machine
+ * Script that creates the resolved Captain data subdirectory on the machine
  * and prints the first free `<prefix><tail>` path in it, falling back to `<prefix>-<n><tail>`
  * exactly like gxserver's unique_session_chat_*_path helpers. Both arguments
  * are already sanitized to [A-Za-z0-9._-], so they interpolate safely.
  */
 export function remoteSessionChatUploadPathScript(directory: 'i' | 'f', prefix: string, tail: string): string {
   return [
-    'case "${GHOSTEX_HOME:-}" in',
-    '  /*) ghostex_data_dir="${GHOSTEX_HOME%/}" ;;',
+    'case "${CAPTAIN_HOME:-}" in',
+    '  /*) captain_data_dir="${CAPTAIN_HOME%/}" ;;',
     '  *) case "${XDG_DATA_HOME:-}" in',
-    '       /*) ghostex_data_dir="${XDG_DATA_HOME%/}/ghostex" ;;',
-    '       *) ghostex_data_dir="$HOME/.local/share/ghostex" ;;',
+    '       /*) captain_data_dir="${XDG_DATA_HOME%/}/captain" ;;',
+    '       *) captain_data_dir="$HOME/.local/share/captain" ;;',
     '     esac ;;',
     'esac',
-    `upload_dir="$ghostex_data_dir/${directory}"`,
+    `upload_dir="$captain_data_dir/${directory}"`,
     'mkdir -p "$upload_dir" || exit 1',
     `target_path="$upload_dir/${prefix}${tail}"`,
     'index=2',
@@ -259,7 +259,7 @@ export function logUploadFailure(
   logAppEvent(`Upload: ${machineId}: ${origin}: ${error.step} step failed (${detail})${mark}`);
 }
 
-/** Native codes for a connection that is not there or that the computer refused (GhostexErrors.swift). */
+/** Native codes for a connection that is not there or that the computer refused (CaptainErrors.swift). */
 const NO_CONNECTION_CODES: ReadonlySet<string> = new Set(['E_NOT_CONNECTED', 'E_UNREACHABLE', 'E_REFUSED']);
 /** The native layer's words when the computer ended an SCP or exec upload with an exit status (SSHUpload.swift). */
 const SEND_EXIT_STATUS_TEXT = /\bupload failed with exit status -?\d+/iu;
@@ -267,7 +267,7 @@ const SEND_EXIT_STATUS_TEXT = /\bupload failed with exit status -?\d+/iu;
 export type UploadFailureNotice = { title: string; message: string };
 
 /**
- * CDXC:RemoteMachines 2026-11-28 WHY: one notice, "Ghostex couldn't upload it to the computer. Try again.", stood for
+ * CDXC:RemoteMachines 2026-11-28 WHY: one notice, "Captain couldn't upload it to the computer. Try again.", stood for
  * every failure, also when the file had arrived and only its link failed (sending it again puts it there twice), and
  * nothing recorded which step failed. Each step's failure now reaches this notice and the app log apart. The notice
  * names the step and the reason with the computer's name; a computer's or the native layer's own text stays out of

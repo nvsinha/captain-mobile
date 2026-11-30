@@ -12,8 +12,8 @@ import { useAppearance, type Appearance } from '../../theme/useAppearance';
 import { Linking, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { ScanCopy } from '../../copy';
-import { isGhostexPairingPayload, readPairingCode, type ReadPairingCodeResult } from '../../machines/pairingCodes';
-import { GhostexRadii, GhostexStrokeWidth } from '../../theme/palette';
+import { isCaptainPairingPayload, readPairingCode, type ReadPairingCodeResult } from '../../machines/pairingCodes';
+import { CaptainRadii, CaptainStrokeWidth } from '../../theme/palette';
 import BottomSheet from '../common/BottomSheet';
 import { CheckGlyph } from './SetupIcons';
 import { SETUP_MONOSPACE, SetupButton, useSetupText } from './SetupPrimitives';
@@ -28,7 +28,7 @@ export type PasteCodeSheetProps = {
 };
 
 function validityLine(parsed: ReadPairingCodeResult, text: string): string {
-  if (parsed === null) return isGhostexPairingPayload(text) ? ScanCopy.paste.outdated : ScanCopy.paste.invalid;
+  if (parsed === null) return isCaptainPairingPayload(text) ? ScanCopy.paste.outdated : ScanCopy.paste.invalid;
   if (parsed.kind === 'easyConnect') {
     return ScanCopy.paste.validEasyConnect(parsed.code.user, parsed.code.name);
   }
@@ -120,8 +120,8 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
   input: {
     minHeight: 84,
     padding: 12,
-    borderRadius: GhostexRadii.control,
-    borderWidth: GhostexStrokeWidth,
+    borderRadius: CaptainRadii.control,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     backgroundColor: appearance.background,
     color: appearance.foreground,

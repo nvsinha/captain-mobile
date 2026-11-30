@@ -18,7 +18,7 @@ import { CrashReportsSettingsCopy as Copy } from '../../copy/crashReports';
 import { crashKindLabel, crashWhenLabel } from '../../feedback/crashReports';
 import type { RootStackParamList } from '../../navigation/types';
 import { useSettingsStore } from '../../settings/store';
-import { GhostexRadii, GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainRadii, CaptainStrokeWidth } from '../../theme/palette';
 import { useAppearance, type Appearance } from '../../theme/useAppearance';
 import {
   answerStep,
@@ -165,8 +165,8 @@ const createStyles = (appearance: Appearance) =>
     // The empty, kept-off and unreadable list: one muted card where the list would stand.
     note: {
       padding: 12,
-      borderRadius: GhostexRadii.row,
-      borderWidth: GhostexStrokeWidth,
+      borderRadius: CaptainRadii.row,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
       backgroundColor: appearance.card,
       color: appearance.muted,
@@ -176,7 +176,7 @@ const createStyles = (appearance: Appearance) =>
     deleteAll: {
       minHeight: 44,
       marginTop: 14,
-      borderRadius: GhostexRadii.row,
+      borderRadius: CaptainRadii.row,
       backgroundColor: appearance.dangerFill,
       alignItems: 'center',
       justifyContent: 'center',

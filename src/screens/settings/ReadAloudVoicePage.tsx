@@ -8,7 +8,7 @@
 import { useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 
-import type { SpeechVoice, SpeechVoices } from '../../../modules/ghostex-native/src';
+import type { SpeechVoice, SpeechVoices } from '../../../modules/captain-native/src';
 import { useSettingsStore } from '../../settings/store';
 import { previewReadAloudVoice, readAloudVoices } from '../../voice/readAloud';
 import { SettingsSection } from './SectionBoundary';

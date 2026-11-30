@@ -2,7 +2,7 @@
  * Where the app's content and its screen headers go, from the system's bar regions (BarLayout).
  *
  * Built with the iOS 27.1 SDK the app reaches the screen edges on the iPhone Duo. The app's root view
- * controller turns the system's vertical bar off (`GhostexRootViewController`), so the status items run
+ * controller turns the system's vertical bar off (`CaptainRootViewController`), so the status items run
  * along the top in every pose and:
  * - band: the top bar region lies inside the status band, beside the status items (folded, unfolded in
  *   portrait and, where the system reports it so, in landscape). The header row sits there, its buttons
@@ -21,7 +21,7 @@ import type {
   FoldDivision,
   SizeClass,
   WindowRect,
-} from '../../../../modules/ghostex-native/src/GhostexNative.types';
+} from '../../../../modules/captain-native/src/CaptainNative.types';
 
 export type HorizontalInsets = { readonly left: number; readonly right: number };
 

@@ -17,22 +17,22 @@
  */
 
 import type {
-  GhostexMobileSummary,
-  GhostexProject,
-  GhostexSidebarSpace,
-  GhostexWorkspace,
-  GhostexWorkspaces,
+  CaptainMobileSummary,
+  CaptainProject,
+  CaptainSidebarSpace,
+  CaptainWorkspace,
+  CaptainWorkspaces,
 } from '../contract/mobileSummary';
 import { isSidebarSpaceProject } from '../spaces/otherSpace';
 
 /** `id` when it names a workspace, else the default workspace's (`SidebarWorkspacesState::resolve`). */
-export function resolveWorkspaceId(workspaces: GhostexWorkspaces, id: string | undefined): string {
+export function resolveWorkspaceId(workspaces: CaptainWorkspaces, id: string | undefined): string {
   if (id !== undefined && workspaces.workspaces[id] !== undefined) return id;
   return workspaces.defaultWorkspaceId;
 }
 
 /** Workspaces in display order. */
-export function orderedWorkspaces(workspaces: GhostexWorkspaces): GhostexWorkspace[] {
+export function orderedWorkspaces(workspaces: CaptainWorkspaces): CaptainWorkspace[] {
   return workspaces.order.flatMap((workspaceId) => {
     const workspace = workspaces.workspaces[workspaceId];
     return workspace === undefined ? [] : [workspace];
@@ -45,10 +45,10 @@ export function orderedWorkspaces(workspaces: GhostexWorkspaces): GhostexWorkspa
  * opens the menu instead. Mirrors gx-core `workspace_switch_target` (sidebar_menu/workspace.rs).
  */
 export function workspaceSwitchTarget(
-  workspaces: GhostexWorkspaces,
+  workspaces: CaptainWorkspaces,
   currentId: string,
   recentIds: readonly string[],
-): GhostexWorkspace | null {
+): CaptainWorkspace | null {
   for (const id of recentIds) {
     if (id === currentId) continue;
     const recent = workspaces.workspaces[id];
@@ -65,16 +65,16 @@ export function workspaceSwitchTarget(
 
 /** The workspace a project belongs to: its own, or its parent checkout's for a worktree project. */
 function projectWorkspaceId(
-  workspaces: GhostexWorkspaces,
-  projectsById: ReadonlyMap<string, GhostexProject>,
-  project: GhostexProject,
+  workspaces: CaptainWorkspaces,
+  projectsById: ReadonlyMap<string, CaptainProject>,
+  project: CaptainProject,
 ): string {
   const parent =
     project.worktreeParentProjectId.length > 0 ? projectsById.get(project.worktreeParentProjectId) : undefined;
   return resolveWorkspaceId(workspaces, parent?.workspaceId ?? project.workspaceId);
 }
 
-function projectsById(summary: GhostexMobileSummary): Map<string, GhostexProject> {
+function projectsById(summary: CaptainMobileSummary): Map<string, CaptainProject> {
   return new Map(summary.projects.map((project) => [project.projectId, project]));
 }
 
@@ -82,7 +82,7 @@ function projectsById(summary: GhostexMobileSummary): Map<string, GhostexProject
  * The other workspaces whose Spaces `workspaceId`'s list shows, in workspace display order
  * (`SidebarWorkspacesState::joined_workspace_ids`): known ids only, never itself.
  */
-export function joinedWorkspaceIds(workspaces: GhostexWorkspaces, workspaceId: string): string[] {
+export function joinedWorkspaceIds(workspaces: CaptainWorkspaces, workspaceId: string): string[] {
   const wanted = workspaces.workspaces[workspaceId]?.showSpacesFrom ?? [];
   if (wanted.length === 0) return [];
   return workspaces.order.filter((id) => id !== workspaceId && wanted.includes(id));
@@ -94,16 +94,16 @@ export function joinedWorkspaceIds(workspaces: GhostexWorkspaces, workspaceId: s
  * the project itself (a worktree counts as its parent checkout).
  */
 function joinedSpaceProjectIds(
-  summary: GhostexMobileSummary,
-  workspaces: GhostexWorkspaces,
-  byId: ReadonlyMap<string, GhostexProject>,
+  summary: CaptainMobileSummary,
+  workspaces: CaptainWorkspaces,
+  byId: ReadonlyMap<string, CaptainProject>,
   joined: readonly string[],
 ): Set<string> {
   const collectionOf = new Map<string, string>();
   for (const collection of summary.projectCollections) {
     for (const projectId of collection.projectIds) collectionOf.set(projectId, collection.collectionId);
   }
-  const spacesOf = new Map<string, GhostexSidebarSpace[]>();
+  const spacesOf = new Map<string, CaptainSidebarSpace[]>();
   for (const spaceId of summary.sidebarSpaces.order) {
     const space = summary.sidebarSpaces.spaces[spaceId];
     if (space === undefined) continue;
@@ -130,7 +130,7 @@ function joinedSpaceProjectIds(
  * then the Spaces of the workspaces it shows (`joinedWorkspaceIds`) with the projects they claim.
  * Unchanged when the computer has no workspaces.
  */
-export function filterSummaryForWorkspace(summary: GhostexMobileSummary, workspaceId: string): GhostexMobileSummary {
+export function filterSummaryForWorkspace(summary: CaptainMobileSummary, workspaceId: string): CaptainMobileSummary {
   const workspaces = summary.workspaces;
   if (workspaces === null) return summary;
   const byId = projectsById(summary);
@@ -155,7 +155,7 @@ export function filterSummaryForWorkspace(summary: GhostexMobileSummary, workspa
     });
   const ownSpaceIds = spaceIdsOf(workspaceId);
   const hiddenHere = workspaces.workspaces[workspaceId]?.hiddenSpaceIds ?? [];
-  const spaces: Record<string, GhostexSidebarSpace> = Object.fromEntries(
+  const spaces: Record<string, CaptainSidebarSpace> = Object.fromEntries(
     ownSpaceIds.map((spaceId) => [spaceId, summary.sidebarSpaces.spaces[spaceId]]),
   );
   const spaceIds = [...ownSpaceIds];
@@ -177,7 +177,7 @@ export function filterSummaryForWorkspace(summary: GhostexMobileSummary, workspa
 
 /** `workspaceId`'s list shows `sessionId`: its own, an every-workspace one, or one of a joined Space's projects. */
 export function workspaceShowsSession(
-  summary: GhostexMobileSummary,
+  summary: CaptainMobileSummary,
   workspaceId: string,
   sessionId: string,
 ): boolean {
@@ -185,7 +185,7 @@ export function workspaceShowsSession(
 }
 
 /** The workspace a project is shown in (a worktree follows its parent's), or null when the computer has none. */
-export function projectWorkspaceIdOf(summary: GhostexMobileSummary, projectId: string): string | null {
+export function projectWorkspaceIdOf(summary: CaptainMobileSummary, projectId: string): string | null {
   const workspaces = summary.workspaces;
   if (workspaces === null) return null;
   const byId = projectsById(summary);
@@ -197,7 +197,7 @@ export function projectWorkspaceIdOf(summary: GhostexMobileSummary, projectId: s
  * The workspace a session is shown in, or null when it shows in every workspace (its project is
  * shown everywhere, is unknown to the summary, or the computer has no workspaces).
  */
-export function sessionWorkspaceId(summary: GhostexMobileSummary, sessionId: string): string | null {
+export function sessionWorkspaceId(summary: CaptainMobileSummary, sessionId: string): string | null {
   const workspaces = summary.workspaces;
   if (workspaces === null) return null;
   const session = summary.sessions.find((entry) => entry.sessionId === sessionId);

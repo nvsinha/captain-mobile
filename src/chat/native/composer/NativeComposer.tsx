@@ -779,7 +779,7 @@ export function NativeComposer({
           else
             showAlert(
               'Add accounts on your computer',
-              'Open Ghostex on your computer and go to Settings > Accounts to sign in to another account.',
+              'Open Captain on your computer and go to Settings > Accounts to sign in to another account.',
             );
           return false;
         case 'insertTrigger':
@@ -802,7 +802,7 @@ export function NativeComposer({
           // (Settings > Integrations > Agent skills); the phone says where, like Add account.
           showAlert(
             'Install skills on your computer',
-            'Open Ghostex on your computer and go to Settings > Integrations > Agent skills to install or remove Ghostex skills.',
+            'Open Captain on your computer and go to Settings > Integrations > Agent skills to install or remove Captain skills.',
           );
           return false;
         case 'copyText':

@@ -3,14 +3,14 @@
  * (`replacements` in apps/desktop/src/app/native_chat/composer_references.rs draws
  * `chat-references/image.svg` before the label). A text field can hold only text, so the icon is a
  * character of a one-glyph font: Material Design Icons' `image-outline`, cut from the
- * JetBrainsMono Nerd Font the app already bundles (`assets/fonts/GhostexChipIcons.ttf`, U+E000).
+ * JetBrainsMono Nerd Font the app already bundles (`assets/fonts/CaptainChipIcons.ttf`, U+E000).
  * Until the font is loaded the chip has no icon, so the field never shows a missing-glyph box.
  */
 
 import * as Font from 'expo-font';
 import { useSyncExternalStore } from 'react';
 
-export const CHIP_ICON_FAMILY = 'GhostexChipIcons';
+export const CHIP_ICON_FAMILY = 'CaptainChipIcons';
 /** The picture glyph, in the Private Use Area. */
 export const CHIP_IMAGE_ICON = '\uE000';
 
@@ -20,7 +20,7 @@ const listeners = new Set<() => void>();
 
 function load(): void {
   if (loaded || loading !== null) return;
-  loading = Font.loadAsync({ [CHIP_ICON_FAMILY]: require('../../../../assets/fonts/GhostexChipIcons.ttf') as number })
+  loading = Font.loadAsync({ [CHIP_ICON_FAMILY]: require('../../../../assets/fonts/CaptainChipIcons.ttf') as number })
     .then(() => {
       loaded = true;
       for (const listener of listeners) listener();

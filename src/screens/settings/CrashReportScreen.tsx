@@ -28,7 +28,7 @@ import {
 } from '../../feedback/crashReports';
 import { appShareSheet } from '../../files/shareSheet';
 import type { RootStackParamList } from '../../navigation/types';
-import { GhostexRadii, GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainRadii, CaptainStrokeWidth } from '../../theme/palette';
 import { useAppearance, type Appearance } from '../../theme/useAppearance';
 import { SettingsColumnsFrame } from './SettingsColumns';
 import { Caption, NoticeCard, SettingsScreenLayout } from './SettingsControls';
@@ -201,7 +201,7 @@ const createStyles = (appearance: Appearance) =>
       flex: 1,
       minHeight: 44,
       paddingHorizontal: 8,
-      borderRadius: GhostexRadii.row,
+      borderRadius: CaptainRadii.row,
       backgroundColor: appearance.neutralFill,
       alignItems: 'center',
       justifyContent: 'center',
@@ -229,8 +229,8 @@ const createStyles = (appearance: Appearance) =>
     },
     textBox: {
       padding: 10,
-      borderRadius: GhostexRadii.row,
-      borderWidth: GhostexStrokeWidth,
+      borderRadius: CaptainRadii.row,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
       backgroundColor: appearance.input,
     },

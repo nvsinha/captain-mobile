@@ -33,9 +33,9 @@ import {
   isCustomAgentId,
   resolveAgentIconId,
   type AgentIconId,
-  type GhostexMobileSummary,
-  type GhostexSession,
-  type GhostexSummaryCapabilities,
+  type CaptainMobileSummary,
+  type CaptainSession,
+  type CaptainSummaryCapabilities,
 } from '../contract/mobileSummary';
 import { longestWaitFirst, waitsForUser } from '../screens/triage/model';
 import type { ClosedSession } from '../sessions/sessionSearch';
@@ -70,7 +70,7 @@ export type AttentionRow = {
   title: string;
   /** The card's body: the feed row's message, or what a wait waits on; '' when there is none. */
   body: string;
-  /** The card's footer: "project · state" in the desktop bell's words ("Ghostex · Needs input"). */
+  /** The card's footer: "project · state" in the desktop bell's words ("Captain · Needs input"). */
   footer: string;
   /** "agent · project"; for an account row the account. */
   who: string;
@@ -99,7 +99,7 @@ export type MachineFeed = {
   machineLabel: string;
   rows: readonly FeedRow[];
   /** The computer's session list as the phone last read it; null before its first read. */
-  summary: GhostexMobileSummary | null;
+  summary: CaptainMobileSummary | null;
   /** The computer cannot be reached now (its feed or its session list did not answer the last read). */
   offline: boolean;
   /** The sessions the computer lists as closed, as last read for this list. */
@@ -133,7 +133,7 @@ export function cannotReach(feedStatus: string | undefined, inventoryError: stri
 export function machineFeed(
   machine: { id: string; label: string },
   feed: { status: string; rows: readonly FeedRow[] } | undefined,
-  inventory: { summary: GhostexMobileSummary | null; lastError: string | null } | undefined,
+  inventory: { summary: CaptainMobileSummary | null; lastError: string | null } | undefined,
   closed: readonly ClosedSession[],
 ): MachineFeed {
   return {
@@ -171,7 +171,7 @@ export function stateOf(
 }
 
 /** A waiting session's state: an approval before a question before a plain wait. */
-function waitKind(session: GhostexSession, capabilities: GhostexSummaryCapabilities): ListKind {
+function waitKind(session: CaptainSession, capabilities: CaptainSummaryCapabilities): ListKind {
   if (session.awaitingApproval) return 'approval';
   return hasQuestion(session.pendingQuestionCount, capabilities.awaitingAnswer && session.awaitingAnswer)
     ? 'question'
@@ -202,7 +202,7 @@ function waitingIds(feed: MachineFeed): Set<string> {
 }
 
 /** Whether the computer's session list can tell that a session is gone: read, and the computer answers now. */
-export function listsCurrently(feed: MachineFeed): feed is MachineFeed & { summary: GhostexMobileSummary } {
+export function listsCurrently(feed: MachineFeed): feed is MachineFeed & { summary: CaptainMobileSummary } {
   return !feed.offline && feed.summary !== null;
 }
 
@@ -268,7 +268,7 @@ function identity(facts: SessionFacts | undefined, row: FeedRow | undefined, sta
  * A waiting session's card body: the message of its newest unread `needsInput` row (the computer's own words, "2
  * questions are waiting for your answers: …", "Waiting for your approval"), else what it waits on.
  */
-function waitBody(kind: ListKind, session: GhostexSession, unread: readonly FeedRow[]): string {
+function waitBody(kind: ListKind, session: CaptainSession, unread: readonly FeedRow[]): string {
   const written = unread.find((row) => row.kind === 'needsInput' && (row.body ?? '').length > 0)?.body;
   if (written !== undefined) return written;
   if (kind === 'approval') return NotificationsCopy.waitBody.approval;

@@ -8,7 +8,7 @@
 
 import { useCallback, useEffect, useRef } from 'react';
 
-import { GhostexNative } from '../../../modules/ghostex-native/src';
+import { CaptainNative } from '../../../modules/captain-native/src';
 import type { PaneContent } from '../../panes/resolve';
 import type { TerminalTab } from '../../terminal/sessions';
 
@@ -139,7 +139,7 @@ export function useKeyboardEntry({
     if (touchHoldRef.current?.sessionKey === activeTab.sessionKey) return;
     autoFocusedSessionsRef.current.add(activeTab.sessionKey);
     setTapKeyboardHint(true);
-    void GhostexNative.focusTerminal(activeTab.sessionKey).catch(() => setTapKeyboardHint(false));
+    void CaptainNative.focusTerminal(activeTab.sessionKey).catch(() => setTapKeyboardHint(false));
   }, [hideKeyboardOnStartup, isFocused, activeTab, setTapKeyboardHint]);
 
   // CDXC:Terminal 2026-11-21 DECISION:

@@ -19,11 +19,11 @@ import {
   setSessionWorkLinksCommand,
   workLinkCandidatesCommand,
   type WorkLinkKind,
-} from '../../commands/ghostexCli';
+} from '../../commands/captainCli';
 import NoticeToast, { type Notice } from '../../components/common/NoticeToast';
-import { runGhostexCli } from '../../components/sessions/cli';
+import { runCaptainCli } from '../../components/sessions/cli';
 import { resolveGitHostProvider } from '../../contract/gitProvider';
-import { NO_SUMMARY_CAPABILITIES, type GhostexSession } from '../../contract/mobileSummary';
+import { NO_SUMMARY_CAPABILITIES, type CaptainSession } from '../../contract/mobileSummary';
 import { SessionCopy } from '../../copy';
 import { useInventoryStore } from '../../inventory/store';
 import type { MachineRecord } from '../../machines/store';
@@ -64,8 +64,8 @@ export type SessionMenuTarget = { machineId: string; sessionId: string };
 
 type Sheet =
   | { kind: 'none' }
-  | { kind: 'coordinatorDetails'; machine: MachineRecord; session: GhostexSession; mode: CoordinatorDetailsMode }
-  | { kind: 'workLinkPicker'; machine: MachineRecord; session: GhostexSession; linkKind: WorkLinkKind };
+  | { kind: 'coordinatorDetails'; machine: MachineRecord; session: CaptainSession; mode: CoordinatorDetailsMode }
+  | { kind: 'workLinkPicker'; machine: MachineRecord; session: CaptainSession; linkKind: WorkLinkKind };
 
 const NO_SHEET: Sheet = { kind: 'none' };
 
@@ -81,7 +81,7 @@ export type SessionMenuRunnerDeps = {
   /** Close After Done for the selected session. */
   toggleCloseAfterDone: () => void;
   /** The coordinator's playbook sheet, on its own computer and project (Coordinator › View Playbook). */
-  viewPlaybook: (machine: MachineRecord, session: GhostexSession) => void;
+  viewPlaybook: (machine: MachineRecord, session: CaptainSession) => void;
   /** Where the notice stands above the screen's bottom edge. */
   noticeBottom: number;
 };
@@ -119,13 +119,13 @@ export function useSessionMenuRunner({
   );
 
   const confirmClose = useCallback(
-    (machine: MachineRecord, session: GhostexSession): void => {
+    (machine: MachineRecord, session: CaptainSession): void => {
       const summary = useInventoryStore.getState().inventoriesByMachineId[machine.id]?.summary;
       const copy = closePutsSessionToSleep(session)
         ? { title: 'Close session?', body: SessionCopy.claudeCloudCloseSleeps }
         : (closeConfirmCopy(session, summary?.sessions ?? [], summary?.capabilities ?? NO_SUMMARY_CAPABILITIES) ?? {
             title: 'Close session?',
-            body: 'This closes the selected Ghostex session on the connected machine.',
+            body: 'This closes the selected Captain session on the connected machine.',
           });
       showAlert(copy.title, `${sessionTitle(session)}\n\n${copy.body}`, [
         { text: 'Cancel', style: 'cancel' },
@@ -263,10 +263,10 @@ export function useSessionMenuRunner({
       <CoordinatorDetailsSheet
         mode={sheet.mode}
         load={async () =>
-          parseCoordinatorDetails((await runGhostexCli(machine, coordinatorStatusCommand(session.globalRef))).json)
+          parseCoordinatorDetails((await runCaptainCli(machine, coordinatorStatusCommand(session.globalRef))).json)
         }
         onSave={async (edit) => {
-          await runGhostexCli(machine, coordinatorEditCommand(session.globalRef, edit));
+          await runCaptainCli(machine, coordinatorEditCommand(session.globalRef, edit));
           close();
           notify(COORDINATOR_UPDATED_NOTICE, false);
         }}
@@ -292,7 +292,7 @@ export function useSessionMenuRunner({
         load={async (query) =>
           parseWorkLinkCandidates(
             (
-              await runGhostexCli(
+              await runCaptainCli(
                 machine,
                 workLinkCandidatesCommand(session.sessionId, session.projectId, linkKind, query),
                 { timeoutMs: 45_000 },

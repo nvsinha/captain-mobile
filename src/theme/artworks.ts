@@ -2,7 +2,7 @@
  * Theme artworks: the 32 still artworks from the desktop catalog (`packages/settings-catalog/src/data/themes.rs`).
  *
  * No full-resolution artwork ships inside the app or OTA bundle. Each artwork downloads on demand from the
- * public `ghostex-components` `theme-art` release (`<id>-<first 8 of sha256>.webp`), is checked against its
+ * public `captain-components` `theme-art` release (`<id>-<first 8 of sha256>.webp`), is checked against its
  * expected byte size, and is cached under `Paths.cache/theme-art/` so it loads instantly and works offline
  * afterwards. The 6 tiny thumbnails already in `assets/theme-art/` (~45 KB total) serve only as instant
  * picker thumbnails for those 6 entries before their full artwork is cached.
@@ -13,7 +13,7 @@ import { useEffect, useState } from 'react';
 import type { ImageSourcePropType } from 'react-native';
 
 export const ARTWORK_RELEASE_BASE_URL =
-  'https://github.com/maddada/ghostex-components/releases/download/theme-art';
+  'https://github.com/nvsinha/captain-components/releases/download/theme-art';
 
 /**
  * Desktop's `windowArt` / `windowArtLight` value for a per-computer custom image (`YOUR_IMAGE_ART_ID`).
@@ -435,7 +435,7 @@ export function cachedArtworkUri(artwork: ThemeArtwork): string | null {
 }
 
 /**
- * Downloads `artwork` on demand from the `ghostex-components` `theme-art` release into `Paths.cache/theme-art/`,
+ * Downloads `artwork` on demand from the `captain-components` `theme-art` release into `Paths.cache/theme-art/`,
  * verifying its exact expected byte size. Deduplicated per artwork id; returns `null` when offline or failed.
  */
 export async function ensureArtworkCached(id: string): Promise<string | null> {

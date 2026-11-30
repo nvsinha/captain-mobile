@@ -22,13 +22,13 @@ import {
   type CleanupBannerModel,
   type SessionItem,
 } from '../../contract/grouping';
-import type { WorkCleanupThreadsAnswer } from '../../commands/ghostexCli';
+import type { WorkCleanupThreadsAnswer } from '../../commands/captainCli';
 import CleanupBanner from '../../components/sessions/CleanupBanner';
 import {
   NO_SUMMARY_CAPABILITIES,
-  type GhostexMobileSummary,
-  type GhostexProjectIcon,
-  type GhostexSession,
+  type CaptainMobileSummary,
+  type CaptainProjectIcon,
+  type CaptainSession,
 } from '../../contract/mobileSummary';
 import {
   admittingFilter,
@@ -100,7 +100,7 @@ export function makeSnoozeSession(deps: {
   refreshMachine: (target: MachineRecord) => Promise<void>;
   setTransientStatus: (message: string | null) => void;
 }) {
-  return async (target: MachineRecord, session: GhostexSession, wakeAt: Date | null): Promise<void> => {
+  return async (target: MachineRecord, session: CaptainSession, wakeAt: Date | null): Promise<void> => {
     const params = { projectId: session.projectId, sessionId: session.sessionId };
     const answer = await chatMachineLink(target).rpc(
       wakeAt === null ? 'unsnoozeSession' : 'snoozeSession',
@@ -115,7 +115,7 @@ export function makeSnoozeSession(deps: {
       );
       return;
     }
-    // A snoozed Native chat is not put to sleep: Ghostex stops its idle agent by itself (CDXC:SessionSleep 2026-11-27 in sidebar-menus.ts `canSleep`).
+    // A snoozed Native chat is not put to sleep: Captain stops its idle agent by itself (CDXC:SessionSleep 2026-11-27 in sidebar-menus.ts `canSleep`).
     if (wakeAt !== null && session.nonCliMode !== true) {
       await deps.runBulkSessionActions(target, [lifecycleSessionAction(session, true)]);
     } else await deps.refreshMachine(target);
@@ -125,13 +125,13 @@ export function makeSnoozeSession(deps: {
 type UnifiedListItem =
   | { kind: 'group'; key: string; repoKey: string; label: string; count: number; open: boolean; urgent: UnifiedStatus | null }
   | { kind: 'shelf'; key: string; shelf: UnifiedShelf; repoKey: string | null; count: number; open: boolean }
-  | { kind: 'card'; key: string; row: UnifiedRow<GhostexSession>; inGroup?: boolean }
-  | { kind: 'slim'; key: string; shelf: UnifiedShelf; row: UnifiedRow<GhostexSession> }
+  | { kind: 'card'; key: string; row: UnifiedRow<CaptainSession>; inGroup?: boolean }
+  | { kind: 'slim'; key: string; shelf: UnifiedShelf; row: UnifiedRow<CaptainSession> }
   /**
    * A thread drawn under its card (contract/unified/tree.ts `drawnLines`), as the project list's `SessionRow`: its own
    * item, so a card draws only itself. `anchor` is set on the first one, whose tree line rises to the card's hat.
    */
-  | { kind: 'thread'; key: string; row: UnifiedRow<GhostexSession>; nesting: RowNesting; anchor?: number }
+  | { kind: 'thread'; key: string; row: UnifiedRow<CaptainSession>; nesting: RowNesting; anchor?: number }
   /**
    * A coordinator's end-of-threads line: its merged-worktrees banner and its older-threads row (`label` null when it
    * has only the banner).
@@ -147,13 +147,13 @@ type UnifiedListItem =
   | { kind: 'gap'; key: string }
   | { kind: 'divider'; key: string }
   | { kind: 'empty'; key: string; text: string }
-  | { kind: 'tiles'; key: string; rows: UnifiedRow<GhostexSession>[] };
+  | { kind: 'tiles'; key: string; rows: UnifiedRow<CaptainSession>[] };
 
 /** The items the session wall draws as tiles: every session the list shows, a card's drawn threads too. */
 type TileItem = Extract<UnifiedListItem, { kind: 'card' | 'slim' | 'thread' }>;
 
 /** The most urgent status among rows and every thread under them, which a folded project header shows (desktop groups.rs `most_urgent`). */
-function mostUrgent(rows: UnifiedRow<GhostexSession>[]): UnifiedStatus | null {
+function mostUrgent(rows: UnifiedRow<CaptainSession>[]): UnifiedStatus | null {
   const statuses = new Set(rows.flatMap((row) => rowsInTree(row).map((inTree) => inTree.status)));
   return (['Approval', 'Question', 'Failed', 'Done', 'Working'] as const).find((status) => statuses.has(status)) ?? null;
 }
@@ -168,24 +168,24 @@ export type UnifiedListDeps = {
   /** Whether the Sessions screen is in front; its clock stops behind another screen. */
   focused: boolean;
   setOverlay: (overlay: Overlay) => void;
-  /** Opens Ask Ghostex AI's long-press menu (New Chat, Earlier Chats, Change Agent, then `more` session options). */
-  openChiefMenu?: (target: MachineRecord, session: GhostexSession, more: () => void) => void;
-  attach: (target: MachineRecord, session: GhostexSession) => Promise<void>;
+  /** Opens Ask Captain AI's long-press menu (New Chat, Earlier Chats, Change Agent, then `more` session options). */
+  openChiefMenu?: (target: MachineRecord, session: CaptainSession, more: () => void) => void;
+  attach: (target: MachineRecord, session: CaptainSession) => Promise<void>;
   runBulkSessionActions: (target: MachineRecord, actions: readonly BulkSessionAction[]) => Promise<void>;
-  snoozeSession: (target: MachineRecord, session: GhostexSession, wakeAt: Date | null) => Promise<void>;
+  snoozeSession: (target: MachineRecord, session: CaptainSession, wakeAt: Date | null) => Promise<void>;
   openAddProject: (machineId: string) => void;
   /** The screen's toast. */
   notify: (notice: NewSessionNotice) => void;
   /** What a thread row's chips do (its links line, a merged PR's Clean up / Keep), as the Project list wires them. */
-  workChipActions: (target: MachineRecord | null, session: GhostexSession) => WorkChipActions | undefined;
+  workChipActions: (target: MachineRecord | null, session: CaptainSession) => WorkChipActions | undefined;
   /** A coordinator's merged-worktrees banner was answered, on its computer (CleanupBanner.tsx). */
-  answerCleanupThreads: (target: MachineRecord, coordinator: GhostexSession, answer: WorkCleanupThreadsAnswer) => void;
+  answerCleanupThreads: (target: MachineRecord, coordinator: CaptainSession, answer: WorkCleanupThreadsAnswer) => void;
   /** The session wall: tiles this many side by side, drawn in `appearance`; absent or null, the list's cards. */
   wall?: { columns: number; appearance: SidebarAppearance } | null;
 };
 
 /** A session's row as the long-press menu and the Project list know it (sidebar extensions' session items too). */
-export function sessionItemOf(machineId: string, session: GhostexSession, summary: GhostexMobileSummary | null): SessionItem {
+export function sessionItemOf(machineId: string, session: CaptainSession, summary: CaptainMobileSummary | null): SessionItem {
   const project = summary?.projects.find((entry) => entry.projectId === session.projectId);
   const projectKey = projectKeyForSession(session);
   return {
@@ -202,7 +202,7 @@ export function sessionItemOf(machineId: string, session: GhostexSession, summar
   };
 }
 
-function hasImage(icon: GhostexProjectIcon | undefined): icon is GhostexProjectIcon {
+function hasImage(icon: CaptainProjectIcon | undefined): icon is CaptainProjectIcon {
   return icon !== undefined && (icon.imageDataUrl.length > 0 || icon.discoveredIconDataUrl.length > 0 || icon.discoveredIconRef.length > 0);
 }
 
@@ -280,7 +280,7 @@ export function useUnifiedList(deps: UnifiedListDeps) {
   const afterFilterMenu = useRef<(() => void) | null>(null);
   /** The project group whose long-press menu is open (Move Up, Move Down). */
   const [groupMenuFor, setGroupMenuFor] = useState<{ repoKey: string; label: string } | null>(null);
-  const [snoozeFor, setSnoozeFor] = useState<{ machine: MachineRecord; session: GhostexSession; anchor: MenuAnchor } | null>(
+  const [snoozeFor, setSnoozeFor] = useState<{ machine: MachineRecord; session: CaptainSession; anchor: MenuAnchor } | null>(
     null,
   );
 
@@ -325,7 +325,7 @@ export function useUnifiedList(deps: UnifiedListDeps) {
     () => unifiedListOf(computers, unifiedSettings, filter, nowMs, folds, focusedSession),
     [computers, unifiedSettings, filter, nowMs, folds, focusedSession],
   );
-  const quotaSubMinute = (row: UnifiedRow<GhostexSession>): boolean => {
+  const quotaSubMinute = (row: UnifiedRow<CaptainSession>): boolean => {
     const state = row.session.quotaWaitState;
     const resetsAt = row.session.quotaResetsAt;
     if ((state !== 'blocked' && state !== 'waiting') || resetsAt === undefined || resetsAt.length === 0) return false;
@@ -370,7 +370,7 @@ export function useUnifiedList(deps: UnifiedListDeps) {
     // Every change of the open session is a new activation, even back to one revealed before.
     if (activation.current.key !== selectedSessionKey) activation.current = { key: selectedSessionKey, ancestors: null };
     if (!on || selectedSessionKey === null || !storeReady || !inventoriesReady) return;
-    const isOpen = (row: UnifiedRow<GhostexSession>) =>
+    const isOpen = (row: UnifiedRow<CaptainSession>) =>
       attachSessionKey(row.machine, row.session.sessionId) === selectedSessionKey;
     const findIn = (list: typeof view) => {
       for (const card of [...list.drafts, ...list.pinned, ...list.active, ...list.working, ...list.snoozed, ...list.parked]) {
@@ -417,7 +417,7 @@ export function useUnifiedList(deps: UnifiedListDeps) {
   useOpenUnifiedDraftsOnArrival(view.drafts, on);
   const layout = { groupByProject: organization.unifiedGroupByProject, projectOrder: organization.unifiedProjectOrder };
   const groups = useMemo(
-    (): UnifiedGroup<GhostexSession>[] => (layout.groupByProject ? groupUnifiedList(view, layout.projectOrder) : []),
+    (): UnifiedGroup<CaptainSession>[] => (layout.groupByProject ? groupUnifiedList(view, layout.projectOrder) : []),
     // `projectOrder` is a new array per summary read, so its content is the dependency.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [view, layout.groupByProject, layout.projectOrder.join('\n')],
@@ -445,10 +445,10 @@ export function useUnifiedList(deps: UnifiedListDeps) {
 
   /** One icon per repository: the first of its projects, on any computer, that has one. */
   const repoIcons = useMemo(() => {
-    const icons = new Map<string, GhostexProjectIcon>();
+    const icons = new Map<string, CaptainProjectIcon>();
     // A picture the list carries wins over a ref that may not resolve; a ref stays the fallback, its row repainting
     // once the picture arrives (src/inventory/projectIcons.ts).
-    const byRefOnly = new Map<string, GhostexProjectIcon>();
+    const byRefOnly = new Map<string, CaptainProjectIcon>();
     for (const row of [...view.drafts, ...view.pinned, ...view.active, ...view.working, ...view.snoozed, ...view.parked]) {
       if (icons.has(row.repo.key)) continue;
       const icon = inventoriesByMachineId[row.machine]?.summary?.projects.find(
@@ -509,7 +509,7 @@ export function useUnifiedList(deps: UnifiedListDeps) {
       if (open) for (const row of view.drafts) pushCard({ kind: 'card', key: row.id, row });
       list.push({ kind: 'gap', key: 'gap:drafts' });
     }
-    const pushShelf = (shelf: 'working' | 'snoozed' | 'parked', rows: UnifiedRow<GhostexSession>[], repoKey: string | null): void => {
+    const pushShelf = (shelf: 'working' | 'snoozed' | 'parked', rows: UnifiedRow<CaptainSession>[], repoKey: string | null): void => {
       const open = shelfOpen(shelf, toggledShelves, repoKey);
       const scope = repoKey === null ? '' : `${repoKey}|`;
       list.push({ kind: 'shelf', key: `shelf:${scope}${shelf}`, shelf, repoKey, count: rows.length, open });
@@ -596,7 +596,7 @@ export function useUnifiedList(deps: UnifiedListDeps) {
    * order, which its Move rows place it among, as the desktop's pinned drag does (native_sidebar/unified/pinned_drag.rs
    * `unified_pinned_cards`). None while Pinned order is Most recently updated or a computer can't write the order.
    */
-  const pinnedPeersOf = (row: UnifiedRow<GhostexSession>): PinnedPeer[] => {
+  const pinnedPeersOf = (row: UnifiedRow<CaptainSession>): PinnedPeer[] => {
     if (row.shelf !== 'pinned' || unifiedSettings.pinnedOrder !== 'manual') return [];
     const rows = layout.groupByProject
       ? (groups.find((group) => group.repoKey === row.repo.key)?.pinned ?? [])
@@ -609,7 +609,7 @@ export function useUnifiedList(deps: UnifiedListDeps) {
     }));
   };
 
-  const openMenu = (row: UnifiedRow<GhostexSession>): void => {
+  const openMenu = (row: UnifiedRow<CaptainSession>): void => {
     const target = machineById(row.machine);
     if (target === null) return;
     const session = row.session.source!;
@@ -624,7 +624,7 @@ export function useUnifiedList(deps: UnifiedListDeps) {
         },
         menuPath: [],
       });
-    // Ask Ghostex AI's row opens its own menu first (New Chat, Earlier Chats, Change Agent), as in Project View.
+    // Ask Captain AI's row opens its own menu first (New Chat, Earlier Chats, Change Agent), as in Project View.
     if (session.isChief && openChiefMenu !== undefined) {
       openChiefMenu(target, session, sessionOptions);
       return;

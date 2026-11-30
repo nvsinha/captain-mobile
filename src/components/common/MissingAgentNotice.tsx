@@ -15,7 +15,7 @@ import {
   openAgentClisScreen,
   useMissingAgentNotice,
 } from '../../agents/missingAgent';
-import { GhostexRadii, GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainRadii, CaptainStrokeWidth } from '../../theme/palette';
 import { useAppearance, type Appearance } from '../../theme/useAppearance';
 import { AlertTriangleGlyph } from '../onboarding/SetupIcons';
 import { useFoldCardPlacement } from './foldAvoidance';
@@ -126,7 +126,7 @@ const createStyles = (appearance: Appearance) =>
     card: {
       backgroundColor: appearance.card,
       borderRadius: 14,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
       padding: 16,
       shadowColor: '#000',
@@ -174,7 +174,7 @@ const createStyles = (appearance: Appearance) =>
     secondaryButton: {
       height: 40,
       paddingHorizontal: 16,
-      borderRadius: GhostexRadii.card,
+      borderRadius: CaptainRadii.card,
       backgroundColor: appearance.neutralFill,
       alignItems: 'center',
       justifyContent: 'center',
@@ -190,7 +190,7 @@ const createStyles = (appearance: Appearance) =>
     primaryButton: {
       height: 40,
       paddingHorizontal: 16,
-      borderRadius: GhostexRadii.card,
+      borderRadius: CaptainRadii.card,
       backgroundColor: appearance.primaryFill,
       alignItems: 'center',
       justifyContent: 'center',

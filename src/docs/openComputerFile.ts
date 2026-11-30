@@ -12,7 +12,7 @@
  * SEE-ALSO: src/docs/mediaStream.ts (the file link), server/src/file_links/ (what it serves).
  *
  * CDXC:SessionChat 2026-11-06 SEE-ALSO:
- * An HTML file that declares itself a Ghostex page opens as its page with the page kit, in the chat's page sheet when a chat opened it (else the Web preview), not in the file viewer as plain HTML; the user's decision is on server/src/visual_pages/file_page.rs.
+ * An HTML file that declares itself a Captain page opens as its page with the page kit, in the chat's page sheet when a chat opened it (else the Web preview), not in the file viewer as plain HTML; the user's decision is on server/src/visual_pages/file_page.rs.
  */
 
 import * as Clipboard from 'expo-clipboard';
@@ -55,12 +55,12 @@ export type OpenComputerFileOptions = {
   fragment?: string;
   /** Shows a short message: progress, a copied path, or a failure (`error`). */
   notify: (message: string, error: boolean, title?: string) => void;
-  /** Opens a Ghostex page in the chat's page sheet; without it the page opens in the Web preview. */
+  /** Opens a Captain page in the chat's page sheet; without it the page opens in the Web preview. */
   openPage?: (address: ComputerAddress) => void;
 };
 
 /**
- * Opens `path` (absolute on the computer) as the Ghostex page it declares itself to be, in `openPage` when given,
+ * Opens `path` (absolute on the computer) as the Captain page it declares itself to be, in `openPage` when given,
  * else in the Web preview. Resolves false, having opened nothing, for any other file, for a computer from before
  * `openPage`, and without the computer or the project to ask: the caller then opens the file its own way
  * (`openComputerFile` in the viewer; the Files list in the viewer with its preview policy).

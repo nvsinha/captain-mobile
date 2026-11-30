@@ -6,7 +6,7 @@
  * "Yes, both" to the phone following the desktop. The phone draws each computer's picked icon on its computer tab and,
  * while more than one computer is connected, at the end of every session row, as the desktop's sidebar does
  * (native_sidebar/computer_mark.rs). The icon is read from the computer itself, so the phone shows what was picked on
- * any device. A computer whose Ghostex predates the icon (or that has no socket route) keeps today's look: the cloud
+ * any device. A computer whose Captain predates the icon (or that has no socket route) keeps today's look: the cloud
  * on its tab and nothing on its rows.
  *
  * CDXC:RemoteMachines 2026-11-14 DECISION:
@@ -118,7 +118,7 @@ export function computerIconDrawing(facts: ComputerIconFacts): string {
 }
 
 type ComputerIconsState = {
-  /** By machine id: the computer's answer. Absent while unknown or when its Ghostex predates the icon. */
+  /** By machine id: the computer's answer. Absent while unknown or when its Captain predates the icon. */
   facts: Readonly<Record<string, ComputerIconFacts>>;
   /** The computers connected now, sorted. */
   connected: readonly string[];

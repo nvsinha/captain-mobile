@@ -2,7 +2,7 @@
  * The phone's Goal & Instructions and Memory editors for an orchestrator, opened from its row's
  * long-press menu. Same fields and copy as the desktop's native editors
  * (apps/desktop/src/app/window/coordinator_details_modal.rs): both edit a local copy and save it in
- * one `ghostex coordinator edit` (Memory sends the whole list), so Cancel leaves everything as it
+ * one `captain coordinator edit` (Memory sends the whole list), so Cancel leaves everything as it
  * was. Half folded like a laptop the card keeps off the fold (`useFoldCardPlacement`).
  *
  * SEE-ALSO: the user's decision on `coordinator_rows` in packages/gx-core/src/sidebar_menu/session.rs.
@@ -17,7 +17,7 @@ import { useFoldCardPlacement } from '../../components/common/foldAvoidance';
 import KeyboardAvoidingContainer from '../../components/common/keyboard/KeyboardAvoidingContainer';
 import KeyboardAwareScrollView from '../../components/common/keyboard/KeyboardAwareScrollView';
 import { XGlyph } from '../../components/sessions/icons';
-import { GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainStrokeWidth } from '../../theme/palette';
 
 export type CoordinatorDetailsMode = 'goal' | 'memory';
 
@@ -25,7 +25,7 @@ export type CoordinatorDetails = { title: string; goal: string; instructions: st
 
 export type CoordinatorDetailsEdit = { goal?: string; instructions?: string; notes?: string[] };
 
-/** The `coordinator` object of `ghostex coordinator status --json`. */
+/** The `coordinator` object of `captain coordinator status --json`. */
 export function parseCoordinatorDetails(json: unknown): CoordinatorDetails {
   const root = typeof json === 'object' && json !== null ? (json as Record<string, unknown>) : {};
   const coordinator =
@@ -255,7 +255,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
   card: {
     backgroundColor: appearance.background,
     borderRadius: 12,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     maxHeight: '100%',
     overflow: 'hidden',
@@ -290,7 +290,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
   },
   input: {
     borderRadius: 8,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     backgroundColor: 'rgba(255,255,255,0.06)',
     color: appearance.foreground,
@@ -349,7 +349,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
   },
   addButton: {
     borderRadius: 8,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     borderColor: 'transparent',
     backgroundColor: appearance.neutralFill,
     paddingHorizontal: 14,

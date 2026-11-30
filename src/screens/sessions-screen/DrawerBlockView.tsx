@@ -16,7 +16,7 @@ import type { ReactElement } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import StateCard from '../../components/common/StateCard';
-import type { WorkCleanupThreadsAnswer } from '../../commands/ghostexCli';
+import type { WorkCleanupThreadsAnswer } from '../../commands/captainCli';
 import CleanupBanner from '../../components/sessions/CleanupBanner';
 import type { MenuAnchor } from '../../components/sessions/ContextMenu';
 import type { DrawerBlock, ProjectCardBlock } from '../../components/sessions/drawerModel';
@@ -59,7 +59,7 @@ import {
   type GbotsDepartmentModel,
   type GbotsSectionModel,
 } from '../../contract/gbots';
-import type { GhostexAgentLauncher, GhostexMobileSummary } from '../../contract/mobileSummary';
+import type { CaptainAgentLauncher, CaptainMobileSummary } from '../../contract/mobileSummary';
 import { colorWithOpacity } from '../../theme/palette';
 import type { SidebarAppearance } from '../../theme/sidebarAppearance';
 import { tileRuns } from '../wall/layout';
@@ -82,7 +82,7 @@ export type DrawerBlockActions = {
   groupMenu: (machineId: string, item: GroupHeaderItem) => void;
   /** Only the Parked heading has a menu. */
   parkedMenu: (machineId: string, item: SessionKindLabelItem) => void;
-  launchPrimary: (machineId: string, header: ProjectHeaderItem, agent: GhostexAgentLauncher) => void;
+  launchPrimary: (machineId: string, header: ProjectHeaderItem, agent: CaptainAgentLauncher) => void;
   createProjectTerminal: (machineId: string, header: ProjectHeaderItem) => void;
   createGroupTerminal: (machineId: string, item: GroupHeaderItem) => void;
   agentMenu: (machineId: string, header: ProjectHeaderItem) => void;
@@ -118,10 +118,10 @@ export type DrawerBlockViewProps = {
   rowSurface: string;
   groupsOpacityPercent: number;
   /** The block's computer's latest summary (tags, links setting, Dim sleeping sessions). */
-  summary: GhostexMobileSummary | null;
+  summary: CaptainMobileSummary | null;
   /** The session a voice call on the phone is about right now, if any. */
   voiceCallSessionKey: string | null;
-  primaryAgent: (header: ProjectHeaderItem) => GhostexAgentLauncher | null;
+  primaryAgent: (header: ProjectHeaderItem) => CaptainAgentLauncher | null;
   /** A failure or connecting card the machine notice already says is drawn as nothing. */
   hideStateCard: (item: StateCardItem) => boolean;
   actions: DrawerBlockActions;
@@ -437,7 +437,7 @@ export default function DrawerBlockView(props: DrawerBlockViewProps): ReactEleme
           home={header.isHome === true ? { onMenu: () => actions.homeMenu(machineId, header) } : undefined}
           noProject={header.isNoProject === true}
         />
-        {/* Ghostex AI before Chief of Staff's first open: its row's place (ChiefRow.tsx). */}
+        {/* Captain AI before Chief of Staff's first open: its row's place (ChiefRow.tsx). */}
         {header.isHome === true && !header.collapsed && header.chief === null ? (
           <ChiefPlaceholderRow
             onPress={() => actions.openHomeChief(machineId, header)}
@@ -626,7 +626,7 @@ const homeNewChatInkStyles = inkStyleSheets((ink) =>
   }),
 );
 
-/** A computer's name, as Ghostex AI's row before its first open shows it (CDXC:Chief 2026-11-27, Q5287 B). */
+/** A computer's name, as Captain AI's row before its first open shows it (CDXC:Chief 2026-11-27, Q5287 B). */
 function homeMachineLabel(machineId: string): string | undefined {
   const record = useMachinesStore.getState().machines.find((machine) => machine.id === machineId);
   return record === undefined ? undefined : machineDisplayLabel(record);

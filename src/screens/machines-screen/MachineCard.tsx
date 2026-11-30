@@ -15,7 +15,7 @@ import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-nati
 import { ChevronRightGlyph, CloudGlyph, DownloadGlyph, TrashGlyph } from '../../components/sessions/icons';
 import { MachinesCopy } from '../../copy';
 import type { AppUpdateView } from '../../machines/appUpdate';
-import { GhostexRadii, GhostexStrokeWidth, SetupPalette } from '../../theme/palette';
+import { CaptainRadii, CaptainStrokeWidth, SetupPalette } from '../../theme/palette';
 import { MACHINE_STATUS_BADGE_LABEL, MACHINE_STATUS_COLOR, type MachineCardStatus } from './machineCardModel';
 import SwipeRevealRow, { SWIPE_REVEAL_WIDTH, type SwipeRevealRowMethods } from './SwipeRevealRow';
 
@@ -41,7 +41,7 @@ const UPDATE_TONE_COLOR: Record<AppUpdateView['tone'], string> = {
   success: SetupPalette.OK,
 };
 
-/** The card's Ghostex line, and its Update button while an update is available (`tile_update_line`, `tile_update_button`). */
+/** The card's Captain line, and its Update button while an update is available (`tile_update_line`, `tile_update_button`). */
 export type MachineCardUpdate = {
   line: string;
   view: AppUpdateView;
@@ -145,7 +145,7 @@ export default function MachineCard({
 
 const createStyles = (appearance: Appearance) => StyleSheet.create({
   row: {
-    borderRadius: GhostexRadii.section,
+    borderRadius: CaptainRadii.section,
   },
   card: {
     flexDirection: 'row',
@@ -154,9 +154,9 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     paddingVertical: 12,
     paddingHorizontal: 14,
     backgroundColor: appearance.card,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
-    borderRadius: GhostexRadii.section,
+    borderRadius: CaptainRadii.section,
   },
   cardPressed: {
     backgroundColor: appearance.cardActive,
@@ -166,7 +166,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     height: 36,
     borderRadius: 10,
     backgroundColor: appearance.cardActive,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     alignItems: 'center',
     justifyContent: 'center',
@@ -208,7 +208,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     gap: 5,
     height: 28,
     paddingHorizontal: 10,
-    borderRadius: GhostexRadii.control,
+    borderRadius: CaptainRadii.control,
     backgroundColor: appearance.neutralFill,
   },
   updateButtonPressed: {
@@ -225,9 +225,9 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     gap: 5,
     height: 22,
     paddingHorizontal: 8,
-    borderRadius: GhostexRadii.pill,
+    borderRadius: CaptainRadii.pill,
     backgroundColor: appearance.cardActive,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     flexShrink: 0,
   },

@@ -21,7 +21,7 @@ import { useMemo } from 'react';
 import { useAppearance, type Appearance } from '../../theme/useAppearance';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainStrokeWidth } from '../../theme/palette';
 import { HourglassIcon, KeyboardDismissIcon, KeyboardIcon, PaperclipIcon, RefreshIcon } from './icons';
 
 const BUTTON_SIZE = 44;
@@ -129,7 +129,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: appearance.cardActive,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
   },
   buttonDisabled: {

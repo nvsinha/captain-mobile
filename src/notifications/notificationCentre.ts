@@ -20,7 +20,7 @@ import type { NotificationCentre, NotificationData } from './notify';
 export const NOTIFICATIONS_SUPPORTED = Platform.OS === 'ios';
 
 /** The name the background task for pushes is defined and registered under. */
-export const BACKGROUND_PUSH_TASK = 'ghostex-background-push';
+export const BACKGROUND_PUSH_TASK = 'captain-background-push';
 
 function permissionState(status: Notifications.NotificationPermissionsStatus): PermissionState {
   switch (status.ios?.status) {
@@ -66,8 +66,8 @@ export const expoNotificationCentre: NotificationCentre = {
  */
 export async function postTestNotification(title: string, body: string, sound: boolean): Promise<void> {
   await Notifications.scheduleNotificationAsync({
-    identifier: 'ghostex-test-notification',
-    content: { title, body, sound, threadIdentifier: 'ghostex-test' },
+    identifier: 'captain-test-notification',
+    content: { title, body, sound, threadIdentifier: 'captain-test' },
     trigger: { type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL, seconds: 5 },
   });
 }

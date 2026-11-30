@@ -4,39 +4,39 @@
  */
 
 import type { ExtensionPanels } from '../extensionPanels';
-import type { GhostexClaudeCloud } from '../claudeCloud';
+import type { CaptainClaudeCloud } from '../claudeCloud';
 import type {
-  GhostexAgentLauncher,
-  GhostexCustomSessionTags,
-  GhostexGbotsChat,
-  GhostexProject,
-  GhostexProjectCollection,
-  GhostexQuickAction,
-  GhostexRecentProject,
-  GhostexSessionActions,
-  GhostexSessionCloudBox,
-  GhostexSessionLinks,
-  GhostexSessionWork,
-  GhostexSidebarSpaces,
-  GhostexWorkspaceGroups,
-  GhostexWorkspaces,
+  CaptainAgentLauncher,
+  CaptainCustomSessionTags,
+  CaptainGbotsChat,
+  CaptainProject,
+  CaptainProjectCollection,
+  CaptainQuickAction,
+  CaptainRecentProject,
+  CaptainSessionActions,
+  CaptainSessionCloudBox,
+  CaptainSessionLinks,
+  CaptainSessionWork,
+  CaptainSidebarSpaces,
+  CaptainWorkspaceGroups,
+  CaptainWorkspaces,
 } from './model';
 
 /** Normalized session row: fallback chains applied, provider guaranteed "zmx". */
 /** How the Unified list orders its cards (`unifiedSessionOrder`). */
 export type UnifiedSessionOrder = 'recent' | 'alphabetical' | 'created';
 
-export type GhostexSession = {
+export type CaptainSession = {
   /** Display-only compact badge; derived from first 4 chars of sessionId when omitted. */
   alias: string;
-  /** Stable Ghostex session id: the CLI action selector. Never empty. */
+  /** Stable Captain session id: the CLI action selector. Never empty. */
   sessionId: string;
   /** projectId || groupId fallback chain. */
   projectId: string;
   groupId: string;
   /** title || primaryTitle || terminalTitle fallback chain (raw title, used for rename prefill). */
   title: string;
-  /** displayTitle || title chain. Rows still fall back to "Ghostex Session" when empty. */
+  /** displayTitle || title chain. Rows still fall back to "Captain Session" when empty. */
   displayTitle: string;
   displayTitleTooltip: string;
   /** projectName || groupTitle fallback chain. */
@@ -69,7 +69,7 @@ export type GhostexSession = {
    * a box's sessions inside their home project (src/cloudBoxes/boxSessions.ts), and from
    * `PresentationSession.cloudBox` for a home draft whose tray picked Cloud Box (`pending`).
    */
-  cloudBox?: GhostexSessionCloudBox;
+  cloudBox?: CaptainSessionCloudBox;
   hasComposerDraft?: boolean;
   lastInteractionAt: string;
   lastActiveAt: string;
@@ -101,11 +101,11 @@ export type GhostexSession = {
   /** The git probe's branch for the session's cwd ('' when none); Copy Branch falls back to it. */
   gitBranch?: string;
   /** Present only for a session of a project with work mode on. */
-  work?: GhostexSessionWork;
+  work?: CaptainSessionWork;
   /** Present only for a Claude cloud session (claudeCloud.ts). */
-  claudeCloud?: GhostexClaudeCloud;
+  claudeCloud?: CaptainClaudeCloud;
   /** Every PR, issue and Linear link of the session; absent when it has none and nothing to suggest. */
-  links?: GhostexSessionLinks;
+  links?: CaptainSessionLinks;
   /**
    * Current session tag ('' when untagged): a built-in SIDEBAR_SESSION_TAGS
    * value or a `custom-…` id resolved against the machine's `customSessionTags`.
@@ -121,7 +121,7 @@ export type GhostexSession = {
    */
   delayedSendDeadlineAt: string;
   /**
-   * How many prompts are held in this session's Ghostex prompt queue
+   * How many prompts are held in this session's Captain prompt queue
    * (plan 016), `failed` rows included: a queue stalled behind a failed row is
    * exactly the state that needs the user, so hiding it would make a dead queue
    * look like no queue. 0 on a daemon that predates the queue, which is also
@@ -149,14 +149,14 @@ export type GhostexSession = {
   /** gxserver is switching it between Native and Terminal-based (`switchingHostMode`): its chat keeps its view and says so above the chat box. */
   switchingHostMode?: boolean;
   /**
-   * A Native chat (gxserver's `nonCliMode`; absent from an older computer). Ghostex stops its idle
+   * A Native chat (gxserver's `nonCliMode`; absent from an older computer). Captain stops its idle
    * agent by itself and starts it again when a message is sent, so it has no Sleep row, no
    * sleeping look and opening it never wakes it, while `isSleeping` still says whether its agent
    * runs (server/src/session_native_release.rs).
    */
   nonCliMode?: true;
   /** A GBot's chat (`gbotsChat`), while GBots are on: drawn under its bot's row (contract/gbots.ts). */
-  gbotsChat?: GhostexGbotsChat;
+  gbotsChat?: CaptainGbotsChat;
   /**
    * On a thread: the coordinator it belongs to ('' on every other session, and on a daemon that
    * predates the fields). The drawer nests the thread under that coordinator (coordinatorTree.ts).
@@ -240,7 +240,7 @@ export type GhostexSession = {
   modelSelectionFailed?: boolean;
   /**
    * CDXC:Notifications 2026-11-08 SEE-ALSO: packages/gx-core/src/sidebar_view/rows.rs. When the session got blocked
-   * (out of usage on every account, or an API or sign-in error Ghostex could not get past), and why. Absent while it
+   * (out of usage on every account, or an API or sign-in error Captain could not get past), and why. Absent while it
    * is not blocked, and from a computer that predates the fields, so an older computer draws no blocked dot.
    */
   blockedSince?: string;
@@ -248,7 +248,7 @@ export type GhostexSession = {
   /** RFC3339 timestamp when an active usage quota resets (Antigravity CLI or Autopilot pool wait); absent otherwise. */
   quotaResetsAt?: string;
   /** Active quota wait state: `blocked` (red dot + amber countdown) or `waiting` (calm amber clock + countdown). */
-  quotaWaitState?: GhostexQuotaWaitState;
+  quotaWaitState?: CaptainQuotaWaitState;
   /** When a snoozed session wakes ('' when it is not snoozed): the Unified list's Snoozed shelf. */
   snoozedUntil?: string;
   /** Normalized so a live session is never marked sleeping (isSleeping && !isLive). */
@@ -272,7 +272,7 @@ export type GhostexSession = {
    * Why the session is in attention ('' outside attention, and from a computer that sends no attention kind,
    * which cannot tell a finished turn from a wait for the user).
    */
-  attentionKind: GhostexAttentionKind;
+  attentionKind: CaptainAttentionKind;
   /**
    * A finished turn whose handover ends with a Blocked or Needs you section (`attention.handoverNeedsYou`; false
    * outside attention and from a computer that does not send it).
@@ -290,18 +290,18 @@ export type GhostexSession = {
    */
   attentionWorkingStartedAt: string;
 
-  actions: GhostexSessionActions;
+  actions: CaptainSessionActions;
 };
 
 /** `attention.kind`: a finished turn or a wait for the user; a bell counts as `needsInput`. */
-export type GhostexAttentionKind = '' | 'finished' | 'needsInput';
+export type CaptainAttentionKind = '' | 'finished' | 'needsInput';
 /** `quotaWaitState`: `blocked` shows the red dot with countdown, `waiting` shows the calm amber clock and countdown alone. */
-export type GhostexQuotaWaitState = 'blocked' | 'waiting';
+export type CaptainQuotaWaitState = 'blocked' | 'waiting';
 /**
  * The summary fields a computer announces in its `capabilities` object. A flag that is not `true`, or an absent
  * object, marks a computer whose summary lacks the field: there, the field's absence says nothing.
  */
-export type GhostexSummaryCapabilities = {
+export type CaptainSummaryCapabilities = {
   /** Sessions carry `awaitingAnswer` (an open question card). */
   awaitingAnswer: boolean;
   /** A session's `attention` carries `notificationId`, the feed row written for it, once that row exists. */
@@ -309,7 +309,7 @@ export type GhostexSummaryCapabilities = {
 };
 
 /** The capabilities of a computer whose summary the phone does not hold (yet): it announces nothing. */
-export const NO_SUMMARY_CAPABILITIES: GhostexSummaryCapabilities = {
+export const NO_SUMMARY_CAPABILITIES: CaptainSummaryCapabilities = {
   awaitingAnswer: false,
   attentionNotificationId: false,
 };
@@ -319,44 +319,44 @@ export function hasQuestion(pendingQuestionCount: number, awaitingAnswer: boolea
   return pendingQuestionCount > 0 || awaitingAnswer;
 }
 
-export type GhostexMobileSummary = {
+export type CaptainMobileSummary = {
   /** Only zmx-backed sessions with a non-empty sessionId, wire order preserved. */
-  sessions: GhostexSession[];
-  projects: GhostexProject[];
-  recentProjects: GhostexRecentProject[];
-  agents: GhostexAgentLauncher[];
-  quickActionsByProject: Record<string, GhostexQuickAction[]>;
+  sessions: CaptainSession[];
+  projects: CaptainProject[];
+  recentProjects: CaptainRecentProject[];
+  agents: CaptainAgentLauncher[];
+  quickActionsByProject: Record<string, CaptainQuickAction[]>;
   /**
    * The computer's Global Actions (`globalQuickActions`), listed in every project's Actions… menu after the
    * project's own. Empty unless `globalQuickActionsSupported`; a missing key is an empty list.
    */
-  globalQuickActions: GhostexQuickAction[];
+  globalQuickActions: CaptainQuickAction[];
   /**
-   * `capabilities.globalQuickActions === true`: the answering `ghostex` lists Global Actions and runs them with
+   * `capabilities.globalQuickActions === true`: the answering `captain` lists Global Actions and runs them with
    * `run-action --scope global`. Without it no Global Action is shown or run.
    */
   globalQuickActionsSupported: boolean;
   /**
-   * `capabilities.pinnedSidebarOrder === true`: the answering `ghostex` writes a pinned session's place with
+   * `capabilities.pinnedSidebarOrder === true`: the answering `captain` writes a pinned session's place with
    * `pin-session --sidebar-order`, so the long-press menu offers Move to Top, Move Up, Move Down and Move to Bottom on
    * pinned sessions (screens/sessions-screen/pinned-move.ts). Absent on older computers.
    */
   pinnedSidebarOrderSupported?: boolean;
-  workspaceGroups: GhostexWorkspaceGroups | null;
+  workspaceGroups: CaptainWorkspaceGroups | null;
   /** Ordered colored project collections; empty when the overlay is absent. */
-  projectCollections: GhostexProjectCollection[];
+  projectCollections: CaptainProjectCollection[];
   /**
    * Verbatim `sidebarProjectCollections` wire state ({order, collections,
    * nextCollectionNumber}) for full-state read-modify-write via
-   * `ghostex update-sidebar-project-collections`; null when absent.
+   * `captain update-sidebar-project-collections`; null when absent.
    */
   projectCollectionsState: unknown;
   /** Ordered saved sidebar filters; empty when the daemon has no Spaces. */
-  sidebarSpaces: GhostexSidebarSpaces;
+  sidebarSpaces: CaptainSidebarSpaces;
   /** Ordered user-defined session tags; empty when the daemon has none. */
-  customSessionTags: GhostexCustomSessionTags;
+  customSessionTags: CaptainCustomSessionTags;
   /** The computer's workspaces; null on a daemon without workspaces (nothing is filtered then). */
-  workspaces: GhostexWorkspaces | null;
+  workspaces: CaptainWorkspaces | null;
   /**
    * Sidebar extensions' panels (`extensionPanels`, contract/extensionPanels.ts); absent or null on a computer without
    * them (older than 11.8, or no sidebar extension on), which draws nothing new.
@@ -465,7 +465,7 @@ export type GhostexMobileSummary = {
    */
   sessionTagListItems?: unknown;
   /** The capability flags the phone uses; all off from a computer that sends none. */
-  capabilities: GhostexSummaryCapabilities;
+  capabilities: CaptainSummaryCapabilities;
 };
 
 /**

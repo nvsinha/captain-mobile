@@ -20,7 +20,7 @@ import { useAgentHotkeysStore } from '../settings/agentHotkeys';
 import { COMMAND_PAD_POSITIONS, DEFAULT_COMMAND_PAD_KEYS } from '../settings/commandPad';
 import { useExtraKeysStore } from '../settings/extraKeys';
 import { useSettingsStore } from '../settings/store';
-import { colorWithOpacity, GhostexPalette, GhostexRadii, GhostexStrokeWidth } from '../theme/palette';
+import { colorWithOpacity, CaptainPalette, CaptainRadii, CaptainStrokeWidth } from '../theme/palette';
 import type { Appearance } from '../theme/useAppearance';
 import { SettingsColumnsFrame } from './settings/SettingsColumns';
 import { SettingsPageScrollView } from './settings/SettingsControls';
@@ -201,16 +201,16 @@ function createStyles(appearance: Appearance) {
       alignItems: 'center',
       justifyContent: 'center',
       backgroundColor: appearance.card,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
     },
     keyEnter: {
-      backgroundColor: colorWithOpacity(GhostexPalette.ACCENT, 18),
-      borderColor: colorWithOpacity(GhostexPalette.ACCENT, 60),
+      backgroundColor: colorWithOpacity(CaptainPalette.ACCENT, 18),
+      borderColor: colorWithOpacity(CaptainPalette.ACCENT, 60),
     },
     keyEditing: {
       borderWidth: 3,
-      borderColor: GhostexPalette.ACCENT,
+      borderColor: CaptainPalette.ACCENT,
     },
     keyPressed: {
       backgroundColor: appearance.cardActive,
@@ -219,7 +219,7 @@ function createStyles(appearance: Appearance) {
       minHeight: 32,
       paddingHorizontal: 12,
       justifyContent: 'center',
-      borderRadius: GhostexRadii.control,
+      borderRadius: CaptainRadii.control,
       backgroundColor: appearance.neutralFill,
     },
     resetButtonPressed: {
@@ -250,7 +250,7 @@ const createSheetStyles = (appearance: Appearance) => StyleSheet.create({
     minHeight: 36,
     paddingHorizontal: 14,
     justifyContent: 'center',
-    borderRadius: GhostexRadii.control,
+    borderRadius: CaptainRadii.control,
     backgroundColor: appearance.neutralFill,
   },
   donePressed: {
@@ -289,7 +289,7 @@ const createSheetStyles = (appearance: Appearance) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 22,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     backgroundColor: appearance.neutralFill,
   },

@@ -1,5 +1,5 @@
 /**
- * A GBot's API as `ghostex gbots api … --json` answers it (server/src/gbots/api/ops.rs): whether apps may message it,
+ * A GBot's API as `captain gbots api … --json` answers it (server/src/gbots/api/ops.rs): whether apps may message it,
  * its key's label and use, the command to paste and who can reach it. `key` is set only in the answer of turning it on
  * or a new key: the computer keeps the key's fingerprint only, so it is never read back.
  */

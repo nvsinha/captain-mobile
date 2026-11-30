@@ -1,12 +1,12 @@
 /**
- * Community themes on the phone: the themes people submitted to Ghostex extensions, read from a
+ * Community themes on the phone: the themes people submitted to Captain extensions, read from a
  * connected computer's catalog (`/api/theme` `communityList` with `inline: true`, so the pictures come
  * with it, and `communityPreview` for a card that came without one), turned into a patch of the phone's own theme settings, and matched against them for Applied.
  *
  * CDXC:Theming 2026-11-29 DECISION: the phone's Themes page has the desktop's library (Built-in themes and
  * Community themes as two tabs, a grid of cards with search and All / Dark / Light). The phone keeps its
  * own look, so Apply writes the theme's colours and terminal palette into the phone's settings instead of
- * asking the computer to apply it. A theme's artwork can't show on the phone (it paints only Ghostex's own
+ * asking the computer to apply it. A theme's artwork can't show on the phone (it paints only Captain's own
  * artworks), so a theme with one clears the phone's artwork for its appearance rather than putting its
  * colours over an unrelated picture.
  * SEE-ALSO: apps/desktop/src/app/window/settings_modal/tabs/theme/library.rs (the desktop's library),
@@ -15,7 +15,7 @@
 
 import { chatMachineLink } from '../chat/rust/machine-link';
 import type { MachineConnectionTarget } from '../machines/credentials';
-import type { GhostexSettings } from '../settings/store';
+import type { CaptainSettings } from '../settings/store';
 import { parseComputerThemeSettings } from './computerTheme';
 import type { ThemeRolesByAppearance } from './themeRoles';
 
@@ -143,7 +143,7 @@ function splitChanges(changes: Readonly<Record<string, unknown>>): {
 }
 
 /** The phone's theme settings, as the computer's settings keys hold them. */
-const PHONE_THEME_KEYS: readonly (keyof GhostexSettings)[] = [
+const PHONE_THEME_KEYS: readonly (keyof CaptainSettings)[] = [
   'sidebarTheme',
   'darkThemePreset',
   'lightThemePreset',
@@ -168,7 +168,7 @@ const PHONE_THEME_KEYS: readonly (keyof GhostexSettings)[] = [
  * sanitizing as Copy from a computer. Theme colours the theme names replace the phone's for that
  * appearance; the others stay. A dark theme switches the phone to Dark, a light one to Light.
  */
-export function communityThemePatch(theme: CommunityTheme, settings: GhostexSettings): Partial<GhostexSettings> {
+export function communityThemePatch(theme: CommunityTheme, settings: CaptainSettings): Partial<CaptainSettings> {
   const { roles, plain } = splitChanges(theme.changes);
   const raw: Record<string, unknown> = {};
   for (const key of PHONE_THEME_KEYS) raw[key] = settings[key];
@@ -197,7 +197,7 @@ function sameValue(a: unknown, b: unknown): boolean {
 }
 
 /** Whether the phone's settings show `theme` now: every colour it names, and every setting the phone has. */
-export function communityThemeMatches(theme: CommunityTheme, settings: GhostexSettings): boolean {
+export function communityThemeMatches(theme: CommunityTheme, settings: CaptainSettings): boolean {
   const { roles, plain } = splitChanges(theme.changes);
   const saved = settings.themeRoles ?? {};
   let compared = 0;
@@ -210,7 +210,7 @@ export function communityThemeMatches(theme: CommunityTheme, settings: GhostexSe
   }
   for (const [key, value] of Object.entries(plain)) {
     if (!(PHONE_THEME_KEYS as readonly string[]).includes(key)) continue;
-    if (!sameValue(settings[key as keyof GhostexSettings], value)) return false;
+    if (!sameValue(settings[key as keyof CaptainSettings], value)) return false;
     compared += 1;
   }
   return compared > 0;

@@ -3,7 +3,7 @@
  * and `transcript_reveal.rs`:
  *
  * - `loadingStage` set (or no status yet): the loading hold, blank; the skeleton rows while
- *   Ghostex is not answering (`transcriptSkeleton`, no text: the core retries every 2 s), or the
+ *   Captain is not answering (`transcriptSkeleton`, no text: the core retries every 2 s), or the
  *   core's `loadingNotice` (a read running long) and its Try now button;
  * - `newSessionWelcome`: the agent mark and "What should we build with X?";
  * - a ready transcript with no rows: nothing (React's empty message list);
@@ -46,7 +46,7 @@ export function EmptyTranscript({ chat, document }: { chat: RustChat; document: 
       </View>
     );
   }
-  // Ask Ghostex AI's own card in place of the mark and the headline (ChiefWelcome.tsx).
+  // Ask Captain AI's own card in place of the mark and the headline (ChiefWelcome.tsx).
   if (document.chiefWelcome !== null && document.chiefWelcome !== undefined) {
     return <ChiefWelcome chat={chat} card={document.chiefWelcome} />;
   }
@@ -81,7 +81,7 @@ export function EmptyTranscript({ chat, document }: { chat: RustChat; document: 
 
 /**
  * `packages/gx-chat-core/visual/transcript-skeleton.json`, the rows the desktop's loading hold
- * draws while Ghostex is not answering (`transcript_reveal.rs`; CDXC:SessionChat 2026-10-08 in
+ * draws while Captain is not answering (`transcript_reveal.rs`; CDXC:SessionChat 2026-10-08 in
  * `packages/gx-chat-core/src/session/constants.rs`).
  */
 const SKELETON = {

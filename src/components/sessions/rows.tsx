@@ -26,11 +26,11 @@ import { HOME_LABEL } from '../../contract/chief';
 import {
   agentIconTint,
   resolveAgentArtId,
-  type GhostexAgentLauncher,
-  type GhostexProjectIcon,
+  type CaptainAgentLauncher,
+  type CaptainProjectIcon,
 } from '../../contract/mobileSummary';
 import { decodeBase64Utf8 } from '../../docs/remoteFiles';
-import { GhostexPalette, mixHexColors, SidebarPalette } from '../../theme/palette';
+import { CaptainPalette, mixHexColors, SidebarPalette } from '../../theme/palette';
 import { isLightBackground, readableSecondaryText } from '../../theme/sidebarAppearance';
 import { useAppearance, type Appearance } from '../../theme/useAppearance';
 import { measureInWindow as measurePress } from '../common/measureInWindow';
@@ -210,7 +210,7 @@ export const SIDEBAR_BACKGROUND = '#0B0B0B';
 /**
  * Sessions-list density scale: every font/control/spacing in the drawer list
  * renders 25% larger than the desktop pixel values (user preference). The
- * page header (Ghostex title row, status line) stays unscaled.
+ * page header (Captain title row, status line) stays unscaled.
  */
 export const DRAWER_SCALE = 1.25;
 
@@ -351,7 +351,7 @@ export function ProjectIcon({
   title,
   size = ds(16),
 }: {
-  icon: GhostexProjectIcon;
+  icon: CaptainProjectIcon;
   title: string;
   size?: number;
 }) {
@@ -574,7 +574,7 @@ function AgentSplitButton({
   onLaunchPrimary,
   onOpenMenu,
 }: {
-  primaryAgent: GhostexAgentLauncher | null;
+  primaryAgent: CaptainAgentLauncher | null;
   onLaunchPrimary: () => void;
   onOpenMenu: (anchor: MenuAnchor) => void;
 }) {
@@ -713,7 +713,7 @@ const machineHeaderStyles = StyleSheet.create({
     flexDirection: 'row',
   },
   title: {
-    color: GhostexPalette.MUTED,
+    color: CaptainPalette.MUTED,
     fontSize: ds(12),
     fontWeight: '300',
     letterSpacing: 0.9,
@@ -1125,7 +1125,7 @@ export function ProjectHeaderRow({
   folderProblem?: FolderProblemView;
   onFolderMark?: () => void;
   /** Project identity, ranked by ProjectIcon like the desktop header does. */
-  icon: GhostexProjectIcon;
+  icon: CaptainProjectIcon;
   collapsed: boolean;
   /** Collapsed with the open session inside. */
   containsActive: boolean;
@@ -1135,7 +1135,7 @@ export function ProjectHeaderRow({
   approvalCount: number;
   backgroundWorkCount: number;
   awakeCount: number;
-  primaryAgent: GhostexAgentLauncher | null;
+  primaryAgent: CaptainAgentLauncher | null;
   onToggle: () => void;
   onLaunchPrimary: () => void;
   onCreateTerminal: () => void;
@@ -1147,7 +1147,7 @@ export function ProjectHeaderRow({
    * Staff is a row pinned first under it.
    *
    * CDXC:Chief 2026-11-27 DECISION:
-   * User (Q5299): the Ghostex AI header keeps only what belongs to Ghostex AI: no New terminal button and no agent
+   * User (Q5299): the Captain AI header keeps only what belongs to Captain AI: no New terminal button and no agent
    * split (New chat, Terminal, Coordinator); its ⋯ opens the same menu as the long press.
    */
   home?: { onMenu: () => void };

@@ -11,11 +11,11 @@
 import { useMemo } from 'react';
 
 import { formatDeadlineCountdown, useNowTick } from '../../components/sessions/timerCountdown';
-import type { GhostexSession } from '../../contract/mobileSummary';
+import type { CaptainSession } from '../../contract/mobileSummary';
 import { useInventoryStore } from '../../inventory/store';
 import type { ArmedAction } from './cards';
 
-function delayedSendLabel(session: GhostexSession, nowMs: number): string {
+function delayedSendLabel(session: CaptainSession, nowMs: number): string {
   const countdown = formatDeadlineCountdown(session.delayedSendDeadlineAt, nowMs);
   if (countdown.length > 0) return `Delayed Send in ${countdown}`;
   const remaining = session.delayedSendRemainingLabel;
@@ -24,7 +24,7 @@ function delayedSendLabel(session: GhostexSession, nowMs: number): string {
   return remaining.length > 0 ? `Delayed Send in ${remaining}` : 'Delayed Send armed';
 }
 
-export function armedActions(session: GhostexSession | null, nowMs: number): ArmedAction[] {
+export function armedActions(session: CaptainSession | null, nowMs: number): ArmedAction[] {
   if (session === null) return [];
   const actions: ArmedAction[] = [];
   if (session.delayedSendDeadlineAt.length > 0 || session.delayedSendRemainingLabel.length > 0) {

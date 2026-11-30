@@ -1,9 +1,9 @@
 /**
  * The rows the Android persistent notification lists, built from each machine's mobile summary
  * (pure, so it can be tested without the native module; persistentNotification.ts feeds them to
- * GhostexForegroundService.kt, which also derives the "N need you · N working" summary line from them).
+ * CaptainForegroundService.kt, which also derives the "N need you · N working" summary line from them).
  *
- * CDXC:Notifications 2026-11-08 DECISION: User, on merging the iPhone bell (ghostex-mobile#29): "make android match
+ * CDXC:Notifications 2026-11-08 DECISION: User, on merging the iPhone bell (captain-mobile#29): "make android match
  * please, i dont want android and ios experience to diverge in terms of behavior". The notification states and orders
  * its sessions by the bell's inbox (`attentionRows.ts`): Needs you first (`attention`, the one waiting longest first,
  * the bell's `waitsForUser` rule), then Done (`done`, an unread finished turn) and Failed (`failed`, an unread failure),
@@ -12,18 +12,18 @@
  * bell clear together, and its "need you" figure is the bell's number for the sessions the notification lists.
  */
 
-import type { NotificationSessionRow } from '../../modules/ghostex-native/src/GhostexNative.types';
-import { displayStatus, type GhostexMobileSummary, visibleSessions } from '../contract/mobileSummary';
+import type { NotificationSessionRow } from '../../modules/captain-native/src/CaptainNative.types';
+import { displayStatus, type CaptainMobileSummary, visibleSessions } from '../contract/mobileSummary';
 import { sessionKey, type AttentionInbox } from '../notifications/attentionRows';
 
 /**
  * CDXC:Coordinators 2026-11-02 DECISION: The phone's notification leaves out every coordinator thread; the coordinator itself still shows. User: "please in the android app notification we shouldn't show the sub threads of a coordinator listed there." A session is a thread when it carries its coordinator's ids, the same link the drawer nests it by (coordinatorTree.ts), and since the summary line counts these rows, threads drop out of "N working" too.
  */
-function isCoordinatorThread(session: GhostexMobileSummary['sessions'][number]): boolean {
+function isCoordinatorThread(session: CaptainMobileSummary['sessions'][number]): boolean {
   return (session.coordinatorProjectId ?? '').length > 0 && (session.coordinatorSessionId ?? '').length > 0;
 }
 
-export function notificationRowsFromSummary(machineId: string, summary: GhostexMobileSummary): NotificationSessionRow[] {
+export function notificationRowsFromSummary(machineId: string, summary: CaptainMobileSummary): NotificationSessionRow[] {
   const projectNameById = new Map<string, string>();
   for (const project of summary.projects) {
     projectNameById.set(project.projectId, project.name ?? project.path ?? '');
@@ -41,7 +41,7 @@ export function notificationRowsFromSummary(machineId: string, summary: GhostexM
 }
 
 /** One computer's summary as the inventory store holds it. */
-export type NotificationSource = { machineId: string; summary: GhostexMobileSummary };
+export type NotificationSource = { machineId: string; summary: CaptainMobileSummary };
 
 /** A row's place in the notification: the bell's sections first, then working, then the rest. */
 const STATUS_RANK: Record<string, number> = { attention: 0, done: 1, failed: 2, working: 3 };

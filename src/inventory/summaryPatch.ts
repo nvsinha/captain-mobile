@@ -1,6 +1,6 @@
 /**
  * Folds the frames of a computer's pushed sessions list (`/api/events?stream=sessionsList`) into the
- * whole mobile summary, the object `ghostex sessions --json --mobile-summary` prints. Kept free of
+ * whole mobile summary, the object `captain sessions --json --mobile-summary` prints. Kept free of
  * React Native, so the rule runs under `bun`.
  *
  * Frames: `sessionsListSummary {seq, summary}` is the whole list; `sessionsListPatch {seq, set?, unset?,

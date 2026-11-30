@@ -12,17 +12,17 @@
 
 import { Appearance } from 'react-native';
 
-import { GhostexNative } from '../../modules/ghostex-native/src';
-import type { TerminalRuntimeSettings } from '../../modules/ghostex-native/src/GhostexNative.types';
+import { CaptainNative } from '../../modules/captain-native/src';
+import type { TerminalRuntimeSettings } from '../../modules/captain-native/src/CaptainNative.types';
 import { useTerminalStore } from '../terminal/sessions';
 import { terminalColours } from '../theme/terminalColours';
-import { useSettingsStore, type GhostexSettings } from './store';
+import { useSettingsStore, type CaptainSettings } from './store';
 
 let installed = false;
 let lastRuntimeJson = '';
 let lastFontSize: number | null = null;
 
-function runtimeSettings(settings: GhostexSettings, systemIsLight: boolean): TerminalRuntimeSettings {
+function runtimeSettings(settings: CaptainSettings, systemIsLight: boolean): TerminalRuntimeSettings {
   return {
     autoScroll: settings.autoScroll,
     cursorStyle: settings.cursorStyle,
@@ -33,17 +33,17 @@ function runtimeSettings(settings: GhostexSettings, systemIsLight: boolean): Ter
   };
 }
 
-function syncRuntimeSettings(settings: GhostexSettings, systemIsLight: boolean): void {
+function syncRuntimeSettings(settings: CaptainSettings, systemIsLight: boolean): void {
   const runtime = runtimeSettings(settings, systemIsLight);
   const json = JSON.stringify(runtime);
   if (json === lastRuntimeJson) return;
   lastRuntimeJson = json;
-  void GhostexNative.setTerminalSettings(runtime).catch(() => {
+  void CaptainNative.setTerminalSettings(runtime).catch(() => {
     // The module may not be ready during teardown; the next change re-syncs.
   });
 }
 
-function syncDefaultFontSize(settings: GhostexSettings): void {
+function syncDefaultFontSize(settings: CaptainSettings): void {
   if (settings.fontSize === lastFontSize) return;
   const isFirstSync = lastFontSize === null;
   lastFontSize = settings.fontSize;
@@ -53,7 +53,7 @@ function syncDefaultFontSize(settings: GhostexSettings): void {
   const { tabs, fontSizeBySessionKey } = useTerminalStore.getState();
   for (const tab of tabs) {
     if (fontSizeBySessionKey[tab.sessionKey] !== undefined) continue;
-    void GhostexNative.setFontSize(tab.sessionKey, settings.fontSize).catch(() => undefined);
+    void CaptainNative.setFontSize(tab.sessionKey, settings.fontSize).catch(() => undefined);
   }
 }
 

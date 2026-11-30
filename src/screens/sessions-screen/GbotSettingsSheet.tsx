@@ -4,7 +4,7 @@
  * notice when SOUL.md was changed by hand), Department (GbotDepartmentView.tsx), Memory (GbotMemoryView.tsx: read-only, with Undo) and Routines
  * (GbotRoutinesView.tsx), Computer (GbotComputerView.tsx: where its chats run) and Bot API (GbotApiView.tsx: apps messaging
  * it with a key). It edits a local copy read with
- * `ghostex gbots show` and saves the changed fields in one `ghostex gbots edit`, so Cancel leaves everything as it
+ * `captain gbots show` and saves the changed fields in one `captain gbots edit`, so Cancel leaves everything as it
  * was; a refusal (a taken name, say) shows the computer's own sentence.
  *
  * CDXC:GBots 2026-11-09 WHY: the phone's commands reach the computer over SSH, which gxserver treats as your own
@@ -13,7 +13,7 @@
  * it: from here a level can only go back to Ask. A gxserver answer that still refuses it is said the same way.
  *
  * CDXC:GBots 2026-11-09 WHY: the agent choices are the ones gxserver accepts for a GBot (server/src/gbots/session.rs
- * `bot_agent_rows`, every agent turned on since 2026-11-30), read from `gbotAgents` of `ghostex chief status --json`
+ * `bot_agent_rows`, every agent turned on since 2026-11-30), read from `gbotAgents` of `captain chief status --json`
  * (`agents` from an older computer, contract/chief.ts `parseGbotAgents`); the phone's generated chat agents would
  * offer agents gxserver refuses.
  * SEE-ALSO: the DECISION in contract/gbots.ts, server/src/gbots/endpoint.rs (who may change what).
@@ -122,7 +122,7 @@ function screenToolsHeld(agents: GbotAgentChoice[], agentId: string): boolean {
 
 /**
  * The line under the approval level for a GBot on `agent`: Edits is an accept-edits mode only Claude Code and Codex
- * get, and Full only stops an agent asking when Ghostex has a switch for it. An older computer keeps the old line.
+ * get, and Full only stops an agent asking when Captain has a switch for it. An older computer keeps the old line.
  */
 function approvalHint(agent: GbotAgentChoice | undefined): string {
   const ask = 'Ask: it asks before acting.';
@@ -136,7 +136,7 @@ function approvalHint(agent: GbotAgentChoice | undefined): string {
   const edits = held ? 'Edits: it may change files.' : `Edits: ${agent.name} may still ask before edits.`;
   const fullLine = agent.skipsAsking
     ? full
-    : `Full permissions: Ghostex has no switch that stops ${agent.name} asking, so it asks as its own settings say.`;
+    : `Full permissions: Captain has no switch that stops ${agent.name} asking, so it asks as its own settings say.`;
   return `${ask} ${edits} ${fullLine}`;
 }
 
@@ -325,7 +325,7 @@ export default function GbotSettingsSheet(props: GbotSettingsSheetProps): ReactE
         <>
           {saved.soulDriftMessage.length > 0 ? (
             <View style={styles.notice}>
-              <Text style={styles.noticeTitle}>Instructions changed outside Ghostex</Text>
+              <Text style={styles.noticeTitle}>Instructions changed outside Captain</Text>
               <Text style={styles.noticeBody}>{saved.soulDriftMessage}</Text>
             </View>
           ) : null}

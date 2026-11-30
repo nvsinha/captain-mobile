@@ -28,9 +28,9 @@ import {
 } from '../../components/sessions/sessionStatus';
 import { OverlappedDots } from '../../components/sessions/StatusDotStack';
 import type { SessionItem } from '../../contract/grouping';
-import { agentIconTint, resolveAgentIconId, type GhostexSession } from '../../contract/mobileSummary';
+import { agentIconTint, resolveAgentIconId, type CaptainSession } from '../../contract/mobileSummary';
 import { SessionCopy, WallCopy } from '../../copy';
-import { GhostexRadii, neutralButtonFills } from '../../theme/palette';
+import { CaptainRadii, neutralButtonFills } from '../../theme/palette';
 import type { SidebarAppearance } from '../../theme/sidebarAppearance';
 import { statusBadge } from './badge';
 import { THUMB_LINES, useWallPreviewStore } from './previews';
@@ -95,7 +95,7 @@ export default function SessionTile({ item, sessionKey, appearance, onPress, onM
 }
 
 export type UnifiedSessionTileProps = {
-  session: GhostexSession;
+  session: CaptainSession;
   /** `machineId:sessionId`, under which the thumbnail is kept. */
   sessionKey: string;
   appearance: SidebarAppearance;
@@ -120,7 +120,7 @@ export function UnifiedSessionTile({ slot, statusWord, status, statusColor, ...f
 }
 
 type TileFrameProps = {
-  session: GhostexSession;
+  session: CaptainSession;
   sessionKey: string;
   appearance: SidebarAppearance;
   statusWord: string | null;
@@ -229,7 +229,7 @@ const styles = StyleSheet.create({
   tile: {
     flex: 1,
     minWidth: 0,
-    borderRadius: GhostexRadii.section,
+    borderRadius: CaptainRadii.section,
     borderWidth: StyleSheet.hairlineWidth,
     overflow: 'hidden',
   },
@@ -264,7 +264,7 @@ const styles = StyleSheet.create({
     height: 24,
     paddingLeft: 6,
     paddingRight: 8,
-    borderRadius: GhostexRadii.pill,
+    borderRadius: CaptainRadii.pill,
   },
   badgeLabel: {
     fontSize: 12,
@@ -292,7 +292,7 @@ const styles = StyleSheet.create({
   },
   ring: {
     ...StyleSheet.absoluteFill,
-    borderRadius: GhostexRadii.section,
+    borderRadius: CaptainRadii.section,
     borderWidth: 2,
   },
 });

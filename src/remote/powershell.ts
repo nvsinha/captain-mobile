@@ -48,11 +48,11 @@ export function stdinBase64(text: string): string {
 }
 
 export const windowsStorage = `
-$gxData = Join-Path $env:LOCALAPPDATA 'Ghostex/Data'
-$gxConfig = Join-Path $env:APPDATA 'Ghostex'
-if ($env:GHOSTEX_HOME -and [IO.Path]::IsPathRooted($env:GHOSTEX_HOME)) {
-  $gxData=$env:GHOSTEX_HOME
-  $gxConfig=$env:GHOSTEX_HOME
+$gxData = Join-Path $env:LOCALAPPDATA 'Captain/Data'
+$gxConfig = Join-Path $env:APPDATA 'Captain'
+if ($env:CAPTAIN_HOME -and [IO.Path]::IsPathRooted($env:CAPTAIN_HOME)) {
+  $gxData=$env:CAPTAIN_HOME
+  $gxConfig=$env:CAPTAIN_HOME
 }
 `;
 
@@ -62,7 +62,7 @@ $settings=$null
 if (Test-Path -LiteralPath $settingsPath) { $settings=Get-Content -LiteralPath $settingsPath -Raw | ConvertFrom-Json }
 $backend='powershell'
 if ($settings.windowsTerminalBackend -eq 'wsl') { $backend='wsl' }
-Write-Output ('__GHOSTEX_REMOTE_WINDOWS__' + (@{backend=$backend; distribution=$settings.windowsWslDistribution} | ConvertTo-Json -Compress))
+Write-Output ('__CAPTAIN_REMOTE_WINDOWS__' + (@{backend=$backend; distribution=$settings.windowsWslDistribution} | ConvertTo-Json -Compress))
 `;
 
 function windowsProcessStartInfo(programExpression: string, argv: string[], interactive: boolean): string {
@@ -106,7 +106,7 @@ exit $gxProcess.ExitCode
 `;
 }
 
-export const WSL_PROBE_MARKER = '__GHOSTEX_WSL_PROBE__';
+export const WSL_PROBE_MARKER = '__CAPTAIN_WSL_PROBE__';
 
 /**
  * Runs a Windows program and writes one ASCII JSON line (`<marker>{"exitCode":...,"stdout":"...","stderr":"..."}`)
@@ -249,7 +249,7 @@ export function plainWslErrorText(text: string): string {
     .replace(/\r\n?/gu, '\n')
     .split('\n')
     .map((line) => line.trim())
-    .filter((line) => line.length > 0 && !line.startsWith('__GHOSTEX_WSL__'))
+    .filter((line) => line.length > 0 && !line.startsWith('__CAPTAIN_WSL__'))
     .join('\n')
     .trim();
 }
@@ -270,7 +270,7 @@ export function wslProbeFailureDetail(stderr: string, stdout: string): string {
 
 /**
  * CDXC:RemoteMachines 2026-10-14 WHY:
- * An SSH login does not see the app's PATH, so the per-user install's CLI (`%LOCALAPPDATA%\Ghostex\current\resources\native`) was invisible and Easy Connect failed with "Ghostex CLI not found". Read the app folder the desktop records on every gxserver start first (its CLI matches the running gxserver), then the managed package, then the per-user and machine-wide install folders, then PATH. The CLI install only writes `ghostex.cmd` shims to `~\.local\bin`, never an exe. The failure goes to stderr as plain text because a `throw` reaches the phone as CLIXML.
+ * An SSH login does not see the app's PATH, so the per-user install's CLI (`%LOCALAPPDATA%\Captain\current\resources\native`) was invisible and Easy Connect failed with "Captain CLI not found". Read the app folder the desktop records on every gxserver start first (its CLI matches the running gxserver), then the managed package, then the per-user and machine-wide install folders, then PATH. The CLI install only writes `captain.cmd` shims to `~\.local\bin`, never an exe. The failure goes to stderr as plain text because a `throw` reaches the phone as CLIXML.
  * SEE-ALSO: apps/desktop/src/app/helpers/remote/windows.rs (`gpui_remote_windows_cli_setup`), packages/paths `windows_app_dir_file`.
  */
 export function windowsCliScript(argv: string[], interactive = false): string {
@@ -279,15 +279,15 @@ $gxCandidates=@()
 $gxAppDirFile=Join-Path $gxData 'gxserver/windows-app-dir'
 if (Test-Path -LiteralPath $gxAppDirFile -PathType Leaf) {
   $gxAppDir=[IO.File]::ReadAllText($gxAppDirFile).Trim()
-  if ($gxAppDir) { $gxCandidates+=Join-Path $gxAppDir 'resources/native/ghostex.exe' }
+  if ($gxAppDir) { $gxCandidates+=Join-Path $gxAppDir 'resources/native/captain.exe' }
 }
-$gxCandidates+=Join-Path $gxData 'gxserver/package/bin/ghostex.exe'
-if ($env:LOCALAPPDATA) { $gxCandidates+=Join-Path $env:LOCALAPPDATA 'Ghostex/current/resources/native/ghostex.exe' }
-foreach ($gxRoot in @($env:ProgramW6432, $env:ProgramFiles)) { if ($gxRoot) { $gxCandidates+=Join-Path $gxRoot 'Ghostex/resources/native/ghostex.exe' } }
-$gxCommand=Get-Command ghostex.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+$gxCandidates+=Join-Path $gxData 'gxserver/package/bin/captain.exe'
+if ($env:LOCALAPPDATA) { $gxCandidates+=Join-Path $env:LOCALAPPDATA 'Captain/current/resources/native/captain.exe' }
+foreach ($gxRoot in @($env:ProgramW6432, $env:ProgramFiles)) { if ($gxRoot) { $gxCandidates+=Join-Path $gxRoot 'Captain/resources/native/captain.exe' } }
+$gxCommand=Get-Command captain.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
 if ($gxCommand) { $gxCandidates+= $gxCommand.Source }
 $gxExe=$gxCandidates | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
-if (!$gxExe) { [Console]::Error.WriteLine('Ghostex CLI not found. Install Ghostex on this Windows machine.'); exit 127 }
+if (!$gxExe) { [Console]::Error.WriteLine('Captain CLI not found. Install Captain on this Windows machine.'); exit 127 }
 ${windowsProcess('$gxExe', argv, interactive)}`;
 }
 
@@ -344,6 +344,6 @@ export function cliArguments(command: string): string[] {
   }
   if (quote !== null) throw new Error('Unterminated CLI argument.');
   if (started) words.push(word);
-  if (words.shift() !== 'ghostex') throw new Error('Expected a Ghostex CLI command.');
+  if (words.shift() !== 'captain') throw new Error('Expected a Captain CLI command.');
   return words;
 }

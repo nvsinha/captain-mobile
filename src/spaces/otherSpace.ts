@@ -1,8 +1,8 @@
 /*
  * The built-in "Other" Space, mirrored VERBATIM from
- * packages/shared/sidebar-spaces-other.ts in the Ghostex main repo.
+ * packages/shared/sidebar-spaces-other.ts in the Captain main repo.
  *
- * Ghostex has no "All Projects" view any more: the LAST button of every Space
+ * Captain has no "All Projects" view any more: the LAST button of every Space
  * row is Other, and it shows exactly the groups and ungrouped projects that no
  * user Space claims. The desktop, web, and mobile sidebars must never disagree
  * about what Other contains, so this file is a copy of the shared rule rather

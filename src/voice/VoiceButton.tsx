@@ -10,7 +10,7 @@ import { useEffect, useState } from 'react';
 import { Pressable, Text, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import Svg, { Path, Rect } from 'react-native-svg';
 
-import { GhostexNative } from '../../modules/ghostex-native/src';
+import { CaptainNative } from '../../modules/captain-native/src';
 import { chatMachineLink } from '../chat/rust/machine-link';
 import { useInventoryStore } from '../inventory/store';
 import type { MachineConnectionTarget } from '../machines/credentials';
@@ -61,7 +61,7 @@ export function useVoiceCapability(machine: MachineConnectionTarget | null): boo
     // A computer that was offline when this mounted is asked again once SSH connects; the link
     // keeps a failed handshake for a few seconds, so the second ask lands after that.
     let later: ReturnType<typeof setTimeout> | null = null;
-    const connected = GhostexNative.addListener('onConnectionState', (event) => {
+    const connected = CaptainNative.addListener('onConnectionState', (event) => {
       if (event.machineId !== machine.id || event.state !== 'connected') return;
       check();
       if (later !== null) clearTimeout(later);

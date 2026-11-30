@@ -10,28 +10,28 @@ import { parsePathProblem } from '../folderProblem';
 import { boolValue, firstNonEmpty, isObject, trimmedValue, type JsonObject } from './json';
 import { scanJsonObjects } from './jsonScan';
 import type {
-  GhostexAgentLauncher,
-  GhostexCustomSessionTag,
-  GhostexCustomSessionTags,
-  GhostexGbotsBot,
-  GhostexGbotsComputer,
-  GhostexProject,
-  GhostexProjectCollection,
-  GhostexProjectIcon,
-  GhostexQuickAction,
-  GhostexRecentProject,
-  GhostexSidebarSpace,
-  GhostexSidebarSpaces,
-  GhostexWorkspace,
-  GhostexWorkspaceGroups,
-  GhostexWorkspaces,
+  CaptainAgentLauncher,
+  CaptainCustomSessionTag,
+  CaptainCustomSessionTags,
+  CaptainGbotsBot,
+  CaptainGbotsComputer,
+  CaptainProject,
+  CaptainProjectCollection,
+  CaptainProjectIcon,
+  CaptainQuickAction,
+  CaptainRecentProject,
+  CaptainSidebarSpace,
+  CaptainSidebarSpaces,
+  CaptainWorkspace,
+  CaptainWorkspaceGroups,
+  CaptainWorkspaces,
 } from './model';
 import { parseSession } from './parseSession';
-import type { GhostexMobileSummary, GhostexSession, GhostexSummaryCapabilities } from './session';
+import type { CaptainMobileSummary, CaptainSession, CaptainSummaryCapabilities } from './session';
 
-function parseProjects(value: unknown): GhostexProject[] {
+function parseProjects(value: unknown): CaptainProject[] {
   if (!Array.isArray(value)) return [];
-  const projects: GhostexProject[] = [];
+  const projects: CaptainProject[] = [];
   for (const entry of value) {
     if (!isObject(entry)) continue;
     const projectId = trimmedValue(entry, 'projectId');
@@ -76,7 +76,7 @@ function parseRepoNames(value: unknown): string[] | undefined {
   return names.length > 1 ? names : undefined;
 }
 
-function parseGbotsBot(value: unknown): GhostexGbotsBot | undefined {
+function parseGbotsBot(value: unknown): CaptainGbotsBot | undefined {
   if (!isObject(value)) return undefined;
   const id = trimmedValue(value, 'id');
   if (id.length === 0) return undefined;
@@ -100,7 +100,7 @@ function parseGbotsBot(value: unknown): GhostexGbotsBot | undefined {
   };
 }
 
-function parseGbotsComputer(value: unknown): GhostexGbotsComputer | undefined {
+function parseGbotsComputer(value: unknown): CaptainGbotsComputer | undefined {
   if (!isObject(value)) return undefined;
   const kind = trimmedValue(value, 'kind');
   return {
@@ -116,7 +116,7 @@ function parseGbotsComputer(value: unknown): GhostexGbotsComputer | undefined {
  * The legacy flat `iconDataUrl` is the same user-attached image from older
  * daemons, so it feeds the same slot.
  */
-function parseProjectIcon(entry: Record<string, unknown>): GhostexProjectIcon {
+function parseProjectIcon(entry: Record<string, unknown>): CaptainProjectIcon {
   const icon = isObject(entry.icon) ? entry.icon : null;
   const kind = icon === null ? '' : trimmedValue(icon, 'kind');
   const worktree = entry.worktree;
@@ -139,9 +139,9 @@ function normalizedHexColor(value: string): string {
   return /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(value) ? value : '';
 }
 
-function parseRecentProjects(value: unknown): GhostexRecentProject[] {
+function parseRecentProjects(value: unknown): CaptainRecentProject[] {
   if (!Array.isArray(value)) return [];
-  const projects: GhostexRecentProject[] = [];
+  const projects: CaptainRecentProject[] = [];
   for (const entry of value) {
     if (!isObject(entry)) continue;
     const projectId = trimmedValue(entry, 'projectId');
@@ -157,9 +157,9 @@ function parseRecentProjects(value: unknown): GhostexRecentProject[] {
   return projects;
 }
 
-function parseAgents(value: unknown): GhostexAgentLauncher[] {
+function parseAgents(value: unknown): CaptainAgentLauncher[] {
   if (!Array.isArray(value)) return [];
-  const agents: GhostexAgentLauncher[] = [];
+  const agents: CaptainAgentLauncher[] = [];
   for (const entry of value) {
     if (!isObject(entry)) continue;
     const agentId = trimmedValue(entry, 'agentId');
@@ -170,9 +170,9 @@ function parseAgents(value: unknown): GhostexAgentLauncher[] {
 }
 
 /** One action list, project or global: the runnable types only, with the fields the computer sends. */
-function parseQuickActions(value: unknown): GhostexQuickAction[] {
+function parseQuickActions(value: unknown): CaptainQuickAction[] {
   if (!Array.isArray(value)) return [];
-  const actions: GhostexQuickAction[] = [];
+  const actions: CaptainQuickAction[] = [];
   for (const entry of value) {
     if (!isObject(entry)) continue;
     const actionType = trimmedValue(entry, 'actionType').toLowerCase();
@@ -188,9 +188,9 @@ function parseQuickActions(value: unknown): GhostexQuickAction[] {
   return actions;
 }
 
-function parseQuickActionsByProject(value: unknown): Record<string, GhostexQuickAction[]> {
+function parseQuickActionsByProject(value: unknown): Record<string, CaptainQuickAction[]> {
   if (!isObject(value)) return {};
-  const byProject: Record<string, GhostexQuickAction[]> = {};
+  const byProject: Record<string, CaptainQuickAction[]> = {};
   for (const rawProjectId of Object.keys(value)) {
     const projectId = rawProjectId.trim();
     if (projectId.length === 0) continue;
@@ -204,11 +204,11 @@ function parseQuickActionsByProject(value: unknown): Record<string, GhostexQuick
  * The summary without Global Actions: what the phone keeps of a computer whose connection failed or is being
  * re-established, so a Global Action is only ever shown or run from a summary read over the current connection.
  */
-export function withoutGlobalQuickActions(summary: GhostexMobileSummary): GhostexMobileSummary {
+export function withoutGlobalQuickActions(summary: CaptainMobileSummary): CaptainMobileSummary {
   return { ...summary, globalQuickActions: [], globalQuickActionsSupported: false };
 }
 
-function parseWorkspaceGroups(value: unknown): GhostexWorkspaceGroups | null {
+function parseWorkspaceGroups(value: unknown): CaptainWorkspaceGroups | null {
   if (!isObject(value)) return null;
   const projectOrder: string[] = [];
   if (Array.isArray(value.projectOrder)) {
@@ -218,7 +218,7 @@ function parseWorkspaceGroups(value: unknown): GhostexWorkspaceGroups | null {
       if (projectId.length > 0 && !projectOrder.includes(projectId)) projectOrder.push(projectId);
     }
   }
-  const projects: NonNullable<GhostexWorkspaceGroups['projects']> = {};
+  const projects: NonNullable<CaptainWorkspaceGroups['projects']> = {};
   if (isObject(value.projects)) {
     for (const rawProjectId of Object.keys(value.projects)) {
       const projectId = rawProjectId.trim();
@@ -251,7 +251,7 @@ function parseWorkspaceGroups(value: unknown): GhostexWorkspaceGroups | null {
  * shape into an ordered array (order first, then leftover collection ids),
  * mirroring the desktop's parseSidebarProjectCollectionsFromGxserver.
  */
-export function parseProjectCollections(value: unknown): GhostexProjectCollection[] {
+export function parseProjectCollections(value: unknown): CaptainProjectCollection[] {
   if (!isObject(value) || !isObject(value.collections)) return [];
   const byId = value.collections as JsonObject;
   const orderedIds: string[] = [];
@@ -271,7 +271,7 @@ export function parseProjectCollections(value: unknown): GhostexProjectCollectio
       orderedIds.push(collectionId);
     }
   }
-  const collections: GhostexProjectCollection[] = [];
+  const collections: CaptainProjectCollection[] = [];
   for (const collectionId of orderedIds) {
     const entry = byId[collectionId];
     if (!isObject(entry)) continue;
@@ -297,15 +297,15 @@ export function parseProjectCollections(value: unknown): GhostexProjectCollectio
 
 /**
  * Parse the `sidebarSpaces` wire key ({order, spaces}) emitted by
- * `to_mobile_sidebar_spaces` in server/src/ghostex_cli/sessions.rs. The server
+ * `to_mobile_sidebar_spaces` in server/src/captain_cli/sessions.rs. The server
  * already normalizes names, icons, colors, and the order array; this re-narrows
  * the shape at the parse boundary and appends any Space the order array missed
  * so a Space can never become invisible.
  */
-export function parseSidebarSpaces(value: unknown): GhostexSidebarSpaces {
+export function parseSidebarSpaces(value: unknown): CaptainSidebarSpaces {
   if (!isObject(value) || !isObject(value.spaces)) return { order: [], spaces: {} };
   const bySpaceId = value.spaces as JsonObject;
-  const spaces: Record<string, GhostexSidebarSpace> = {};
+  const spaces: Record<string, CaptainSidebarSpace> = {};
   const stringArray = (entry: JsonObject, key: string): string[] => {
     const raw = entry[key];
     if (!Array.isArray(raw)) return [];
@@ -368,10 +368,10 @@ export function parseSidebarSpaces(value: unknown): GhostexSidebarSpaces {
  * re-narrows the server-normalized shape and appends any tag the order array
  * missed, so a tag a session already carries can never become unresolvable.
  */
-export function parseCustomSessionTags(value: unknown): GhostexCustomSessionTags {
+export function parseCustomSessionTags(value: unknown): CaptainCustomSessionTags {
   if (!isObject(value) || !isObject(value.tags)) return { order: [], tags: {} };
   const byTagId = value.tags as JsonObject;
-  const tags: Record<string, GhostexCustomSessionTag> = {};
+  const tags: Record<string, CaptainCustomSessionTag> = {};
   for (const tagId of Object.keys(byTagId)) {
     const entry = byTagId[tagId];
     if (!tagId.startsWith('custom-') || !isObject(entry)) continue;
@@ -441,10 +441,10 @@ function stringIds(value: unknown): string[] {
  * daemon has no workspaces, which is also what leaves the phone's list unfiltered. The default
  * workspace is `personal` when the document names none, as `SidebarWorkspacesState::default_id`.
  */
-export function parseWorkspaces(value: unknown): GhostexWorkspaces | null {
+export function parseWorkspaces(value: unknown): CaptainWorkspaces | null {
   if (!isObject(value) || !isObject(value.workspaces)) return null;
   const byId = value.workspaces as JsonObject;
-  const workspaces: Record<string, GhostexWorkspace> = {};
+  const workspaces: Record<string, CaptainWorkspace> = {};
   for (const workspaceId of Object.keys(byId)) {
     const entry = byId[workspaceId];
     if (workspaceId.trim().length === 0 || !isObject(entry)) continue;
@@ -479,9 +479,9 @@ export function parseWorkspaces(value: unknown): GhostexWorkspaces | null {
   };
 }
 
-function normalizeRoot(root: JsonObject): GhostexMobileSummary {
+function normalizeRoot(root: JsonObject): CaptainMobileSummary {
   const rawSessions = Array.isArray(root.sessions) ? root.sessions : [];
-  const sessions: GhostexSession[] = [];
+  const sessions: CaptainSession[] = [];
   let anySortOrder = false;
   const builtInFeaturesOff = Array.isArray(root.builtInFeaturesOff)
     ? root.builtInFeaturesOff.filter((id): id is string => typeof id === 'string')
@@ -558,7 +558,7 @@ function normalizeRoot(root: JsonObject): GhostexMobileSummary {
 }
 
 /** The capability flags the phone uses; other keys are ignored, and only a boolean `true` sets a flag. */
-function parseCapabilities(value: unknown): GhostexSummaryCapabilities {
+function parseCapabilities(value: unknown): CaptainSummaryCapabilities {
   const flags: JsonObject = isObject(value) ? value : {};
   return {
     awaitingAnswer: boolValue(flags, 'awaitingAnswer', false),
@@ -571,8 +571,8 @@ function parseCapabilities(value: unknown): GhostexSummaryCapabilities {
  * (brace-matching scan tolerant of shell banners before/after) and normalize
  * it. Returns null when no such object exists.
  */
-export function parseMobileSummary(stdout: string): GhostexMobileSummary | null {
-  return scanJsonObjects<GhostexMobileSummary>(stdout, (text, start) => {
+export function parseMobileSummary(stdout: string): CaptainMobileSummary | null {
+  return scanJsonObjects<CaptainMobileSummary>(stdout, (text, start) => {
     let parsed: unknown;
     try {
       parsed = JSON.parse(text);

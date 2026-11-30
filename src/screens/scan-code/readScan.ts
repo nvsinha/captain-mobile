@@ -4,11 +4,11 @@
  * be the one that reads as a pairing code.
  */
 
-import { isGhostexPairingPayload, readPairingCode, type ReadPairingCodeResult } from '../../machines/pairingCodes';
+import { isCaptainPairingPayload, readPairingCode, type ReadPairingCodeResult } from '../../machines/pairingCodes';
 
 export type ScanRead =
   | { kind: 'code'; parsed: Exclude<ReadPairingCodeResult, null> }
-  /** `outdated`: a Ghostex code this build cannot read, from a newer computer. */
+  /** `outdated`: a Captain code this build cannot read, from a newer computer. */
   | { kind: 'rejected'; payload: string; outdated: boolean };
 
 /** The first payload that reads as a pairing code, the raw text first; else why none did. */
@@ -18,5 +18,5 @@ export function readScan(payloads: readonly (string | undefined)[]): ScanRead {
     const parsed = readPairingCode(candidate);
     if (parsed !== null) return { kind: 'code', parsed };
   }
-  return { kind: 'rejected', payload: candidates[0] ?? '', outdated: candidates.some(isGhostexPairingPayload) };
+  return { kind: 'rejected', payload: candidates[0] ?? '', outdated: candidates.some(isCaptainPairingPayload) };
 }

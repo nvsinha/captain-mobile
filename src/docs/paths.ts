@@ -254,11 +254,11 @@ export function remotePathFromMirrorSegments(segments: readonly string[]): strin
 }
 
 /** The phone folder (under the app's cache) the Docs viewer mirrors computer files into (`page.ts`). */
-export const MIRROR_FOLDER = 'ghostex-docs-view';
+export const MIRROR_FOLDER = 'captain-docs-view';
 
 /**
  * Where Android's Docs viewer loads the mirror from: the WebView answers this origin's
- * `/ghostex-docs-view/…` from the mirror folder itself (`androidCacheAssetFolder`, the app's
+ * `/captain-docs-view/…` from the mirror folder itself (`androidCacheAssetFolder`, the app's
  * react-native-webview patch) and 404s the rest of it, so the page runs with file access off.
  *
  * CDXC:Docs 2026-11-14 WHY:

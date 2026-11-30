@@ -12,7 +12,7 @@ import {
   sessionKindCollapseKey,
   sessionKindSection,
 } from './grouping';
-import type { GhostexMobileSummary, GhostexSession } from './mobileSummary';
+import type { CaptainMobileSummary, CaptainSession } from './mobileSummary';
 
 export const DRAFT_ARRIVAL_WINDOW_MS = 2 * 60 * 1_000;
 /** How much older than the first list a draft may be and still count (computer and phone clocks differ). */
@@ -98,8 +98,8 @@ export type SessionRevealPlan = {
 };
 
 export function sessionRevealPlan(
-  summary: GhostexMobileSummary,
-  session: GhostexSession,
+  summary: CaptainMobileSummary,
+  session: CaptainSession,
   nowMs: number,
 ): SessionRevealPlan {
   const projectKey = projectKeyForSession(session);

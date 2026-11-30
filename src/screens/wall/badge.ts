@@ -15,7 +15,7 @@ import {
   type RowActivityIndicator,
 } from '../../components/sessions/sessionStatus';
 import type { FoldedStatus } from '../../contract/coordinatorTree';
-import { hasQuestion, type GhostexSession, type GhostexSummaryCapabilities } from '../../contract/mobileSummary';
+import { hasQuestion, type CaptainSession, type CaptainSummaryCapabilities } from '../../contract/mobileSummary';
 import { WallCopy } from '../../copy';
 import { SidebarPalette } from '../../theme/palette';
 
@@ -41,8 +41,8 @@ const FOLDED_ORDER = ['approval', 'question', 'attention', 'working', 'backgroun
 
 /** The session's own computer capabilities and, when folded, its row's shown status stack. */
 export function statusBadge(
-  session: GhostexSession,
-  capabilities: GhostexSummaryCapabilities,
+  session: CaptainSession,
+  capabilities: CaptainSummaryCapabilities,
   foldedStatus?: FoldedStatus,
 ): WallBadge | null {
   if (foldedStatus !== undefined) {

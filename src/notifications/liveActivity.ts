@@ -13,7 +13,7 @@
 import { useMemo } from 'react';
 import { AppState, Platform } from 'react-native';
 
-import { GhostexLiveActivity } from '../../modules/ghostex-live-activity/src/GhostexLiveActivity';
+import { CaptainLiveActivity } from '../../modules/captain-live-activity/src/CaptainLiveActivity';
 import { logAppEvent } from '../app/appLog';
 import { useInventoryStore, type MachineInventory } from '../inventory/store';
 import { enabledMachines, machineDisplayLabel, useMachinesStore, type MachineRecord } from '../machines/store';
@@ -33,10 +33,10 @@ import {
   type FinishedMemory,
 } from './contentState';
 
-type NativeLiveActivity = NonNullable<typeof GhostexLiveActivity>;
+type NativeLiveActivity = NonNullable<typeof CaptainLiveActivity>;
 
 /** iOS with the native module in the build (Android and older builds have none). */
-export const LIVE_ACTIVITY_SUPPORTED = Platform.OS === 'ios' && GhostexLiveActivity !== null;
+export const LIVE_ACTIVITY_SUPPORTED = Platform.OS === 'ios' && CaptainLiveActivity !== null;
 
 let installed = false;
 let controller: ActivityController | null = null;
@@ -97,7 +97,7 @@ export function currentSources(): ActivitySource[] {
 }
 
 /**
- * The names of the enabled computers whose Ghostex is too old for the Live Activity, for Settings;
+ * The names of the enabled computers whose Captain is too old for the Live Activity, for Settings;
  * empty while every computer with agents sends what the activity needs.
  */
 export function useComputersNeedingUpdate(): string[] {
@@ -172,9 +172,9 @@ function syncLiveActivity(): void {
 export function initLiveActivity(): void {
   if (installed) return;
   installed = true;
-  if (Platform.OS !== 'ios' || GhostexLiveActivity === null) return;
+  if (Platform.OS !== 'ios' || CaptainLiveActivity === null) return;
   controller = createActivityController({
-    adapter: nativeAdapter(GhostexLiveActivity),
+    adapter: nativeAdapter(CaptainLiveActivity),
     now: Date.now,
     timers: {
       setTimeout: (run, ms) => setTimeout(run, ms),

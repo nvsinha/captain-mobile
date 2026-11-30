@@ -1,5 +1,5 @@
 // Edited by hand. The first icons were converted by scripts/convert-agent-icons.py from the
-// retired Android app's ic_ghostex_agent_*.xml drawables; that folder is gone, so the script can no
+// retired Android app's ic_captain_agent_*.xml drawables; that folder is gone, so the script can no
 // longer run. Add a new agent's icon here by porting its desktop packages/core-ui/assets/<id>.svg
 // (the way codebuddy, kiro, muse, omp, openclaude, qoder, rovo-dev, zcode, freebuff, empryo, dsh and
 // claude-cloud were added), tinted with the `color` prop unless the icon keeps its own colours.

@@ -5,7 +5,7 @@
 
 /** `computer` is the computer's name (`machineName`). */
 export function tooOldMessage(computer: string): string {
-  return `Ghostex on ${computer} is too old for this; update Ghostex there first.`;
+  return `Captain on ${computer} is too old for this; update Captain there first.`;
 }
 
 export type ToolJob = {
@@ -69,7 +69,7 @@ export type MachineSkill = {
 
 export type MachineIntegrations = {
   platform?: string;
-  ghostexCli?: {
+  captainCli?: {
     installed?: boolean;
     path?: string | null;
     /** The PATH line Repair would add, and the shell files it goes in; an older gxserver sends none. */

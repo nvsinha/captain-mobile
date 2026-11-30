@@ -2,7 +2,7 @@
  * The computer's notification feed as the phone reads it: `POST /api/readNotificationFeed` and the
  * `updateNotificationFeed` answer (both return the whole feed state). Wire inventory:
  * `server/src/notification_feed/store.rs` (`item_from_row`) and
- * `packages/shared/notification-feed/notification-feed-contract.ts` in the Ghostex repo.
+ * `packages/shared/notification-feed/notification-feed-contract.ts` in the Captain repo.
  *
  * The parser is the phone's trust boundary for this data. It keeps only what the attention list and
  * the event mapper use. The row's message text (`body`) is kept for the attention list's rows only, which show it as

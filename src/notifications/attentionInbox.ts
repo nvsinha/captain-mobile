@@ -3,7 +3,7 @@
  * (`AttentionList`, through `useAttentionInbox`) and the Android persistent notification
  * (`app/persistentNotification.ts`), so the two never sort or clear a session differently.
  *
- * CDXC:Notifications 2026-11-08 DECISION: User, on merging the iPhone bell (ghostex-mobile#29): "make android match
+ * CDXC:Notifications 2026-11-08 DECISION: User, on merging the iPhone bell (captain-mobile#29): "make android match
  * please, i dont want android and ios experience to diverge in terms of behavior". The bell is shared React Native
  * code; the Android notification, its one Android-only attention surface, reads the same inbox.
  */

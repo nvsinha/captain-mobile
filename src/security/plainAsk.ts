@@ -1,9 +1,9 @@
 /**
  * An approval request as one plain question, as the desktop words it
- * (`packages/gx-protocol/src/plain_ask.rs` in the Ghostex repo: keep the two in step).
+ * (`packages/gx-protocol/src/plain_ask.rs` in the Captain repo: keep the two in step).
  *
  * CDXC:Security 2026-11-17 DECISION:
- * User, on the approval cards page (Ghostex docs/2026-11-17/approval-ux/index.html): Q3720 a card,
+ * User, on the approval cards page (Captain docs/2026-11-17/approval-ux/index.html): Q3720 a card,
  * Q3721 "Big boxes" for the words, Q3722 the "Let … ?" question. One plain question naming both
  * sides ("Let m7-arch connect to M7-Desktop?"), one line on what Approve lets it do, the words to
  * check big with "Approve only if m7-arch shows the same words.", then Deny and Approve. gxserver
@@ -38,7 +38,7 @@ export function plainAsk(request: ApprovalRequest, computer: string): PlainAsk |
           question: `Add ${name} to ${computer}?`,
           body: summary.includes('signs in over SSH')
             ? `It already reads and replies on ${computer} over SSH; adding it also lets it approve asks like this one.`
-            : `It can then use Ghostex on ${computer} from anywhere, and approve asks like this one.`,
+            : `It can then use Captain on ${computer} from anywhere, and approve asks like this one.`,
           words,
           check: words.length > 0 ? 'Approve only if your phone shows the same words.' : null,
         };
@@ -52,7 +52,7 @@ export function plainAsk(request: ApprovalRequest, computer: string): PlainAsk |
         const known = knownRest.includes('"') ? knownRest.slice(0, knownRest.indexOf('"')).trim() : '';
         return {
           question: `Let ${name} link its agents with ${computer}?`,
-          body: `Agents on ${name} can then start, message and read agents on ${computer}, and the two keep your synced settings the same. It gets no sign-in to ${computer}.${known ? ` Ghostex on ${computer} already knows that server as ${known}.` : ''}`,
+          body: `Agents on ${name} can then start, message and read agents on ${computer}, and the two keep your synced settings the same. It gets no sign-in to ${computer}.${known ? ` Captain on ${computer} already knows that server as ${known}.` : ''}`,
           words,
           check: words.length > 0 ? `Approve only if ${name} shows the same words.` : null,
         };
@@ -67,7 +67,7 @@ export function plainAsk(request: ApprovalRequest, computer: string): PlainAsk |
     case 'pairingShowCode':
       return {
         question: `Show ${computer}'s pairing code?`,
-        body: `Someone ran ghostex computer-code on ${computer}. Approve if it was you.`,
+        body: `Someone ran captain computer-code on ${computer}. Approve if it was you.`,
         words: [],
         check: null,
       };
@@ -85,7 +85,7 @@ export function plainAsk(request: ApprovalRequest, computer: string): PlainAsk |
       } else {
         return null;
       }
-      const asker = label.replace(/\(Ghostex app\)\s*$/, '').replace(/\(approvals\)\s*$/, '').trim();
+      const asker = label.replace(/\(Captain app\)\s*$/, '').replace(/\(approvals\)\s*$/, '').trim();
       const words = keyWords(summary);
       if (asker === '' || words.length === 0) return null;
       return {

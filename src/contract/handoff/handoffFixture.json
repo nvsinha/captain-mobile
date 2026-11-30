@@ -90,30 +90,30 @@
     },
     {
       "expected": {
-        "key": "github.com/maddada/ghostex",
-        "name": "ghostex"
+        "key": "github.com/nvsinha/captain",
+        "name": "captain"
       },
       "kind": "repository",
       "name": "scp form",
-      "url": "git@github.com:maddada/Ghostex.git"
+      "url": "git@github.com:nvsinha/Captain.git"
     },
     {
       "expected": {
-        "key": "github.com/maddada/ghostex",
-        "name": "ghostex"
+        "key": "github.com/nvsinha/captain",
+        "name": "captain"
       },
       "kind": "repository",
       "name": "https form",
-      "url": "https://github.com/maddada/ghostex"
+      "url": "https://github.com/nvsinha/captain"
     },
     {
       "expected": {
-        "key": "github.com/maddada/ghostex",
-        "name": "ghostex"
+        "key": "github.com/nvsinha/captain",
+        "name": "captain"
       },
       "kind": "repository",
       "name": "ssh form with a port and a user",
-      "url": "ssh://git@GitHub.com:22/Maddada/ghostex.git/"
+      "url": "ssh://git@GitHub.com:22/Nvsinha/captain.git/"
     },
     {
       "expected": {
@@ -146,10 +146,10 @@
       "candidates": [
         {
           "isWorktree": false,
-          "originUrl": "git@github.com:maddada/Ghostex.git",
-          "path": "/dev/ghostex",
+          "originUrl": "git@github.com:nvsinha/Captain.git",
+          "path": "/dev/captain",
           "projectId": "own",
-          "title": "Ghostex"
+          "title": "Captain"
         },
         {
           "isWorktree": false,
@@ -170,7 +170,7 @@
         "choices": [
           {
             "isOwn": true,
-            "label": "Ghostex (this project) · /dev/ghostex",
+            "label": "Captain (this project) · /dev/captain",
             "projectId": "own",
             "sameRepo": true
           },
@@ -192,22 +192,22 @@
       },
       "kind": "computer",
       "name": "own computer starts on this project, no clone",
-      "originUrl": "git@github.com:maddada/Ghostex.git",
+      "originUrl": "git@github.com:nvsinha/Captain.git",
       "ownProject": "own",
-      "sourcePath": "/dev/ghostex"
+      "sourcePath": "/dev/captain"
     },
     {
       "candidates": [
         {
           "isWorktree": false,
-          "originUrl": "git@github.com:maddada/Ghostex.git",
-          "path": "/dev/ghostex",
+          "originUrl": "git@github.com:nvsinha/Captain.git",
+          "path": "/dev/captain",
           "projectId": "own",
-          "title": "Ghostex"
+          "title": "Captain"
         },
         {
           "isWorktree": false,
-          "originUrl": "git@github.com:maddada/Ghostex.git",
+          "originUrl": "git@github.com:nvsinha/Captain.git",
           "path": "/dev/other",
           "projectId": "other",
           "title": "Other copy"
@@ -217,7 +217,7 @@
         "choices": [
           {
             "isOwn": true,
-            "label": "Ghostex (this project) · /dev/ghostex",
+            "label": "Captain (this project) · /dev/captain",
             "projectId": "own",
             "sameRepo": true
           },
@@ -233,9 +233,9 @@
       },
       "kind": "computer",
       "name": "a second checkout on the own computer comes after this project",
-      "originUrl": "git@github.com:maddada/Ghostex.git",
+      "originUrl": "git@github.com:nvsinha/Captain.git",
       "ownProject": "own",
-      "sourcePath": "/dev/ghostex"
+      "sourcePath": "/dev/captain"
     },
     {
       "candidates": [
@@ -248,24 +248,24 @@
         },
         {
           "isWorktree": true,
-          "originUrl": "https://github.com/maddada/ghostex",
+          "originUrl": "https://github.com/nvsinha/captain",
           "path": "~/wt",
           "projectId": "wt",
           "title": "wt"
         },
         {
           "isWorktree": false,
-          "originUrl": "https://github.com/maddada/ghostex.git",
-          "path": "~/dev/Ghostex",
+          "originUrl": "https://github.com/nvsinha/captain.git",
+          "path": "~/dev/Captain",
           "projectId": "main",
-          "title": "Ghostex"
+          "title": "Captain"
         }
       ],
       "expected": {
         "choices": [
           {
             "isOwn": false,
-            "label": "Ghostex (same repo) · ~/dev/Ghostex",
+            "label": "Captain (same repo) · ~/dev/Captain",
             "projectId": "main",
             "sameRepo": true
           },
@@ -287,9 +287,9 @@
       },
       "kind": "computer",
       "name": "another computer: same repository first, main checkout before its worktree",
-      "originUrl": "git@github.com:maddada/Ghostex.git",
+      "originUrl": "git@github.com:nvsinha/Captain.git",
       "ownProject": null,
-      "sourcePath": "/dev/ghostex"
+      "sourcePath": "/dev/captain"
     },
     {
       "candidates": [
@@ -310,27 +310,27 @@
             "sameRepo": false
           }
         ],
-        "missingRepository": "ghostex",
+        "missingRepository": "captain",
         "preferredProjectId": null
       },
       "kind": "computer",
       "name": "another computer lacks the repository",
-      "originUrl": "git@github.com:maddada/Ghostex.git",
+      "originUrl": "git@github.com:nvsinha/Captain.git",
       "ownProject": null,
-      "sourcePath": "/dev/ghostex"
+      "sourcePath": "/dev/captain"
     },
     {
       "candidates": [],
       "expected": {
         "choices": [],
-        "missingRepository": "ghostex",
+        "missingRepository": "captain",
         "preferredProjectId": null
       },
       "kind": "computer",
       "name": "another computer with no projects lacks it too",
-      "originUrl": "git@github.com:maddada/Ghostex.git",
+      "originUrl": "git@github.com:nvsinha/Captain.git",
       "ownProject": null,
-      "sourcePath": "/dev/ghostex"
+      "sourcePath": "/dev/captain"
     },
     {
       "candidates": [

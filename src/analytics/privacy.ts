@@ -114,7 +114,7 @@ export async function readComputerAnalyticsSetting(
   if (route === 'legacy') {
     return {
       kind: 'unsupported',
-      message: `Update Ghostex on ${computer} to sync this switch directly with your computer.`,
+      message: `Update Captain on ${computer} to sync this switch directly with your computer.`,
     };
   }
   if (route !== 'socket') {
@@ -143,12 +143,12 @@ export async function readComputerAnalyticsSetting(
   if (answer.error?.code === 'notFound') {
     return {
       kind: 'unsupported',
-      message: `Update Ghostex on ${computer} to sync this switch directly with your computer.`,
+      message: `Update Captain on ${computer} to sync this switch directly with your computer.`,
     };
   }
   return {
     kind: 'offline',
-    message: answer.error?.message ?? `Couldn't reach Ghostex on ${computer}; try again in a moment.`,
+    message: answer.error?.message ?? `Couldn't reach Captain on ${computer}; try again in a moment.`,
   };
 }
 
@@ -171,7 +171,7 @@ export async function saveComputerAnalyticsSetting(
   if (route === 'legacy') {
     return {
       kind: 'unsupported',
-      message: `Update Ghostex on ${computer} (or change this in Desktop Settings > About) to sync it there.`,
+      message: `Update Captain on ${computer} (or change this in Desktop Settings > About) to sync it there.`,
     };
   }
   if (route !== 'socket') {
@@ -201,7 +201,7 @@ export async function saveComputerAnalyticsSetting(
   if (answer.error.code === 'notFound' || answer.error.code === 'forbidden') {
     return {
       kind: 'unsupported',
-      message: `Your phone choice is active now, but ${computer} needs an updated Ghostex (or a change in Desktop Settings > About) to update the computer setting remotely.`,
+      message: `Your phone choice is active now, but ${computer} needs an updated Captain (or a change in Desktop Settings > About) to update the computer setting remotely.`,
     };
   }
 
@@ -248,7 +248,7 @@ export async function fetchTelemetryPreview(
   if (route === 'legacy') {
     return {
       kind: 'unsupported',
-      message: `${computer} is running an older Ghostex that does not have live payload preview yet.`,
+      message: `${computer} is running an older Captain that does not have live payload preview yet.`,
     };
   }
   if (route !== 'socket') {
@@ -292,7 +292,7 @@ export async function fetchTelemetryPreview(
     if (response.status === 404) {
       return {
         kind: 'unsupported',
-        message: `${computer} is running an older Ghostex that does not have live payload preview yet.`,
+        message: `${computer} is running an older Captain that does not have live payload preview yet.`,
       };
     }
     if (response.status === 401) {
@@ -317,7 +317,7 @@ export async function fetchTelemetryPreview(
       if (errCode === 'notFound') {
         return {
           kind: 'unsupported',
-          message: `${computer} is running an older Ghostex that does not have live payload preview yet.`,
+          message: `${computer} is running an older Captain that does not have live payload preview yet.`,
         };
       }
       return {

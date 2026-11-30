@@ -7,7 +7,7 @@
  *
  * CDXC:ProjectBoard 2026-11-13 DECISION:
  * User: "don't show on phone if beads disabled on pc and skip this code, don't run it unless beads extension is enabled on that pc". Read from `builtInFeatures`, not `builtInFeaturesOff`, like Read aloud (`voice/readAloud.ts`): a computer whose gxserver predates the flag leaves it out and counts as off.
- * SEE-ALSO: server/src/ghostex_cli/sessions/mobile_summary.rs (`insert_built_in_features`), server/src/ghostex_cli/session_chat_rpc.rs (the SSH bridge refuses Beads calls while it is off).
+ * SEE-ALSO: server/src/captain_cli/sessions/mobile_summary.rs (`insert_built_in_features`), server/src/captain_cli/session_chat_rpc.rs (the SSH bridge refuses Beads calls while it is off).
  */
 
 import { useInventoryStore } from '../inventory/store';

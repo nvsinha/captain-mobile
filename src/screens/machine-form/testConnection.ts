@@ -1,15 +1,15 @@
 import { execRemoteCommand, forgetRemoteEnvironment } from '../../remote/commands';
 /**
  * Test connection for the machine form: open SSH with the form's config under
- * a throwaway machine id, then on the same connection read `ghostex server
+ * a throwaway machine id, then on the same connection read `captain server
  * version` and the mobile session summary so the result can say what it
- * actually checked ("Reached X. SSH as user works. Ghostex 1.42 is installed and
+ * actually checked ("Reached X. SSH as user works. Captain 1.42 is installed and
  * has 4 sessions."), and tear everything down again.
  */
 
-import { GhostexNative, type SshConfig } from '../../../modules/ghostex-native/src';
+import { CaptainNative, type SshConfig } from '../../../modules/captain-native/src';
 import { logAppEvent } from '../../app/appLog';
-import { sessionsListCommand } from '../../commands/ghostexCli';
+import { sessionsListCommand } from '../../commands/captainCli';
 import { parseMobileSummary } from '../../contract/mobileSummary';
 import { FailureCopy } from '../../copy';
 import { summarizeFailureDetailed, type FailureSummary } from '../../inventory/client';
@@ -20,13 +20,13 @@ import { summarizeFailureDetailed, type FailureSummary } from '../../inventory/c
  */
 export const TEST_MACHINE_ID = 'machine-form-test';
 
-const VERSION_COMMAND = 'ghostex server version';
+const VERSION_COMMAND = 'captain server version';
 const EXEC_TIMEOUT_MS = 15000;
 
 export type ConnectionTestOutcome =
   | {
       ok: true;
-      /** Null when the login shell could not run `ghostex` for this user. */
+      /** Null when the login shell could not run `captain` for this user. */
       version: string | null;
       sessionCount: number;
     }
@@ -40,7 +40,7 @@ export type ConnectionTestPlan = {
   tailcat: boolean;
 };
 
-/** `ghostex server version` prints the version on its own line; ignore shell noise around it. */
+/** `captain server version` prints the version on its own line; ignore shell noise around it. */
 function parseVersion(stdout: string): string | null {
   const lines = stdout
     .split('\n')
@@ -55,7 +55,7 @@ function parseVersion(stdout: string): string | null {
 const CLI_MISSING_TEXT = /command not found|not found|No such file/iu;
 
 /**
- * Null only when the login shell cannot resolve `ghostex` (the "installed for
+ * Null only when the login shell cannot resolve `captain` (the "installed for
  * this user?" answer); any other non-zero exit is a real error and throws.
  */
 async function readVersion(): Promise<string | null> {
@@ -93,29 +93,29 @@ async function cleanupQuietly(step: string, action: () => Promise<void>): Promis
 export async function runConnectionTest(plan: ConnectionTestPlan): Promise<ConnectionTestOutcome> {
   try {
     forgetRemoteEnvironment(TEST_MACHINE_ID);
-    await GhostexNative.connect(TEST_MACHINE_ID, plan.config);
+    await CaptainNative.connect(TEST_MACHINE_ID, plan.config);
     try {
       const version = await readVersion();
       const sessionCount = version === null ? 0 : await readSessionCount();
       return { ok: true, version, sessionCount };
     } finally {
-      await cleanupQuietly('disconnect', () => GhostexNative.disconnect(TEST_MACHINE_ID));
+      await cleanupQuietly('disconnect', () => CaptainNative.disconnect(TEST_MACHINE_ID));
     }
   } catch (error) {
     // The test client may never have registered; a failed disconnect is not the outcome.
-    await cleanupQuietly('disconnect', () => GhostexNative.disconnect(TEST_MACHINE_ID));
+    await cleanupQuietly('disconnect', () => CaptainNative.disconnect(TEST_MACHINE_ID));
     return { ok: false, ...summarizeFailureDetailed(error, plan.hasPassword) };
   } finally {
     if (plan.tailcat) {
       // Unlike a saved machine, the test forward must not outlive the test: it owns a
       // full tunnel stack, and the next press reuses this same id.
-      await cleanupQuietly('stop forward', () => GhostexNative.stopTailcatForward(TEST_MACHINE_ID));
+      await cleanupQuietly('stop forward', () => CaptainNative.stopTailcatForward(TEST_MACHINE_ID));
     }
     if (plan.throwawayPinnedHost !== null) {
       // Drop the host key this test pinned under the shared test identity, so testing a
       // different machine next cannot be rejected as a host-key mismatch.
       const host = plan.throwawayPinnedHost;
-      await cleanupQuietly('reset host key', () => GhostexNative.resetHostKey(host, plan.config.port));
+      await cleanupQuietly('reset host key', () => CaptainNative.resetHostKey(host, plan.config.port));
     }
   }
 }

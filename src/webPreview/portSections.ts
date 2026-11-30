@@ -43,7 +43,7 @@ const SERVICES: [RegExp, string][] = [
   [/redis/i, 'Redis'],
   [/mongod/i, 'MongoDB'],
   [/cupsd/i, 'Printing'],
-  [/gxserver|ghostex/i, 'Ghostex service'],
+  [/gxserver|captain/i, 'Captain service'],
   [/rapportd/i, 'Apple device communication'],
   [/controlce/i, 'macOS Control Center'],
   [/sharingd/i, 'Apple sharing'],

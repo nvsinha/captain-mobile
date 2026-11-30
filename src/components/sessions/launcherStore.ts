@@ -1,11 +1,11 @@
 /**
  * Header launcher preferences, mirroring the desktop sidebar's persistence:
  * - the agent picked last anywhere, and the one picked in each project and each Space
- *   (desktop "ghostex-sidebar-project-terminal-launcher" and
- *   "ghostex.sidebar.agentLauncherChoices.v1"); which one a project's split-button starts is
+ *   (desktop "captain-sidebar-project-terminal-launcher" and
+ *   "captain.sidebar.agentLauncherChoices.v1"); which one a project's split-button starts is
  *   ./agentChoice.ts,
  * - the last-run quick action per project for the actions button
- *   (desktop "ghostex.titlebar.lastActionCommandByProject:<projectKey>").
+ *   (desktop "captain.titlebar.lastActionCommandByProject:<projectKey>").
  */
 
 import AsyncStorage from '@react-native-async-storage/async-storage';

@@ -3,7 +3,7 @@
  * by `cargo xtask build-mobile-chat-wasm` in the main repo) holds the Rust chat core as
  * WebAssembly, and every chat calls it through here.
  *
- * Requests go in through `GhostexNative.postToWebView` (evaluated on the UI thread at once, not on
+ * Requests go in through `CaptainNative.postToWebView` (evaluated on the UI thread at once, not on
  * the next frame), answers come back through react-native-webview's `onMessage`. The protocol is
  * documented at the top of `packages/gx-chat-wasm/page/chat-core.html` in the main repo.
  *
@@ -21,13 +21,13 @@
  * and the switch are gone, so this WebView is the phone's only chat brain and the OTA runtime
  * version no longer hashes the Rust core (`scripts/ota-runtime-version.js`).
  * SEE-ALSO: ChatCoreWebView.tsx (the WebView), wasmChatCore.ts (one chat's core over this bridge),
- * ../core-backend.ts (the interface the host drives), ../core-types.ts (the JSON), modules/ghostex-native
- * GhostexWebViewPost (Kotlin and Swift).
+ * ../core-backend.ts (the interface the host drives), ../core-types.ts (the JSON), modules/captain-native
+ * CaptainWebViewPost (Kotlin and Swift).
  */
 
 import { logAppEvent } from '../../../app/appLog';
 import { ChatCoreError } from '../core-types';
-import { GhostexNative } from '../../../../modules/ghostex-native/src';
+import { CaptainNative } from '../../../../modules/captain-native/src';
 import { PageRestarts } from './pageLoad';
 
 /** One request the page answers (`{id, op, handle?, args?}` in the page's protocol). */
@@ -93,7 +93,7 @@ class WasmCoreBridge {
    * CDXC:SessionChat 2026-11-11 WHY: after an over-the-air update's restart the chat stayed blank
    * until the app was restarted again. `Updates.reloadAsync()` restarts the JavaScript in the same
    * process, and React numbers views from the start again (Fabric's first tag is 2 in every
-   * JavaScript runtime), so the new WebView can get the old one's tag. The native `postToWebView` (GhostexWebViewPost, Kotlin and Swift) keeps the last
+   * JavaScript runtime), so the new WebView can get the old one's tag. The native `postToWebView` (CaptainWebViewPost, Kotlin and Swift) keeps the last
    * WebView it found for a tag, for the whole process, and while the old WebView was not yet freed
    * it sent every request to the old page, whose answers reached the old JavaScript: the new page
    * had said `ready`, so the chat waited for answers that never came. The cache holds one tag, so
@@ -104,8 +104,8 @@ class WasmCoreBridge {
    */
   attach(webViewTag: number, hostTag: number | null): void {
     if (hostTag !== null && hostTag !== webViewTag) {
-      GhostexNative.postToWebView(webViewTag, 'void 0');
-      GhostexNative.postToWebView(hostTag, 'void 0');
+      CaptainNative.postToWebView(webViewTag, 'void 0');
+      CaptainNative.postToWebView(hostTag, 'void 0');
       this.viewTag = hostTag;
     } else {
       this.viewTag = webViewTag;
@@ -311,7 +311,7 @@ class WasmCoreBridge {
       requests.length === 1
         ? { id: ids[0], ...requests[0] }
         : { batch: requests.map((request, index) => ({ id: ids[index], ...request })) };
-    GhostexNative.postToWebView(tag, `window.gxChatCore.receive(${JSON.stringify(JSON.stringify(message))})`);
+    CaptainNative.postToWebView(tag, `window.gxChatCore.receive(${JSON.stringify(JSON.stringify(message))})`);
     return { ids, answers };
   }
 

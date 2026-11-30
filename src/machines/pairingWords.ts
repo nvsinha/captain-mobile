@@ -10,9 +10,9 @@
 
 import { sha256 } from './sha256';
 
-export const PAIRING_WORDS_DOMAIN = 'ghostex-pairing-words-v1';
-export const PAIRING_STATUS_DOMAIN = 'ghostex-pairing-status-v1';
-export const DEVICE_TOKEN_RENEW_DOMAIN = 'ghostex-device-token-v1';
+export const PAIRING_WORDS_DOMAIN = 'captain-pairing-words-v1';
+export const PAIRING_STATUS_DOMAIN = 'captain-pairing-status-v1';
+export const DEVICE_TOKEN_RENEW_DOMAIN = 'captain-device-token-v1';
 
 /** 256 words, one per byte value. Never reorder or edit: the computer's copy must match. */
 export const PAIRING_WORDS: readonly string[] = [
@@ -44,7 +44,7 @@ export const PAIRING_WORDS: readonly string[] = [
   'whale', 'willow', 'window', 'wizard', 'yogurt', 'zebra',
 ];
 
-/** `ghostex-pairing-words-v1\n<nonce>\n<devicePublicKey>`, UTF-8, no trailing newline. */
+/** `captain-pairing-words-v1\n<nonce>\n<devicePublicKey>`, UTF-8, no trailing newline. */
 export function pairingWordsInput(nonce: string, devicePublicKey: string): string {
   return `${PAIRING_WORDS_DOMAIN}\n${nonce}\n${devicePublicKey}`;
 }

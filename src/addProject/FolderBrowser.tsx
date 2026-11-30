@@ -5,7 +5,7 @@
  *
  * When a newer computer returns folder details (`git`, `branch`, `language`,
  * `projectId`), each row displays lightweight badges for Git/branch, detected
- * language, and "In Ghostex". Older computers omit those fields and render the
+ * language, and "In Captain". Older computers omit those fields and render the
  * plain folder rows unchanged.
  */
 
@@ -39,18 +39,18 @@ import type { DirectoryBrowseState } from './useDirectoryBrowse';
 
 function EntryBadges({ entry }: { entry: AddProjectBrowseEntry }): ReactElement | null {
   const appearance = useAppearance();
-  const inGhostex = entry.projectId !== undefined && entry.projectId.length > 0;
+  const inCaptain = entry.projectId !== undefined && entry.projectId.length > 0;
   const isGit = entry.git === true;
   const hasBranch = entry.branch !== undefined && entry.branch.length > 0;
   const hasLanguage = entry.language !== undefined && entry.language.length > 0;
 
-  if (!inGhostex && !isGit && !hasLanguage) return null;
+  if (!inCaptain && !isGit && !hasLanguage) return null;
 
   return (
     <>
-      {inGhostex ? (
+      {inCaptain ? (
         <MetadataBadge
-          label={AddProjectCopy.inGhostexBadge}
+          label={AddProjectCopy.inCaptainBadge}
           tone="connected"
           icon={<CircleCheckGlyph size={11} color={appearance.connected} />}
         />

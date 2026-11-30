@@ -14,16 +14,16 @@ import { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import { Keyboard, TextInput, type LayoutRectangle } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
-import { GhostexNative } from '../../modules/ghostex-native/src';
-import type { FoldDivision } from '../../modules/ghostex-native/src/GhostexNative.types';
+import { CaptainNative } from '../../modules/captain-native/src';
+import type { FoldDivision } from '../../modules/captain-native/src/CaptainNative.types';
 import { sessionDeepLink } from '../app/deepLinkHandler';
 import type * as DeepLinksModule from '../app/deepLinks';
-import { createSessionCommand } from '../commands/ghostexCli';
+import { createSessionCommand } from '../commands/captainCli';
 import type { LaptopFold } from '../components/common/verticalBar/layout';
-import { createdSessionId, runGhostexCli } from '../components/sessions/cli';
+import { createdSessionId, runCaptainCli } from '../components/sessions/cli';
 import { laptopEditorInset, laptopObstruction } from '../components/terminal/laptopMode';
 import { TEXT_EDITOR_HEIGHT } from '../components/terminal/TerminalTextEditor';
-import type { GhostexSession } from '../contract/mobileSummary';
+import type { CaptainSession } from '../contract/mobileSummary';
 import { PanesCopy, ProgressCopy } from '../copy';
 import { useInventoryStore } from '../inventory/store';
 import type { RootStackParamList } from '../navigation/types';
@@ -104,7 +104,7 @@ export type TerminalPanes = {
   /** A touch in a pane. */
   activatePane: (slot: PaneIndex) => void;
   /** A session picked in the chooser or the agents pane, on the selected tab's computer. */
-  pickPaneSession: (session: GhostexSession) => void;
+  pickPaneSession: (session: CaptainSession) => void;
   /** A row opened in the attention list pane. */
   openAttentionTarget: (target: OpenSessionTarget) => void;
   /** The header's Panes button. */
@@ -114,7 +114,7 @@ export type TerminalPanes = {
   /** The chooser's Close row: as its close button. */
   closeChooser: () => void;
   /** The chooser's new terminal in the project of the session beside it, opened in the chooser's pane. */
-  newPaneTerminal: (beside: GhostexSession) => void;
+  newPaneTerminal: (beside: CaptainSession) => void;
   showsTwoPanes: boolean;
   /** The slot of the chooser, or null. */
   chooserSlot: PaneIndex | null;
@@ -206,7 +206,7 @@ export function useTerminalPanes({
       usePaneStore.getState().setActiveSlot(slot);
       if (content.kind !== 'session' || content.sessionKey === store.selectedSessionKey) return;
       const tab = store.tabs.find((entry) => entry.sessionKey === content.sessionKey);
-      if (tab?.ghostexSessionId !== undefined) acknowledgeSessionAttention(tab.machineId, tab.ghostexSessionId);
+      if (tab?.captainSessionId !== undefined) acknowledgeSessionAttention(tab.machineId, tab.captainSessionId);
       touchSelected(content.sessionKey);
       store.selectTab(content.sessionKey, { scrollToBottom: false });
     },
@@ -342,7 +342,7 @@ export function useTerminalPanes({
       }
       keyboardRequest.current += 1;
       const request = keyboardRequest.current;
-      void GhostexNative.keyboardInputHeld()
+      void CaptainNative.keyboardInputHeld()
         .then((held) => {
           if (held && keyboardRequest.current === request) move();
         })
@@ -351,7 +351,7 @@ export function useTerminalPanes({
     if (touchLowers) {
       // The terminal lets the keyboard go, or the chat's composer does.
       const from = previous.sessionKey;
-      if (from !== null) void GhostexNative.blurTerminal(from).catch(() => undefined);
+      if (from !== null) void CaptainNative.blurTerminal(from).catch(() => undefined);
       else Keyboard.dismiss();
     } else if (activeIsChat && paneChanged && typingInPanes && previous.inPanes) {
       // To the chat in a pane: its composer takes the keyboard from the terminal or the field it was in.
@@ -359,7 +359,7 @@ export function useTerminalPanes({
     } else if (otherPaneActive && previous.inPanes && previous.sessionKey !== null) {
       // From a terminal pane to a pane without a terminal: the terminal lets the keyboard go.
       const from = previous.sessionKey;
-      whileTyping(() => void GhostexNative.blurTerminal(from).catch(() => undefined));
+      whileTyping(() => void CaptainNative.blurTerminal(from).catch(() => undefined));
     } else if (otherPaneActive && paneChanged && previous.chat && (keyboardVisible || fieldHolds)) {
       // From the chat's composer to a pane without a terminal: the keyboard goes down until one of its fields is tapped.
       Keyboard.dismiss();
@@ -373,7 +373,7 @@ export function useTerminalPanes({
     }
     if (!typingTerminalOpen) return;
     keyboardFollows.current = null;
-    whileTyping(() => void GhostexNative.focusTerminal(sessionKey).catch(() => undefined));
+    whileTyping(() => void CaptainNative.focusTerminal(sessionKey).catch(() => undefined));
   }, [
     typingSessionKey,
     typingInPanes,
@@ -417,7 +417,7 @@ export function useTerminalPanes({
       });
   }, []);
   const pickPaneSession = useCallback(
-    (session: GhostexSession): void => {
+    (session: CaptainSession): void => {
       if (activeMachineId !== null) openPaneSession(activeMachineId, session.sessionId);
     },
     [activeMachineId, openPaneSession],
@@ -453,13 +453,13 @@ export function useTerminalPanes({
   // A new terminal in the project of the session beside the chooser (the Sessions screen's New terminal): created on
   // the computer, then opened in the chooser's pane as a pick is (`openPaneSession`), never full screen.
   const newPaneTerminal = useCallback(
-    (beside: GhostexSession): void => {
+    (beside: CaptainSession): void => {
       const machine = activeMachineId === null ? null : machineRecordFor(activeMachineId);
       if (machine === null) return;
       setProgress(ProgressCopy.creatingTerminal(beside.projectName));
       void (async () => {
         try {
-          const result = await runGhostexCli(machine, createSessionCommand({ projectId: beside.projectId }));
+          const result = await runCaptainCli(machine, createSessionCommand({ projectId: beside.projectId }));
           await useInventoryStore.getState().refreshMachine(machine);
           setProgress(null);
           const sessionId = createdSessionId(result);

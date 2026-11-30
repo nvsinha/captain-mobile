@@ -1,6 +1,6 @@
 /**
  * Move to project on the phone: a chat in No project moves into one of the computer's projects from its long-press
- * menu (`ghostex move-session-to-project`, server/src/no_project/move_chat.rs), then opens where it went.
+ * menu (`captain move-session-to-project`, server/src/no_project/move_chat.rs), then opens where it went.
  *
  * CDXC:Projects 2026-11-27 DECISION:
  * User (Q5262 B, Q5263 A, Q5284 A): the phone lists, starts and moves chats without a project like the desktop. The
@@ -15,8 +15,8 @@
 import { homeProjectIdIn, noProjectIdIn } from '../../contract/chief';
 import { isAutopilotProject } from '../../contract/gbotsFilter';
 import type { UnifiedProjectChoice } from '../../contract/unified/choices';
-import { moveSessionToProjectCommand } from '../../commands/ghostexCli';
-import { runGhostexCli } from '../../components/sessions/cli';
+import { moveSessionToProjectCommand } from '../../commands/captainCli';
+import { runCaptainCli } from '../../components/sessions/cli';
 import { useInventoryStore } from '../../inventory/store';
 import type { MachineConnectionTarget } from '../../machines/credentials';
 import { projectChoicesNow } from './new-session-place';
@@ -44,7 +44,7 @@ export async function moveChatToProject(
   from: { projectId: string; sessionId: string },
   targetProjectId: string,
 ): Promise<{ projectId: string; sessionId: string }> {
-  const answer = await runGhostexCli(
+  const answer = await runCaptainCli(
     machine,
     moveSessionToProjectCommand(from.sessionId, from.projectId, targetProjectId),
   );

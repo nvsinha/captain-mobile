@@ -1,7 +1,7 @@
 /**
  * Logs › Export (and the Connections sheet's Send logs): the phone's event log as a text file through the share sheet
  * (AirDrop, Files, Mail), with the same personal details replaced as Send to developer (`logReport.ts`). It needs no
- * new native code: the file goes through `GhostexNative.shareFile`, which the iPhone app has had since 11.2.1;
+ * new native code: the file goes through `CaptainNative.shareFile`, which the iPhone app has had since 11.2.1;
  * Android, which has no file share sheet, shares the text itself. Nothing here goes to GitHub: Send to developer is
  * the only path that files an issue.
  *
@@ -16,7 +16,7 @@ import { Directory, File, Paths } from 'expo-file-system';
 import * as Updates from 'expo-updates';
 import { Platform, Share } from 'react-native';
 
-import { GhostexNative } from '../../modules/ghostex-native/src';
+import { CaptainNative } from '../../modules/captain-native/src';
 import { formatLogDateTime, logEntryBuild, logEntryScrubbedText, type AppLogEntry } from '../app/appLog';
 import { formatDuration, whereTheAppIs } from '../app/foregroundClock';
 import { isCloudBoxMachineId } from '../cloudBoxes/types';
@@ -29,11 +29,11 @@ import { scrubPersonalData, scrubShortNames } from './crashReportScrub';
 
 const EXPORT_FOLDER = 'logs-export';
 
-/** "Ghostex 11.6.0 (110600), update 1a2b… published 2026-11-13 03:31:00, runtime f6da…, ios 18.6". */
+/** "Captain 11.6.0 (110600), update 1a2b… published 2026-11-13 03:31:00, runtime f6da…, ios 18.6". */
 export function appBuildLine(): string {
   const version = Application.nativeApplicationVersion ?? 'unknown';
   const build = Application.nativeBuildVersion;
-  return `Ghostex ${version}${build ? ` (${build})` : ''}, ${updateLine()}, ${Platform.OS} ${String(Platform.Version)}`;
+  return `Captain ${version}${build ? ` (${build})` : ''}, ${updateLine()}, ${Platform.OS} ${String(Platform.Version)}`;
 }
 
 function updateLine(): string {
@@ -105,7 +105,7 @@ export function labelComputers(
 export function exportHeader(context: ExportContext, now = Date.now()): string[] {
   const computers = computerLines(context.machines, now);
   return [
-    `Ghostex phone logs, exported ${formatLogDateTime(now)}; personal details replaced.`,
+    `Captain phone logs, exported ${formatLogDateTime(now)}; personal details replaced.`,
     `Tailscale on this phone: ${context.tailscale === null ? 'unknown' : context.tailscale ? 'on' : 'off'}`,
     `App right now: ${whereTheAppIs(now)}`,
     `Computers (${computers.length}):`,
@@ -166,11 +166,11 @@ export async function exportLogs(entries: readonly AppLogEntry[]): Promise<void>
   if (folder.exists) folder.delete();
   folder.create({ intermediates: true });
   const stamp = formatLogDateTime(Date.now()).replace(/[: ]/gu, '-');
-  const file = new File(folder, `ghostex-phone-logs-${stamp}.txt`);
+  const file = new File(folder, `captain-phone-logs-${stamp}.txt`);
   file.create();
   file.write(text);
   try {
-    await GhostexNative.shareFile(file.uri);
+    await CaptainNative.shareFile(file.uri);
   } finally {
     if (folder.exists) folder.delete();
   }

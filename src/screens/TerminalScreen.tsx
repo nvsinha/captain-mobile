@@ -41,7 +41,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import * as Haptics from 'expo-haptics';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { GhostexNative, GhostexTerminalView } from '../../modules/ghostex-native/src';
+import { CaptainNative, CaptainTerminalView } from '../../modules/captain-native/src';
 import ProgressOverlay from '../components/common/ProgressOverlay';
 import PromptDialog from '../components/common/PromptDialog';
 import { useKeyboardState, useKeyboardTop } from '../components/common/keyboard/keyboardFrame';
@@ -130,7 +130,7 @@ import { useTerminalStore, type TerminalTab } from '../terminal/sessions';
 import { toggleSessionView, useSavedChatView } from '../terminal/terminalHold';
 import { setChatGridSessionKey } from '../terminal/chatGridClaim';
 import { setMountedSessionKeys } from '../terminal/zmxDisplay';
-import { colorWithOpacity, GhostexPalette } from '../theme/palette';
+import { colorWithOpacity, CaptainPalette } from '../theme/palette';
 import { useStatusBarStyle } from '../theme/statusBar';
 import { terminalChrome } from '../theme/terminalColours';
 import { useTerminalColours } from '../theme/useTerminalColours';
@@ -359,7 +359,7 @@ export default function TerminalScreen({ navigation, route }: Props) {
   const agentActionsCapable =
     activeTab !== null &&
     activeTab.kind === 'attach' &&
-    activeTab.ghostexSessionId !== undefined &&
+    activeTab.captainSessionId !== undefined &&
     activeProjectId.length > 0;
 
   // Chat/terminal toggle (per tab): only agent sessions with a chat projection and a resolved (projectId, sessionId)
@@ -462,7 +462,7 @@ export default function TerminalScreen({ navigation, route }: Props) {
       // Only the terminal on screen: a retained terminal behind another screen keeps its scrollback.
       const sessionKey = mountedTerminalSessionKey;
       if (sessionKey === null) return;
-      void GhostexNative.scrollToBottom(sessionKey).catch((error: unknown) => {
+      void CaptainNative.scrollToBottom(sessionKey).catch((error: unknown) => {
         console.warn(`Terminal: scrolling to the input area failed for session ${sessionKey}.`, error);
       });
     },
@@ -485,8 +485,8 @@ export default function TerminalScreen({ navigation, route }: Props) {
   }, [mountedTerminalSessionKey, activeTabDetached]);
   // Read aloud speaks only the chat on screen, locked or not; leaving this screen leaves the chat.
   const readAloudKey =
-    mountedChatSessionKey !== null && chatTab !== null && chatTab.ghostexSessionId !== undefined
-      ? readAloudChatKey(chatTab.machineId, chatProjectId, chatTab.ghostexSessionId)
+    mountedChatSessionKey !== null && chatTab !== null && chatTab.captainSessionId !== undefined
+      ? readAloudChatKey(chatTab.machineId, chatProjectId, chatTab.captainSessionId)
       : null;
   const readAloudTitle =
     chatSession !== null && chatSession.displayTitle.length > 0 ? chatSession.displayTitle : (chatTab?.title ?? '');
@@ -498,7 +498,7 @@ export default function TerminalScreen({ navigation, route }: Props) {
             key: readAloudKey,
             title: readAloudTitle,
             machineId: chatTab.machineId,
-            sessionId: chatTab.ghostexSessionId ?? '',
+            sessionId: chatTab.captainSessionId ?? '',
           },
     );
     // The tab object changes on every store update; the key and the title are what matter.
@@ -514,7 +514,7 @@ export default function TerminalScreen({ navigation, route }: Props) {
 
   /*
    * CDXC:SessionChatPromptQueue 2026-08-21:
-   * How many prompts are waiting in each session's Ghostex queue. The chat
+   * How many prompts are waiting in each session's Captain queue. The chat
    * page is mounted for the selected session even while the terminal is on
    * screen, and it already long-polls a read whose fingerprint moves on queue
    * changes, so it reports the count here instead of the app opening a second
@@ -555,9 +555,9 @@ export default function TerminalScreen({ navigation, route }: Props) {
   // Keep the display awake only while this terminal screen is active.
   useEffect(() => {
     const keepAwake = isFocused && settings.keepScreenOn;
-    void GhostexNative.setKeepScreenOn(keepAwake).catch(() => undefined);
+    void CaptainNative.setKeepScreenOn(keepAwake).catch(() => undefined);
     return () => {
-      if (keepAwake) void GhostexNative.setKeepScreenOn(false).catch(() => undefined);
+      if (keepAwake) void CaptainNative.setKeepScreenOn(false).catch(() => undefined);
     };
   }, [isFocused, settings.keepScreenOn]);
 
@@ -595,7 +595,7 @@ export default function TerminalScreen({ navigation, route }: Props) {
   const dismissKeyboard = useCallback((): void => {
     setTapKeyboardHint(false);
     const sessionKey = useTerminalStore.getState().selectedSessionKey;
-    if (sessionKey !== null) void GhostexNative.blurTerminal(sessionKey).catch(() => undefined);
+    if (sessionKey !== null) void CaptainNative.blurTerminal(sessionKey).catch(() => undefined);
     Keyboard.dismiss();
   }, []);
 
@@ -626,7 +626,7 @@ export default function TerminalScreen({ navigation, route }: Props) {
     const sessionKey = useTerminalStore.getState().selectedSessionKey;
     if (sessionKey === null) return;
     setTapKeyboardHint(true);
-    void GhostexNative.focusTerminal(sessionKey).catch(() => setTapKeyboardHint(false));
+    void CaptainNative.focusTerminal(sessionKey).catch(() => setTapKeyboardHint(false));
   }, []);
 
   // Android: the key bar in the flow, as before the pad.
@@ -946,8 +946,8 @@ export default function TerminalScreen({ navigation, route }: Props) {
       // Desktop parity: reading the session's chat is looking at the session,
       // so it clears attention the same way selecting its tab does.
       const tab = store.tabs.find((entry) => entry.sessionKey === sessionKey);
-      if (tab?.ghostexSessionId !== undefined) {
-        acknowledgeSessionAttention(tab.machineId, tab.ghostexSessionId);
+      if (tab?.captainSessionId !== undefined) {
+        acknowledgeSessionAttention(tab.machineId, tab.captainSessionId);
       }
     }
     if (showsPanes) setPaneChat(enteringChat ? sessionKey : null);
@@ -1184,7 +1184,7 @@ export default function TerminalScreen({ navigation, route }: Props) {
           style={buttonStyle}
           onPress={pressPanes}
         >
-          <PanesIcon across={!panesUpright} size={20} color={showsTwoPanes ? GhostexPalette.ACCENT : ink} />
+          <PanesIcon across={!panesUpright} size={20} color={showsTwoPanes ? CaptainPalette.ACCENT : ink} />
         </Pressable>
       )}
       {chatCapable && bandOverflow.shows('view') && (
@@ -1452,7 +1452,7 @@ export default function TerminalScreen({ navigation, route }: Props) {
               key={paneChatKey}
               machine={paneChatTarget}
               projectId={chatProjectId}
-              sessionId={chatTab.ghostexSessionId ?? ''}
+              sessionId={chatTab.captainSessionId ?? ''}
               onSwitchToTerminal={() => setPaneChat(null)}
               hostActions={
                 chatSession === null
@@ -1549,7 +1549,7 @@ export default function TerminalScreen({ navigation, route }: Props) {
         {inRail || tabsOnlyHeader ? null : headerButtons(styles.headerButton)}
       </View>
       {activeBoxEntry !== null ? (
-        <CloudBoxPill entry={activeBoxEntry} sessionId={activeTab?.ghostexSessionId ?? null} />
+        <CloudBoxPill entry={activeBoxEntry} sessionId={activeTab?.captainSessionId ?? null} />
       ) : null}
 
       {/*
@@ -1557,7 +1557,7 @@ export default function TerminalScreen({ navigation, route }: Props) {
         its agent through the attach, so only there is a failed attach an agent startup failure.
         Any other session's terminal error waits for the Terminal view's own overlay.
       */}
-      {chatModeActive && activeTab?.state === 'failed' && activeTab.ghostexAgentId !== undefined ? (
+      {chatModeActive && activeTab?.state === 'failed' && activeTab.captainAgentId !== undefined ? (
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Retry agent startup"
@@ -1603,11 +1603,11 @@ export default function TerminalScreen({ navigation, route }: Props) {
         ) : null}
         {activeTab !== null && !chatModeActive && twoPanes === null ? (
           isDemoMachineId(activeTab.machineId) ? (
-            <DemoTerminalView sessionId={activeTab.ghostexSessionId ?? activeTab.sessionKey} style={styles.terminal} />
+            <DemoTerminalView sessionId={activeTab.captainSessionId ?? activeTab.sessionKey} style={styles.terminal} />
           ) : (
             // Only the selected tab's terminal is mounted; the native registry
             // keeps other entries warm across view detach.
-            <GhostexTerminalView
+            <CaptainTerminalView
               sessionKey={activeTab.sessionKey}
               style={slidesWithKeyboard ? [styles.terminal, { top: -terminalOffset }] : styles.terminal}
               onCaretChange={slidesWithKeyboard ? ({ nativeEvent }) => setCaretTop(nativeEvent.top) : undefined}
@@ -1630,7 +1630,7 @@ export default function TerminalScreen({ navigation, route }: Props) {
                 frame={frame}
                 chat={paneChat}
                 machineId={activeTab.machineId}
-                besideSessionId={activeTab.ghostexSessionId}
+                besideSessionId={activeTab.captainSessionId}
                 projectOffered={chooserSlot !== null && panes.typeOffered(chooserSlot, 'files')}
                 onPickSession={pickPaneSession}
                 onPickType={(type) => {
@@ -1673,7 +1673,7 @@ export default function TerminalScreen({ navigation, route }: Props) {
                     sessionKey: activeTab.sessionKey,
                     machine: chatMachineTarget,
                     projectId: activeProjectId,
-                    sessionId: activeTab.ghostexSessionId ?? '',
+                    sessionId: activeTab.captainSessionId ?? '',
                   }
                 : null
             }

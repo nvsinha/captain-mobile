@@ -12,7 +12,7 @@
  * SEE-ALSO: src/app/autoReconnect.ts (`recoverConnections`), App.tsx (runs this once the stores have loaded).
  */
 
-import { GhostexNative } from '../../modules/ghostex-native/src';
+import { CaptainNative } from '../../modules/captain-native/src';
 import { useTerminalStore } from '../terminal/sessions';
 import { logAppEvent } from './appLog';
 import { recoverConnections } from './autoReconnect';
@@ -24,12 +24,12 @@ export async function reconcileInheritedNative(): Promise<void> {
   if (reconciled) return;
   reconciled = true;
   try {
-    const keys = await GhostexNative.listTerminals();
+    const keys = await CaptainNative.listTerminals();
     const owned = new Set(useTerminalStore.getState().tabs.map((tab) => tab.sessionKey));
     const orphans = keys.filter((key) => !owned.has(key));
     if (orphans.length > 0) {
       logAppEvent(`App: closing ${orphans.length} terminals left from before the restart`);
-      await Promise.all(orphans.map((key) => GhostexNative.closeTerminal(key).catch(() => undefined)));
+      await Promise.all(orphans.map((key) => CaptainNative.closeTerminal(key).catch(() => undefined)));
     }
   } catch (error) {
     logAppEvent(`App: could not list the terminals left from before the restart (${String(error).slice(0, 120)})`);

@@ -2,16 +2,16 @@
 // Screen widgets, in one extension so a build signed by a personal team spends one App ID on it. `ios/` is Expo
 // prebuild output and never edited by hand, so this plugin is where the extension target lives:
 //
-// - the target `GhostexLiveActivityExtension` (an app extension, WidgetKit extension point), bundle id
+// - the target `CaptainLiveActivityExtension` (an app extension, WidgetKit extension point), bundle id
 //   `<app bundle id>.liveactivity`, the app's team and deployment target, Swift 5 language mode;
-// - its sources, compiled in place (no copies): from `modules/ghostex-live-activity/ios` the attributes the app
+// - its sources, compiled in place (no copies): from `modules/captain-live-activity/ios` the attributes the app
 //   module shares (`Shared/`), the Live Activity's SwiftUI views (`Extension/`) and the asset catalog; from
-//   `modules/ghostex-widgets/ios` where the widget snapshot lives (`Shared/`) and the widgets (`Extension/`);
-// - its Info.plist, written to `ios/GhostexLiveActivityExtension/Info.plist` with the app's version and build number,
+//   `modules/captain-widgets/ios` where the widget snapshot lives (`Shared/`) and the widgets (`Extension/`);
+// - its Info.plist, written to `ios/CaptainLiveActivityExtension/Info.plist` with the app's version and build number,
 //   because an extension must carry the same version as the app that contains it;
 // - the App Group the app and the widgets share: the extension's entitlements file carries the group of app.json's
-//   `ios.entitlements` (`com.apple.security.application-groups`), and both Info.plists name it (`GhostexAppGroup`)
-//   through the build setting `GHOSTEX_APP_GROUP`, so a build signed by another team overrides one setting;
+//   `ios.entitlements` (`com.apple.security.application-groups`), and both Info.plists name it (`CaptainAppGroup`)
+//   through the build setting `CAPTAIN_APP_GROUP`, so a build signed by another team overrides one setting;
 // - the app embeds the `.appex` (PlugIns) and depends on the target.
 //
 // The target, its bundle id and the app's embedding are created once. Its files and settings are set from this file
@@ -26,23 +26,23 @@ const { withDangerousMod, withInfoPlist, withXcodeProject } = require('expo/conf
 const fs = require('fs');
 const path = require('path');
 
-// Not `GhostexLiveActivity`: that is the Swift module of the app-side pod, and a target of the same name would
+// Not `CaptainLiveActivity`: that is the Swift module of the app-side pod, and a target of the same name would
 // put a second module of that name next to it in the build products.
-const TARGET_NAME = 'GhostexLiveActivityExtension';
+const TARGET_NAME = 'CaptainLiveActivityExtension';
 const BUNDLE_SUFFIX = 'liveactivity';
 /** Relative to `ios/`, where the Xcode project sits. */
 const SOURCE_ROOT = '../modules';
 const SOURCE_FILES = [
-  'ghostex-live-activity/ios/Shared/GhostexActivityAttributes.swift',
-  'ghostex-live-activity/ios/Extension/GhostexLiveActivityWidget.swift',
-  'ghostex-live-activity/ios/Extension/GhostexActivityViews.swift',
-  'ghostex-live-activity/ios/Extension/GhostexAgentMarks.swift',
-  'ghostex-widgets/ios/Shared/GhostexWidgetStore.swift',
-  'ghostex-widgets/ios/Extension/GhostexWidgetSnapshot.swift',
-  'ghostex-widgets/ios/Extension/GhostexStatusWidget.swift',
-  'ghostex-widgets/ios/Extension/GhostexStatusViews.swift',
+  'captain-live-activity/ios/Shared/CaptainActivityAttributes.swift',
+  'captain-live-activity/ios/Extension/CaptainLiveActivityWidget.swift',
+  'captain-live-activity/ios/Extension/CaptainActivityViews.swift',
+  'captain-live-activity/ios/Extension/CaptainAgentMarks.swift',
+  'captain-widgets/ios/Shared/CaptainWidgetStore.swift',
+  'captain-widgets/ios/Extension/CaptainWidgetSnapshot.swift',
+  'captain-widgets/ios/Extension/CaptainStatusWidget.swift',
+  'captain-widgets/ios/Extension/CaptainStatusViews.swift',
 ];
-const RESOURCE_FILES = ['ghostex-live-activity/ios/Extension/Assets.xcassets'];
+const RESOURCE_FILES = ['captain-live-activity/ios/Extension/Assets.xcassets'];
 /** The target's build phases, all of them this plugin's: name, type and files. */
 const BUILD_PHASES = [
   ['Sources', 'PBXSourcesBuildPhase', SOURCE_FILES],
@@ -52,8 +52,8 @@ const BUILD_PHASES = [
 const INFO_PLIST = `${TARGET_NAME}/Info.plist`;
 const ENTITLEMENTS = `${TARGET_NAME}/${TARGET_NAME}.entitlements`;
 const APP_GROUP_ENTITLEMENT = 'com.apple.security.application-groups';
-/** The build setting both bundles read the group from; their Info.plists name it as `GhostexAppGroup`. */
-const APP_GROUP_SETTING = 'GHOSTEX_APP_GROUP';
+/** The build setting both bundles read the group from; their Info.plists name it as `CaptainAppGroup`. */
+const APP_GROUP_SETTING = 'CAPTAIN_APP_GROUP';
 
 function xmlText(value) {
   return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -68,14 +68,14 @@ function infoPlist({ version, buildNumber }) {
   <key>CFBundleDevelopmentRegion</key>
   <string>$(DEVELOPMENT_LANGUAGE)</string>
   <key>CFBundleDisplayName</key>
-  <string>Ghostex</string>
+  <string>Captain</string>
   <key>CFBundleExecutable</key>
   <string>$(EXECUTABLE_NAME)</string>
   <key>CFBundleIdentifier</key>
   <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
   <key>CFBundleInfoDictionaryVersion</key>
   <string>6.0</string>
-  <key>GhostexAppGroup</key>
+  <key>CaptainAppGroup</key>
   <string>$(${APP_GROUP_SETTING})</string>
   <key>CFBundleName</key>
   <string>$(PRODUCT_NAME)</string>
@@ -144,7 +144,7 @@ function withExtensionFiles(config) {
 /** The app reads the group from its Info.plist, as the extension does. */
 function withAppGroupInfoPlist(config) {
   return withInfoPlist(config, (cfg) => {
-    cfg.modResults.GhostexAppGroup = `$(${APP_GROUP_SETTING})`;
+    cfg.modResults.CaptainAppGroup = `$(${APP_GROUP_SETTING})`;
     return cfg;
   });
 }

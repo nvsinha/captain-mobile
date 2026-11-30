@@ -45,7 +45,7 @@ import Svg, { Path } from 'react-native-svg';
 import * as Clipboard from 'expo-clipboard';
 import * as Haptics from 'expo-haptics';
 
-import GhostexSelectionMenuView from '../../modules/ghostex-native/src/GhostexSelectionMenuView';
+import CaptainSelectionMenuView from '../../modules/captain-native/src/CaptainSelectionMenuView';
 import { IconPill } from '../chat/native/cards/ChatPills';
 import { MESSAGE_TEXT_SELECTABLE } from '../chat/native/transcript/messageSelection';
 import { useTranscriptTheme } from '../chat/native/transcript/theme';
@@ -60,7 +60,7 @@ import { SettingsGlyph } from '../components/sessions/icons';
 import { useMachinesStore } from '../machines/store';
 import type { RootStackParamList } from '../navigation/types';
 import { useTerminalStore } from '../terminal/sessions';
-import { GhostexPalette, GhostexRadii, SidebarPalette } from '../theme/palette';
+import { CaptainPalette, CaptainRadii, SidebarPalette } from '../theme/palette';
 import {
   callSessionDetail,
   callSessionFocusTarget,
@@ -215,25 +215,25 @@ function centreLook(state: ReturnType<typeof useVoiceStore.getState>): { title: 
 
 /** The header's word and dot colour for what the agent is doing. */
 function stateLook(state: ReturnType<typeof useVoiceStore.getState>): { label: string; color: string } {
-  if (state.phase === 'starting') return { label: 'Connecting…', color: GhostexPalette.MUTED };
-  if (state.phase === 'reattaching') return { label: 'Reconnecting…', color: GhostexPalette.STATUS_WORKING };
-  if (state.phase === 'ended') return { label: 'Ended', color: GhostexPalette.MUTED };
-  if (state.paused) return { label: 'Paused', color: GhostexPalette.STATUS_WORKING };
+  if (state.phase === 'starting') return { label: 'Connecting…', color: CaptainPalette.MUTED };
+  if (state.phase === 'reattaching') return { label: 'Reconnecting…', color: CaptainPalette.STATUS_WORKING };
+  if (state.phase === 'ended') return { label: 'Ended', color: CaptainPalette.MUTED };
+  if (state.paused) return { label: 'Paused', color: CaptainPalette.STATUS_WORKING };
   switch (state.agentState) {
     case 'connecting':
-      return { label: 'Connecting…', color: GhostexPalette.MUTED };
+      return { label: 'Connecting…', color: CaptainPalette.MUTED };
     case 'userSpeaking':
-      return { label: 'Hearing you', color: GhostexPalette.ACCENT };
+      return { label: 'Hearing you', color: CaptainPalette.ACCENT };
     case 'thinking':
-      return { label: 'Thinking', color: GhostexPalette.STATUS_WORKING };
+      return { label: 'Thinking', color: CaptainPalette.STATUS_WORKING };
     case 'toolRunning':
-      return { label: state.toolLabel ?? 'Working', color: GhostexPalette.STATUS_WORKING };
+      return { label: state.toolLabel ?? 'Working', color: CaptainPalette.STATUS_WORKING };
     case 'speaking':
-      return { label: 'Speaking', color: GhostexPalette.STATUS_ATTENTION };
+      return { label: 'Speaking', color: CaptainPalette.STATUS_ATTENTION };
     default:
       return {
         label: state.talking ? 'Hearing you' : state.muted ? 'Muted' : state.pushToTalk || state.clipTalk ? 'Hold to talk' : 'Listening',
-        color: state.muted && !state.talking ? GhostexPalette.MUTED : GhostexPalette.ACCENT,
+        color: state.muted && !state.talking ? CaptainPalette.MUTED : CaptainPalette.ACCENT,
       };
   }
 }
@@ -567,7 +567,7 @@ const claimTouch = () => true;
  * CDXC:VoiceMode 2026-11-10 DECISION:
  * User: "I should be able to copy my messages or the agent's messages by long-pressing on them in the voice agent. I should be able to also select text in the transcript." Holding a caption's words starts the phone's own selection, with the system's Copy; holding the caption anywhere else (its "You" / "Agent" name, the padding around the words) copies the whole message, with a haptic and "Copied" in the strip above the buttons (`flashVoiceHint`, which never covers a caption). The names are never selectable.
  *
- * CDXC:VoiceMode 2026-11-11 WHY: On a real iPhone the chat's native hold view (`GhostexSelectionMenuView.swift`) selected the held word with no Copy menu, selected the "Agent" name, and a hold beside the words copied nothing. So on iPhone the words are a read-only system text view (a `TextInput` that cannot be edited), whose hold selects and offers Copy by itself, and the bubble around them is a plain `Pressable` whose long press copies the whole message; no native code is involved. Android keeps the chat's native view, which works there, with the name outside the selectable words.
+ * CDXC:VoiceMode 2026-11-11 WHY: On a real iPhone the chat's native hold view (`CaptainSelectionMenuView.swift`) selected the held word with no Copy menu, selected the "Agent" name, and a hold beside the words copied nothing. So on iPhone the words are a read-only system text view (a `TextInput` that cannot be edited), whose hold selects and offers Copy by itself, and the bubble around them is a plain `Pressable` whose long press copies the whole message; no native code is involved. Android keeps the chat's native view, which works there, with the name outside the selectable words.
  */
 const Caption = memo(function Caption({ line }: { line: Extract<VoiceLine, { kind: 'caption' }> }) {
   const appearance = useAppearance();
@@ -621,7 +621,7 @@ const Caption = memo(function Caption({ line }: { line: Extract<VoiceLine, { kin
     <Pressable style={bubble} onLongPress={() => copy(whole, true)} {...accessibility}>
       {name}
       <View onStartShouldSetResponder={claimTouch}>
-        <GhostexSelectionMenuView
+        <CaptainSelectionMenuView
           onHold={() => copy(whole, false)}
           onSelectionAction={({ nativeEvent }) => {
             if (nativeEvent.action === 'more') copy(whole, false);
@@ -637,7 +637,7 @@ const Caption = memo(function Caption({ line }: { line: Extract<VoiceLine, { kin
               {part}
             </Text>
           ))}
-        </GhostexSelectionMenuView>
+        </CaptainSelectionMenuView>
       </View>
     </Pressable>
   );
@@ -999,7 +999,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     paddingLeft: 14,
     paddingRight: 6,
     paddingVertical: 6,
-    borderRadius: GhostexRadii.section,
+    borderRadius: CaptainRadii.section,
     backgroundColor: appearance.card,
   },
   focusText: { flex: 1, color: appearance.muted, fontSize: 16, lineHeight: 22 },
@@ -1040,7 +1040,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     marginHorizontal: 16,
     marginBottom: 8,
     padding: 14,
-    borderRadius: GhostexRadii.section,
+    borderRadius: CaptainRadii.section,
     backgroundColor: appearance.dangerFill,
   },
   problemText: { color: appearance.foreground, fontSize: 17, lineHeight: 24 },
@@ -1052,7 +1052,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
   centre: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12, paddingVertical: 16 },
   centreTitle: { marginTop: 18, color: appearance.foreground, fontSize: 20, fontWeight: '600', textAlign: 'center' },
   hint: { color: appearance.muted, fontSize: 16, lineHeight: 22, textAlign: 'center', marginTop: 8, maxWidth: 300 },
-  caption: { borderRadius: GhostexRadii.section, padding: 12, maxWidth: '92%' },
+  caption: { borderRadius: CaptainRadii.section, padding: 12, maxWidth: '92%' },
   captionUser: { alignSelf: 'flex-end', backgroundColor: appearance.cardActive },
   captionAgent: { alignSelf: 'flex-start', backgroundColor: appearance.card },
   captionWho: { color: appearance.muted, fontSize: 13, marginBottom: 4 },

@@ -50,7 +50,7 @@ export type NativeChatUi = {
    */
   toolAppLogo(key: string): string | null;
   /**
-   * Where a `ghostex-issue:<n>` link goes: the project's GitHub issues address, its number
+   * Where a `captain-issue:<n>` link goes: the project's GitHub issues address, its number
    * appended (the document's `issueLinkBase`); null without a GitHub remote, whose links stay text.
    */
   issueLinkBase: string | null;

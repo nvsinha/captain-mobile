@@ -1,6 +1,6 @@
 /**
  * The phone's View playbook: the playbook an orchestrator reads, read-only, opened from its row's
- * long-press menu or its chat's More sheet. The text is what `ghostex coordinator guide` prints for its project: Ghostex's
+ * long-press menu or its chat's More sheet. The text is what `captain coordinator guide` prints for its project: Captain's
  * playbook, the reply format the user chose, then the user's overrides. The desktop shows the same
  * page from the same row (apps/desktop/src/app/window/coordinator_details_modal.rs).
  *
@@ -13,21 +13,21 @@ import { useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 
 import { useFoldCardPlacement } from '../../components/common/foldAvoidance';
-import { runGhostexCli } from '../../components/sessions/cli';
-import { coordinatorGuideCommand } from '../../commands/ghostexCli';
-import { GhostexStrokeWidth } from '../../theme/palette';
+import { runCaptainCli } from '../../components/sessions/cli';
+import { coordinatorGuideCommand } from '../../commands/captainCli';
+import { CaptainStrokeWidth } from '../../theme/palette';
 import { useAppearance, type Appearance } from '../../theme/useAppearance';
 
 /**
- * The playbook a project's coordinators read (`ghostex coordinator guide --project-id`, which every
+ * The playbook a project's coordinators read (`captain coordinator guide --project-id`, which every
  * computer from 11.2.1 answers), for this sheet wherever it opens: a coordinator's long-press menu
  * and its chat's More sheet.
  */
 export async function loadCoordinatorPlaybook(
-  machine: Parameters<typeof runGhostexCli>[0],
+  machine: Parameters<typeof runCaptainCli>[0],
   projectId: string,
 ): Promise<string> {
-  const { stdout } = await runGhostexCli(machine, coordinatorGuideCommand(projectId));
+  const { stdout } = await runCaptainCli(machine, coordinatorGuideCommand(projectId));
   return stdout.trim();
 }
 
@@ -69,7 +69,7 @@ export default function CoordinatorPlaybookSheet({ load, computer, onClose }: Co
         <Pressable style={styles.card} onLayout={placement.onCardLayout} onPress={(event) => event.stopPropagation()}>
           <Text style={styles.title}>Coordinator playbook</Text>
           <Text style={styles.body}>
-            What this coordinator follows: Ghostex&apos;s playbook and your reply format, then your overrides, which it
+            What this coordinator follows: Captain&apos;s playbook and your reply format, then your overrides, which it
             follows over the playbook. Edit your overrides on the computer, in Settings &gt; Chat &gt; Coordinator
             playbook.
           </Text>
@@ -109,7 +109,7 @@ const createStyles = (appearance: Appearance) =>
     card: {
       backgroundColor: appearance.background,
       borderRadius: 12,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
       maxHeight: '100%',
       overflow: 'hidden',

@@ -23,14 +23,14 @@ import { useCallback, useMemo, useRef } from 'react';
 import { useNavigation, type NavigationProp } from '@react-navigation/native';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { GhostexNative } from '../../../modules/ghostex-native/src';
+import { CaptainNative } from '../../../modules/captain-native/src';
 import { DictationBar, unavailableProblem } from '../../chat/native/composer/DictationBar';
 import { Glyph, ModeGlyph, type GlyphName } from '../../chat/native/composer/icons';
 import { useDictation, type DictationChat } from '../../chat/native/composer/useDictation';
 import type { UserAction } from '../../chat/rust/actions';
 import type { MachineConnectionTarget } from '../../machines/credentials';
 import { machineNameById } from '../../machines/store';
-import { colorWithOpacity, GhostexPalette } from '../../theme/palette';
+import { colorWithOpacity, CaptainPalette } from '../../theme/palette';
 import type { TerminalChrome } from '../../theme/terminalColours';
 import type { RootStackParamList } from '../../navigation/types';
 import { forgetRecording, requestEnded, wordsAsked } from '../../voice/dictation';
@@ -136,7 +136,7 @@ export default function TerminalBottomBar({
         const { id, text } = action;
         if (id !== undefined && !wordsAsked(id)) return;
         const spaced = text.endsWith(' ') ? text : `${text} `;
-        void GhostexNative.sendText(sessionRef.current, spaced).then(
+        void CaptainNative.sendText(sessionRef.current, spaced).then(
           () => (id === undefined ? undefined : forgetRecording(id)),
           () => (id === undefined ? undefined : requestEnded(id)),
         );
@@ -146,7 +146,7 @@ export default function TerminalBottomBar({
   );
   const dictation = useDictation(machine, toast, dictationChat);
   const sendModeKey = useCallback((): void => {
-    void GhostexNative.sendKey(sessionRef.current, 'tab', { shift: true }).catch(() => undefined);
+    void CaptainNative.sendKey(sessionRef.current, 'tab', { shift: true }).catch(() => undefined);
   }, []);
 
   const glyphColor = chrome.foreground;
@@ -241,7 +241,7 @@ export default function TerminalBottomBar({
               <PanesIcon
                 across={panes.across}
                 size={GLYPH_SIZE}
-                color={panes.selected ? GhostexPalette.ACCENT : glyphColor}
+                color={panes.selected ? CaptainPalette.ACCENT : glyphColor}
               />
             </Pressable>
           ) : null}

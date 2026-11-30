@@ -8,13 +8,13 @@ import { normalizeGitHostProvider } from '../gitProvider';
 import { programStatusFailed, programStatusLine } from '../programStatus';
 import { boolValue, firstNonEmpty, isObject, parseRemoteThreads, trimmedValue, type JsonObject } from './json';
 import type {
-  GhostexGbotsChat,
-  GhostexSessionActions,
-  GhostexSessionLink,
-  GhostexSessionLinks,
-  GhostexSessionWork,
+  CaptainGbotsChat,
+  CaptainSessionActions,
+  CaptainSessionLink,
+  CaptainSessionLinks,
+  CaptainSessionWork,
 } from './model';
-import type { GhostexAttentionKind, GhostexQuotaWaitState, GhostexSession } from './session';
+import type { CaptainAttentionKind, CaptainQuotaWaitState, CaptainSession } from './session';
 import {
   deriveIsLive,
   normalizeStatusToken,
@@ -27,7 +27,7 @@ import {
 // Session + root normalization.
 // ---------------------------------------------------------------------------
 
-function emptyActions(): GhostexSessionActions {
+function emptyActions(): CaptainSessionActions {
   return {
     acknowledgeAttention: false,
     attach: false,
@@ -41,7 +41,7 @@ function emptyActions(): GhostexSessionActions {
   };
 }
 
-function parseActions(value: unknown): GhostexSessionActions {
+function parseActions(value: unknown): CaptainSessionActions {
   if (!isObject(value)) return emptyActions();
   return {
     acknowledgeAttention: boolValue(value, 'acknowledgeAttention', false),
@@ -64,12 +64,12 @@ function aliasFromSessionId(sessionId: string): string {
  * A link's `kind` on the wire: `pullRequest`, `issue`, `linear`, or a ticket command's id, which
  * draws as a generic ticket (gx-core `kind_of`), never with the Linear logo.
  */
-export function linkKind(value: string): GhostexSessionLink['kind'] {
+export function linkKind(value: string): CaptainSessionLink['kind'] {
   return value === 'pullRequest' || value === 'issue' || value === 'linear' ? value : 'ticket';
 }
 
 /** One entry of `items`, `suggested` or `removed`; null without a key. */
-function parseSessionLink(item: unknown): GhostexSessionLink | null {
+function parseSessionLink(item: unknown): CaptainSessionLink | null {
   if (!isObject(item)) return null;
   const key = trimmedValue(item, 'key');
   if (key.length === 0) return null;
@@ -93,19 +93,19 @@ function parseSessionLink(item: unknown): GhostexSessionLink | null {
 }
 
 /** `PresentationSessionLinks` as the summary forwards it; undefined when it lists nothing. */
-function parseSessionLinks(value: unknown): GhostexSessionLinks | undefined {
+function parseSessionLinks(value: unknown): CaptainSessionLinks | undefined {
   if (!isObject(value)) return undefined;
-  const parse = (list: unknown): GhostexSessionLink[] =>
-    (Array.isArray(list) ? list : []).map(parseSessionLink).filter((link): link is GhostexSessionLink => link !== null);
+  const parse = (list: unknown): CaptainSessionLink[] =>
+    (Array.isArray(list) ? list : []).map(parseSessionLink).filter((link): link is CaptainSessionLink => link !== null);
   const items = parse(value.items);
   const suggested = parse(value.suggested);
   const removed = parse(value.removed);
   return items.length > 0 || suggested.length > 0 || removed.length > 0 ? { items, suggested, removed } : undefined;
 }
 
-function parseSessionWork(value: unknown): GhostexSessionWork | null {
+function parseSessionWork(value: unknown): CaptainSessionWork | null {
   if (!isObject(value)) return null;
-  const linearIssues: GhostexSessionWork['linearIssues'] = [];
+  const linearIssues: CaptainSessionWork['linearIssues'] = [];
   if (Array.isArray(value.linearIssues)) {
     for (const issue of value.linearIssues) {
       if (!isObject(issue)) continue;
@@ -167,7 +167,7 @@ function parseSessionWork(value: unknown): GhostexSessionWork | null {
 }
 
 /** Parse and normalize one wire session; null when sessionId is missing/empty. */
-export function parseSession(value: unknown): GhostexSession | null {
+export function parseSession(value: unknown): CaptainSession | null {
   if (!isObject(value)) return null;
   const sessionId = trimmedValue(value, 'sessionId');
   if (sessionId.length === 0) return null;
@@ -338,13 +338,13 @@ export function parseSession(value: unknown): GhostexSession | null {
 }
 
 /** `attention.kind` as the host defines it; any other value reads as no kind. */
-function attentionKindOf(attention: JsonObject): GhostexAttentionKind {
+function attentionKindOf(attention: JsonObject): CaptainAttentionKind {
   const kind = trimmedValue(attention, 'kind');
   return kind === 'finished' || kind === 'needsInput' ? kind : '';
 }
 
 /** `quotaWaitState` as gxserver emits it (`blocked` or `waiting`); undefined on older computers or unknown values. */
-function quotaWaitStateOf(record: JsonObject): GhostexQuotaWaitState | undefined {
+function quotaWaitStateOf(record: JsonObject): CaptainQuotaWaitState | undefined {
   const state = trimmedValue(record, 'quotaWaitState');
   return state === 'blocked' || state === 'waiting' ? state : undefined;
 }
@@ -362,7 +362,7 @@ function quotaResetsAtOf(record: JsonObject): string | undefined {
   return undefined;
 }
 
-function parseGbotsChat(value: unknown): GhostexGbotsChat | undefined {
+function parseGbotsChat(value: unknown): CaptainGbotsChat | undefined {
   if (!isObject(value)) return undefined;
   const botId = trimmedValue(value, 'botId');
   if (botId.length === 0) return undefined;
@@ -370,7 +370,7 @@ function parseGbotsChat(value: unknown): GhostexGbotsChat | undefined {
 }
 
 /** `PresentationAgentbox` as the summary forwards it, or undefined for a session on the computer. */
-function parseAgentbox(value: unknown): GhostexSession['agentbox'] {
+function parseAgentbox(value: unknown): CaptainSession['agentbox'] {
   if (value === null || typeof value !== 'object') return undefined;
   const record = value as Record<string, unknown>;
   const text = (key: string): string => (typeof record[key] === 'string' ? (record[key] as string).trim() : '');
@@ -389,7 +389,7 @@ function parseAgentbox(value: unknown): GhostexSession['agentbox'] {
  * `PresentationCloudBox` as gxserver sends it, or what src/cloudBoxes/boxSessions.ts stamped on a
  * box's session; undefined for a session on the computer.
  */
-function parseCloudBox(value: unknown): GhostexSession['cloudBox'] {
+function parseCloudBox(value: unknown): CaptainSession['cloudBox'] {
   if (value === null || typeof value !== 'object') return undefined;
   const record = value as Record<string, unknown>;
   const text = (key: string): string => (typeof record[key] === 'string' ? (record[key] as string).trim() : '');

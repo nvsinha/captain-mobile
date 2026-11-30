@@ -1,10 +1,10 @@
 /**
  * Keep-awake leases for attached sessions.
  *
- * The machine decides Auto Sleep ("Sleep inactive agents") in whichever Ghostex
+ * The machine decides Auto Sleep ("Sleep inactive agents") in whichever Captain
  * client owns its sidebar, and that client can only see its own panes — a
  * session this phone is attached to looked exactly like an abandoned idle
- * terminal and got slept mid-conversation. `ghostex hold-sessions-awake`
+ * terminal and got slept mid-conversation. `captain hold-sessions-awake`
  * registers a TTL-bounded lease on the daemon that makes it decline AUTOMATIC
  * sleeps for those sessions; explicit Sleep (from anywhere, including this app's
  * own Agent Actions menu) still works.
@@ -12,7 +12,7 @@
  * Scope, deliberately: holds exist only while the app is FOREGROUNDED and only
  * for tabs with a live terminal. A backgrounded phone is not "someone looking at
  * this session", and Auto Sleep exists to reclaim those. Coming back to the
- * foreground reattaches dead tabs (src/app/lifecycle.ts) and `ghostex attach`
+ * foreground reattaches dead tabs (src/app/lifecycle.ts) and `captain attach`
  * resumes a slept session, so the round trip stays seamless.
  *
  * One exec per machine per renewal carries every attached session on it.
@@ -22,8 +22,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { AppState, type AppStateStatus } from 'react-native';
 
 import { reportClientHello } from '../analytics/clientHello';
-import { holdSessionsAwakeCommand } from '../commands/ghostexCli';
-import { runGhostexCli } from '../components/sessions/cli';
+import { holdSessionsAwakeCommand } from '../commands/captainCli';
+import { runCaptainCli } from '../components/sessions/cli';
 import { FailureCopy } from '../copy';
 import { useInventoryStore } from '../inventory/store';
 import type { MachineConnectionTarget } from '../machines/credentials';
@@ -64,7 +64,7 @@ let renewAgain = false;
 let holderId: string | null = null;
 /** What the daemon has been told, so tabs that go away can be released. */
 const heldByMachineId: HeldSessions = new Map();
-/** Machines whose Ghostex predates `hold-sessions-awake`; asking again is noise. */
+/** Machines whose Captain predates `hold-sessions-awake`; asking again is noise. */
 const unsupportedMachineIds = new Set<string>();
 
 /**
@@ -126,14 +126,14 @@ function projectIdForSession(machineId: string, sessionId: string, tabProjectId?
 function desiredHolds(): HeldSessions {
   const desired: HeldSessions = new Map();
   for (const tab of useTerminalStore.getState().tabs) {
-    if (tab.kind !== 'attach' || tab.ghostexSessionId === undefined) continue;
+    if (tab.kind !== 'attach' || tab.captainSessionId === undefined) continue;
     // A chat-only tab (`detached`) is a session on screen too.
     if (tab.state !== 'open' && tab.state !== 'opening' && tab.state !== 'detached') continue;
     if (unsupportedMachineIds.has(tab.machineId)) continue;
-    const projectId = projectIdForSession(tab.machineId, tab.ghostexSessionId, tab.ghostexProjectId);
+    const projectId = projectIdForSession(tab.machineId, tab.captainSessionId, tab.captainProjectId);
     if (projectId === null) continue;
     const machine = desired.get(tab.machineId) ?? new Map<string, string>();
-    machine.set(tab.ghostexSessionId, projectId);
+    machine.set(tab.captainSessionId, projectId);
     desired.set(tab.machineId, machine);
   }
   return desired;
@@ -156,7 +156,7 @@ async function runHoldCommand(
   if (target === null) return;
   if (!release) reportClientHello(target);
   try {
-    await runGhostexCli(
+    await runCaptainCli(
       target,
       holdSessionsAwakeCommand(sessions, {
         holderId: await resolveHolderId(),
@@ -165,7 +165,7 @@ async function runHoldCommand(
       }),
     );
   } catch (error) {
-    // runGhostexCli hands back already-summarized copy, so these are the two
+    // runCaptainCli hands back already-summarized copy, so these are the two
     // summaries that mean "this machine can never answer": no CLI at all, and a
     // CLI/daemon that predates the verb. Retrying either every minute would burn
     // an SSH exec per machine forever for a guaranteed failure.

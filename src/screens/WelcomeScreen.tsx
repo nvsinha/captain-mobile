@@ -24,7 +24,7 @@ import { ConnectStartCopy, WelcomeCopy } from '../copy';
 import { DemoCopy } from '../demo/copy';
 import { useMachinesStore } from '../machines/store';
 import type { RootStackParamList } from '../navigation/types';
-import { GhostexStrokeWidth } from '../theme/palette';
+import { CaptainStrokeWidth } from '../theme/palette';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Welcome'>;
 
@@ -108,7 +108,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     height: 72,
     borderRadius: 20,
     backgroundColor: appearance.cardActive,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     alignItems: 'center',
     justifyContent: 'center',

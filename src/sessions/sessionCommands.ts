@@ -8,12 +8,12 @@
  * session, so this module owns the only queue map in the app.
  */
 
-import { runGhostexCli, type CliJsonResult } from '../components/sessions/cli';
+import { runCaptainCli, type CliJsonResult } from '../components/sessions/cli';
 import { optimisticChangeResourceKey, type OptimisticInventoryChange } from '../inventory/optimistic';
 import { useInventoryStore } from '../inventory/store';
 import type { MachineRecord } from '../machines/store';
 import { useTerminalStore } from '../terminal/sessions';
-import type { GhostexSession } from '../contract/mobileSummary';
+import type { CaptainSession } from '../contract/mobileSummary';
 
 /** Agent icons whose sessions gxserver can fork (desktop sidebar parity, gx-core `supports_fork`). */
 export const FORK_AGENT_ICONS = ['codex', 'claude', 'copilot', 'pi', 'empryo', 'grok-build', 'muse'];
@@ -29,7 +29,7 @@ export function canForkAgentSession(agentIcon: string, nonCliMode: boolean | und
 /**
  * True when gxserver can make a session of this agent icon (or agent id) a coordinator: any agent
  * since the user's Q2980 decision (COORDINATOR_AGENT_FAMILIES in packages/gx-protocol/src/coordinator.rs
- * of the Ghostex main repo; `coordinator_agent_family_supported`). A computer from before 2026-11-13
+ * of the Captain main repo; `coordinator_agent_family_supported`). A computer from before 2026-11-13
  * still refuses the agents outside its own list, and the phone says why.
  */
 export function isCoordinatorAgent(agentIcon: string): boolean {
@@ -120,7 +120,7 @@ export const RENAME_CONFIRM_REFRESH_MS = 8_500;
  * user can rename again and he should see the new name he set there and be able to send it
  * again". Rename opens with that name until gxserver drops it (a confirmed or newer rename).
  */
-export function renameInitialTitle(session: GhostexSession): string {
+export function renameInitialTitle(session: CaptainSession): string {
   return session.renameFailedTitle.length > 0 ? session.renameFailedTitle : session.title;
 }
 
@@ -195,7 +195,7 @@ export async function runSessionCommand(
       if (options?.closeWarmSessionId !== undefined) {
         await useTerminalStore.getState().closeWarmSessionFor(target.id, options.closeWarmSessionId);
       }
-      result = await runGhostexCli(target, command);
+      result = await runCaptainCli(target, command);
       if (mutationIds.length > 0) {
         useInventoryStore.getState().commitOptimisticMutations(target.id, mutationIds);
       }

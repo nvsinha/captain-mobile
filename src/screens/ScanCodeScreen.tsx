@@ -17,7 +17,7 @@
  */
 
 import { useMemo, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { GhostexRadii, GhostexStrokeWidth } from '../theme/palette';
+import { CaptainRadii, CaptainStrokeWidth } from '../theme/palette';
 import { useAppearance, type Appearance } from '../theme/useAppearance';
 
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -352,9 +352,9 @@ const createStyles = (appearance: Appearance) =>
     },
     card: {
       backgroundColor: appearance.card,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
-      borderRadius: GhostexRadii.section,
+      borderRadius: CaptainRadii.section,
       overflow: 'hidden',
     },
     step: {
@@ -363,7 +363,7 @@ const createStyles = (appearance: Appearance) =>
       gap: 12,
       paddingHorizontal: 14,
       paddingVertical: 12,
-      borderBottomWidth: GhostexStrokeWidth,
+      borderBottomWidth: CaptainStrokeWidth,
       borderBottomColor: appearance.border,
     },
     stepLast: {
@@ -374,7 +374,7 @@ const createStyles = (appearance: Appearance) =>
       height: 34,
       borderRadius: 9,
       backgroundColor: appearance.cardActive,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
       alignItems: 'center',
       justifyContent: 'center',
@@ -406,7 +406,7 @@ const createStyles = (appearance: Appearance) =>
     // An iPhone's step 2 until an in-app camera that focuses close up is tried there: Apple's scanner opens over the screen.
     stillTile: {
       backgroundColor: appearance.input,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
       alignItems: 'center',
       justifyContent: 'center',

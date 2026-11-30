@@ -1,5 +1,5 @@
 /**
- * The sheet a chat page card (`ghostex show`) opens on the phone: the published page over the whole
+ * The sheet a chat page card (`captain show`) opens on the phone: the published page over the whole
  * screen with a slim bar for its title, Refresh, a ⋯ menu (`CardMoreMenu.tsx`), Hide and Close, the phone form of the desktop's floating
  * page window. The page comes from the computer's gxserver through the chat's own forward
  * (`webPreview/machineLinks.ts`) and wears the chat's theme from its first paint. Like the desktop's
@@ -9,7 +9,7 @@
  * its own that the app cannot move off the knick, so it keeps to the upper screen, where the keyboard never comes.
  *
  * CDXC:SessionChat 2026-10-23 DECISION:
- * User answered "Yes, after the desktop" when asked whether the phone's page gets the desktop page window's features (the 2026-10-22 decisions on apps/desktop/src/app/window/visual_page_modal.rs): tapping a picture in the page opens the chat's image viewer over the page with every picture of the page, the page is harder to lose, reopening it goes back to where it was scrolled, and a Refresh button appears when its file changed on the computer. Asked how Android's back closes the sheet, the user picked "Two presses within 2 seconds"; asked whether pages published with `ghostex show --browser` also open here, "Yes, every page opens in the sheet" (unlike the desktop, which sends those to the browser).
+ * User answered "Yes, after the desktop" when asked whether the phone's page gets the desktop page window's features (the 2026-10-22 decisions on apps/desktop/src/app/window/visual_page_modal.rs): tapping a picture in the page opens the chat's image viewer over the page with every picture of the page, the page is harder to lose, reopening it goes back to where it was scrolled, and a Refresh button appears when its file changed on the computer. Asked how Android's back closes the sheet, the user picked "Two presses within 2 seconds"; asked whether pages published with `captain show --browser` also open here, "Yes, every page opens in the sheet" (unlike the desktop, which sends those to the browser).
  *
  * CDXC:SessionChat 2026-10-23 WHY:
  * The phone has no "outside" to click, so the desktop's two clicks away became: no swipe-to-dismiss, Close in the bar closes at once, and Android's back (the button or the edge swipe) only arms the sheet for `CLOSE_ARMED_FOR_MS` while the bar says "Press back again to close"; a second back within that time closes it. The file check runs only over the warm chat link (plain HTTP through the forward), never as an SSH exec every two seconds, which would take the computer's few SSH command slots from the terminals; a computer without the warm link gets no Refresh.
@@ -34,7 +34,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { WebView, type WebViewMessageEvent } from 'react-native-webview';
 import type { ShouldStartLoadRequest } from 'react-native-webview/lib/WebViewTypes';
 
-import { GhostexNative } from '../../../../modules/ghostex-native/src';
+import { CaptainNative } from '../../../../modules/captain-native/src';
 import { foldUpperHalfInset } from '../../../components/common/verticalBar/layout';
 import { useLaptopFold } from '../../../components/common/verticalBar/laptopFold';
 import { useVerticalBarSpace } from '../../../components/common/verticalBar/VerticalBarArea';
@@ -317,7 +317,7 @@ export function PageSheet({ chat, machine, page, starredPages, onClose, onHide, 
       if (!live) return;
       if (AppState.currentState === 'active') {
         const route = await link.route();
-        // An older Ghostex, or an sshd without forwarding: no Refresh rather than an exec a turn.
+        // An older Captain, or an sshd without forwarding: no Refresh rather than an exec a turn.
         if (route === 'legacy') return;
         if (route === 'socket') {
           const answer = await link.rpc('readVisualPageSource', { pageId }, SOURCE_CHECK_TIMEOUT_MS);
@@ -327,7 +327,7 @@ export function PageSheet({ chat, machine, page, starredPages, onClose, onHide, 
             if (answer.error.code !== 'unreachable' && answer.error.code !== 'serverStarting') return;
           } else {
             const status = (answer.result ?? {}) as { refreshable?: unknown; changed?: unknown };
-            // A page published without its file's path (an older `ghostex show`) never changes.
+            // A page published without its file's path (an older `captain show`) never changes.
             if (status.refreshable !== true) return;
             if (!refreshingRef.current) setChanged(status.changed === true);
           }
@@ -344,7 +344,7 @@ export function PageSheet({ chat, machine, page, starredPages, onClose, onHide, 
 
   /**
    * Keeps what the page typed but has not saved on its computer yet (pageDrafts.ts), asking the page
-   * for it (`ghostex.__pending()`); a page that does not answer in time keeps nothing.
+   * for it (`captain.__pending()`); a page that does not answer in time keeps nothing.
    */
   const keepPendingDraft = useCallback(async (): Promise<void> => {
     const webview = webviewRef.current;
@@ -366,7 +366,7 @@ export function PageSheet({ chat, machine, page, starredPages, onClose, onHide, 
 
   /**
    * The link to the computer came back. The page's forward is opened again (nothing else may have yet)
-   * on the phone port it had (GhostexPortForward.kt), so the page carries on and sends the drafts and
+   * on the phone port it had (CaptainPortForward.kt), so the page carries on and sends the drafts and
    * answers it kept trying (server/src/visual_pages/theme.rs). When that port was taken meanwhile, the
    * page moves to the new one, taking along what it had typed but not saved.
    */
@@ -374,7 +374,7 @@ export function PageSheet({ chat, machine, page, starredPages, onClose, onHide, 
     if (page === null || pageId === null) return undefined;
     let live = true;
     const target = machineRef.current;
-    const subscription = GhostexNative.addListener('onConnectionState', (event) => {
+    const subscription = CaptainNative.addListener('onConnectionState', (event) => {
       if (event.machineId !== target.id || event.state !== 'connected') return;
       void (async () => {
         const { localPort } = await openComputerForward(target, page);

@@ -8,7 +8,7 @@
  * User (Q3123): add the memory guard switches to the phone's Settings. The phone has no Power & Sleep
  * page, so they are a Memory section of Settings › Connection, where its computers are, for the
  * picked computer (the selected one first). Notify me when it steps in shows only while the guard is
- * on (the rule in AGENTS.md). A computer whose Ghostex is older answers `notFound`: the section says
+ * on (the rule in AGENTS.md). A computer whose Captain is older answers `notFound`: the section says
  * to update it.
  * SEE-ALSO: server/src/memory_guard/mod.rs (the decision and `read_endpoint_value`),
  * apps/desktop/src/app/window/settings_modal/tabs/general/memory_guard.rs, ClaudeCompactionRows.tsx (the same shape).
@@ -47,7 +47,7 @@ async function readValues(machine: MachineRecord): Promise<Loaded> {
       kind: 'failed',
       message:
         answer.error.code === 'notFound'
-          ? `Update Ghostex on ${machineDisplayLabel(machine)} to change these from the phone.`
+          ? `Update Captain on ${machineDisplayLabel(machine)} to change these from the phone.`
           : answer.error.message,
     };
   }
@@ -142,9 +142,9 @@ export function MemoryGuardRows() {
             onValueChange={(next) => change({ memoryGuardEnabled: next })}
           />
           <Caption>
-            When {machineDisplayLabel(machine)} is about to run out of memory, Ghostex stops the build, test run or dev
+            When {machineDisplayLabel(machine)} is about to run out of memory, Captain stops the build, test run or dev
             server an agent started that uses the most, restarts an agent that grew too big, and as a last step stops
-            the session so you can resume it. Apps outside Ghostex are never touched.
+            the session so you can resume it. Apps outside Captain are never touched.
           </Caption>
           {loaded.values.memoryGuardEnabled ? (
             <>
@@ -154,7 +154,7 @@ export function MemoryGuardRows() {
                 onValueChange={(next) => change({ memoryGuardNotify: next })}
               />
               <Caption>
-                A notification on the computer and this phone whenever Ghostex stops or restarts something to free
+                A notification on the computer and this phone whenever Captain stops or restarts something to free
                 memory.
               </Caption>
             </>

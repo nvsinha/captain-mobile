@@ -17,7 +17,7 @@ import { CliProxyCopy } from '../copy';
 import { isMachineEnabled, machineDisplayLabel, useMachinesStore } from '../machines/store';
 import type { RootStackParamList } from '../navigation/types';
 import { machineTargetFor } from '../screens/terminal-screen/session-lookups';
-import { GhostexRadii } from '../theme/palette';
+import { CaptainRadii } from '../theme/palette';
 import { useAppearance, type Appearance } from '../theme/useAppearance';
 import { usageProviderIconColor, usageProviderIconId, usageProviderLabel } from '../usage/usageMeters';
 
@@ -486,7 +486,7 @@ const createStyles = (appearance: Appearance) =>
       alignItems: 'center',
       gap: 10,
       padding: 12,
-      borderRadius: GhostexRadii.section,
+      borderRadius: CaptainRadii.section,
       backgroundColor: appearance.card,
     },
     computerText: { flex: 1, minWidth: 0, gap: 2 },
@@ -494,7 +494,7 @@ const createStyles = (appearance: Appearance) =>
     chevron: { color: appearance.muted, fontSize: 18 },
     refreshBtn: {
       width: 48,
-      borderRadius: GhostexRadii.section,
+      borderRadius: CaptainRadii.section,
       backgroundColor: appearance.card,
       alignItems: 'center',
       justifyContent: 'center',
@@ -502,10 +502,10 @@ const createStyles = (appearance: Appearance) =>
     pressed: { backgroundColor: appearance.cardActive },
     dim: { opacity: 0.45 },
     pending: { alignItems: 'center', gap: 8, paddingVertical: 20 },
-    card: { gap: 10, padding: 12, borderRadius: GhostexRadii.section, backgroundColor: appearance.card },
+    card: { gap: 10, padding: 12, borderRadius: CaptainRadii.section, backgroundColor: appearance.card },
     alertCard: {
       padding: 12,
-      borderRadius: GhostexRadii.section,
+      borderRadius: CaptainRadii.section,
       backgroundColor: appearance.card,
       borderWidth: StyleSheet.hairlineWidth,
       borderColor: appearance.border,
@@ -530,7 +530,7 @@ const createStyles = (appearance: Appearance) =>
     warningBox: {
       gap: 4,
       padding: 10,
-      borderRadius: GhostexRadii.control,
+      borderRadius: CaptainRadii.control,
       borderWidth: StyleSheet.hairlineWidth,
     },
     warningTitle: { fontSize: 12, fontWeight: '600' },
@@ -538,7 +538,7 @@ const createStyles = (appearance: Appearance) =>
     accountRow: {
       gap: 8,
       padding: 10,
-      borderRadius: GhostexRadii.control,
+      borderRadius: CaptainRadii.control,
       backgroundColor: appearance.background,
     },
     accountLine: { flexDirection: 'row', alignItems: 'center', gap: 8 },
@@ -549,7 +549,7 @@ const createStyles = (appearance: Appearance) =>
       alignSelf: 'flex-start',
       paddingHorizontal: 12,
       paddingVertical: 7,
-      borderRadius: GhostexRadii.control,
+      borderRadius: CaptainRadii.control,
       backgroundColor: appearance.neutralFill,
     },
     neutralPressed: { backgroundColor: appearance.neutralFillPressed },

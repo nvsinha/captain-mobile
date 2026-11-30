@@ -7,7 +7,7 @@
 
 import { Platform } from 'react-native';
 
-import { GhostexNative, type SentText } from '../../modules/ghostex-native/src';
+import { CaptainNative, type SentText } from '../../modules/captain-native/src';
 import { useTerminalStore } from './sessions';
 
 /** Sessions whose editor Send waits for the terminal's answer: a second tap meanwhile sends nothing. */
@@ -27,11 +27,11 @@ function isNotConnectedError(error: unknown): boolean {
  */
 export async function sendNamedText(sessionKey: string, text: string, sent: SentText): Promise<boolean> {
   if (Platform.OS !== 'ios') {
-    await GhostexNative.sendText(sessionKey, text);
+    await CaptainNative.sendText(sessionKey, text);
     return true;
   }
   try {
-    await GhostexNative.sendText(sessionKey, text, sent);
+    await CaptainNative.sendText(sessionKey, text, sent);
     return true;
   } catch (error) {
     if (isNotConnectedError(error)) return false;
@@ -46,7 +46,7 @@ export async function sendNamedText(sessionKey: string, text: string, sent: Sent
  */
 export async function sendTextEditorDraft(sessionKey: string, draft: string): Promise<boolean> {
   if (Platform.OS !== 'ios') {
-    void GhostexNative.sendText(sessionKey, draft).catch(ignoreClosedTerminal);
+    void CaptainNative.sendText(sessionKey, draft).catch(ignoreClosedTerminal);
     useTerminalStore.getState().setTextEditorDraft(sessionKey, '');
     return true;
   }

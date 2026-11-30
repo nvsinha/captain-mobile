@@ -15,7 +15,7 @@
  *   invalid stored list loads the default nine.
  */
 
-import type { KeyModifiers, TerminalKey } from '../../../modules/ghostex-native/src/GhostexNative.types';
+import type { KeyModifiers, TerminalKey } from '../../../modules/captain-native/src/CaptainNative.types';
 import { CommandPadCopy } from '../../copy';
 import {
   AGENT_NAMES,
@@ -74,7 +74,7 @@ export type CommandPadSources = {
   agentProfiles: AgentHotkeyProfiles;
   /** The extra-keys layout, whose custom actions pad positions refer to by id. */
   extraKeysLayout: ExtraKeysLayout;
-  /** Paste goes through the terminal's edit-menu paste, bridged on iOS only (`GhostexNative.pasteFromClipboard`). */
+  /** Paste goes through the terminal's edit-menu paste, bridged on iOS only (`CaptainNative.pasteFromClipboard`). */
   pasteSupported: boolean;
 };
 

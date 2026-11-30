@@ -11,7 +11,7 @@
  * (`beads/featureSwitch.ts`): a computer whose gxserver predates the extension leaves it out and
  * counts as off, as the desktop and the web build read an absent `chatStatusLineEnabled`.
  * SEE-ALSO: packages/settings-catalog/src/data/official_extensions.rs (`chatStatusLine`),
- * apps/desktop/src/app/gx_chat/boot.rs (`status_line`), server/src/ghostex_cli/sessions/mobile_summary.rs.
+ * apps/desktop/src/app/gx_chat/boot.rs (`status_line`), server/src/captain_cli/sessions/mobile_summary.rs.
  */
 
 import { useInventoryStore } from '../inventory/store';

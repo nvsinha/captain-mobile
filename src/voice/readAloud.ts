@@ -6,7 +6,7 @@
  * this run of the app, which chat is on screen, whether a voice agent call is open or Dictate is
  * recording, whether the chat's computer has Read aloud switched on, and who owns the speaker. Each
  * chat host registers here (`src/chat/rust/host.ts`) and hands over the core's `speak`,
- * `stopSpeaking` and `setReadAloudAuto` effects; the speech itself is Kotlin (`GhostexSpeech.kt`).
+ * `stopSpeaking` and `setReadAloudAuto` effects; the speech itself is Kotlin (`CaptainSpeech.kt`).
  *
  * It also runs Voice mode while Auto-read reads the chat on screen: the foreground service's
  * "Voice mode on" notification, the headless task that keeps JavaScript timers firing with the
@@ -18,7 +18,7 @@
 
 import { AppRegistry } from 'react-native';
 
-import { GhostexNative, type SpeechEvent, type SpeechVoices } from '../../modules/ghostex-native/src';
+import { CaptainNative, type SpeechEvent, type SpeechVoices } from '../../modules/captain-native/src';
 import type { ChatReadAloudEvent, ChatSpeechSegment } from '../chat/rust/core-types';
 import { chatMachineLink, keepChatLinkInBackground } from '../chat/rust/machine-link';
 import { useInventoryStore } from '../inventory/store';
@@ -29,8 +29,8 @@ import { useVoiceStore, voiceActive, VOICE_SUPPORTED } from './conversation';
 
 /** The built-in feature id the computer lists in `builtInFeatures` while Read aloud is on. */
 const READ_ALOUD_FEATURE = 'readAloud';
-/** The headless task Voice mode holds (`startVoiceModeTask` in GhostexNativeModule.kt). */
-const VOICE_MODE_TASK = 'GhostexVoiceMode';
+/** The headless task Voice mode holds (`startVoiceModeTask` in CaptainNativeModule.kt). */
+const VOICE_MODE_TASK = 'CaptainVoiceMode';
 /**
  * CDXC:VoiceMode 2026-10-21 DECISION: User (Q33): the phone's Voice mode turns itself off after the computer has been unreachable for 5 minutes, and says so in a notification.
  */
@@ -106,7 +106,7 @@ export function useReadAloudOnAnywhere(): boolean {
 function install(): void {
   if (installed || !VOICE_SUPPORTED) return;
   installed = true;
-  GhostexNative.addListener('onSpeechEvent', (event: SpeechEvent) => {
+  CaptainNative.addListener('onSpeechEvent', (event: SpeechEvent) => {
     if (event.kind === 'ended') ended(event.token, event.interrupted);
     else if (event.kind === 'voiceModeStop') turnAutoReadOff();
   });
@@ -136,7 +136,7 @@ function install(): void {
 function ensureEngine(): void {
   if (engine !== 'unknown' || !VOICE_SUPPORTED) return;
   engine = 'starting';
-  void GhostexNative.speechInit()
+  void CaptainNative.speechInit()
     .then((ok) => {
       engine = ok ? 'ready' : 'missing';
     })
@@ -183,7 +183,7 @@ export function registerReadAloudChat(chat: ReadAloudChat): () => void {
       owners.delete(token);
       if (speaking === token) {
         speaking = null;
-        void GhostexNative.speechStop(token).catch(() => undefined);
+        void CaptainNative.speechStop(token).catch(() => undefined);
       }
     }
     syncVoiceMode();
@@ -199,7 +199,7 @@ export function readAloudSpeak(chatKey: string | null, id: string, segments: rea
   owners.set(token, { chatKey, id });
   speaking = token;
   const { readAloudVoice, readAloudRate } = useSettingsStore.getState().settings;
-  void GhostexNative.speechSpeak(
+  void CaptainNative.speechSpeak(
     token,
     segments.map((segment) => segment.text),
     readAloudVoice,
@@ -224,7 +224,7 @@ export function readAloudStopSpeaking(chatKey: string, id: string): void {
   // Nothing answers a stop: the core has already forgotten the utterance.
   owners.delete(token);
   speaking = null;
-  void GhostexNative.speechStop(token).catch(() => undefined);
+  void CaptainNative.speechStop(token).catch(() => undefined);
 }
 
 /** The core's `setReadAloudAuto`: the reader switched Auto-read in `chatKey`'s ⋯ menu. */
@@ -304,12 +304,12 @@ function syncVoiceMode(): void {
       if (route === 'legacy') {
         endVoiceMode();
         /*
-         * CDXC:VoiceMode 2026-10-21 DECISION: User (Q32): a computer too old for the live connection gets "update that computer" instead of a background poll. Auto-read still reads while Ghostex is open on the phone.
+         * CDXC:VoiceMode 2026-10-21 DECISION: User (Q32): a computer too old for the live connection gets "update that computer" instead of a background poll. Auto-read still reads while Captain is open on the phone.
          */
         if (!toldToUpdate.has(machine.id)) {
           toldToUpdate.add(machine.id);
           chat.toast(
-            `Auto-read stops while Ghostex is in the background or the phone is locked: update Ghostex on ${computerName(machine)} so it keeps reading.`,
+            `Auto-read stops while Captain is in the background or the phone is locked: update Captain on ${computerName(machine)} so it keeps reading.`,
           );
         }
         return;
@@ -339,10 +339,10 @@ function beginVoiceMode(screen: ReadAloudScreenChat, chat: Registered): void {
   if (switching) {
     updateVoiceMode();
   } else {
-    void GhostexNative.readAloudModeStart(nativeMode(mode))
+    void CaptainNative.readAloudModeStart(nativeMode(mode))
       .then((notificationsShown) => {
         if (!notificationsShown && voiceMode === mode) {
-          chat.toast("Ghostex can't show notifications on this phone, so Stop reading is only in this chat's ⋯ menu.");
+          chat.toast("Captain can't show notifications on this phone, so Stop reading is only in this chat's ⋯ menu.");
         }
       })
       .catch(() => undefined);
@@ -361,7 +361,7 @@ function nativeMode(mode: VoiceMode) {
 
 function updateVoiceMode(): void {
   if (voiceMode === null) return;
-  void GhostexNative.readAloudModeUpdate(nativeMode(voiceMode)).catch(() => undefined);
+  void CaptainNative.readAloudModeUpdate(nativeMode(voiceMode)).catch(() => undefined);
 }
 
 /** The read chat's computer dropped or came back: the notification line and the 5-minute rule. */
@@ -385,9 +385,9 @@ function linkChanged(mode: VoiceMode, open: boolean): void {
     mode.offTimer = null;
     if (voiceMode !== mode) return;
     turnAutoReadOff();
-    void GhostexNative.readAloudModeEnded(
+    void CaptainNative.readAloudModeEnded(
       'Voice mode turned off',
-      `Ghostex couldn't reach ${mode.computer} for 5 minutes, so Auto-read is off. Turn it on again in the chat's ⋯ menu.`,
+      `Captain couldn't reach ${mode.computer} for 5 minutes, so Auto-read is off. Turn it on again in the chat's ⋯ menu.`,
     ).catch(() => undefined);
   }, UNREACHABLE_OFF_MS);
 }
@@ -410,7 +410,7 @@ function endVoiceMode(): void {
   voiceMode = null;
   releaseLink(mode);
   keepChatLinkInBackground(null);
-  void GhostexNative.readAloudModeStop().catch(() => undefined);
+  void CaptainNative.readAloudModeStop().catch(() => undefined);
   voiceModeTaskDone?.();
   voiceModeTaskDone = null;
 }
@@ -422,12 +422,12 @@ export async function readAloudVoices(): Promise<SpeechVoices | null> {
   if (!VOICE_SUPPORTED) return null;
   install();
   ensureEngine();
-  const ok = await GhostexNative.speechInit().catch(() => false);
+  const ok = await CaptainNative.speechInit().catch(() => false);
   if (!ok) return null;
-  return GhostexNative.speechVoices();
+  return CaptainNative.speechVoices();
 }
 
 /** Says one sentence with the chosen Voice and Speed (the Voice picker's preview). */
 export function previewReadAloudVoice(): void {
-  readAloudSpeak(null, 'preview', [{ text: 'This is how Ghostex reads replies aloud.', kind: 'prose' }]);
+  readAloudSpeak(null, 'preview', [{ text: 'This is how Captain reads replies aloud.', kind: 'prose' }]);
 }

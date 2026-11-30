@@ -10,7 +10,7 @@
 
 import { useEffect, useState } from 'react';
 
-import { GhostexNative } from '../../modules/ghostex-native/src';
+import { CaptainNative } from '../../modules/captain-native/src';
 import { readEasyConnectPath, type EasyConnectPath } from './easyConnectPathModel';
 
 export { easyConnectRouteName, isPublicRelayName, type EasyConnectPath } from './easyConnectPathModel';
@@ -21,7 +21,7 @@ const POLL_MS = 10_000;
 export function useEasyConnectPath(machineId: string, connected: boolean): EasyConnectPath | null {
   const [path, setPath] = useState<EasyConnectPath | null>(null);
   useEffect(() => {
-    const read = GhostexNative.tailcatPath;
+    const read = CaptainNative.tailcatPath;
     if (!connected || typeof read !== 'function') {
       setPath(null);
       return;
@@ -29,7 +29,7 @@ export function useEasyConnectPath(machineId: string, connected: boolean): EasyC
     let live = true;
     const poll = (): void => {
       read
-        .call(GhostexNative, machineId)
+        .call(CaptainNative, machineId)
         .then((text) => {
           if (live) setPath(readEasyConnectPath(text));
         })

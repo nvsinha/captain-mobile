@@ -1,6 +1,6 @@
 /**
  * The project's Docs list on the phone: the same folders and files the desktop Docs view lists,
- * asked of gxserver through `ghostex session-chat-rpc runProjectDocsAction` so the scan roots, the
+ * asked of gxserver through `captain session-chat-rpc runProjectDocsAction` so the scan roots, the
  * configured Docs directory, the ignored folders and the size caps stay gxserver's.
  *
  * CDXC:Docs 2026-09-24 WHY:
@@ -8,11 +8,11 @@
  * exec; `runProjectDocsAction` is already on the `session-chat-rpc` allowlist, so the phone reuses
  * that verb instead of scanning folders itself. `additionalDocsFolders` is a client setting the
  * desktop passes with every Docs request, so the phone reads the saved value and passes it too.
- * SEE-ALSO: server/src/ghostex_cli/session_chat_rpc.rs, apps/desktop/src/app/helpers/manage_docs.rs
+ * SEE-ALSO: server/src/captain_cli/session_chat_rpc.rs, apps/desktop/src/app/helpers/manage_docs.rs
  */
 
 import { sessionChatRpc } from '../chat/rust/transport';
-import { runGhostexCli } from '../components/sessions/cli';
+import { runCaptainCli } from '../components/sessions/cli';
 import type { MachineConnectionTarget } from '../machines/credentials';
 import { DOCS_MOUNT_SEGMENT, isRecord, parseDocsEntries, type DocsEntry } from './entries';
 import { joinRemotePath } from './paths';
@@ -21,11 +21,11 @@ const LIST_TIMEOUT_MS = 60_000;
 
 async function additionalDocsFolders(machine: MachineConnectionTarget): Promise<string> {
   try {
-    const result = await runGhostexCli(machine, 'ghostex settings get manageAdditionalDocsFolders --json');
+    const result = await runCaptainCli(machine, 'captain settings get manageAdditionalDocsFolders --json');
     const current = result.json?.current;
     return typeof current === 'string' ? current : '';
   } catch {
-    // An older Ghostex without `settings get` still lists the built-in Docs folders.
+    // An older Captain without `settings get` still lists the built-in Docs folders.
     return '';
   }
 }

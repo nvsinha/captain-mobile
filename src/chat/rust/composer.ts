@@ -76,7 +76,7 @@ export type ComposerModelState = {
   /**
    * Pictures whose upload failed twice (`RustChatHost.attachFiles` tries again once by itself): they stay in the chat
    * box, marked failed, and the next Send uploads them again and takes them along.
-   * CDXC:Clipboard 2026-11-15 DECISION (issue #618, Q3274 A): a failed picture never leaves the chat box; Ghostex
+   * CDXC:Clipboard 2026-11-15 DECISION (issue #618, Q3274 A): a failed picture never leaves the chat box; Captain
    * retries once by itself, then shows it failed; pressing Send again retries the upload (not a tap on the picture).
    */
   failedPictures: readonly FailedPicture[];

@@ -36,7 +36,7 @@ export const USAGE_MAX_AGE_MS = 300_000;
  */
 export type NamesRecord = 'names' | 'none' | 'unknown';
 
-/** The App Group file and WidgetKit (`modules/ghostex-widgets`). */
+/** The App Group file and WidgetKit (`modules/captain-widgets`). */
 export type WidgetHost = {
   write: (json: string) => Promise<void>;
   remove: () => Promise<void>;

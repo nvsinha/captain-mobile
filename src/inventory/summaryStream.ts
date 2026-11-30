@@ -1,13 +1,13 @@
 /**
  * A computer's pushed sessions list: `/api/events?stream=sessionsList` over the chat link's SSH port
  * forward. While it is live, the inventory reads the list from here instead of running
- * `ghostex sessions --json --mobile-summary` over SSH every 5 s (`client.ts`), and a change reaches the
+ * `captain sessions --json --mobile-summary` over SSH every 5 s (`client.ts`), and a change reaches the
  * list as soon as gxserver sends it.
  *
  * CDXC:StateSync 2026-11-12 DECISION:
  * The user chose to push the sessions list ("push the sessions list over the existing socket") and to keep the poll for
  * every pairing that cannot: "let's please not break things on older versions at all, so we might need to keep both".
- * The stream opens only when the computer's `ghostex server endpoint` lists `sessionsListStream`; otherwise, and
+ * The stream opens only when the computer's `captain server endpoint` lists `sessionsListStream`; otherwise, and
  * whenever this stream is not live (not open yet, no whole list yet, nothing heard for `STALE_MS`, closed), the SSH
  * poll runs exactly as before. A gxserver without that capability would treat the unknown `stream` as its whole event
  * hub, so it is never opened there.
@@ -160,7 +160,7 @@ function ensureStream(machine: MachineConnectionTarget): void {
   const link = chatMachineLink(machine);
   const capabilities = link.capabilities();
   if (capabilities === null) {
-    // The handshake (one `ghostex server endpoint`, shared with chats and the notification feed) has not run yet.
+    // The handshake (one `captain server endpoint`, shared with chats and the notification feed) has not run yet.
     void link.route().catch(() => undefined);
     return;
   }
@@ -196,7 +196,7 @@ function ensureStream(machine: MachineConnectionTarget): void {
 }
 
 function open(machineId: string, stream: Stream, localPort: number, authToken: string, deflate: boolean): void {
-  // `iconRefs=1` names project icons by ref (src/inventory/projectIcons.ts); a Ghostex without it ignores the option.
+  // `iconRefs=1` names project icons by ref (src/inventory/projectIcons.ts); a Captain without it ignores the option.
   const url = `ws://127.0.0.1:${localPort}/api/events?protocolVersion=${PROTOCOL_VERSION}&stream=sessionsList&iconRefs=1${deflate ? '&encoding=deflate' : ''}`;
   // React Native's WebSocket takes headers, so the token never travels in the URL.
   const socket = new (WebSocket as unknown as HeaderWebSocket)(url, undefined, {

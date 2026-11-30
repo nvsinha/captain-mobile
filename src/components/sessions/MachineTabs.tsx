@@ -40,7 +40,7 @@ import {
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { StripCopy } from '../../copy';
-import { GhostexStrokeWidth, SetupPalette } from '../../theme/palette';
+import { CaptainStrokeWidth, SetupPalette } from '../../theme/palette';
 import { ComputerIconGlyph } from './ComputerIconGlyph';
 import { CloudGlyph, LoaderGlyph, PlusGlyph } from './icons';
 import { machineTabLayout, machineTabRevealOffset, machineTabsOutOfView } from './machineTabLayout';
@@ -391,8 +391,8 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
     flexShrink: 0,
     marginTop: 6,
     marginHorizontal: -PAGE_PADDING,
-    borderTopWidth: GhostexStrokeWidth,
-    borderBottomWidth: GhostexStrokeWidth,
+    borderTopWidth: CaptainStrokeWidth,
+    borderBottomWidth: CaptainStrokeWidth,
     borderColor: appearance.border,
     backgroundColor: appearance.input,
   },
@@ -444,7 +444,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
   },
   /** Segments share one hairline instead of each drawing its own border. */
   tabDivided: {
-    borderLeftWidth: GhostexStrokeWidth,
+    borderLeftWidth: CaptainStrokeWidth,
     borderLeftColor: appearance.border,
   },
   tabSelected: {

@@ -8,7 +8,7 @@
 import * as Application from 'expo-application';
 import { AppState, Platform } from 'react-native';
 
-import { GhostexLiveActivity } from '../../modules/ghostex-live-activity/src/GhostexLiveActivity';
+import { CaptainLiveActivity } from '../../modules/captain-live-activity/src/CaptainLiveActivity';
 import { logAppEvent } from '../app/appLog';
 import { chatMachineLink } from '../chat/rust/machine-link';
 import { useInventoryStore } from '../inventory/store';
@@ -43,7 +43,7 @@ type TokenModule = {
 
 /** The build has the native token code (iOS, a build made for Live Activity pushes); else nothing is sent. */
 export const LIVE_ACTIVITY_PUSH_SUPPORTED =
-  Platform.OS === 'ios' && typeof (GhostexLiveActivity as unknown as TokenModule | null)?.pushTokens === 'function';
+  Platform.OS === 'ios' && typeof (CaptainLiveActivity as unknown as TokenModule | null)?.pushTokens === 'function';
 
 let installed = false;
 /** The native module's token part, once the build is known to have it. */
@@ -160,7 +160,7 @@ function schedule(): void {
 export function initLiveActivityPush(): void {
   if (installed) return;
   installed = true;
-  const native = GhostexLiveActivity as unknown as TokenModule | null;
+  const native = CaptainLiveActivity as unknown as TokenModule | null;
   if (Platform.OS !== 'ios' || native === null || typeof native.pushTokens !== 'function') return;
   tokenModule = native;
   // iOS issued or rotated a token: the banner computer gets it at the next pass.

@@ -54,7 +54,7 @@ import { useInventoryStore } from '../inventory/store';
 import { machineName, useMachinesStore } from '../machines/store';
 import type { RootStackParamList } from '../navigation/types';
 import { useTerminalStore } from '../terminal/sessions';
-import { GhostexPalette, GhostexRadii } from '../theme/palette';
+import { CaptainPalette, CaptainRadii } from '../theme/palette';
 import { useAppearance, type Appearance } from '../theme/useAppearance';
 import { readableSecondaryText } from '../theme/sidebarAppearance';
 import { Caption, SettingsScreenLayout, ToggleRow, useSettingsStyles } from './settings/SettingsControls';
@@ -468,7 +468,7 @@ function createStyles(appearance: Appearance) {
   return StyleSheet.create({
     update: {
       borderWidth: 1,
-      borderRadius: GhostexRadii.row,
+      borderRadius: CaptainRadii.row,
       padding: 12,
       gap: 10,
       marginBottom: 6,
@@ -496,12 +496,12 @@ function createStyles(appearance: Appearance) {
       gap: 6,
     },
     error: {
-      color: readableSecondaryText(GhostexPalette.DANGER, appearance.foreground, [appearance.background]),
+      color: readableSecondaryText(CaptainPalette.DANGER, appearance.foreground, [appearance.background]),
     },
     crash: {
       maxHeight: 220,
       borderWidth: 1,
-      borderRadius: GhostexRadii.row,
+      borderRadius: CaptainRadii.row,
       padding: 8,
     },
     crashText: {
@@ -517,7 +517,7 @@ function createStyles(appearance: Appearance) {
     thumb: {
       width: 64,
       height: 64,
-      borderRadius: GhostexRadii.row,
+      borderRadius: CaptainRadii.row,
       borderWidth: 1,
       overflow: 'hidden',
     },

@@ -7,7 +7,7 @@
  * CDXC:RemoteMachines 2026-10-26 DECISION:
  * User (Q609), asked whether the phone gets the desktop's machine picker: "Yes, add them to the
  * phone." Each computer's Edit machine screen shows Agent CLIs and Skills and tools, with the
- * desktop's states: a computer the phone can't reach, one whose Ghostex is too old for a call, and
+ * desktop's states: a computer the phone can't reach, one whose Captain is too old for a call, and
  * items its platform can't have (SpaceO and Fast Computer & Browser Use only on a Mac). Desktop
  * control tools that still need macOS grants say that only someone at that Mac can allow them.
  * SEE-ALSO: apps/desktop/src/app/window/settings_modal/tabs/machine_picker.rs (the desktop's
@@ -46,11 +46,11 @@ export type MachineTools = {
   integrations: Part<MachineIntegrations>;
   /** A read is in flight. */
   reading: boolean;
-  /** What a tap started and has not come back yet, by row key (`agent:codex`, `tool:node`, `skill:ghostex-cli`). */
+  /** What a tap started and has not come back yet, by row key (`agent:codex`, `tool:node`, `skill:captain-cli`). */
   starting: Record<string, true>;
   /** The last action that failed, in words, by row key. */
   failed: Record<string, string>;
-  /** What the last action did, in words, by row key (the Ghostex CLI row's Repair). */
+  /** What the last action did, in words, by row key (the Captain CLI row's Repair). */
   done: Record<string, string>;
   following: boolean;
   refreshedAt: number | null;
@@ -172,7 +172,7 @@ export async function runRowAction(machine: MachineConnectionTarget, key: string
     // A tool that wasn't answering is checked again; the list below shows the result.
     answer = await call(machine, 'managedTools', { action: 'read', tool: id, fresh: true });
   } else if (kind === 'cli') {
-    // CDXC:Cli 2026-11-25 DECISION: User (Q115 "yes"): the phone's Ghostex CLI row gets Repair, which adds the PATH line to that computer's shell startup file through its gxserver (server/src/machine_integrations.rs `addCliFolderToPath`), shown only when that computer offers it (`ghostexCli.pathFix`).
+    // CDXC:Cli 2026-11-25 DECISION: User (Q115 "yes"): the phone's Captain CLI row gets Repair, which adds the PATH line to that computer's shell startup file through its gxserver (server/src/machine_integrations.rs `addCliFolderToPath`), shown only when that computer offers it (`captainCli.pathFix`).
     answer = await call(machine, 'machineIntegrations', { action: 'addCliFolderToPath' });
   } else if (kind === 'tool') {
     answer = await call(machine, 'managedTools', { action: 'start', tool: id, operation: action.operation });
@@ -189,7 +189,7 @@ export async function runRowAction(machine: MachineConnectionTarget, key: string
     return change;
   });
   if (kind !== 'skill') {
-    // Read everything again; for the Ghostex CLI row that is the integrations with its new PATH.
+    // Read everything again; for the Captain CLI row that is the integrations with its new PATH.
     patch(machine.id, () => ({ refreshedAt: null }));
     await refreshMachineTools(machine);
   }

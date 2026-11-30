@@ -28,8 +28,8 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { WORKSPACE_ICONS } from '../../assets/tablerIcons.generated';
-import type { GhostexWorkspace, GhostexWorkspaces } from '../../contract/mobileSummary';
-import { GhostexStrokeWidth } from '../../theme/palette';
+import type { CaptainWorkspace, CaptainWorkspaces } from '../../contract/mobileSummary';
+import { CaptainStrokeWidth } from '../../theme/palette';
 import { orderedWorkspaces } from '../../workspaces/workspaceFilter';
 import type { ContextMenuItem } from './ContextMenu';
 import { inkStyleSheets, useSidebarInk } from './rows';
@@ -45,7 +45,7 @@ export default function WorkspaceTile({
   onSwitch,
   onOpenMenu,
 }: {
-  workspace: GhostexWorkspace;
+  workspace: CaptainWorkspace;
   /** The Space tiles' height, so the row stays one tile tall. */
   height: number;
   /** Switches to the other workspace; null with nowhere to go, when a tap opens the menu. */
@@ -72,7 +72,7 @@ export default function WorkspaceTile({
 }
 
 /** A workspace's mark for menu rows: its icon in white on a filled disc of its colour, `size` across. */
-export function WorkspaceBadge({ workspace, size }: { workspace: GhostexWorkspace; size: number }) {
+export function WorkspaceBadge({ workspace, size }: { workspace: CaptainWorkspace; size: number }) {
   const Icon = WORKSPACE_ICONS[workspace.icon] ?? WORKSPACE_ICONS.user;
   return (
     <View
@@ -92,7 +92,7 @@ export function WorkspaceBadge({ workspace, size }: { workspace: GhostexWorkspac
 
 /** The workspace menu's rows: a heading, then every workspace, the shown one checked. */
 export function workspaceMenuItems(
-  workspaces: GhostexWorkspaces,
+  workspaces: CaptainWorkspaces,
   currentWorkspaceId: string,
   onSelect: (workspaceId: string) => void,
 ): ContextMenuItem[] {
@@ -118,7 +118,7 @@ const tileStyles = inkStyleSheets((ink) =>
       alignItems: 'center',
       justifyContent: 'center',
       borderRadius: 8,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: ink.light ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.08)',
     },
     pressed: {

@@ -22,7 +22,7 @@ import { useCallback, useMemo, useState, type ReactElement, type ReactNode } fro
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { chatMachineLink } from '../chat/rust/machine-link';
-import { createAgentCommand } from '../commands/ghostexCli';
+import { createAgentCommand } from '../commands/captainCli';
 import ContextMenu, { type ContextMenuItem, type MenuAnchor } from '../components/sessions/ContextMenu';
 import PromptDialog from '../components/common/PromptDialog';
 import SegmentedStrip from '../components/common/SegmentedStrip';
@@ -48,9 +48,9 @@ import {
 import {
   hasQuestion,
   visibleSessions,
-  type GhostexAgentLauncher,
-  type GhostexMobileSummary,
-  type GhostexSession,
+  type CaptainAgentLauncher,
+  type CaptainMobileSummary,
+  type CaptainSession,
 } from '../contract/mobileSummary';
 import { ProgressCopy } from '../copy';
 import type { MachineInventory } from '../inventory/store';
@@ -66,9 +66,9 @@ export type ExtensionPanelsDeps = {
   machine: MachineRecord | null;
   machineById: (machineId: string) => MachineRecord | null;
   inventoriesByMachineId: Record<string, MachineInventory>;
-  attach: (target: MachineRecord, session: GhostexSession) => Promise<void>;
-  launchAgent: (target: MachineRecord, header: ProjectHeaderItem, agent: GhostexAgentLauncher) => void;
-  resolvePrimaryAgent: (header: ProjectHeaderItem) => GhostexAgentLauncher | null;
+  attach: (target: MachineRecord, session: CaptainSession) => Promise<void>;
+  launchAgent: (target: MachineRecord, header: ProjectHeaderItem, agent: CaptainAgentLauncher) => void;
+  resolvePrimaryAgent: (header: ProjectHeaderItem) => CaptainAgentLauncher | null;
   runCreationFlow: (target: MachineRecord, command: string, message: string) => Promise<unknown>;
   openSessionMenu: (target: MachineRecord, item: SessionItem) => void;
   openProjectMenu: (target: MachineRecord, header: ProjectHeaderItem) => void;
@@ -85,7 +85,7 @@ function pendingKey(place: PanelPlace, blockId: string, itemId: string): string 
 }
 
 /** A session's dot as its row in the list draws it (sessionStatus.ts), for a `session` item. */
-function sessionDot(session: GhostexSession): string | null {
+function sessionDot(session: CaptainSession): string | null {
   switch (rowActivityIndicator(session)) {
     case 'approval':
       return SidebarPalette.ROW_APPROVAL;
@@ -101,7 +101,7 @@ function sessionDot(session: GhostexSession): string | null {
 }
 
 /** A project's dot: its most urgent session's (approval, question, attention, working), as the desktop item draws it. */
-function projectDot(sessions: readonly GhostexSession[]): string | null {
+function projectDot(sessions: readonly CaptainSession[]): string | null {
   if (sessions.some((session) => session.awaitingApproval)) return SidebarPalette.ROW_APPROVAL;
   if (sessions.some((session) => hasQuestion(session.pendingQuestionCount, session.awaitingAnswer))) {
     return SidebarPalette.ROW_QUESTION;
@@ -111,12 +111,12 @@ function projectDot(sessions: readonly GhostexSession[]): string | null {
   return null;
 }
 
-function sessionTitle(session: GhostexSession): string {
+function sessionTitle(session: CaptainSession): string {
   return session.displayTitle || session.title || 'Session';
 }
 
-function newestSession(sessions: readonly GhostexSession[]): GhostexSession | null {
-  let newest: GhostexSession | null = null;
+function newestSession(sessions: readonly CaptainSession[]): CaptainSession | null {
+  let newest: CaptainSession | null = null;
   for (const session of sessions) {
     if (newest === null || session.lastInteractionAt > newest.lastInteractionAt) newest = session;
   }
@@ -154,7 +154,7 @@ export function useExtensionPanels(deps: ExtensionPanelsDeps) {
   const [prompt, setPrompt] = useState<Prompt | null>(null);
 
   const summaryOf = useCallback(
-    (machineId: string): GhostexMobileSummary | null => inventoriesByMachineId[machineId]?.summary ?? null,
+    (machineId: string): CaptainMobileSummary | null => inventoriesByMachineId[machineId]?.summary ?? null,
     [inventoriesByMachineId],
   );
   const panels = machine === null ? null : (summaryOf(machine.id)?.extensionPanels ?? null);
@@ -344,38 +344,38 @@ export function useExtensionPanels(deps: ExtensionPanelsDeps) {
         if (target === null) return;
         const own = panelMenuItems(place, blockId, row.id, row.menu);
         const summary = summaryOf(place.machineId);
-        // The item's own Ghostex menu: the project's or the session's, as its row in the list has it.
-        let ghostex: { label: string; open: () => void } | null = null;
+        // The item's own Captain menu: the project's or the session's, as its row in the list has it.
+        let captain: { label: string; open: () => void } | null = null;
         if (summary !== null && row.project !== undefined) {
           const projectId = resolvePanelProject(row.project, summary.projects);
           const header =
             projectId === null
               ? null
               : projectHeaderOf(place.machineId, summary, projectId, { throughCollections: true });
-          if (header !== null) ghostex = { label: header.title, open: () => deps.openProjectMenu(target, header) };
+          if (header !== null) captain = { label: header.title, open: () => deps.openProjectMenu(target, header) };
         } else if (summary !== null && row.session !== undefined) {
           const [projectId, sessionId] = row.session.split(':');
           const session = summary.sessions.find(
             (entry) => entry.projectId === projectId && entry.sessionId === sessionId,
           );
           if (session !== undefined) {
-            ghostex = {
+            captain = {
               label: sessionTitle(session),
               open: () => deps.openSessionMenu(target, sessionItemOf(target.id, session, summary)),
             };
           }
         }
         if (own.length === 0) {
-          ghostex?.open();
+          captain?.open();
           return;
         }
         const items: ContextMenuItem[] = [...own];
-        if (ghostex !== null) {
-          const open = ghostex.open;
-          items.push({ kind: 'separator', key: 'ghostex-separator' });
+        if (captain !== null) {
+          const open = captain.open;
+          items.push({ kind: 'separator', key: 'captain-separator' });
           items.push({
             kind: 'item',
-            key: 'ghostex-menu',
+            key: 'captain-menu',
             label: row.project !== undefined ? 'Project options' : 'Session options',
             submenu: true,
             onPress: () => {
@@ -384,7 +384,7 @@ export function useExtensionPanels(deps: ExtensionPanelsDeps) {
             },
           });
         }
-        setMenu({ title: row.title ?? ghostex?.label ?? '', items, anchor });
+        setMenu({ title: row.title ?? captain?.label ?? '', items, anchor });
       },
       itemMenu: (place, blockId, item: ChecklistItem, editable, anchor) => {
         const items = panelMenuItems(place, blockId, item.id, item.menu);

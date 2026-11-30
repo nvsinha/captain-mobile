@@ -1,13 +1,13 @@
 {
   "expo": {
-    "name": "Ghostex",
-    "slug": "ghostex-mobile",
+    "name": "Captain",
+    "slug": "captain-mobile",
     "version": "10.3.0",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "backgroundColor": "#181818",
-    "scheme": ["ghostex", "ghostex-ec1", "ghostex-ts1"],
+    "scheme": ["captain", "captain-ec1", "captain-ts1"],
     "plugins": [
       "./plugins/withAndroidReleaseSigning.js",
       "./plugins/withAndroidReleaseSize.js",
@@ -19,15 +19,15 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Ghostex uses the camera to scan the pairing QR code shown on your computer, and when you capture a photo to attach to a session.",
+          "cameraPermission": "Captain uses the camera to scan the pairing QR code shown on your computer, and when you capture a photo to attach to a session.",
           "recordAudioAndroid": false
         }
       ],
       [
         "expo-speech-recognition",
         {
-          "microphonePermission": "Ghostex uses the microphone when you talk with the voice agent, dictate a message in the chat or record a video to attach to a session.",
-          "speechRecognitionPermission": "Ghostex turns what you dictate in the chat into text."
+          "microphonePermission": "Captain uses the microphone when you talk with the voice agent, dictate a message in the chat or record a video to attach to a session.",
+          "speechRecognitionPermission": "Captain turns what you dictate in the chat into text."
         }
       ],
       [
@@ -41,16 +41,16 @@
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.maddada.ghostex.ios",
-      "appleTeamId": "KTKP595G3B",
-      "associatedDomains": ["applinks:ghostex.dev"],
+      "bundleIdentifier": "com.nvsinha.captain.ios",
+      "appleTeamId": "SWGDE54JCD",
+      "associatedDomains": ["applinks:captain.invalid"],
       "entitlements": {
-        "application-identifier": "$(AppIdentifierPrefix)com.maddada.ghostex.ios",
-        "keychain-access-groups": ["$(AppIdentifierPrefix)com.maddada.ghostex.ios"],
-        "com.apple.security.application-groups": ["group.com.maddada.ghostex.ios"]
+        "application-identifier": "$(AppIdentifierPrefix)com.nvsinha.captain.ios",
+        "keychain-access-groups": ["$(AppIdentifierPrefix)com.nvsinha.captain.ios"],
+        "com.apple.security.application-groups": ["group.com.nvsinha.captain.ios"]
       },
       "infoPlist": {
-        "NSLocalNetworkUsageDescription": "Ghostex connects straight to your computer when it is on the same network, which is faster than going through the internet.",
+        "NSLocalNetworkUsageDescription": "Captain connects straight to your computer when it is on the same network, which is faster than going through the internet.",
         "ITSAppUsesNonExemptEncryption": false,
         "NSAppTransportSecurity": {
           "NSAllowsArbitraryLoads": false,
@@ -58,10 +58,10 @@
         },
         "LSApplicationQueriesSchemes": ["tailscale"],
         "UIAppFonts": ["JetBrainsMonoNerdFont-Regular.ttf"],
-        "NSPhotoLibraryUsageDescription": "Ghostex uses your photo library so you can attach images to your sessions.",
-        "NSCameraUsageDescription": "Ghostex uses the camera to scan the pairing QR code shown on your computer, and when you capture a photo to attach to a session.",
-        "NSMicrophoneUsageDescription": "Ghostex uses the microphone when you talk with the voice agent, dictate a message in the chat or record a video to attach to a session.",
-        "NSSpeechRecognitionUsageDescription": "Ghostex turns what you dictate in the chat into text.",
+        "NSPhotoLibraryUsageDescription": "Captain uses your photo library so you can attach images to your sessions.",
+        "NSCameraUsageDescription": "Captain uses the camera to scan the pairing QR code shown on your computer, and when you capture a photo to attach to a session.",
+        "NSMicrophoneUsageDescription": "Captain uses the microphone when you talk with the voice agent, dictate a message in the chat or record a video to attach to a session.",
+        "NSSpeechRecognitionUsageDescription": "Captain turns what you dictate in the chat into text.",
         "UIBackgroundModes": ["audio", "voip"],
         "NSSupportsLiveActivities": true,
         "NSSupportsLiveActivitiesFrequentUpdates": true
@@ -85,7 +85,7 @@
       }
     },
     "android": {
-      "package": "io.ghostex",
+      "package": "io.captain",
       "adaptiveIcon": {
         "backgroundColor": "#ECE8DE",
         "backgroundImage": "./assets/android-icon-background.png",
@@ -97,21 +97,14 @@
         {
           "action": "VIEW",
           "autoVerify": true,
-          "data": [{ "scheme": "https", "host": "ghostex.dev", "path": "/pair" }],
+          "data": [{ "scheme": "https", "host": "captain.invalid", "path": "/pair" }],
           "category": ["BROWSABLE", "DEFAULT"]
         }
       ],
-      "predictiveBackGestureEnabled": false,
-      "googleServicesFile": "./google-services.json"
+      "predictiveBackGestureEnabled": false
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    },
-    "owner": "maddada",
-    "extra": {
-      "eas": {
-        "projectId": "12ee8101-5ce6-4931-8a32-1ecc52de0b5e"
-      }
     }
   }
 }

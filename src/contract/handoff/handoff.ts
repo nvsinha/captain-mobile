@@ -39,7 +39,7 @@ export function singleLineHandoffDraft(draft: string): string {
 }
 
 /**
- * Whether this Ghostex version on a computer stages a multi-line draft as one paste. Up to 10.41.0
+ * Whether this Captain version on a computer stages a multi-line draft as one paste. Up to 10.41.0
  * gxserver wrote it raw, and a bare line break there is the Return key: it would send the message,
  * or answer a startup prompt. An unknown version counts as too old.
  */
@@ -86,7 +86,7 @@ function normalizeHostAndPath(rawHost: string, rawPath: string): string | null {
   return host.length === 0 || path.length === 0 ? null : `${host}/${path.toLowerCase()}`;
 }
 
-/** The repository's own name (`ghostex` for `git@github.com:maddada/ghostex.git`). */
+/** The repository's own name (`captain` for `git@github.com:nvsinha/captain.git`). */
 export function repositoryDisplayName(url: string): string | null {
   const key = repositoryKey(url);
   const name = key?.split('/').pop() ?? '';
@@ -329,7 +329,7 @@ export function handoffTokensText(bytes: number): string {
 }
 
 /**
- * The slider's hint from the computer's count (`ghostex count-transcript-turns`): "10 of 120 turns ·
+ * The slider's hint from the computer's count (`captain count-transcript-turns`): "10 of 120 turns ·
  * about 9k tokens (the whole is 87k)". `lastTurnsBytes[i]` is the size of the last `i + 1` turns.
  */
 export function handoffHistoryEstimate(

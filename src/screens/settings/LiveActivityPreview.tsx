@@ -2,7 +2,7 @@
  * What the Live Activity switches control, drawn once with sample agents (the
  * design's preview, so that it is clear what the switches control). A picture of
  * the Lock Screen card, not live data: the real one is rendered by the widget extension
- * (modules/ghostex-live-activity/ios/Extension/GhostexActivityViews.swift), whose colours and layout it repeats:
+ * (modules/captain-live-activity/ios/Extension/CaptainActivityViews.swift), whose colours and layout it repeats:
  * glyph and number on the top line, and in each row the time and then the state's glyph at the right edge, no state
  * words.
  * `showSessionNames` is the "Show session names" switch: on, a row leads with its agent's mark and its session's
@@ -18,7 +18,7 @@ import Svg, { Path } from 'react-native-svg';
 import { AGENT_ICONS } from '../../assets/agentIcons.generated';
 import { agentIconTint } from '../../contract/mobileSummary';
 import { LiveActivityCopy } from '../../copy';
-import { GhostexPalette, SidebarPalette } from '../../theme/palette';
+import { CaptainPalette, SidebarPalette } from '../../theme/palette';
 import { readableSecondaryText } from '../../theme/sidebarAppearance';
 
 type PreviewState = (typeof LiveActivityCopy.previewRows)[number]['state'];
@@ -37,7 +37,7 @@ const GLYPHS: Record<PreviewState, { path: string; color: string }> = {
   },
   finished: {
     path: 'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM8 12.5l2.7 2.7L16 10',
-    color: GhostexPalette.MUTED,
+    color: CaptainPalette.MUTED,
   },
 };
 

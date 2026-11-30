@@ -15,8 +15,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { AppState, Platform } from 'react-native';
 import { create } from 'zustand';
 
-import { GhostexNative, type OpenTerminalOptions } from '../../modules/ghostex-native/src';
-import { attachCommand } from '../commands/ghostexCli';
+import { CaptainNative, type OpenTerminalOptions } from '../../modules/captain-native/src';
+import { attachCommand } from '../commands/captainCli';
 import { forgetTabToken, newTabToken, tabTokenFor } from './tabTokens';
 import { ensureConnected } from '../inventory/client';
 import type { MachineConnectionTarget } from '../machines/credentials';
@@ -101,11 +101,11 @@ async function openNativeTerminal(
   opts: OpenTerminalOptions,
   open: TabOpen,
 ): Promise<void> {
-  if (Platform.OS !== 'ios' || open.limitPassed) return GhostexNative.openTerminal(sessionKey, machineId, opts);
+  if (Platform.OS !== 'ios' || open.limitPassed) return CaptainNative.openTerminal(sessionKey, machineId, opts);
   const end = beginLinkTransfer(machineId, Infinity);
   open.endTransfer = end;
   try {
-    await GhostexNative.openTerminal(sessionKey, machineId, opts);
+    await CaptainNative.openTerminal(sessionKey, machineId, opts);
     end(true);
   } catch (error) {
     end(false);
@@ -257,7 +257,7 @@ function trackTabOpen<T>(
 
 /**
  * CDXC:RemoteMachines 2026-10-06 SEE-ALSO:
- * Each warm terminal holds one session channel on the machine's shared SSH connection, and OpenSSH allows 10 by default; the other three are two command slots (commands and uploads) and the connection check's lane, on both platforms (`COMMAND_CHANNEL_SLOTS` in src/remote/channelBudget.ts and modules/ghostex-native/android/.../GhostexSshConnection.kt, `commandSlots` in modules/ghostex-native/ios/SSH/SSHConnection.swift). Change them together.
+ * Each warm terminal holds one session channel on the machine's shared SSH connection, and OpenSSH allows 10 by default; the other three are two command slots (commands and uploads) and the connection check's lane, on both platforms (`COMMAND_CHANNEL_SLOTS` in src/remote/channelBudget.ts and modules/captain-native/android/.../CaptainSshConnection.kt, `commandSlots` in modules/captain-native/ios/SSH/SSHConnection.swift). Change them together.
  */
 export const MAX_WARM_SESSIONS = 7;
 /**
@@ -273,7 +273,7 @@ const LEGACY_CHAT_MODE_STORAGE_KEY = 'terminal.chatMode.v1';
 export type TerminalTabKind = 'attach' | 'shell';
 /**
  * `detached`: an attach tab opened in Chat View that has no terminal yet. It holds no SSH channel
- * and runs no `ghostex attach`; the first switch to its Terminal view attaches it
+ * and runs no `captain attach`; the first switch to its Terminal view attaches it
  * (`ensureTerminalAttached`).
  */
 export type TerminalTabState = 'detached' | 'opening' | 'open' | 'closed' | 'failed';
@@ -283,18 +283,18 @@ export type TerminalTab = {
   machineId: string;
   title: string;
   kind: TerminalTabKind;
-  /** Stable Ghostex session id (attach tabs only). */
-  ghostexSessionId?: string;
+  /** Stable Captain session id (attach tabs only). */
+  captainSessionId?: string;
   /**
    * Owning gxserver project (attach tabs only), remembered from the row the
-   * tab was opened from. `ghostex attach` and the keep-awake lease both take
+   * tab was opened from. `captain attach` and the keep-awake lease both take
    * project-scoped selectors, so keeping it here spares every later call a
    * daemon-side lookup of a bare session id — and keeps a reattach targeting
    * the same project the first attach did.
    */
-  ghostexProjectId?: string;
+  captainProjectId?: string;
   /** Launcher identity available before the inventory catches up with creation. */
-  ghostexAgentId?: string;
+  captainAgentId?: string;
   /** Starting directory for shell tabs (unset → login-shell default, ~). */
   cwd?: string;
   state: TerminalTabState;
@@ -327,7 +327,7 @@ function scheduleZmxRefresh(sessionKey: string): void {
     zmxRefreshTimers.delete(sessionKey);
     if (zmxRefreshSent.has(sessionKey)) return;
     zmxRefreshSent.add(sessionKey);
-    void GhostexNative.refreshTerminalViewport(sessionKey).catch(() => {
+    void CaptainNative.refreshTerminalViewport(sessionKey).catch(() => {
       // The entry may have closed while the timer was pending.
     });
   }, ATTACH_VIEWPORT_REFRESH_DELAY_MS);
@@ -373,7 +373,7 @@ type TerminalState = {
 
   hydrate: () => Promise<void>;
   /**
-   * Open (or re-select) an attach tab for a remote Ghostex session. `select: false` opens it without changing the
+   * Open (or re-select) an attach tab for a remote Captain session. `select: false` opens it without changing the
    * selection (a stored pane's session coming back beside the selected one). `current`, when given, is checked
    * after any existing opening finishes so an obsolete notification tap selects nothing. An attach whose terminal open
    * its tab gave up at the open limit (iOS) rejects with `TerminalOpenTimedOut`; its tab shows the failure with Retry.
@@ -393,7 +393,7 @@ type TerminalState = {
   ) => string;
   /**
    * Rebinds an open draft's attach tab in place after committing a pending target project/computer
-   * on Send (Q4849 `"follow"`), updating `ghostexProjectId` (and `sessionKey` for cross-machine
+   * on Send (Q4849 `"follow"`), updating `captainProjectId` (and `sessionKey` for cross-machine
    * moves) without opening a duplicate tab or blinking the tab bar.
    */
   retargetAttachTab: (
@@ -571,7 +571,7 @@ export const useTerminalStore = create<TerminalState>()((set, get) => {
         // A terminal its tab no longer waits for is closed again by key (which finds it only while its native entry is
         // still registered); a newer open of the key waits until this one settled.
         const stale = open.ended !== null || !get().tabs.some((entry) => entry.sessionKey === tab.sessionKey);
-        if (stale) await GhostexNative.closeTerminal(tab.sessionKey);
+        if (stale) await CaptainNative.closeTerminal(tab.sessionKey);
       } catch (error) {
         const message = terminalOpenError(machine.id, error, openStartedAt);
         if (open.ended === null) {
@@ -643,9 +643,9 @@ export const useTerminalStore = create<TerminalState>()((set, get) => {
       if (current?.() === false) return sessionKey;
       const existing = get().tabs.find((tab) => tab.sessionKey === sessionKey);
       if (existing !== undefined) {
-        if (session.agentId) patchTab(sessionKey, { ghostexAgentId: session.agentId });
+        if (session.agentId) patchTab(sessionKey, { captainAgentId: session.agentId });
         if (session.projectId !== undefined && session.projectId.length > 0) {
-          patchTab(sessionKey, { ghostexProjectId: session.projectId });
+          patchTab(sessionKey, { captainProjectId: session.projectId });
         }
         // Upgrade a placeholder title (raw session id) when the caller knows
         // the real one (e.g. a notification deep link).
@@ -686,10 +686,10 @@ export const useTerminalStore = create<TerminalState>()((set, get) => {
         machineId: machine.id,
         title: session.title !== undefined && session.title.length > 0 ? session.title : session.sessionId,
         kind: 'attach',
-        ghostexSessionId: session.sessionId,
-        ghostexAgentId: session.agentId,
+        captainSessionId: session.sessionId,
+        captainAgentId: session.agentId,
         ...(session.projectId !== undefined && session.projectId.length > 0
-          ? { ghostexProjectId: session.projectId }
+          ? { captainProjectId: session.projectId }
           : {}),
         state: 'opening',
       };
@@ -699,7 +699,7 @@ export const useTerminalStore = create<TerminalState>()((set, get) => {
 
     /**
      * CDXC:SessionChat 2026-10-08 DECISION:
-     * User: "How about if we don't connect the terminal until user switches to it but if we're just using chat view then we don't do ssh connection for that session", picking "Chat-only, no terminal", with the rule "pls dont break things for users who set default to terminal at all". A session opened in Chat View gets a `detached` tab: no PTY channel, no login shell, no `ghostex attach`. Its chat needs none of them (it talks to gxserver over the warm chat link; a send wakes a sleeping session in gxserver, and gxserver holds the 200-column chat grid while the chat is shown, `chatGridClaim.ts`). The first switch to its Terminal view attaches it. Supersedes the 2026-10-08 "attach in the background" step of "Phone opens chat first".
+     * User: "How about if we don't connect the terminal until user switches to it but if we're just using chat view then we don't do ssh connection for that session", picking "Chat-only, no terminal", with the rule "pls dont break things for users who set default to terminal at all". A session opened in Chat View gets a `detached` tab: no PTY channel, no login shell, no `captain attach`. Its chat needs none of them (it talks to gxserver over the warm chat link; a send wakes a sleeping session in gxserver, and gxserver holds the 200-column chat grid while the chat is shown, `chatGridClaim.ts`). The first switch to its Terminal view attaches it. Supersedes the 2026-10-08 "attach in the background" step of "Phone opens chat first".
      */
     openChatTab: (machine, session) => {
       // The person opened a chat: its link dials now even if the computer waits after unanswered dials.
@@ -708,7 +708,7 @@ export const useTerminalStore = create<TerminalState>()((set, get) => {
       const existing = get().tabs.find((tab) => tab.sessionKey === sessionKey);
       const projectId = session.projectId !== undefined && session.projectId.length > 0 ? session.projectId : undefined;
       if (existing !== undefined) {
-        if (projectId !== undefined) patchTab(sessionKey, { ghostexProjectId: projectId });
+        if (projectId !== undefined) patchTab(sessionKey, { captainProjectId: projectId });
         if (
           session.title !== undefined &&
           session.title.length > 0 &&
@@ -725,8 +725,8 @@ export const useTerminalStore = create<TerminalState>()((set, get) => {
         machineId: machine.id,
         title: session.title !== undefined && session.title.length > 0 ? session.title : session.sessionId,
         kind: 'attach',
-        ghostexSessionId: session.sessionId,
-        ...(projectId !== undefined ? { ghostexProjectId: projectId } : {}),
+        captainSessionId: session.sessionId,
+        ...(projectId !== undefined ? { captainProjectId: projectId } : {}),
         state: 'detached',
       };
       set({ tabs: [...get().tabs, tab], selectedSessionKey: sessionKey });
@@ -746,8 +746,8 @@ export const useTerminalStore = create<TerminalState>()((set, get) => {
                 ...tab,
                 sessionKey: nextKey,
                 machineId: next.machineId,
-                ghostexSessionId: next.sessionId,
-                ghostexProjectId: next.projectId,
+                captainSessionId: next.sessionId,
+                captainProjectId: next.projectId,
               }
             : tab,
         );
@@ -799,7 +799,7 @@ export const useTerminalStore = create<TerminalState>()((set, get) => {
         options?.scrollToBottom !== false &&
         !isDemoMachineId(sessionKey.split(':')[0] ?? '')
       ) {
-        void GhostexNative.scrollToBottom(sessionKey).catch(() => undefined);
+        void CaptainNative.scrollToBottom(sessionKey).catch(() => undefined);
       }
     },
 
@@ -875,7 +875,7 @@ export const useTerminalStore = create<TerminalState>()((set, get) => {
       // view survives tab close so a later reopen restores it.
       try {
         const machineId = sessionKey.split(':')[0] ?? '';
-        if (!isDemoMachineId(machineId)) await GhostexNative.closeTerminal(sessionKey);
+        if (!isDemoMachineId(machineId)) await CaptainNative.closeTerminal(sessionKey);
       } catch {
         // Entry may already be gone natively.
       }
@@ -909,7 +909,7 @@ export const useTerminalStore = create<TerminalState>()((set, get) => {
         forgetAttach(tab.sessionKey);
         dropWarm(tab.sessionKey);
         patchTab(tab.sessionKey, { state: 'detached', error: undefined });
-        await GhostexNative.closeTerminal(tab.sessionKey).catch(() => undefined);
+        await CaptainNative.closeTerminal(tab.sessionKey).catch(() => undefined);
         detached += 1;
       }
       return detached;
@@ -988,7 +988,7 @@ export const useTerminalStore = create<TerminalState>()((set, get) => {
            */
           await waitForEarlierOpens(sessionKey, open);
           if (open.ended !== null) return;
-          await GhostexNative.closeTerminal(sessionKey).catch(() => undefined);
+          await CaptainNative.closeTerminal(sessionKey).catch(() => undefined);
           await ensureConnected(target, {
             dialNow: options?.dialNow ?? true,
             ...(verify === undefined
@@ -1002,13 +1002,13 @@ export const useTerminalStore = create<TerminalState>()((set, get) => {
             zmxBacked: tab.kind === 'attach',
             scrollbackRows: scrollbackRowsForNewTerminal(sessionKey),
           };
-          if (tab.kind === 'attach' && tab.ghostexSessionId !== undefined) {
+          if (tab.kind === 'attach' && tab.captainSessionId !== undefined) {
             // Same project-scoped selector the first attach used. A bare session
             // id still works, but costs the daemon an extra inventory lookup on
             // every reconnect to rediscover the project this tab already knows.
             opts.command = await remoteTerminalCommand(
               tab.machineId,
-              attachCommand(tab.ghostexSessionId, tab.ghostexProjectId),
+              attachCommand(tab.captainSessionId, tab.captainProjectId),
             );
           } else if (tab.kind === 'shell') {
             const command = await remoteShellCommand(tab.machineId, tab.cwd);
@@ -1018,7 +1018,7 @@ export const useTerminalStore = create<TerminalState>()((set, get) => {
           openStartedAt = Date.now();
           await openNativeTerminal(sessionKey, tab.machineId, { ...opts, tabToken: tabTokenFor(sessionKey) }, open);
           // A terminal its tab no longer waits for (given up, or the tab closed) is closed by key, as in `openTab`.
-          if (open.ended !== null) await GhostexNative.closeTerminal(sessionKey);
+          if (open.ended !== null) await CaptainNative.closeTerminal(sessionKey);
         } catch (error) {
           const message = terminalOpenError(tab.machineId, error, openStartedAt);
           if (open.ended === null) patchTab(sessionKey, { state: 'failed', error: message });
@@ -1039,7 +1039,7 @@ export const useTerminalStore = create<TerminalState>()((set, get) => {
       void AsyncStorage.setItem(FONT_SIZES_STORAGE_KEY, JSON.stringify({}));
       const size = useSettingsStore.getState().settings.fontSize;
       for (const tab of get().tabs) {
-        void GhostexNative.setFontSize(tab.sessionKey, size).catch(() => undefined);
+        void CaptainNative.setFontSize(tab.sessionKey, size).catch(() => undefined);
       }
     },
 
@@ -1136,7 +1136,7 @@ export function initTerminalEvents(): void {
   if (eventsInstalled) return;
   eventsInstalled = true;
 
-  GhostexNative.addListener('onTerminalState', (event) => {
+  CaptainNative.addListener('onTerminalState', (event) => {
     const store = useTerminalStore.getState();
     const tab = store.tabs.find((entry) => entry.sessionKey === event.sessionKey);
     if (tab === undefined) return;
@@ -1165,17 +1165,17 @@ export function initTerminalEvents(): void {
     }
     // Auto scroll: newly opened/reattached terminals start at the live bottom.
     if (event.state === 'open' && useSettingsStore.getState().settings.autoScroll) {
-      void GhostexNative.scrollToBottom(event.sessionKey).catch(() => undefined);
+      void CaptainNative.scrollToBottom(event.sessionKey).catch(() => undefined);
     }
   });
 
-  GhostexNative.addListener('onTerminalTitle', (event) => {
+  CaptainNative.addListener('onTerminalTitle', (event) => {
     const store = useTerminalStore.getState();
     const titled = store.tabs.find((tab) => tab.sessionKey === event.sessionKey);
     if (titled === undefined) return;
-    // A Ghostex session tab is named as its session is (`tabTitles.ts`), not by what its agent writes as the
+    // A Captain session tab is named as its session is (`tabTitles.ts`), not by what its agent writes as the
     // terminal's title.
-    if (titled.kind === 'attach' && titled.ghostexSessionId !== undefined) return;
+    if (titled.kind === 'attach' && titled.captainSessionId !== undefined) return;
     if (eventOfEndedOpen(event.sessionKey)) return;
     if (event.title.trim().length === 0) return;
     useTerminalStore.setState({
@@ -1183,7 +1183,7 @@ export function initTerminalEvents(): void {
     });
   });
 
-  GhostexNative.addListener('onFontSizeChange', (event) => {
+  CaptainNative.addListener('onFontSizeChange', (event) => {
     // Native pinch-to-zoom ratchet; persist per session for the next open.
     if (eventOfEndedOpen(event.sessionKey)) return;
     useTerminalStore.getState().setFontSizeForSession(event.sessionKey, event.fontSize);

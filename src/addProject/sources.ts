@@ -1,6 +1,6 @@
 /**
  * Add Project source labels, readiness, and ordering — the mobile port of
- * Ghostex's discovery
+ * Captain's discovery
  * payload keys providers by `provider` and adds a `unsupported` status for
  * providers gxserver has no implementation for (Part A handoff).
  */

@@ -9,7 +9,7 @@
  *
  * The delivery text follows what the app knows: while an enabled computer confirmed it accepted this phone's push
  * registration, and while the stored record that says so is not read yet, it says a computer that accepted this
- * iPhone can also notify while Ghostex is closed, with no promise that a push arrives; otherwise the text for a
+ * iPhone can also notify while Captain is closed, with no promise that a push arrives; otherwise the text for a
  * running app.
  */
 

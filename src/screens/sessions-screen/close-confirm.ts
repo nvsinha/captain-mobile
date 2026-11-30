@@ -12,8 +12,8 @@
 import {
   displayStatus,
   hasQuestion,
-  type GhostexSession,
-  type GhostexSummaryCapabilities,
+  type CaptainSession,
+  type CaptainSummaryCapabilities,
 } from '../../contract/mobileSummary';
 import { isRunningSession } from './sidebar-menus';
 import { sessionTitle } from './session-actions';
@@ -21,7 +21,7 @@ import { sessionTitle } from './session-actions';
 /** A coordinator's threads that are open in the list: the ones closing it closes. */
 const OPEN_THREAD_STATES = new Set(['waiting', 'working', 'finished', 'sleeping']);
 
-export function openThreadCount(coordinator: GhostexSession, sessions: readonly GhostexSession[]): number {
+export function openThreadCount(coordinator: CaptainSession, sessions: readonly CaptainSession[]): number {
   return sessions.filter(
     (session) =>
       session.sessionId !== coordinator.sessionId &&
@@ -40,9 +40,9 @@ function threads(count: number): string {
  * "Close session?" copy stands.
  */
 export function closeConfirmCopy(
-  session: GhostexSession,
-  sessions: readonly GhostexSession[],
-  capabilities: GhostexSummaryCapabilities,
+  session: CaptainSession,
+  sessions: readonly CaptainSession[],
+  capabilities: CaptainSummaryCapabilities,
 ): { title: string; body: string } | null {
   const name = sessionTitle(session);
   const keep = 'Its conversation stays in Previous Sessions, where you can restore it.';
@@ -74,7 +74,7 @@ export function closeConfirmCopy(
  * One sentence for a dialog that closes several sessions at once, naming the coordinators among
  * them and their open threads ('' when there is none).
  */
-export function coordinatorsClosingLine(closing: readonly GhostexSession[], sessions: readonly GhostexSession[]): string {
+export function coordinatorsClosingLine(closing: readonly CaptainSession[], sessions: readonly CaptainSession[]): string {
   const coordinators = closing.filter((session) => session.isCoordinator);
   if (coordinators.length === 0) return '';
   const names = coordinators.map((coordinator) => {

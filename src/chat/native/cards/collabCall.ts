@@ -53,7 +53,7 @@ export async function collabCall(
       return {
         result: null,
         error: unknown
-          ? `Update Ghostex on ${machineNameById(machine.id)} to use Ghostex Collab from your phone.`
+          ? `Update Captain on ${machineNameById(machine.id)} to use Captain Collab from your phone.`
           : answer.error.message,
       };
     }

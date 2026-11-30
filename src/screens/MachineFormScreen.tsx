@@ -12,7 +12,7 @@
  *   `tailcatToken`, the legacy "paste the address" path from the scanner).
  * - A saved computer (`machineId`) opens on its page (machine-form/ComputerPage); each of the page's rows
  *   opens this form on one `section`, as its own screen (`MachineSection`): name and Sessions tab (with the
- *   Tailscale fields), Ghostex updates, agents and tools, or Advanced (pair again, ports, keys, Test
+ *   Tailscale fields), Captain updates, agents and tools, or Advanced (pair again, ports, keys, Test
  *   connection). Name and Advanced save.
  *
  * Sections live in ./machine-form/; this file owns the state and the save.
@@ -24,7 +24,7 @@ import { Keyboard, Pressable, Switch, Text, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { GhostexNative, type SshConfig } from '../../modules/ghostex-native/src';
+import { CaptainNative, type SshConfig } from '../../modules/captain-native/src';
 import { recordOnboardingStartedIfUnpaired } from '../analytics/onboarding';
 import KeyboardAvoidingContainer from '../components/common/keyboard/KeyboardAvoidingContainer';
 import KeyboardAwareScrollView from '../components/common/keyboard/KeyboardAwareScrollView';
@@ -342,7 +342,7 @@ function MachineFormBody({ navigation, route }: Props) {
         }
         if (stored !== null) return 'keyStored';
       }
-      const generated = await GhostexNative.generateSshKey('ed25519', 'ghostex-phone');
+      const generated = await CaptainNative.generateSshKey('ed25519', 'captain-phone');
       generatedKey.current = { privateKey: generated.privateKey, publicKey: generated.publicKey };
       setKeyStaged(true);
       setPublicKeyText(generated.publicKey);
@@ -391,7 +391,7 @@ function MachineFormBody({ navigation, route }: Props) {
     setKeyWork('replacing');
     setErrors(null);
     try {
-      const generated = await GhostexNative.generateSshKey('ed25519', 'ghostex-phone');
+      const generated = await CaptainNative.generateSshKey('ed25519', 'captain-phone');
       const outcome = await runMachineWrites(existing.id, async () => {
         try {
           await setSshKey(existing.id, generated.privateKey);
@@ -425,8 +425,8 @@ function MachineFormBody({ navigation, route }: Props) {
     existing === null
       ? null
       : easyConnect
-        ? () => GhostexNative.resetHostKey(existing.host, existing.port)
-        : () => GhostexNative.resetHostKey(address.trim(), parsedPort ?? existing.port);
+        ? () => CaptainNative.resetHostKey(existing.host, existing.port)
+        : () => CaptainNative.resetHostKey(address.trim(), parsedPort ?? existing.port);
 
   const save = async (): Promise<void> => {
     if (!canSave || saving || keyWork !== null) return;
@@ -511,12 +511,12 @@ function MachineFormBody({ navigation, route }: Props) {
     saveRef.current = save;
   });
 
-  // A computer the phone reaches: read the Ghostex version it runs and whether an update is out.
+  // A computer the phone reaches: read the Captain version it runs and whether an update is out.
   const reachable =
     existing !== null && isMachineEnabled(existing) && inventory?.lastError === null && inventory.summary !== null;
   useEffect(() => {
     if (reachable && existing !== null) refreshAppUpdate(existing, { ifOlderThanMs: APP_UPDATE_FRESH_MS });
-    // Its agent CLIs, skills and tools, for the sections below the Ghostex row.
+    // Its agent CLIs, skills and tools, for the sections below the Captain row.
     if (reachable && existing !== null) void refreshMachineTools(existing, { ifOlderThanMs: APP_UPDATE_FRESH_MS });
   }, [reachable, existing]);
 

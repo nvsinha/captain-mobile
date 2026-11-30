@@ -13,7 +13,7 @@
 
 import { isAutopilotProject, withoutGbots } from '../contract/gbotsFilter';
 import { showsBackgroundWork } from '../contract/grouping';
-import { hasQuestion, type GhostexMobileSummary, type GhostexSession } from '../contract/mobileSummary';
+import { hasQuestion, type CaptainMobileSummary, type CaptainSession } from '../contract/mobileSummary';
 import { isSidebarSpaceProject } from './otherSpace';
 import { orderedSpaces } from './spaceFilter';
 
@@ -40,7 +40,7 @@ export type ActiveRuleSession = {
 export type ActiveProjectsContext = { nowMs: number; focusedSessionId: string | null };
 
 /** The computer shows the star: Spaces are on there and its `sidebarActiveProjects` is not off. */
-export function activeProjectsOn(summary: GhostexMobileSummary | null | undefined): boolean {
+export function activeProjectsOn(summary: CaptainMobileSummary | null | undefined): boolean {
   if (summary == null) return false;
   return summary.sidebarActiveProjects !== false && orderedSpaces(summary.sidebarSpaces).length > 0;
 }
@@ -68,7 +68,7 @@ function parseMs(iso: string): number | null {
 }
 
 /** A drawer session as the rule reads it (the same time the row draws: its last meaningful activity). */
-export function activeRuleSession(session: GhostexSession, awaitingAnswer: boolean): ActiveRuleSession {
+export function activeRuleSession(session: CaptainSession, awaitingAnswer: boolean): ActiveRuleSession {
   return {
     activity: session.activity,
     awaitingApproval: session.awaitingApproval,
@@ -82,7 +82,7 @@ export function activeRuleSession(session: GhostexSession, awaitingAnswer: boole
  * The ids of the projects the list shows: those a session keeps active, and the one holding the session open now.
  * A worktree's activity counts for its parent too, whose card can list the worktree's sessions.
  */
-export function activeProjectIds(summary: GhostexMobileSummary, context: ActiveProjectsContext): Set<string> {
+export function activeProjectIds(summary: CaptainMobileSummary, context: ActiveProjectsContext): Set<string> {
   const parentOf = new Map(summary.projects.map((project) => [project.projectId, project.worktreeParentProjectId]));
   const active = new Set<string>();
   for (const session of summary.sessions) {
@@ -102,7 +102,7 @@ export function activeProjectIds(summary: GhostexMobileSummary, context: ActiveP
  * every Space. `spaceNames` ranks by name instead, so another computer's copy of a synced Space sorts with this one's.
  */
 export function spaceRankOfProject(
-  summary: GhostexMobileSummary,
+  summary: CaptainMobileSummary,
   projectId: string,
   collectionId: string | undefined,
   parentProjectId: string | undefined,
@@ -121,11 +121,11 @@ export function spaceRankOfProject(
  * folding them (the list is flat), and their sessions. GBots belong to no Space, so they are left out.
  */
 export function filterSummaryForActiveProjects(
-  whole: GhostexMobileSummary,
+  whole: CaptainMobileSummary,
   context: ActiveProjectsContext,
   collectionOf: (projectId: string) => string | undefined,
   spaceNames?: readonly string[],
-): GhostexMobileSummary {
+): CaptainMobileSummary {
   const autopilotProjects = whole.projects.filter(isAutopilotProject);
   const autopilotIds = new Set(autopilotProjects.map((project) => project.projectId));
   const autopilotSessions =
@@ -190,7 +190,7 @@ export function filterSummaryForActiveProjects(
  * The next time a session's 8 hours run out after `nowMs` (its project may then leave the list), or `null` when none
  * does: a session that works or waits leaves only with a new summary.
  */
-export function nextActiveExpiryMs(sessions: readonly GhostexSession[], nowMs: number): number | null {
+export function nextActiveExpiryMs(sessions: readonly CaptainSession[], nowMs: number): number | null {
   let next: number | null = null;
   for (const session of sessions) {
     const at = parseMs(session.lastInteractionAt) ?? parseMs(session.lastActiveAt);

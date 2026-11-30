@@ -17,7 +17,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 
-import type { BarLayout } from '../../../../modules/ghostex-native/src/GhostexNative.types';
+import type { BarLayout } from '../../../../modules/captain-native/src/CaptainNative.types';
 import { logAppEvent } from '../../../app/appLog';
 import {
   grownKeyboardHeights,

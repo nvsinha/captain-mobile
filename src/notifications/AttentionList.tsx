@@ -1,5 +1,5 @@
 /**
- * The Notifications list, drawn as the desktop's Notifications panel (`titlebar_notifications_panel.rs` in the Ghostex
+ * The Notifications list, drawn as the desktop's Notifications panel (`titlebar_notifications_panel.rs` in the Captain
  * repo; the rules in `feedPanel.ts`, CDXC:Notifications 2026-11-12): two icon buttons at the top right, Mark all
  * read and Clear all; then the computer's feed rows in two groups, Unread and Read, newest first. A row is the desktop's
  * card: the agent's icon (or the kind's) in a square tile, the bold title followed by its computer's icon (with several
@@ -71,8 +71,8 @@ import type { ClosedSession } from '../sessions/sessionSearch';
 import { useSettingsStore } from '../settings/store';
 import {
   ATTENTION_ROW_WASH,
-  GhostexRadii,
-  GhostexStrokeWidth,
+  CaptainRadii,
+  CaptainStrokeWidth,
   SidebarPalette,
   colorOver,
   colorWithOpacity,
@@ -985,8 +985,8 @@ const styles = StyleSheet.create({
     height: 36,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: GhostexRadii.card,
-    borderWidth: GhostexStrokeWidth,
+    borderRadius: CaptainRadii.card,
+    borderWidth: CaptainStrokeWidth,
   },
   // The desktop's UNREAD / READ headings: small, bold, capitals.
   sectionTitle: {
@@ -1007,7 +1007,7 @@ const styles = StyleSheet.create({
     padding: 12,
     minHeight: 44,
     borderRadius: 10,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
   },
   // The desktop panel dims a read card.
   rowRead: { opacity: 0.72 },
@@ -1015,7 +1015,7 @@ const styles = StyleSheet.create({
   tile: {
     width: 34,
     height: 34,
-    borderRadius: GhostexRadii.card,
+    borderRadius: CaptainRadii.card,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -1043,7 +1043,7 @@ const styles = StyleSheet.create({
     width: CARD_BUTTON_SIZE,
     height: CARD_BUTTON_SIZE,
     borderRadius: 7,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -1056,7 +1056,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
     padding: 12,
-    borderRadius: GhostexRadii.card,
+    borderRadius: CaptainRadii.card,
     marginBottom: 8,
   },
   noticeText: { flex: 1, fontSize: 13 },

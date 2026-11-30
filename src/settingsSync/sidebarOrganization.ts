@@ -11,9 +11,9 @@
  */
 
 import { EMPTY_SIDEBAR_SPACES } from '../contract/mobileSummary/model';
-import type { GhostexMobileSummary } from '../contract/mobileSummary';
+import type { CaptainMobileSummary } from '../contract/mobileSummary';
 import type { UnifiedSessionOrder } from '../contract/mobileSummary/session';
-import { useSettingsStore, type GhostexSettings } from '../settings/store';
+import { useSettingsStore, type CaptainSettings } from '../settings/store';
 import { useSyncedEntriesStore } from './syncedEntries';
 
 /** The prefix of a Sidebar organization setting's synced key. */
@@ -101,7 +101,7 @@ export function syncedSidebarValues(values: Record<string, unknown>): Partial<Si
  * What the phone set itself before Sidebar organization sync reached it (its old Settings › Sessions list
  * switches), kept for computers without the sync.
  */
-function phoneOwnValues(settings: GhostexSettings): Partial<SidebarOrganization> {
+function phoneOwnValues(settings: CaptainSettings): Partial<SidebarOrganization> {
   const own: Partial<SidebarOrganization> = {};
   if (settings.sessionsListLayout !== null) {
     own.sidebarView = settings.sessionsListLayout;
@@ -115,7 +115,7 @@ function phoneOwnValues(settings: GhostexSettings): Partial<SidebarOrganization>
 }
 
 /** The computer's own values, as its summary carries them (absent keys are the defaults). */
-export function computerSidebarValues(summary: GhostexMobileSummary): Partial<SidebarOrganization> {
+export function computerSidebarValues(summary: CaptainMobileSummary): Partial<SidebarOrganization> {
   return {
     sidebarView: summary.sidebarView ?? 'project',
     sidebarSeparateByMachine: summary.separateByMachine === true,
@@ -136,7 +136,7 @@ export function computerSidebarValues(summary: GhostexMobileSummary): Partial<Si
 
 /** Each value the list follows, given the synced values, the phone's own and the computer's summary. */
 export function sidebarOrganizationOf(
-  summary: GhostexMobileSummary | null,
+  summary: CaptainMobileSummary | null,
   synced: Partial<SidebarOrganization>,
   own: Partial<SidebarOrganization>,
 ): SidebarOrganization {
@@ -149,7 +149,7 @@ export function sidebarOrganizationOf(
 }
 
 /** The current organization for `summary`'s computer (null: no computer, defaults and the phone's own values). */
-export function currentSidebarOrganization(summary: GhostexMobileSummary | null): SidebarOrganization {
+export function currentSidebarOrganization(summary: CaptainMobileSummary | null): SidebarOrganization {
   return sidebarOrganizationOf(
     summary,
     syncedSidebarValues(useSyncedEntriesStore.getState().values),
@@ -158,7 +158,7 @@ export function currentSidebarOrganization(summary: GhostexMobileSummary | null)
 }
 
 /** The current organization, re-rendering when it changes. */
-export function useSidebarOrganization(summary: GhostexMobileSummary | null): SidebarOrganization {
+export function useSidebarOrganization(summary: CaptainMobileSummary | null): SidebarOrganization {
   const values = useSyncedEntriesStore((state) => state.values);
   const settings = useSettingsStore((state) => state.settings);
   return sidebarOrganizationOf(summary, syncedSidebarValues(values), phoneOwnValues(settings));
@@ -167,9 +167,9 @@ export function useSidebarOrganization(summary: GhostexMobileSummary | null): Si
 /**
  * `summary` with the organization laid over the computer's own settings. Spaces turned off leaves the Space row
  * out, as the desktop does; Spaces turned on can only show what the computer sends (a computer whose own switch is
- * off sends none, server/src/ghostex_cli/sessions/inventory.rs).
+ * off sends none, server/src/captain_cli/sessions/inventory.rs).
  */
-export function organizeSummary(summary: GhostexMobileSummary): GhostexMobileSummary {
+export function organizeSummary(summary: CaptainMobileSummary): CaptainMobileSummary {
   const synced = syncedSidebarValues(useSyncedEntriesStore.getState().values);
   const own = phoneOwnValues(useSettingsStore.getState().settings);
   if (Object.keys(synced).length === 0 && Object.keys(own).length === 0) return summary;
@@ -203,7 +203,7 @@ export function organizeSummary(summary: GhostexMobileSummary): GhostexMobileSum
  * exchange now brings the two together instead of on the next half-minute round.
  */
 export function computerDiffersFromSynced(
-  summary: GhostexMobileSummary,
+  summary: CaptainMobileSummary,
   synced: Partial<SidebarOrganization>,
 ): string | null {
   const computer = computerSidebarValues(summary);

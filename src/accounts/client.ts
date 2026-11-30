@@ -31,7 +31,7 @@ import {
 } from '../usage/usageMeters';
 
 /** This phone's sign-ins on a computer: gxserver shows and lets change only the jobs of the owner that started them. */
-export const MOBILE_ACCOUNTS_OWNER = 'ghostex-mobile-accounts';
+export const MOBILE_ACCOUNTS_OWNER = 'captain-mobile-accounts';
 /** Reading every account's usage afresh can take a while (it asks Claude and Codex). */
 const LIST_TIMEOUT_MS = 60_000;
 const JOB_TIMEOUT_MS = 30_000;

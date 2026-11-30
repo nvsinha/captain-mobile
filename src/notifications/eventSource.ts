@@ -30,7 +30,7 @@ export const POLL_INTERVAL_MS = 5_000;
 export const STREAMED_POLL_INTERVAL_MS = 60_000;
 export const FAILING_POLL_INTERVAL_MS = 30_000;
 
-/** Why a computer's feed could not be read: its Ghostex has no feed for the phone, or it did not answer. */
+/** Why a computer's feed could not be read: its Captain has no feed for the phone, or it did not answer. */
 export type FeedReadFailure = 'legacy' | 'unreachable';
 
 /** A computer's feed cannot be read; it carries only the reason (never the computer's own error text). */

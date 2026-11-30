@@ -10,7 +10,7 @@
 import { useEffect, useState } from 'react';
 import { Platform, StyleSheet } from 'react-native';
 
-import { GhostexTerminalView } from '../../modules/ghostex-native/src';
+import { CaptainTerminalView } from '../../modules/captain-native/src';
 import DemoTerminalView from '../demo/DemoTerminalView';
 import { isDemoMachineId } from '../demo/identity';
 import NotSentSign from '../components/terminal/NotSentSign';
@@ -56,8 +56,8 @@ export default function SessionPane({ sessionKey, view, covered, active }: Sessi
   if (isDemoMachineId(tab.machineId)) {
     return (
       <DemoTerminalView
-        sessionId={tab.ghostexSessionId ?? sessionKey}
-        // Its typing row stays above the keyboard: it uses the pane's visible height (ghostex-mobile#28 review).
+        sessionId={tab.captainSessionId ?? sessionKey}
+        // Its typing row stays above the keyboard: it uses the pane's visible height (captain-mobile#28 review).
         style={[styles.terminal, { width: view.width, height: Math.max(0, view.height - covered) }]}
       />
     );
@@ -67,7 +67,7 @@ export default function SessionPane({ sessionKey, view, covered, active }: Sessi
   const notSentBottom = covered + 16;
   return (
     <>
-      <GhostexTerminalView
+      <CaptainTerminalView
         sessionKey={sessionKey}
         style={[styles.terminal, { width: view.width, height: view.height, top: -offset }]}
         onCaretChange={Platform.OS === 'ios' ? ({ nativeEvent }) => setCaretTop(nativeEvent.top) : undefined}

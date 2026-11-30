@@ -73,7 +73,7 @@ const REPLACEMENTS: readonly [RegExp, string | ((match: string, ...groups: strin
     /(?<![\w:])(?:[0-9A-Fa-f]{1,4}:){3,7}[0-9A-Fa-f]{1,4}(?![\w:])|(?<![\w:])(?=[0-9A-Fa-f:]*\d)(?:[0-9A-Fa-f]{1,4}:){1,6}:(?:[0-9A-Fa-f]{1,4}(?::[0-9A-Fa-f]{1,4}){0,5})?(?![\w:])/g,
     (match) => (match === '::1' ? match : '<ip>'),
   ],
-  // `user@` in front of a host or address that was just replaced (`ssh madda@<host>`).
+  // `user@` in front of a host or address that was just replaced (`ssh nvsinha@<host>`).
   [/\b[A-Za-z0-9._-]+@(?=<(?:host|ip|private)>)/g, '<user>@'],
   // Any other long, key-like run of letters and digits (32+ characters, mixed case or base64).
   [

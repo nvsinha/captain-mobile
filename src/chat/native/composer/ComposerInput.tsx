@@ -34,7 +34,7 @@ import {
   type TextInputSelectionChangeEvent,
 } from 'react-native';
 
-import GhostexImageIntakeView from '../../../../modules/ghostex-native/src/GhostexImageIntakeView';
+import CaptainImageIntakeView from '../../../../modules/captain-native/src/CaptainImageIntakeView';
 import type { ComposerModelState } from '../../rust/composer';
 import { uploadTokenOfPath, type UploadTokenState } from '../../rust/uploadTokens';
 import type { RustChat } from '../../rust/useRustChat';
@@ -136,7 +136,7 @@ export const ComposerInput = forwardRef<
     minHeight?: number;
     onTextChange: (text: string) => void;
     onCaret: (caret: number) => void;
-    /** Images the keyboard inserted or Paste put in (`GhostexImageIntakeView`, Android). */
+    /** Images the keyboard inserted or Paste put in (`CaptainImageIntakeView`, Android). */
     onImages: (event: { nativeEvent: unknown }) => void;
     /** A quote pill was held (its words selected by a long press): its menu opens. */
     onHoldQuote?: (reference: ComposerReference) => void;
@@ -461,7 +461,7 @@ export const ComposerInput = forwardRef<
   // the hint shortens instead of wrapping or growing the box (the phone's "Hold the send or mic button for more...").
   const collapsedHint = draft.length === 0 ? (placeholder.split('\n')[0] ?? '') : null;
   const field_ = (
-    <GhostexImageIntakeView onImages={onImages}>
+    <CaptainImageIntakeView onImages={onImages}>
       <TextInput
         ref={field}
         accessibilityLabel="Message composer"
@@ -486,7 +486,7 @@ export const ComposerInput = forwardRef<
       >
         {children}
       </TextInput>
-    </GhostexImageIntakeView>
+    </CaptainImageIntakeView>
   );
   // The wrapper stays whether or not the hint shows, so typing the first character never remounts the field.
   return (

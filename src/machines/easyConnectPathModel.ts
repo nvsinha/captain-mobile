@@ -37,7 +37,7 @@ export function isPublicRelayName(relay: string): boolean {
  *
  * CDXC:RemotePairing 2026-11-12 DECISION:
  * User: the Europe relay "is called 'Easy Connect Private Relay' and the public one 'Easy Connect Global Relay'",
- * shortened to Private Relay and Global Relay, and used everywhere the phone names the route. Ghostex's own relays (and
+ * shortened to Private Relay and Global Relay, and used everywhere the phone names the route. Captain's own relays (and
  * a relay of the user's own) are the Private Relay; Tailscale's public relay regions are the Global Relay.
  */
 export function easyConnectRouteName(path: Pick<EasyConnectPath, 'path' | 'route' | 'relay'>): string {

@@ -12,7 +12,7 @@
  * User, asked "A Claude cloud session's sidebar row now starts with the orange cloud and still has a grey cloud after its title. Keep the grey one?" (Q753): "Drop the grey cloud". The row's leading orange cloud (the Claude (cloud) agent's icon) is its only cloud mark, and that icon slot carries the "Runs in Claude's cloud" accessibility label the grey glyph had (SessionRow.tsx). Supersedes the 2026-10-23 grey glyph kept in every state.
  *
  * CDXC:ClaudeCloud 2026-10-26 DECISION:
- * User, asked how the phone follows the computer's cloud chat (the first message typed in Chat View starts the session, then the computer's chat pane shows its claude.ai page): "Swap A (long press to see terminal, tap to open claude.ai)". A cloud session waiting for its task (or whose start failed) opens its chat, whatever the Default Agent View, and the first message sent there starts it (gxserver routes the send, server/src/claude_cloud/chat.rs). Once it exists on claude.ai, a tap opens its page and the long-press menu's Open Terminal shows its terminal, where Ghostex's cloud client shows the conversation and sends follow-ups. Supersedes "No, tap is enough" (no long-press cloud actions) from 2026-10-23.
+ * User, asked how the phone follows the computer's cloud chat (the first message typed in Chat View starts the session, then the computer's chat pane shows its claude.ai page): "Swap A (long press to see terminal, tap to open claude.ai)". A cloud session waiting for its task (or whose start failed) opens its chat, whatever the Default Agent View, and the first message sent there starts it (gxserver routes the send, server/src/claude_cloud/chat.rs). Once it exists on claude.ai, a tap opens its page and the long-press menu's Open Terminal shows its terminal, where Captain's cloud client shows the conversation and sends follow-ups. Supersedes "No, tap is enough" (no long-press cloud actions) from 2026-10-23.
  *
  * CDXC:ClaudeCloud 2026-10-23 WHY:
  * The page opens through Android's own link handling (the Claude app when it takes claude.ai links,
@@ -20,10 +20,10 @@
  * the phone has no claude.ai sign-in, and Google refuses to sign in inside embedded web views.
  *
  * SEE-ALSO: packages/gx-core/src/claude_cloud.rs (the desktop's rule),
- * server/src/ghostex_cli/sessions/mobile_summary.rs (forwards the record).
+ * server/src/captain_cli/sessions/mobile_summary.rs (forwards the record).
  */
 
-export type GhostexClaudeCloud = {
+export type CaptainClaudeCloud = {
   /** `draft`, `starting`, `running`, `failed` or `moved` (brought to the computer). */
   state: string;
   /** `https://claude.ai/code/session_…` once the session exists, else ''. */
@@ -35,7 +35,7 @@ export type GhostexClaudeCloud = {
 };
 
 /** The record as the summary forwards it, or undefined for a session that is not a cloud one. */
-export function parseClaudeCloud(value: unknown): GhostexClaudeCloud | undefined {
+export function parseClaudeCloud(value: unknown): CaptainClaudeCloud | undefined {
   if (value === null || typeof value !== 'object') return undefined;
   const record = value as Record<string, unknown>;
   const text = (key: string): string => (typeof record[key] === 'string' ? (record[key] as string).trim() : '');
@@ -52,13 +52,13 @@ export function parseClaudeCloud(value: unknown): GhostexClaudeCloud | undefined
 }
 
 /** The claude.ai page a tap on the row opens, or null when the row opens like any other. */
-export function claudeCloudPageUrl(cloud: GhostexClaudeCloud | undefined): string | null {
+export function claudeCloudPageUrl(cloud: CaptainClaudeCloud | undefined): string | null {
   if (cloud === undefined || cloud.state !== 'running') return null;
   return cloud.url.startsWith('https://claude.ai/code/') ? cloud.url : null;
 }
 
 /** Whether the session's chat takes its task: it waits for one, or its start failed. */
-export function claudeCloudTakesTask(cloud: GhostexClaudeCloud | undefined): boolean {
+export function claudeCloudTakesTask(cloud: CaptainClaudeCloud | undefined): boolean {
   return cloud !== undefined && (cloud.state === 'draft' || cloud.state === 'failed');
 }
 
@@ -68,6 +68,6 @@ export function claudeCloudTakesTask(cloud: GhostexClaudeCloud | undefined): boo
  * caller adds that the session is awake; Close on an asleep row closes it as before. gxserver's rule
  * (server/src/claude_cloud/record.rs `close_keeps_session_asleep`, which holds the DECISION).
  */
-export function claudeCloudCloseSleeps(cloud: GhostexClaudeCloud | undefined): boolean {
+export function claudeCloudCloseSleeps(cloud: CaptainClaudeCloud | undefined): boolean {
   return cloud !== undefined && (cloud.state === 'starting' || cloud.state === 'running');
 }

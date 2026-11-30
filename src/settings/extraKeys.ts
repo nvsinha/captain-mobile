@@ -10,7 +10,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 
-import type { KeyModifiers, TerminalKey } from '../../modules/ghostex-native/src';
+import type { KeyModifiers, TerminalKey } from '../../modules/captain-native/src';
 
 const EXTRA_KEYS_STORAGE_KEY = 'extraKeys.v1';
 

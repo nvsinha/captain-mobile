@@ -13,7 +13,7 @@ import { useAppearance, type Appearance } from '../theme/useAppearance';
 
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { GhostexRadii } from '../theme/palette';
+import { CaptainRadii } from '../theme/palette';
 import { continueVoiceMemory, forgetVoiceMemory, memoryAgo, startVoiceFresh, useVoiceStore } from './conversation';
 
 export function VoiceMemoryCard() {
@@ -103,7 +103,7 @@ export function VoiceMemoryCard() {
 
 const createStyles = (appearance: Appearance) => StyleSheet.create({
   card: {
-    borderRadius: GhostexRadii.section,
+    borderRadius: CaptainRadii.section,
     borderWidth: 1,
     borderColor: appearance.border,
     backgroundColor: appearance.card,
@@ -119,7 +119,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
   action: {
     flex: 1,
     minHeight: 48,
-    borderRadius: GhostexRadii.section,
+    borderRadius: CaptainRadii.section,
     backgroundColor: appearance.neutralFill,
     alignItems: 'center',
     justifyContent: 'center',
@@ -128,7 +128,7 @@ const createStyles = (appearance: Appearance) => StyleSheet.create({
   actionLabel: { color: appearance.foreground, fontSize: 17, fontWeight: '600' },
   actionLabelPrimary: { color: appearance.foreground },
   remembering: {
-    borderRadius: GhostexRadii.section,
+    borderRadius: CaptainRadii.section,
     borderWidth: 1,
     borderColor: colorWithOpacity(VOICE_MEMORY_HUE, 30),
     backgroundColor: VOICE_MEMORY_WASH,

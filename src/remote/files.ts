@@ -2,7 +2,7 @@ import { powershellQuote, windowsStorage } from './powershell';
 
 export function windowsAttachmentPath(sanitizedName: string): string {
   return `
-$directory=Join-Path ([IO.Path]::GetTempPath()) 'ghostex-mobile-attachments'
+$directory=Join-Path ([IO.Path]::GetTempPath()) 'captain-mobile-attachments'
 [IO.Directory]::CreateDirectory($directory) | Out-Null
 $path=Join-Path $directory (([guid]::NewGuid().ToString('N')) + '-' + ${powershellQuote(sanitizedName)})
 [IO.File]::Open($path,[IO.FileMode]::CreateNew).Dispose()

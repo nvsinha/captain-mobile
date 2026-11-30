@@ -18,8 +18,8 @@ const MANAGED_PROVIDERS = ['claude', 'codex'] as const;
 /** Known usage-only providers in `usageAccounts` (`server/src/accounts/usage_only/`). */
 const KNOWN_USAGE_ONLY_PROVIDERS = ['antigravity', 'cursor', 'copilot'] as const;
 /**
- * Usage-only providers Ghostex retired (`server/src/accounts/usage_only/retire.rs`): Gemini since 2026-11-26. A
- * computer on an older Ghostex may still send it; the phone shows it nowhere. Antigravity came back on 2026-11-29
+ * Usage-only providers Captain retired (`server/src/accounts/usage_only/retire.rs`): Gemini since 2026-11-26. A
+ * computer on an older Captain may still send it; the phone shows it nowhere. Antigravity came back on 2026-11-29
  * (user, Q187 and Q189): its usage is read from the Antigravity CLI's own status line on the computer.
  */
 const RETIRED_USAGE_ONLY_PROVIDERS: ReadonlySet<string> = new Set(['gemini']);
@@ -63,7 +63,7 @@ export type UsageAccount = {
    * The limit resets the computer reads for this login (`resetCredits`), or null when it reports none (no reset
    * program for the plan, or not read yet).
    *
-   * CDXC:AgentProviders 2026-11-21 DECISION: User: "please add to sessions in ghostex the ability to see the resets for
+   * CDXC:AgentProviders 2026-11-21 DECISION: User: "please add to sessions in captain the ability to see the resets for
    * my claude accounts". The phone's usage pane and Accounts screen name how many are left under the meters.
    */
   readonly resets: number | null;

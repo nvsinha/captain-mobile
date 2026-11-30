@@ -8,7 +8,7 @@
  * (server/src/session_links/) through the mobile summary's `links`.
  */
 
-import type { GhostexSessionLink, GhostexSessionLinks } from '../../contract/mobileSummary';
+import type { CaptainSessionLink, CaptainSessionLinks } from '../../contract/mobileSummary';
 import type { WorkChipGlyph } from '../../components/sessions/workChipModel';
 import { SidebarPalette } from '../../theme/palette';
 
@@ -24,7 +24,7 @@ export type SessionLinkLook = { glyph: WorkChipGlyph; color: string };
  * icon keeps its state colour. This supersedes the same day's kind word on the second line and the
  * per-state PR and issue icons.
  */
-export function sessionLinkLook(link: GhostexSessionLink): SessionLinkLook {
+export function sessionLinkLook(link: CaptainSessionLink): SessionLinkLook {
   switch (link.kind) {
     case 'pullRequest':
       switch (link.state) {
@@ -74,7 +74,7 @@ export function sessionLinkLook(link: GhostexSessionLink): SessionLinkLook {
 }
 
 /** The mark after a PR's number: its checks. */
-export function sessionLinkChecksMark(link: GhostexSessionLink): SessionLinkLook | null {
+export function sessionLinkChecksMark(link: CaptainSessionLink): SessionLinkLook | null {
   switch (link.checks) {
     case 'passing':
       return { glyph: 'checksPassing', color: SidebarPalette.WORK_OPEN };
@@ -88,7 +88,7 @@ export function sessionLinkChecksMark(link: GhostexSessionLink): SessionLinkLook
 }
 
 /** "Open", "Draft", "Merged", "Closed", or the Linear team's own name for the state. */
-export function sessionLinkStateLabel(link: GhostexSessionLink): string {
+export function sessionLinkStateLabel(link: CaptainSessionLink): string {
   if (link.kind === 'linear' || link.kind === 'ticket') return link.stateName;
   return link.state.length > 0 ? link.state[0].toUpperCase() + link.state.slice(1) : '';
 }
@@ -101,7 +101,7 @@ export function sessionLinkStateLabel(link: GhostexSessionLink): string {
  * User: "i dont like the "You added"/"mentioned in chat" text there i think no need for that". Where
  * a link came from is not shown; only "Closed by #284" stays.
  */
-export function sessionLinkDetailLine(link: GhostexSessionLink): string {
+export function sessionLinkDetailLine(link: CaptainSessionLink): string {
   const checks =
     link.checks === 'passing'
       ? 'Checks passing'
@@ -128,7 +128,7 @@ export function sessionLinkDetailLine(link: GhostexSessionLink): string {
  * closes an issue), and `Repo: owner/repo` when the link is not in the session's own repo (gx-core
  * `SessionLink::hover_card_text`; the two must agree).
  */
-export function sessionLinkCardLines(link: GhostexSessionLink): string[] {
+export function sessionLinkCardLines(link: CaptainSessionLink): string[] {
   const loading = link.loading && link.title.length === 0;
   const title = link.title.length > 0 ? link.title : loading ? 'Loading…' : link.label;
   // CDXC:SessionLinks 2026-10-25 DECISION: User: "please make the tooltip just show the title and
@@ -139,7 +139,7 @@ export function sessionLinkCardLines(link: GhostexSessionLink): string[] {
 }
 
 /** `#318 · Port the Find screen · Open`, what a chip reads out. */
-export function sessionLinkSummary(link: GhostexSessionLink): string {
+export function sessionLinkSummary(link: CaptainSessionLink): string {
   return [link.label, link.title, sessionLinkStateLabel(link)].filter((part) => part.length > 0).join(' · ');
 }
 
@@ -162,7 +162,7 @@ export function sessionLinksDisplay(value: unknown): SessionLinksDisplay {
 
 export type SessionLinksRow = {
   /** The links the row's second line shows, in order; empty draws no line. */
-  line: GhostexSessionLink[];
+  line: CaptainSessionLink[];
   /** The Badge option's badge: one link's ID (`label`) and "+N" (`more`) for the others, coloured by
    * the most pressing link; with `suggested`, the count of a session's suggestions while it has no
    * links, drawn muted and dashed. */
@@ -177,7 +177,7 @@ export type SessionLinksRow = {
  * User: "make the badge gray if it's merged (not open)". As gx-core's rule: a badge whose links are
  * all merged or closed is grey, not merged purple.
  */
-export function mostPressingLinkColor(links: readonly GhostexSessionLink[]): string {
+export function mostPressingLinkColor(links: readonly CaptainSessionLink[]): string {
   let best = { rank: 4, color: SidebarPalette.WORK_DRAFT as string };
   for (const link of links) {
     if (link.finished) continue;
@@ -188,7 +188,7 @@ export function mostPressingLinkColor(links: readonly GhostexSessionLink[]): str
 }
 
 /** How pressing an open link is, lowest first, and its colour (gx-core `SessionLink::pressing_rank`). */
-function pressingRank(link: GhostexSessionLink): { rank: number; color: string } {
+function pressingRank(link: CaptainSessionLink): { rank: number; color: string } {
   return link.checks === 'failing' || link.review === 'changesRequested'
     ? { rank: 0, color: SidebarPalette.WORK_CLOSED }
     : link.review === 'reviewRequired' || link.checks === 'pending'
@@ -229,10 +229,10 @@ const LINK_BADGE_COLORS: Record<string, readonly [string, string]> = {
  * The link the badge and the chat's Links pill name (gx-core `SessionLinks::badge_link`): the first
  * pinned one; else the most pressing open one, the first in the list on a tie; else the first.
  */
-export function sessionLinksBadgeLink(links: readonly GhostexSessionLink[]): GhostexSessionLink | undefined {
+export function sessionLinksBadgeLink(links: readonly CaptainSessionLink[]): CaptainSessionLink | undefined {
   const pinned = links.find((link) => link.pinned);
   if (pinned !== undefined) return pinned;
-  let best: { rank: number; link: GhostexSessionLink } | undefined;
+  let best: { rank: number; link: CaptainSessionLink } | undefined;
   for (const link of links) {
     if (link.finished) continue;
     const rank = pressingRank(link).rank;
@@ -248,7 +248,7 @@ export function sessionLinksBadgeLink(links: readonly GhostexSessionLink[]): Gho
  * showing the number of total links. Then we can put +3"; and its 2026-10-28 line "let's not show the
  * repo name here": a PR from another repo reads `#151`, not `maestro_ed#151`).
  */
-export function sessionLinksBadgeLabel(links: readonly GhostexSessionLink[]): { label: string; more: number } | null {
+export function sessionLinksBadgeLabel(links: readonly CaptainSessionLink[]): { label: string; more: number } | null {
   const link = sessionLinksBadgeLink(links);
   return link === undefined ? null : { label: sessionLinkBadgeId(link), more: links.length - 1 };
 }
@@ -257,7 +257,7 @@ export function sessionLinksBadgeLabel(links: readonly GhostexSessionLink[]): { 
  * The label without its repo name (gx-core `SessionLink::badge_id`): `maestro_ed#151` is `#151`;
  * `#151` and a Linear ID stay. The user: "let's not show the repo name here".
  */
-export function sessionLinkBadgeId(link: GhostexSessionLink): string {
+export function sessionLinkBadgeId(link: CaptainSessionLink): string {
   const at = link.label.indexOf('#');
   return (link.kind === 'pullRequest' || link.kind === 'issue') && at >= 0 ? link.label.slice(at) : link.label;
 }
@@ -296,7 +296,7 @@ export function showSuggestedSessionLinks(
  * one we have in the sidebar"). The badge's text and colour; `muted` colours a suggestions-only pill.
  */
 export function sessionLinksChatPill(
-  links: GhostexSessionLinks | undefined,
+  links: CaptainSessionLinks | undefined,
   muted: string,
   light = false,
   showSuggested = true,
@@ -358,7 +358,7 @@ export function suggestionsShown<T>(suggested: readonly T[], all: boolean): read
  * and confiremd already man". No "Removed · Undo" row; the removed link stays restorable under
  * Removed.
  */
-export function sessionLinksWithoutRemoved(links: GhostexSessionLinks, keys: readonly string[]): GhostexSessionLinks {
+export function sessionLinksWithoutRemoved(links: CaptainSessionLinks, keys: readonly string[]): CaptainSessionLinks {
   if (keys.length === 0) return links;
   const gone = links.items.filter((link) => keys.includes(link.key));
   // A suggestion's × dismisses it, which also lands it under Removed.
@@ -373,7 +373,7 @@ export function sessionLinksWithoutRemoved(links: GhostexSessionLinks, keys: rea
 }
 
 export function sessionLinksRow(
-  sessionLinks: GhostexSessionLinks | undefined,
+  sessionLinks: CaptainSessionLinks | undefined,
   display: SessionLinksDisplay,
   selected: boolean,
   showSuggestedBadge = true,

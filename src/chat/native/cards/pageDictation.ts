@@ -1,7 +1,7 @@
 /**
  * Dictate in the page sheet's text boxes: the page's question kit (the computer's
  * server/src/visual_pages/kit.rs) draws a microphone on each note, text and "Anything else?" box when
- * the page has `window.__ghostexHostDictate`, which {@link PAGE_DICTATION_SCRIPT} gives it. A press
+ * the page has `window.__captainHostDictate`, which {@link PAGE_DICTATION_SCRIPT} gives it. A press
  * posts `{type: 'dictate', action}` ("toggle", "cancel" or "restore"); this hook records on the phone
  * and has the chat's computer transcribe (`src/voice/dictation.ts`, what the chat box's Dictate uses),
  * and answers with `gx-dictation` events: the phase (with `restorable` right after a cancel that kept a
@@ -41,8 +41,8 @@ import type { PageDictateAction } from './pageSheetScript';
 
 /** Added before the page's own scripts, so the kit finds the microphone when it draws the boxes. */
 export const PAGE_DICTATION_SCRIPT = `(() => {
-  if (window.top !== window || window.__ghostexHostDictate) return;
-  Object.defineProperty(window, '__ghostexHostDictate', {
+  if (window.top !== window || window.__captainHostDictate) return;
+  Object.defineProperty(window, '__captainHostDictate', {
     value: (action) => {
       if (action !== 'toggle' && action !== 'cancel' && action !== 'restore') return;
       try { window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'dictate', action })); } catch (_) {}

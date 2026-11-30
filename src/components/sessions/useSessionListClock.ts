@@ -1,9 +1,9 @@
 import { useCallback, useMemo, useState } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import { newSessionPriorityExpiresAt } from '../../contract/sessionDrafts';
-import type { GhostexSession } from '../../contract/mobileSummary';
+import type { CaptainSession } from '../../contract/mobileSummary';
 
-export function useSessionListClock(sessions: readonly GhostexSession[]): number {
+export function useSessionListClock(sessions: readonly CaptainSession[]): number {
   const [clockTick, setClockTick] = useState(Date.now);
   const nowMs = useMemo(() => Date.now(), [sessions, clockTick]);
   useFocusEffect(

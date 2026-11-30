@@ -1,5 +1,5 @@
 /**
- * Over-the-air updates of the app's JavaScript (expo-updates), from Ghostex's own update server.
+ * Over-the-air updates of the app's JavaScript (expo-updates), from Captain's own update server.
  *
  * expo-updates checks at every launch and downloads in the background; the update runs from the
  * next launch, or at once when the reader taps Restart (Settings › Updates, or the Update button on
@@ -23,7 +23,7 @@ export const OTA_ENABLED = Updates.isEnabled;
 
 const CHECK_INTERVAL_MS = 30 * 60 * 1000;
 
-/** `https://ota.ghostex.dev/v1/manifest/production` → that server's status URL for `runtime`. */
+/** `https://ota.captain.invalid/v1/manifest/production` → that server's status URL for `runtime`. */
 function statusUrl(runtimeVersion: string): string | null {
   const manifestUrl = Constants.expoConfig?.updates?.url;
   const match = manifestUrl === undefined ? null : /^(.*)\/v1\/manifest\/([^/]+)$/u.exec(manifestUrl);
@@ -113,17 +113,17 @@ export async function overTheAirReleaseVersion(): Promise<string | null> {
     response = await fetch(url, { headers: { Accept: 'application/json' } });
   } catch (error) {
     throw new Error(
-      `Could not reach the Ghostex update server (${error instanceof Error ? error.message : String(error)}).`,
+      `Could not reach the Captain update server (${error instanceof Error ? error.message : String(error)}).`,
     );
   }
   if (response.status === 404) return null;
-  if (!response.ok) throw new Error(`The Ghostex update server responded with HTTP ${response.status}.`);
+  if (!response.ok) throw new Error(`The Captain update server responded with HTTP ${response.status}.`);
   const body = (await response.json()) as { version?: unknown };
   return typeof body.version === 'string' ? body.version : null;
 }
 
 /**
- * What an update carries about itself: `extra.ghostex` of the manifest ota-publish.mjs signs
+ * What an update carries about itself: `extra.captain` of the manifest ota-publish.mjs signs
  * (tooling/release-mobile/ota-publish.mjs). `version` and `gitSha` (the main repo commit) are in
  * every update; `mobileSha` (the phone app commit) and `whatsNew` (one short line per phone change
  * since the update before) only in updates published after 2026-11-12.
@@ -146,16 +146,16 @@ export function updateDetails(
   id: string | undefined | null,
   createdAt: Date | undefined | null,
 ): UpdateDetails {
-  const ghostex = (manifest as { extra?: { ghostex?: Record<string, unknown> } } | undefined)?.extra?.ghostex ?? {};
-  const whatsNew = Array.isArray(ghostex.whatsNew)
-    ? ghostex.whatsNew.filter((line): line is string => typeof line === 'string' && line.length > 0)
+  const captain = (manifest as { extra?: { captain?: Record<string, unknown> } } | undefined)?.extra?.captain ?? {};
+  const whatsNew = Array.isArray(captain.whatsNew)
+    ? captain.whatsNew.filter((line): line is string => typeof line === 'string' && line.length > 0)
     : [];
   return {
     id: id ?? null,
     createdAt: createdAt instanceof Date && !Number.isNaN(createdAt.getTime()) ? createdAt : null,
-    version: stringOrNull(ghostex.version) ?? manifestAppVersion(manifest),
-    mainSha: stringOrNull(ghostex.gitSha),
-    phoneSha: stringOrNull(ghostex.mobileSha),
+    version: stringOrNull(captain.version) ?? manifestAppVersion(manifest),
+    mainSha: stringOrNull(captain.gitSha),
+    phoneSha: stringOrNull(captain.mobileSha),
     whatsNew,
   };
 }

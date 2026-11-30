@@ -1,6 +1,6 @@
 /**
  * The Notifications list as the desktop's Notifications panel draws it (`titlebar_notifications_panel.rs` in the
- * Ghostex repo): every reachable computer's feed rows merged newest first, in two groups, Unread then Read; each row's
+ * Captain repo): every reachable computer's feed rows merged newest first, in two groups, Unread then Read; each row's
  * card words; and the one dimmed line for a computer that is offline.
  *
  * CDXC:Notifications 2026-11-12 DECISION: User, on the phone's Notifications screen: "Please make this notifications

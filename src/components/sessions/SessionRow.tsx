@@ -35,9 +35,9 @@ import {
   agentIconTint,
   hasQuestion,
   resolveAgentArtId,
-  type GhostexCustomSessionTags,
-  type GhostexSession,
-  type GhostexSummaryCapabilities,
+  type CaptainCustomSessionTags,
+  type CaptainSession,
+  type CaptainSummaryCapabilities,
 } from '../../contract/mobileSummary';
 import { gitHostTerms, resolveGitHostProvider } from '../../contract/gitProvider';
 import { resolveSessionTag } from '../../contract/sessionTags';
@@ -116,9 +116,9 @@ const CHEVRON_EXTRA = 17;
 /**
  * Whether the row draws as asleep (dimmed, quieter icon and time).
  *
- * CDXC:SessionSleep 2026-11-27 DECISION: User: "I really want users to not worry about "sleeping"". A Native chat whose idle agent Ghostex stopped looks like any idle chat, as on the desktop (apps/desktop/src/app/gx_store/sidebar_snapshot.rs).
+ * CDXC:SessionSleep 2026-11-27 DECISION: User: "I really want users to not worry about "sleeping"". A Native chat whose idle agent Captain stopped looks like any idle chat, as on the desktop (apps/desktop/src/app/gx_store/sidebar_snapshot.rs).
  */
-function looksAsleep(session: GhostexSession): boolean {
+function looksAsleep(session: CaptainSession): boolean {
   return session.isSleeping && session.nonCliMode !== true;
 }
 
@@ -129,7 +129,7 @@ function looksAsleep(session: GhostexSession): boolean {
  * The session wall's tiles show the same label with the same clock.
  */
 
-export function useRowLabelClock(session: GhostexSession): number {
+export function useRowLabelClock(session: CaptainSession): number {
   const [, wake] = useReducer((tick: number) => tick + 1, 0);
   const nowMs = Date.now();
   const deadline = nextLabelDeadline(session, nowMs);
@@ -146,7 +146,7 @@ export function useRowLabelClock(session: GhostexSession): number {
  * row's opacity dips three times over three seconds, driven natively. Resting
  * progress is 1, which reads as full opacity.
  */
-function useCompletionFlash(session: GhostexSession): Animated.AnimatedInterpolation<number> {
+function useCompletionFlash(session: CaptainSession): Animated.AnimatedInterpolation<number> {
   const progress = useRef(new Animated.Value(1)).current;
   const opacity = useMemo(
     () =>
@@ -186,7 +186,7 @@ const RENAME_SHAKE_STEP_MS = 60;
  * name the agent reports came back). A row that first appears with an old failure stays still.
  * SEE-ALSO: `title_with_rename_shake` in apps/desktop/src/app/native_sidebar/sessions.rs.
  */
-function useRenameShake(session: GhostexSession): Animated.Value {
+function useRenameShake(session: CaptainSession): Animated.Value {
   const offset = useRef(new Animated.Value(0)).current;
   const previousFailedAt = useRef<string | null>(null);
   useEffect(() => {
@@ -296,7 +296,7 @@ function ThreadConnector({
  * native_sidebar/agentbox.rs `agentbox_badge`: where a box session's agent runs, the provider's glyph
  * (a box for local Docker, a server for a remote Docker host, else a cloud) and its label.
  */
-function AgentboxBadge({ agentbox }: { agentbox: NonNullable<GhostexSession['agentbox']> }) {
+function AgentboxBadge({ agentbox }: { agentbox: NonNullable<CaptainSession['agentbox']> }) {
   const ink = useSidebarInk();
   const label = agentbox.providerLabel.trim().length > 0 ? agentbox.providerLabel : agentbox.provider;
   const Glyph =
@@ -381,7 +381,7 @@ function sessionRowHeight(linesUnder: number): number {
  * its merge badge already names the PR, as on the desktop.
  */
 function sessionRowHasLinksLine(
-  session: GhostexSession,
+  session: CaptainSession,
   display: SessionLinksDisplay,
   hasActions: boolean,
   cleanupInBanner: boolean,
@@ -396,7 +396,7 @@ function sessionRowHasLinksLine(
  * first line opens MergedPrSheet).
  */
 export function sessionRowLinesUnder(
-  session: GhostexSession,
+  session: CaptainSession,
   display: SessionLinksDisplay,
   hasActions: boolean,
   worktree?: string,
@@ -413,7 +413,7 @@ export function sessionRowLinesUnder(
  * to the thread's top, so the tree line meets a row with lines under its first too.
  */
 export function treeAnchorBelowRow(
-  session: GhostexSession,
+  session: CaptainSession,
   display: SessionLinksDisplay,
   hasActions: boolean,
   worktree?: string,
@@ -427,9 +427,9 @@ export function treeAnchorBelowRow(
 }
 
 export type SessionRowProps = {
-  session: GhostexSession;
+  session: CaptainSession;
   /** The capabilities of the session's computer, which the question indicator reads (`hasQuestion`). */
-  capabilities: GhostexSummaryCapabilities;
+  capabilities: CaptainSummaryCapabilities;
   /** Warm-attached session key matches the current terminal. */
   active: boolean;
   /** Exact expanded-group surface behind this row, including collection tint. */
@@ -441,7 +441,7 @@ export type SessionRowProps = {
   /** True for rows inside a project card (tighter insets than Quick rows). */
   inCard: boolean;
   /** The owning machine's custom tag catalog, so a `custom-` sessionTag resolves to its icon and color. */
-  customSessionTags?: GhostexCustomSessionTags;
+  customSessionTags?: CaptainCustomSessionTags;
   onPress: () => void;
   /** Context menu, opened by long-pressing the row (anchored to the row). */
   onMenu: (anchor: MenuAnchor) => void;
@@ -476,14 +476,14 @@ export type SessionRowProps = {
    * connected (machines/computerIcons.ts, the desktop's native_sidebar/computer_mark.rs).
    */
   machineId?: string;
-  /** A computer's own Ghostex AI or Autopilot supervisor row: drawn with its computer's name and icon. */
+  /** A computer's own Captain AI or Autopilot supervisor row: drawn with its computer's name and icon. */
   machineFold?: MachineFoldInfo;
 };
 
 /**
  * CDXC:SessionStatus 2026-09-25 DECISION:
  * User: "Please make the indicators for sessions status in the RN session list match gpui one exactly". The row draws what the desktop sidebar row draws (apps/desktop/src/app/native_sidebar/sessions.rs, status.rs, icons.rs) in the same order and sizes: a static 8dp orange dot while working, a 7dp blue dot in attention, an 8dp grey dot for a background shell or monitor on an otherwise idle row, each centered in a 19x16 slot; a pending question replaces the dot and the time with a 6dp pink dot (after the orange one while working); then the timer countdown, or the relative time on a row with no dot, in #a6a6a6 (#686868 while sleeping); an 18dp yellow or pastel-red clock in the leading slot for Delayed Send and Close After Done; and the three-dip completion flash when a session enters attention with the completion sound on. Lifecycle (sleeping, stopped, error) draws no dot, as on the desktop. This supersedes the phone's spinning working ring and its red error and blue done dots. The 2026-10-20 decision in rows.tsx (`STATUS_DOT_SIZE`) supersedes the mixed sizes: every dot is 8dp.
- * The rules live in sessionStatus.ts; the fields they read reach the phone through `to_mobile_session_summary` in server/src/ghostex_cli/sessions.rs.
+ * The rules live in sessionStatus.ts; the fields they read reach the phone through `to_mobile_session_summary` in server/src/captain_cli/sessions.rs.
  */
 export default function SessionRow({
   session,
@@ -511,9 +511,9 @@ export default function SessionRow({
   const rowRef = useRef<ViewInstance | null>(null);
   const ink = useSidebarInk();
   const computerIcon = useSessionComputerIcon(machineId);
-  // A computer's own row (Ghostex AI's) draws its computer even with one computer connected.
+  // A computer's own row (Captain AI's) draws its computer even with one computer connected.
   const ownComputerIcon = useComputerTabIcon(machineId ?? '');
-  // A computer's Ghostex AI or Autopilot row: its computer's name and icon, at the row's own depth.
+  // A computer's Captain AI or Autopilot row: its computer's name and icon, at the row's own depth.
   const machineRow = machineFold ?? null;
   const inkStyle = inkStyles(ink);
   // The merged tone of the links badge, the theme's own (`linkBadgeColor`; desktop
@@ -763,7 +763,7 @@ export default function SessionRow({
             />
           ) : null}
           {/*
-            Prompts waiting in this session's Ghostex queue (plan 016 §6): a 10dp
+            Prompts waiting in this session's Captain queue (plan 016 §6): a 10dp
             badge over the icon's top right, capped at 99+. Hidden at zero.
           */}
           {session.queuedPromptCount > 0 ? (

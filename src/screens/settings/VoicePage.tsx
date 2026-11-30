@@ -19,7 +19,7 @@ import { useInventoryStore } from '../../inventory/store';
 import { jobActive, runRowAction, useMachineToolsStore } from '../../machines/machineTools';
 import { machineDisplayLabel, machineName, type MachineRecord } from '../../machines/store';
 import type { RootStackParamList } from '../../navigation/types';
-import { GhostexPalette } from '../../theme/palette';
+import { CaptainPalette } from '../../theme/palette';
 import { useAppearance } from '../../theme/useAppearance';
 import {
   readComputerCallMode,
@@ -243,7 +243,7 @@ function DictateSection({ machine }: { machine: MachineRecord }) {
         <SectionHeader title={`Dictate on ${name}`} />
         {status === 'loading' ? <Caption>{`Reading Dictate's settings from ${name}…`}</Caption> : null}
         {status === 'outdated' ? (
-          <Caption>{`Ghostex on ${name} is too old to change Dictate from the phone. Update Ghostex on that computer.`}</Caption>
+          <Caption>{`Captain on ${name} is too old to change Dictate from the phone. Update Captain on that computer.`}</Caption>
         ) : null}
         {status === 'failed' ? (
           <NoticeCard
@@ -458,7 +458,7 @@ function CallModeSection({
   const operation = useRef<{ generation: number; phase: CallModePhase }>({ generation: 0, phase: 'reading' });
   const phase: CallModePhase = inFlight === undefined ? shownPhase : inFlight.kind === 'save' ? 'saving' : 'reading';
   const locked = phase !== 'idle';
-  const lateAnswer = `Ghostex on ${name} didn't answer in time.`;
+  const lateAnswer = `Captain on ${name} didn't answer in time.`;
 
   const enter = (next: CallModePhase) => {
     operation.current.phase = next;
@@ -674,7 +674,7 @@ function CallModeSection({
       <SectionHeader title={`Voice agent on ${name}`} />
       {!switchedOn ? (
         <Caption>
-          {`The voice agent is turned off on ${name}. Turn it on in Ghostex Settings › Extensions there to change how calls work.`}
+          {`The voice agent is turned off on ${name}. Turn it on in Captain Settings › Extensions there to change how calls work.`}
         </Caption>
       ) : (
         <>
@@ -1057,7 +1057,7 @@ function WaitingMusicSection() {
     <SettingsSection name="settings:voice:waiting-music">
       <SectionHeader title="Calls on this phone" />
       {!supported ? (
-        <Caption>Waiting music needs a newer version of the Ghostex app on this phone.</Caption>
+        <Caption>Waiting music needs a newer version of the Captain app on this phone.</Caption>
       ) : !loaded ? null : (
         <>
           <ToggleRow
@@ -1160,7 +1160,7 @@ function PhoneSection() {
         onPress={() => void Linking.openSettings().catch(() => undefined)}
       />
       <Caption>
-        The phone records and the chat's computer transcribes. Ghostex asks for the microphone the first time you
+        The phone records and the chat's computer transcribes. Captain asks for the microphone the first time you
         dictate; allow or block it in the phone's settings.
       </Caption>
     </SettingsSection>
@@ -1168,7 +1168,7 @@ function PhoneSection() {
 }
 
 const local = StyleSheet.create({
-  computer: { minHeight: 56, borderColor: GhostexPalette.ACCENT },
+  computer: { minHeight: 56, borderColor: CaptainPalette.ACCENT },
   // The voice agent's controls in one lockable group, spaced like the Settings list's own rows (`list` gap).
   controls: { gap: 8 },
   field: { flex: 1, minHeight: 32, paddingVertical: 4 },

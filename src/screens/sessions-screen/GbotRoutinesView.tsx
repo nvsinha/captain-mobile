@@ -12,7 +12,7 @@ import { useCallback, useEffect, useMemo, useState, type ReactElement } from 're
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { gbotRoutineRunStatus, type GbotRoutine } from '../../contract/gbotRoutines';
-import { GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainStrokeWidth } from '../../theme/palette';
 import { useGbotFormStyles } from './GbotFormParts';
 
 export type GbotRoutineVerb = 'pause' | 'resume' | 'run-now' | 'remove';
@@ -36,7 +36,7 @@ function lines(routine: GbotRoutine): string[] {
         : `Checks ${routine.precheckSentence} first, and runs only when that changes.`,
     );
   }
-  if (routine.toChief) out.push('Tells Ghostex AI when it finds something.');
+  if (routine.toChief) out.push('Tells Captain AI when it finds something.');
   if (routine.lastRunStatus.length > 0) {
     const status = gbotRoutineRunStatus(routine.lastRunStatus);
     out.push(
@@ -54,7 +54,7 @@ export default function GbotRoutinesView(props: GbotRoutinesViewProps): ReactEle
         list: { marginTop: 14, gap: 10 },
         box: {
           borderRadius: 8,
-          borderWidth: GhostexStrokeWidth,
+          borderWidth: CaptainStrokeWidth,
           borderColor: appearance.border,
           backgroundColor: appearance.card,
           paddingHorizontal: 12,
@@ -67,7 +67,7 @@ export default function GbotRoutinesView(props: GbotRoutinesViewProps): ReactEle
         buttons: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 6 },
         button: {
           borderRadius: 7,
-          borderWidth: GhostexStrokeWidth,
+          borderWidth: CaptainStrokeWidth,
           borderColor: appearance.border,
           backgroundColor: appearance.input,
           paddingHorizontal: 12,

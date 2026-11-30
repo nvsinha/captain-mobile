@@ -1,6 +1,6 @@
 /**
  * A picture or file still uploading, held in the chat box as its reference with a stand-in
- * destination: `[Image #2](ghostex-upload:7)`. The field shows it as the same one-piece chip a
+ * destination: `[Image #2](captain-upload:7)`. The field shows it as the same one-piece chip a
  * landed picture is (`chipText.ts`), so the user types around it, moves it or deletes it while it
  * uploads; when the upload lands its destination becomes the computer's path in place
  * (`ComposerModel.landUpload`), and a failed one stays marked failed until Send retries it.
@@ -19,10 +19,10 @@
  * the core writes the landed references where the first one stood (`caret` on the send, core `composer/attaching.rs`).
  */
 
-const SCHEME = 'ghostex-upload:';
+const SCHEME = 'captain-upload:';
 
-/** `[label](ghostex-upload:<token>)`, the label as `read_numbered_label` reads one. */
-const TOKEN = /\[((?:\\.|[^\]\\\r\n])*)\]\(ghostex-upload:(\d+)\)/gu;
+/** `[label](captain-upload:<token>)`, the label as `read_numbered_label` reads one. */
+const TOKEN = /\[((?:\\.|[^\]\\\r\n])*)\]\(captain-upload:(\d+)\)/gu;
 
 /** The core's `IMAGE_EXTENSIONS` (`ends_with_image_extension`). */
 const IMAGE_PATH = /\.(avif|bmp|gif|heic|heif|ico|jpe?g|png|svg|tiff?|webp)$/iu;
@@ -31,7 +31,7 @@ const AUDIO_PATH = /\.(aac|aif|aiff|flac|m4a|mp3|oga|ogg|opus|wav|wma)$/iu;
 
 export type UploadToken = {
   token: number;
-  /** UTF-16 range of the whole `[label](ghostex-upload:N)`. */
+  /** UTF-16 range of the whole `[label](captain-upload:N)`. */
   start: number;
   end: number;
   label: string;

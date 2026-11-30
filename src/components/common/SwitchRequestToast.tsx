@@ -7,7 +7,7 @@
  *
  * CDXC:SwitchRequests 2026-11-26 DECISION: User (Q5026 = A, Q5027 = A, #762): the Open external
  * button became an External browser switch at the left of the buttons (toast-toggle.html). It is
- * that computer's "Agents open pages in" (on = My default browser, off = Ghostex Browser), saved
+ * that computer's "Agents open pages in" (on = My default browser, off = Captain Browser), saved
  * there as it flips; with it and Always on, the computer opens agents' later pages in its default
  * browser without a toast. Open on the phone still opens the page in the phone's browser.
  *
@@ -75,7 +75,7 @@ export default function SwitchRequestToast() {
     dismissSwitchRequest(request.id);
     if (request.sessionId !== undefined) {
       tapOpens(machineId, request.sessionId);
-      const url = `ghostex://session?machineId=${encodeURIComponent(machineId)}&sessionId=${encodeURIComponent(request.sessionId)}`;
+      const url = `captain://session?machineId=${encodeURIComponent(machineId)}&sessionId=${encodeURIComponent(request.sessionId)}`;
       openDeepLink(url);
       return;
     }

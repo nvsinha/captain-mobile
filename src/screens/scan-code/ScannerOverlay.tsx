@@ -1,13 +1,13 @@
 /**
  * What is drawn over the camera on the scan screen: the corner frame with its moving scan line, and the short
- * box at the top for a code that is not Ghostex's.
+ * box at the top for a code that is not Captain's.
  */
 
 import { useEffect, useRef } from 'react';
 import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
 
 import { AlertTriangleGlyph, CheckGlyph } from '../../components/onboarding/SetupIcons';
-import { GhostexStrokeWidth, SetupPalette } from '../../theme/palette';
+import { CaptainStrokeWidth, SetupPalette } from '../../theme/palette';
 import type { ScanToast } from './useScanController';
 
 const FRAME_SIZE = 190;
@@ -45,7 +45,7 @@ function ScanLine() {
 export type ScannerOverlayProps = {
   /** The corner frame and its scan line, over the live camera. */
   frame: boolean;
-  /** The short box for a code that is not Ghostex's. */
+  /** The short box for a code that is not Captain's. */
   toast: ScanToast | null;
 };
 
@@ -144,7 +144,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 10,
     borderRadius: 10,
-    borderWidth: GhostexStrokeWidth,
+    borderWidth: CaptainStrokeWidth,
     borderColor: SetupPalette.BORDER_STRONG,
     backgroundColor: 'rgba(20,20,20,0.92)',
   },

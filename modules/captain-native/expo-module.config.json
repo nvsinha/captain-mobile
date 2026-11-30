@@ -1,0 +1,14 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["CaptainNativeModule", "CaptainCrashReportsModule"],
+    "appDelegateSubscribers": ["CaptainCrashReportsAppDelegate"],
+    "reactDelegateHandlers": ["CaptainReactDelegateHandler"]
+  },
+  "android": {
+    "modules": [
+      "expo.modules.captainnative.CaptainNativeModule",
+      "expo.modules.captainnative.CaptainCrashReportsModule"
+    ]
+  }
+}

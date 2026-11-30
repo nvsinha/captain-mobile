@@ -9,7 +9,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 import { beadsOnFor } from '../../beads/featureSwitch';
 import type { TerminalMenuActionId } from '../../components/terminal/TerminalMenu';
-import type { GhostexProject, GhostexSession } from '../../contract/mobileSummary';
+import type { CaptainProject, CaptainSession } from '../../contract/mobileSummary';
 import { SessionCopy } from '../../copy';
 import { contextSessionFor } from '../../files/sessionContext';
 import type { RootStackParamList } from '../../navigation/types';
@@ -19,8 +19,8 @@ type TerminalNavigation = NativeStackScreenProps<RootStackParamList, 'Terminal'>
 
 export type TerminalMenuActionDeps = {
   activeAgentId: string;
-  activeProject: GhostexProject | null;
-  activeSession: GhostexSession | null;
+  activeProject: CaptainProject | null;
+  activeSession: CaptainSession | null;
   activeTab: TerminalTab | null;
   chatCapable: boolean;
   chatModeActive: boolean;

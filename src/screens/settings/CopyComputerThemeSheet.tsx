@@ -15,7 +15,7 @@ import { useInventoryStore } from '../../inventory/store';
 import { machineDisplayLabel, useMachinesStore, type MachineRecord } from '../../machines/store';
 import { useSettingsStore } from '../../settings/store';
 import { fetchComputerTheme, type ComputerThemePreview } from '../../theme/computerTheme';
-import { colorWithOpacity, GhostexRadii, GhostexStrokeWidth } from '../../theme/palette';
+import { colorWithOpacity, CaptainRadii, CaptainStrokeWidth } from '../../theme/palette';
 import { useAppearance, type Appearance } from '../../theme/useAppearance';
 
 type FetchEntry =
@@ -325,9 +325,9 @@ const createStyles = (appearance: Appearance) =>
     },
     emptyCard: {
       backgroundColor: appearance.card,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
-      borderRadius: GhostexRadii.section,
+      borderRadius: CaptainRadii.section,
       padding: 12,
       gap: 4,
     },
@@ -349,7 +349,7 @@ const createStyles = (appearance: Appearance) =>
       alignItems: 'center',
       gap: 10,
       backgroundColor: appearance.card,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
       borderRadius: 10,
       paddingHorizontal: 10,
@@ -367,7 +367,7 @@ const createStyles = (appearance: Appearance) =>
       height: 32,
       borderRadius: 8,
       backgroundColor: appearance.cardActive,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
       alignItems: 'center',
       justifyContent: 'center',
@@ -401,7 +401,7 @@ const createStyles = (appearance: Appearance) =>
       width: 48,
       height: 28,
       borderRadius: 6,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: colorWithOpacity(appearance.foreground, 18),
       flexDirection: 'row',
       overflow: 'hidden',
@@ -426,7 +426,7 @@ const createStyles = (appearance: Appearance) =>
     },
     previewCard: {
       backgroundColor: appearance.card,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
       borderRadius: 10,
       padding: 10,
@@ -455,7 +455,7 @@ const createStyles = (appearance: Appearance) =>
     },
     chip: {
       backgroundColor: appearance.background,
-      borderWidth: GhostexStrokeWidth,
+      borderWidth: CaptainStrokeWidth,
       borderColor: appearance.border,
       borderRadius: 6,
       paddingHorizontal: 8,
@@ -468,7 +468,7 @@ const createStyles = (appearance: Appearance) =>
     },
     retryButton: {
       alignSelf: 'flex-start',
-      borderRadius: GhostexRadii.row,
+      borderRadius: CaptainRadii.row,
       paddingHorizontal: 12,
       paddingVertical: 7,
     },

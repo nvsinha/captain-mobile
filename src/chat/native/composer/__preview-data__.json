@@ -662,7 +662,7 @@
             "id": "folder",
             "label": "Folder",
             "description": "Claude's current working folder",
-            "sample": "\u2026/ghostex-instant-chat-qa",
+            "sample": "\u2026/captain-instant-chat-qa",
             "shown": false,
             "starred": false
           },
@@ -701,7 +701,7 @@
           {
             "id": "accountSessions",
             "label": "Account sessions",
-            "description": "Number of Ghostex sessions assigned to this saved account",
+            "description": "Number of Captain sessions assigned to this saved account",
             "sample": null,
             "shown": false,
             "starred": false

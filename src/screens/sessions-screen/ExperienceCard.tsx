@@ -1,5 +1,5 @@
 /**
- * The one-time card on top of Sessions once the first computer is paired: "How much should Ghostex show?" with Chill,
+ * The one-time card on top of Sessions once the first computer is paired: "How much should Captain show?" with Chill,
  * Regular and Advanced, Regular picked. Continue writes the picked preset (src/settings/experience.ts); the × keeps
  * Regular. Settings › Experience changes it any time.
  *
@@ -38,7 +38,7 @@ export default function ExperienceCard({ appearance }: { appearance: SidebarAppe
     <View style={[styles.card, { backgroundColor: appearance.card, borderColor: appearance.border }]}>
       <View style={styles.head}>
         <View style={styles.headText}>
-          <Text style={[styles.title, { color: appearance.foreground }]}>How much should Ghostex show?</Text>
+          <Text style={[styles.title, { color: appearance.foreground }]}>How much should Captain show?</Text>
           <Text style={[styles.detail, { color: appearance.muted }]}>You can change this any time in Settings.</Text>
         </View>
         <Pressable

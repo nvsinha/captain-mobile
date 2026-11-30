@@ -5,7 +5,7 @@
  *
  * CDXC:Docs 2026-09-30 WHY:
  * react-native-webview cannot answer a page's requests itself (desktop Docs serves sibling assets
- * from a synthetic `ghostex-docs.invalid` origin that CEF intercepts), so the phone copies the
+ * from a synthetic `captain-docs.invalid` origin that CEF intercepts), so the phone copies the
  * assets up front instead: every relative reference the HTML, its stylesheets and its module
  * scripts name is read in batches over SSH and written beside the page. Files whose paths the page
  * builds while it runs are copied when they fail to load (`assetLoader.ts`,
@@ -157,7 +157,7 @@ export function mirrorPathsToRemote(text: string): string {
   return text.replace(MIRROR_PATH_IN_TEXT, (match) => {
     const url = match.startsWith('file://') || match.startsWith(DOCS_LOADER_ORIGIN) ? match : `file://${match}`;
     const remote = remotePathForMirrorUrl(url)?.remotePath;
-    return remote === undefined ? match : remote.replace(/\.ghostex-view\.html$/u, '');
+    return remote === undefined ? match : remote.replace(/\.captain-view\.html$/u, '');
   });
 }
 
@@ -447,7 +447,7 @@ export async function buildDocPage(
   const scope = mirrorScopeFor(documentPath, project, kind === 'html' || kind === 'markdown' ? kind : 'other');
   const readAccessUri = mirrorFolderUri(rootUri, scope.folder);
   // Beside the file, so a Markdown page's relative images and a picture's own name resolve there.
-  const pageUri = `${documentUri}.ghostex-view.html`;
+  const pageUri = `${documentUri}.captain-view.html`;
 
   if (kind === 'video' || kind === 'audio') {
     // Streamed from the computer rather than copied: the page only names where it plays from.

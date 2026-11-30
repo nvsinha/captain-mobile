@@ -3,14 +3,14 @@
  * which day heading, as the desktop Quick Access Sessions tab decides it.
  *
  * CDXC:Sessions 2026-09-30 SEE-ALSO:
- * CDXC:Sessions 2026-11-27 DECISION: User (Q5274): "Bring chat search to the phone's Sessions search in the same change: search the words through the computer as you described and show the same matched-words line under each chat, matching the desktop's one list." With a query the computer also matches what was said in each chat (`ghostex previous-sessions --chat-search`, gxserver's chat index): closed rows carry `chatMatch`, open sessions' matches come as `chatMatches`, and the list is one list, best match first, with the matched words under each chat, as gx-core `visible_items` / `session_groups` order and draw it. A computer whose ghostex predates this sends neither, and the search reads as before.
+ * CDXC:Sessions 2026-11-27 DECISION: User (Q5274): "Bring chat search to the phone's Sessions search in the same change: search the words through the computer as you described and show the same matched-words line under each chat, matching the desktop's one list." With a query the computer also matches what was said in each chat (`captain previous-sessions --chat-search`, gxserver's chat index): closed rows carry `chatMatch`, open sessions' matches come as `chatMatches`, and the list is one list, best match first, with the matched words under each chat, as gx-core `visible_items` / `session_groups` order and draw it. A computer whose captain predates this sends neither, and the search reads as before.
  *
- * Port of the desktop's session search rules in packages/gx-core/src/quick_access/sessions.rs (`filter_sessions`, `normalize_search_value`, `matches_token`, `visible_items`, `session_groups`) and packages/gx-core/src/quick_access/session_titles.rs (`is_default_session_search_title`), themselves ported from packages/core-ui/previous-session-search.ts. The phone reaches gx-chat-core through UniFFI but not gx-core, so the rules are mirrored here: a change to how the desktop matches, filters, orders or groups sessions changes this file in the same commit. The mobile summary carries no session `detail`, so that one search field is absent on the phone. Closed sessions come from the computer's `ghostex previous-sessions` (server/src/ghostex_cli/previous_sessions.rs, over `/api/listPreviousSessions`) and go through `filter_previous` and `dedupe_previous` here, as the desktop's do.
+ * Port of the desktop's session search rules in packages/gx-core/src/quick_access/sessions.rs (`filter_sessions`, `normalize_search_value`, `matches_token`, `visible_items`, `session_groups`) and packages/gx-core/src/quick_access/session_titles.rs (`is_default_session_search_title`), themselves ported from packages/core-ui/previous-session-search.ts. The phone reaches gx-chat-core through UniFFI but not gx-core, so the rules are mirrored here: a change to how the desktop matches, filters, orders or groups sessions changes this file in the same commit. The mobile summary carries no session `detail`, so that one search field is absent on the phone. Closed sessions come from the computer's `captain previous-sessions` (server/src/captain_cli/previous_sessions.rs, over `/api/listPreviousSessions`) and go through `filter_previous` and `dedupe_previous` here, as the desktop's do.
  */
 
 import { sessionAgentName } from '../contract/mobileSummary/agentIcons';
 import { effectiveSessionTag, resolveSessionTag } from '../contract/sessionTags';
-import type { GhostexCustomSessionTags, GhostexSession } from '../contract/mobileSummary';
+import type { CaptainCustomSessionTags, CaptainSession } from '../contract/mobileSummary';
 import { SessionSearchCopy } from '../copy';
 
 // ---------------------------------------------------------------------------
@@ -282,7 +282,7 @@ function cardTitle(fields: SearchFields): string {
   return fields.alias;
 }
 
-function searchText(fields: SearchFields, catalog: GhostexCustomSessionTags | undefined): string {
+function searchText(fields: SearchFields, catalog: CaptainCustomSessionTags | undefined): string {
   const tag = effectiveSessionTag(fields) === undefined ? undefined : resolveSessionTag(fields, catalog);
   return [fields.alias, fields.displayTitle, fields.primaryTitle, fields.terminalTitle, tag?.label]
     .map((part) => normalizeSessionSearchValue(part))
@@ -291,7 +291,7 @@ function searchText(fields: SearchFields, catalog: GhostexCustomSessionTags | un
 }
 
 /** Whether every query word is in the searchable title text as typed (gx-core `title_match`). */
-function titleHoldsWords(fields: SearchFields, query: string, catalog: GhostexCustomSessionTags | undefined): boolean {
+function titleHoldsWords(fields: SearchFields, query: string, catalog: CaptainCustomSessionTags | undefined): boolean {
   const text = searchText(fields, catalog);
   return normalizeSessionSearchValue(query)
     .split(/\s+/)
@@ -304,7 +304,7 @@ function filterSearchable<T>(
   items: readonly T[],
   fieldsOf: (item: T) => SearchFields,
   query: string,
-  catalog: GhostexCustomSessionTags | undefined,
+  catalog: CaptainCustomSessionTags | undefined,
 ): T[] {
   const tokens = normalizeSessionSearchValue(query)
     .split(/\s+/)
@@ -318,7 +318,7 @@ function filterSearchable<T>(
   });
 }
 
-function openFields(session: GhostexSession): SearchFields {
+function openFields(session: CaptainSession): SearchFields {
   return {
     alias: session.alias,
     // The summary folds `title` into `displayTitle`; read it too so a row never loses its name.
@@ -330,15 +330,15 @@ function openFields(session: GhostexSession): SearchFields {
   };
 }
 
-export function sessionSearchTitle(session: GhostexSession): string {
+export function sessionSearchTitle(session: CaptainSession): string {
   return cardTitle(openFields(session));
 }
 
 // ---------------------------------------------------------------------------
-// Closed sessions (`ghostex previous-sessions --json`).
+// Closed sessions (`captain previous-sessions --json`).
 // ---------------------------------------------------------------------------
 
-/** One closed session a computer can bring back, as `ghostex previous-sessions` prints it. */
+/** One closed session a computer can bring back, as `captain previous-sessions` prints it. */
 export type ClosedSession = {
   projectId: string;
   sessionId: string;
@@ -519,9 +519,9 @@ export type SessionSearchSource = {
   machineId: string;
   /** Appended to each row's project label when the search spans several computers. */
   machineLabel: string;
-  customSessionTags: GhostexCustomSessionTags | undefined;
+  customSessionTags: CaptainCustomSessionTags | undefined;
   /** Open sessions with the project label each shows (`Chats` for chat projects). */
-  open: readonly { session: GhostexSession; projectLabel: string }[];
+  open: readonly { session: CaptainSession; projectLabel: string }[];
   /** Closed sessions the computer reported for this query, newest closed first. */
   closed: readonly ClosedSession[];
   /** The chats whose words matched this query, open sessions' included. */
@@ -541,7 +541,7 @@ type SessionSearchRowBase = {
   title: string;
   projectLabel: string;
   timestamp: number;
-  customSessionTags: GhostexCustomSessionTags | undefined;
+  customSessionTags: CaptainCustomSessionTags | undefined;
   agentIcon: string;
   agentName: string;
   sessionTag: string;
@@ -555,7 +555,7 @@ type SessionSearchRowBase = {
 };
 
 export type SessionSearchRow =
-  | (SessionSearchRowBase & { kind: 'open'; session: GhostexSession })
+  | (SessionSearchRowBase & { kind: 'open'; session: CaptainSession })
   | (SessionSearchRowBase & { kind: 'closed'; closed: ClosedSession });
 
 export type SessionSearchGroup = {

@@ -1,6 +1,6 @@
 /**
  * Dictate on the phone, in two independent steps: the microphone is recorded to a file on the phone
- * first (`GhostexVoiceRecorder.kt` / `.swift`), and only after Stop is that file handed to the computer's
+ * first (`CaptainVoiceRecorder.kt` / `.swift`), and only after Stop is that file handed to the computer's
  * gxserver, which keeps it and transcribes it with xAI using the key kept on the computer
  * (`/api/saveDictationRecording`, `/api/transcribeDictation`). The phone deletes its copy only once
  * its words are in the chat box (or nothing was heard, or the person dismissed it), so a dropped link,
@@ -14,7 +14,7 @@
  * CDXC:Dictate 2026-11-26 WHY: A user: "Parakeet is super slow ... whenever I send a prompt it takes ages for it to process it and show it in the chat box". The computer's own recordings showed where the time went: after Stop, the phone's upload took 10.8 to 18.2 s (the link carried 50 to 67 KB a second that day) while Hex and Parakeet took 0.5 to 1.7 s. The recording is now sent on to the computer while it is being made (`sendWhileRecording`), in the same resendable pieces as before, so after Stop only the last moment of audio is still to go. Recording to the phone's file first is unchanged: a piece that fails only ends this early sending, and the upload after Stop sends what the computer is missing.
  */
 
-import { GhostexNative, type LocalDictation } from '../../modules/ghostex-native/src';
+import { CaptainNative, type LocalDictation } from '../../modules/captain-native/src';
 import { chatMachineLink } from '../chat/rust/machine-link';
 import type { MachineConnectionTarget } from '../machines/credentials';
 import { VOICE_SUPPORTED } from './conversation';
@@ -126,7 +126,7 @@ async function rpc(
   timeoutMs: number,
 ): Promise<{ result: Record<string, unknown> } | { error: string }> {
   const answer = await chatMachineLink(machine).rpc(method, params, timeoutMs);
-  if (answer.error) return { error: answer.error.message || "Couldn't reach Ghostex on your computer." };
+  if (answer.error) return { error: answer.error.message || "Couldn't reach Captain on your computer." };
   return { result: (answer.result ?? {}) as Record<string, unknown> };
 }
 
@@ -186,7 +186,7 @@ function sendWhileRecording(machine: MachineConnectionTarget, id: string): void 
       began = Date.now();
       let chunk: string;
       try {
-        chunk = await GhostexNative.dictationReadPiece(path, send.sent, PIECE_BYTES);
+        chunk = await CaptainNative.dictationReadPiece(path, send.sent, PIECE_BYTES);
       } catch {
         return;
       }
@@ -230,11 +230,11 @@ export async function startRecording(
   stopSending();
   let id: string;
   try {
-    id = await GhostexNative.dictationRecordStart();
+    id = await CaptainNative.dictationRecordStart();
   } catch {
     return { error: "Couldn't start the microphone." };
   }
-  const subscription = GhostexNative.addListener('onVoiceEvent', (event) => {
+  const subscription = CaptainNative.addListener('onVoiceEvent', (event) => {
     if (event.mode !== 'dictation' || event.sessionId !== id || event.kind !== 'status') return;
     if (event.status === 'micError') {
       subscription.remove();
@@ -255,7 +255,7 @@ export async function stopRecording(dismissed: boolean): Promise<LocalDictation 
   // The piece on its way finishes; the upload after Stop waits for it (`sentSoFar`).
   stopSending();
   try {
-    return await GhostexNative.dictationRecordStop(dismissed);
+    return await CaptainNative.dictationRecordStop(dismissed);
   } catch {
     return null;
   }
@@ -289,7 +289,7 @@ async function upload(
   for (;;) {
     let chunk: string;
     try {
-      chunk = await GhostexNative.dictationReadPiece(recording.path, offset, PIECE_BYTES);
+      chunk = await CaptainNative.dictationReadPiece(recording.path, offset, PIECE_BYTES);
     } catch {
       return { error: "The recording can't be read on this phone anymore" };
     }
@@ -303,7 +303,7 @@ async function upload(
       return { dictation };
     }
     const received = typeof answer.result.received === 'number' ? answer.result.received : end;
-    if (done && received >= recording.bytes) return { error: "Ghostex on your computer didn't confirm the recording." };
+    if (done && received >= recording.bytes) return { error: "Captain on your computer didn't confirm the recording." };
     offset = Math.min(received, recording.bytes);
   }
 }
@@ -311,7 +311,7 @@ async function upload(
 /** The phone's own copy of recording `id`, if it still has one. */
 export async function localRecording(id: string): Promise<LocalDictation | null> {
   try {
-    return (await GhostexNative.dictationUnsent()).find((recording) => recording.id === id) ?? null;
+    return (await CaptainNative.dictationUnsent()).find((recording) => recording.id === id) ?? null;
   } catch {
     return null;
   }
@@ -322,7 +322,7 @@ export async function forgetRecording(id: string): Promise<void> {
   settled.add(id);
   asked.delete(id);
   const recording = await localRecording(id);
-  if (recording !== null) await GhostexNative.dictationForget(recording.path).catch(() => undefined);
+  if (recording !== null) await CaptainNative.dictationForget(recording.path).catch(() => undefined);
 }
 
 /**
@@ -333,7 +333,7 @@ export async function forgetRecording(id: string): Promise<void> {
 export async function sendUnsent(machine: MachineConnectionTarget): Promise<void> {
   let pending: LocalDictation[] = [];
   try {
-    pending = await GhostexNative.dictationUnsent();
+    pending = await CaptainNative.dictationUnsent();
   } catch {
     return;
   }
@@ -344,14 +344,14 @@ export async function sendUnsent(machine: MachineConnectionTarget): Promise<void
     if (sent.dictation.status !== 'dismissed' && sent.dictation.status !== 'transcribed') {
       await rpc(machine, 'dismissDictation', { id: recording.id }, SHORT_TIMEOUT_MS);
     }
-    await GhostexNative.dictationForget(recording.path).catch(() => undefined);
+    await CaptainNative.dictationForget(recording.path).catch(() => undefined);
   }
 }
 
 /** Recordings on this phone still waiting for their words (not dismissed, not being worked on), newest first. */
 export async function waitingRecordings(): Promise<LocalDictation[]> {
   try {
-    const all = await GhostexNative.dictationUnsent();
+    const all = await CaptainNative.dictationUnsent();
     return all
       .filter(
         (recording) =>
@@ -414,7 +414,7 @@ export async function saveAndTranscribe(
     if (isCancelled()) {
       const dismissed = await rpc(machine, 'dismissDictation', { id }, SHORT_TIMEOUT_MS);
       // The computer keeps it as dismissed (Past recordings); the phone's copy is no longer needed.
-      if (!('error' in dismissed) && kept.kind === 'local') await GhostexNative.dictationForget(kept.recording.path).catch(() => undefined);
+      if (!('error' in dismissed) && kept.kind === 'local') await CaptainNative.dictationForget(kept.recording.path).catch(() => undefined);
       return null;
     }
     const answer = await rpc(machine, 'transcribeDictation', { id }, TRANSCRIBE_TIMEOUT_MS);
@@ -453,7 +453,7 @@ export async function dismissDictation(machine: MachineConnectionTarget, id: str
 export async function dismissLocal(recording: LocalDictation): Promise<LocalDictation> {
   settled.add(recording.id);
   asked.delete(recording.id);
-  await GhostexNative.dictationDismissLocal(recording.path).catch(() => undefined);
+  await CaptainNative.dictationDismissLocal(recording.path).catch(() => undefined);
   return { ...recording, dismissed: true };
 }
 

@@ -13,7 +13,7 @@ import { useCallback, useEffect, useMemo, useState, type ReactElement } from 're
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { gbotMemoryGaugeLabel, gbotMemoryWhen, type GbotMemory } from '../../contract/gbotMemory';
-import { GhostexStrokeWidth } from '../../theme/palette';
+import { CaptainStrokeWidth } from '../../theme/palette';
 import { useGbotFormStyles } from './GbotFormParts';
 
 const AMBER = '#f59e0b';
@@ -39,7 +39,7 @@ export default function GbotMemoryView(props: GbotMemoryViewProps): ReactElement
         heading: { color: appearance.foreground, fontSize: 14, fontWeight: '600', marginBottom: 6 },
         box: {
           borderRadius: 8,
-          borderWidth: GhostexStrokeWidth,
+          borderWidth: CaptainStrokeWidth,
           borderColor: appearance.border,
           backgroundColor: appearance.card,
           paddingHorizontal: 12,
@@ -57,7 +57,7 @@ export default function GbotMemoryView(props: GbotMemoryViewProps): ReactElement
         undone: { opacity: 0.55 },
         undoButton: {
           borderRadius: 7,
-          borderWidth: GhostexStrokeWidth,
+          borderWidth: CaptainStrokeWidth,
           borderColor: appearance.border,
           backgroundColor: appearance.input,
           paddingHorizontal: 12,

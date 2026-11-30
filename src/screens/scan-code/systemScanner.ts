@@ -18,7 +18,7 @@ import { readScan } from './readScan';
 
 /**
  * Whether a code Apple's scanner reports should close it and go to the scan controller: a code
- * this app pairs with, or a Ghostex code from a newer computer (the controller says to update).
+ * this app pairs with, or a Captain code from a newer computer (the controller says to update).
  * Any other QR keeps the scanner open, since its toast would be hidden behind the scanner.
  */
 export function shouldTakeSystemScan(payloads: readonly (string | undefined)[]): boolean {
