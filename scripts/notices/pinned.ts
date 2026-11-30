@@ -2098,7 +2098,7 @@ export const FONT_FILES: Readonly<Record<string, Fingerprinted>> = {
   // One glyph (Material Design Icons' image-outline) cut from the font above for the chat box's picture chip
   // (src/chat/native/composer/chipIconFont.ts).
   'CaptainChipIcons.ttf': {
-    sha256: '98597e38d1d61be45c3f8a9f0039a54598159d364d9c706a673d0a0c134b93f9',
+    sha256: '8444c157457ac1a50221786a26e02ed83d2c28614313679a5d0b7850c45ea745',
     components: ['jetbrainsMonoNerdFont'],
   },
 };
