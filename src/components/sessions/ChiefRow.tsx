@@ -1,6 +1,6 @@
 /**
  * Chief's row under the Spaces tabs, drawn like a project header (rows.tsx `SidebarHeaderBox`): no
- * border, the header's box, insets and light title. The flower sits in the project-icon column and
+ * border, the header's box, insets and light title. The Captain mark sits in the project-icon column and
  * "Chief" where project names start (Q1882); the chevron gutter holds the project's chevron, dimmed
  * and doing nothing while only this computer has a Chief, and the normal fold chevron once other
  * computers have one, whose Chiefs fold under it like a project's sessions
@@ -14,7 +14,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { CHIEF_LABEL, CHIEF_NAME, chiefCounts, chiefHasDot as hasDot, type ChiefRowModel } from '../../contract/chief';
 import type { CaptainSession } from '../../contract/mobileSummary';
-import { ChevronRightGlyph, FlowerGlyph } from './icons';
+import { ChevronRightGlyph, CaptainMarkGlyph } from './icons';
 import { ComputerIconGlyph } from './ComputerIconGlyph';
 import { useComputerTabIcon } from '../../machines/computerIcons';
 import { HEADER_CHEVRON_INSET, TOUCH_ROW_HEIGHT, ds, inkStyleSheets, inkWash, useSidebarInk } from './rows';
@@ -75,7 +75,7 @@ export default function ChiefRow({
           </View>
         )}
         <View style={styles.icon}>
-          <FlowerGlyph size={ds(16)} color={ink.muted} />
+          <CaptainMarkGlyph size={ds(16)} color={ink.muted} />
         </View>
         <Text numberOfLines={1} style={styles.title}>
           {CHIEF_LABEL}
@@ -97,7 +97,7 @@ export default function ChiefRow({
                 onLongPress={() => onMenu({ ...row, session })}
                 style={({ pressed }) => [styles.other, pressed ? styles.pressed : null]}
               >
-                <FlowerGlyph size={ds(14)} color={ink.muted} />
+                <CaptainMarkGlyph size={ds(14)} color={ink.muted} />
                 <Text numberOfLines={1} style={styles.otherTitle}>
                   {row.machineLabel}
                 </Text>
@@ -186,14 +186,14 @@ const chiefStyles = inkStyleSheets((ink) =>
 );
 
 /**
- * Main Hub's first row before Chief of Staff's first open: the flower, "Chief of Staff" and "Start here"; a tap starts
+ * Main Hub's first row before Chief of Staff's first open: the Captain mark, "Chief of Staff" and "Start here"; a tap starts
  * it on the computer's default agent (an older computer asks which agent), then its real row (pinned first) takes
  * this place. The desktop draws the same row
  * (apps/desktop/src/app/native_sidebar/chief.rs `render_native_sidebar_chief_placeholder`).
  */
 /**
  * Captain AI's row before its first open: like the opened row, the computer's name and icon (CDXC:Chief 2026-11-27 in
- * components/sessions/drawerModel.ts `nameHomeMachineRows`), else Ask Captain AI and the flower.
+ * components/sessions/drawerModel.ts `nameHomeMachineRows`), else Ask Captain AI and the Captain mark.
  */
 export function ChiefPlaceholderRow({
   onPress,
@@ -221,7 +221,7 @@ export function ChiefPlaceholderRow({
       {named ? (
         <ComputerIconGlyph drawing={computerIcon ?? 'desktop'} size={ds(13)} color={ink.muted} />
       ) : (
-        <FlowerGlyph size={ds(14)} color={ink.muted} />
+        <CaptainMarkGlyph size={ds(14)} color={ink.muted} />
       )}
       <Text numberOfLines={1} style={styles.otherTitle}>
         {named ? machineLabel : CHIEF_LABEL}

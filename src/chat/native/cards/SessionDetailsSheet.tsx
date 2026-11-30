@@ -60,7 +60,7 @@ import { gitHostTerms, resolveGitHostProvider } from '../../../contract/gitProvi
 import type { UserAction } from '../../rust/actions';
 import type { ChatDocument } from '../../rust/document';
 import type { RustChat } from '../../rust/useRustChat';
-import { FlowerGlyph, GitBranchGlyph } from '../../../components/sessions/icons';
+import { CaptainMarkGlyph, GitBranchGlyph } from '../../../components/sessions/icons';
 import { MenuRowView, type MenuRow } from '../composer/MenuSheet';
 import { Sheet } from '../composer/Sheet';
 import { FoldChevron } from '../transcript/foldChevron';
@@ -479,7 +479,7 @@ function PlainRows({ rows, act }: { rows: unknown[]; act: Act }) {
             {icon === 'branch' ? (
               <GitBranchGlyph size={14} color={P.cardMuted} />
             ) : icon === 'mainHub' ? (
-              <FlowerGlyph size={14} color={P.cardMuted} />
+              <CaptainMarkGlyph size={14} color={P.cardMuted} />
             ) : glyph !== undefined ? (
               <Glyph name={glyph} size={14} color={P.cardMuted} />
             ) : null}

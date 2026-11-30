@@ -40,7 +40,7 @@ import {
   CaretRightGlyph,
   ChevronDownGlyph,
   ChevronRightGlyph,
-  FlowerGlyph,
+  CaptainMarkGlyph,
   MessageGlyph,
   FolderGlyph,
   MoreGlyph,
@@ -1142,7 +1142,7 @@ export function ProjectHeaderRow({
   onOpenAgentMenu: (anchor: MenuAnchor) => void;
   onMenu: (anchor: MenuAnchor) => void;
   /**
-   * The home project's header is Main Hub (CDXC:Chief 2026-11-08 in contract/chief.ts): the flower and "Main Hub"; a tap
+   * The home project's header is Main Hub (CDXC:Chief 2026-11-08 in contract/chief.ts): the Captain mark and "Main Hub"; a tap
    * folds it like any project, and a long press opens Main Hub's menu (what it is, then the project's options). Chief of
    * Staff is a row pinned first under it.
    *
@@ -1166,7 +1166,7 @@ export function ProjectHeaderRow({
       title={home !== undefined ? HOME_LABEL : title}
       leading={
         home !== undefined ? (
-          <FlowerGlyph size={ds(16)} color={ink.muted} />
+          <CaptainMarkGlyph size={ds(16)} color={ink.muted} />
         ) : noProject ? (
           <MessageGlyph size={ds(16)} color={ink.muted} />
         ) : showProjectIcons ? (

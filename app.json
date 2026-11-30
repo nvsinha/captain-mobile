@@ -37,10 +37,28 @@
           "enableBackgroundRemoteNotifications": true
         }
       ],
-      "./plugins/withoutBackgroundFetch.js"
+      "./plugins/withoutBackgroundFetch.js",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 220,
+          "resizeMode": "contain",
+          "backgroundColor": "#eef3fc",
+          "dark": {
+            "image": "./assets/splash-icon-dark.png",
+            "backgroundColor": "#0c1430"
+          }
+        }
+      ]
     ],
     "ios": {
       "supportsTablet": true,
+      "icon": {
+        "light": "./assets/icon-ios-light.png",
+        "dark": "./assets/icon.png",
+        "tinted": "./assets/icon-ios-tinted.png"
+      },
       "bundleIdentifier": "com.nvsinha.captain.ios",
       "appleTeamId": "SWGDE54JCD",
       "associatedDomains": ["applinks:captain.invalid"],
@@ -87,7 +105,7 @@
     "android": {
       "package": "io.captain",
       "adaptiveIcon": {
-        "backgroundColor": "#ECE8DE",
+        "backgroundColor": "#0c1430",
         "backgroundImage": "./assets/android-icon-background.png",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"

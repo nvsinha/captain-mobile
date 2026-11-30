@@ -1425,7 +1425,7 @@ export type SavedDraftPill = {
 /** gx-chat-core `extras/where_pill.rs` `document`: where the session runs. */
 export type WherePill = {
   project: string;
-  /** A Main Hub session: the project reads "Main Hub" and the pill wears its flower (older cores send none). */
+  /** A Main Hub session: the project reads "Main Hub" and the pill wears its Captain mark (older cores send none). */
   mainHub?: boolean;
   machine: {
     /** `this`, `remote` (another computer), `cloudBox` or `box` (an agentbox). */

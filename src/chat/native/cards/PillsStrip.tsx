@@ -36,7 +36,7 @@ import { INTRO_PILL, coordinatorIntro } from './CoordinatorIntro';
 import type { UserAction } from '../../rust/actions';
 import type { RustChat } from '../../rust/useRustChat';
 import type { CaptainSessionLinks } from '../../../contract/mobileSummary';
-import { FlowerGlyph } from '../../../components/sessions/icons';
+import { CaptainMarkGlyph } from '../../../components/sessions/icons';
 import { Glyph as ComposerGlyph } from '../composer/icons';
 import { sessionLinksChatPill } from '../sessionLinks';
 import { SessionDetailsPill, sessionDetailsRingOf } from './SessionDetailsSheet';
@@ -491,7 +491,7 @@ function DraftTogglePills({ toggles }: { toggles: DraftStripToggles }) {
           {toggles.noProject ? (
             <ComposerGlyph name="check" size={14} color={P.foreground} />
           ) : (
-            <FlowerGlyph size={14} color={P.cardMuted} />
+            <CaptainMarkGlyph size={14} color={P.cardMuted} />
           )}
           <Text style={[styles.draftPillLabel, toggles.noProject ? styles.draftPillLabelActive : null]} numberOfLines={1}>
             No project

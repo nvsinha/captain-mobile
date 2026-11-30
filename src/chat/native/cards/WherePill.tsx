@@ -41,7 +41,7 @@ import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 import type { WherePill as WherePillState, WherePillButton } from '../../rust/document';
 import type { UserAction } from '../../rust/actions';
 import { ComputerIconGlyph } from '../../../components/sessions/ComputerIconGlyph';
-import { FlowerGlyph } from '../../../components/sessions/icons';
+import { CaptainMarkGlyph } from '../../../components/sessions/icons';
 import { computerIconDrawing, useComputerIconsStore } from '../../../machines/computerIcons';
 import { useServerMachineId } from '../transcript/mentionedSession';
 import { Glyph, type GlyphName } from '../composer/icons';
@@ -130,8 +130,8 @@ export function WherePill({
   const place = (
     <>
       {pill.mainHub === true ? (
-        // Main Hub's flower stands for the session's place; its sheet names the computer.
-        <FlowerGlyph size={14} color={P.cardMuted} />
+        // Main Hub's Captain mark stands for the session's place; its sheet names the computer.
+        <CaptainMarkGlyph size={14} color={P.cardMuted} />
       ) : drawing !== null ? (
         <ComputerIconGlyph drawing={drawing} size={14} color={P.cardMuted} />
       ) : (
